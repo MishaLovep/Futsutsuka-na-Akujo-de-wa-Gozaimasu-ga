@@ -2,6 +2,44 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.8.0: Domínios (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando. Os covis novos, com chefe de clã e altar, aparecem em áreas ainda não exploradas. Em mundos já explorados, use a oferenda em qualquer chão: ela ergue o altar.
+
+### Batalha
+- Barra de vigor: atacar, esquivar e defender cansam. Sem vigor, os golpes saem fracos
+- Guarda (C): defende de frente. No instante certo, apara o golpe por inteiro, devolve magias e desequilibra quem atacou
+- Esquiva (Alt esquerdo): nada acerta você no meio dela. Desviar no último instante dá fôlego e um contra-ataque mais forte
+- Golpe carregado: segure o botão de ataque com uma arma na mão
+- Trava de mira (Caps Lock): a câmera segue o inimigo, e um puxão no mouse troca de alvo
+- Postura: cada acerto desequilibra um pouco. Quando ela quebra, o inimigo fica aberto a um golpe fatal
+- Cabaça de Orvalho: cura de bolso com cinco goles, que enche ao dormir, ao vencer um chefe e ao entrar num domínio
+
+### Chefes de clã
+- Um chefe novo para cada clã, guardando o covil: Namazu, o bagre dos terremotos (Kou); Ibaraki-dōji, o oni do braço em chamas (Shu); o Musha Dourado (Kin); Jubokko, a árvore sedenta (Ran); e Umibōzu, a sombra do mar (Gen)
+- Cada um deixa a oferenda que abre o domínio do guardião daquela região
+
+### Domínios
+- Raposa, Rei Oni, Tecelã, Tengu, Yuki-onna e o Dragão Celestial agora lutam cada um na própria dimensão. Toque no altar aceso: a tela escurece e o mundo vira outro
+- Colina dos Mil Portões, Fornalha do Rei Oni, Palácio de Seda, Pico das Tempestades, Vale do Silêncio Branco e Mar do Firmamento, com céu, cenário e luz próprios
+- No Mar do Firmamento, a água reflete o céu, os portais, você e o dragão. Na metade da luta, o entardecer vira tempestade
+- Quem cai num domínio não perde nada: volta ao altar, que continua aceso para tentar de novo
+
+### Inteligência e golpes dos chefes
+- Os chefes rodeiam, recuam quando apanham demais, encurtam a distância, emendam golpes, mudam o ritmo para enganar e punem quem se cura perto deles
+- Mais de quarenta golpes novos: terremotos para pular, luas que atravessam a arena, fileiras de espinhos, feixes, teias cortantes, chuva de espadas, travessias em chamas
+- O Dragão Celestial ataca por baixo do espelho d'água, fecha o cerco com o corpo e, quando se cansa, desce: é a hora de bater
+- Nenhum golpe sozinho tira mais de 8,5% da vida de um chefe. Com mais jogadores, a vida dele aumenta
+- Música de batalha própria para chefes de clã, guardiões e dragão
+
+### Efeitos
+- Motor de efeitos novo: cortes em lua crescente, ondas de choque, colunas de luz, raios, rachaduras acesas, tornados, selos giratórios, estilhaços e tremor de câmera
+
+### Corrigido
+- O Dragão Celestial e os outros chefes se curavam sem parar quando só havia jogadores no modo criativo por perto. Agora só descansam sem ninguém a 80 blocos, e muito depois do último golpe
+- A mochila de mercadores e viajantes piscava vista de cima. O mesmo defeito, em menor grau, foi tirado de quase todos os personagens, criaturas e montarias
+- O relógio mostrava horas como "19:300"
+
 ## 0.7.0 O Fio do Destino (24/12/2026)
 
 A deusa que trouxe você à Corte aparece em silhueta contra a lua. Um fio vermelho atravessa a sequência de renascimento e conduz aos cinco portais.

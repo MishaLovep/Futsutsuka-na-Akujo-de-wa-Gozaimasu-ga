@@ -24,7 +24,7 @@ public class YukiOnna extends GroundBoss {
     private Vec3 mark;
 
     public YukiOnna(EntityType<? extends YukiOnna> t, Level l) { super(t, l); }
-    public static AttributeSupplier.Builder attributes() { return base(260, 8, 4, .3); }
+    public static AttributeSupplier.Builder attributes() { return base(350, 8, 5, .3); }
     @Override protected SoundEvent roar() { return ModSounds.get("yuki_roar"); }
 
     @Override protected int tone() { return 0x7CDCFF; }

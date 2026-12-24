@@ -32,7 +32,7 @@ public abstract class Hazard {
             @Override boolean tick(ServerLevel l) {
                 if (age == 0) { Fx.send(l, Fx.RING, at, Vec3.ZERO, b.tone(), r, ticks, 1); Fx.shake(l, at, 1.1, 1); l.playSound(null, at.x, at.y, at.z, ModSounds.get("slam"), net.minecraft.sounds.SoundSource.HOSTILE, 2, 1.1f); }
                 double now = r * ++age / ticks;
-                for (Player p : l.players()) if (valid(p)) { double d = p.position().subtract(at).horizontalDistance(); if (Math.abs(d - now) < .75 && p.getY() - at.y < .55 && p.getY() - at.y > -1.5) hit(p, at, .6, .45); }
+                for (Player p : java.util.List.copyOf(l.players())) if (valid(p)) { double d = p.position().subtract(at).horizontalDistance(); if (Math.abs(d - now) < .75 && p.getY() - at.y < .55 && p.getY() - at.y > -1.5) hit(p, at, .6, .45); }
                 return age >= ticks;
             }
         };
@@ -44,7 +44,7 @@ public abstract class Hazard {
             @Override boolean tick(ServerLevel l) {
                 if (age == 0) { Fx.send(l, Fx.WAVE, from, d.scale(len), b.tone(), width, ticks); l.playSound(null, from.x, from.y, from.z, ModSounds.get("whoosh"), net.minecraft.sounds.SoundSource.HOSTILE, 2, .8f); }
                 Vec3 o = from.add(d.scale(len * ++age / ticks));
-                for (Player p : l.players()) if (valid(p)) { Vec3 q = p.position().subtract(o); double f = q.dot(d), s = Math.abs(q.x * -d.z + q.z * d.x), k = s / width; if (s < width && Math.abs(f + k * k * width * .45) < .95 && Math.abs(q.y) < 1.6) hit(p, o.subtract(d), .9, .4); }
+                for (Player p : java.util.List.copyOf(l.players())) if (valid(p)) { Vec3 q = p.position().subtract(o); double f = q.dot(d), s = Math.abs(q.x * -d.z + q.z * d.x), k = s / width; if (s < width && Math.abs(f + k * k * width * .45) < .95 && Math.abs(q.y) < 1.6) hit(p, o.subtract(d), .9, .4); }
                 return age >= ticks;
             }
         };
@@ -62,7 +62,7 @@ public abstract class Hazard {
                     else { Fx.send(l, kind, o, d.scale(len), b.tone(), width, 30); l.playSound(null, o.x, o.y, o.z, ModSounds.get("slam"), net.minecraft.sounds.SoundSource.HOSTILE, 1.4f, 1.4f); }
                 }
                 double k = kind == Fx.BEAM ? len : len * (age - delay + 1) / 7.;
-                for (Player p : l.players()) if (valid(p)) { Vec3 q = p.position().subtract(o); double f = q.dot(d), s = Math.abs(q.x * -d.z + q.z * d.x); if (f > -.5 && f < Math.min(len, k) + .4 && s < width / 2 + .3 && q.y > -1.5 && q.y < 2) hit(p, p.position().subtract(d), .35, .5); }
+                for (Player p : java.util.List.copyOf(l.players())) if (valid(p)) { Vec3 q = p.position().subtract(o); double f = q.dot(d), s = Math.abs(q.x * -d.z + q.z * d.x); if (f > -.5 && f < Math.min(len, k) + .4 && s < width / 2 + .3 && q.y > -1.5 && q.y < 2) hit(p, p.position().subtract(d), .35, .5); }
                 return age >= delay + (kind == Fx.BEAM ? 2 : 7);
             }
         };
@@ -81,7 +81,7 @@ public abstract class Hazard {
                     default -> { Fx.send(l, Fx.PILLAR, o, b.tone(), r * .55, 20); Fx.send(l, Fx.BURST, o.add(0, .2, 0), b.tone(), r * .6, 20); }
                 }
                 Fx.shake(l, o, .5, 1); l.playSound(null, o.x, o.y, o.z, ModSounds.get(kind == Fx.BOLT ? "thunder" : kind == Fx.SPIKES ? "ice" : "slam"), net.minecraft.sounds.SoundSource.HOSTILE, 1.5f, 1.1f + l.random.nextFloat() * .2f);
-                for (Player p : l.players()) if (valid(p) && Math.abs(p.getY() - o.y) < 3 && p.position().subtract(o).horizontalDistance() < r + .2) hit(p, o, .4, .5);
+                for (Player p : java.util.List.copyOf(l.players())) if (valid(p) && Math.abs(p.getY() - o.y) < 3 && p.position().subtract(o).horizontalDistance() < r + .2) hit(p, o, .4, .5);
                 return true;
             }
         };

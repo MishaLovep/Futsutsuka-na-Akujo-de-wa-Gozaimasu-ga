@@ -28,7 +28,7 @@ final class Skies {
     private static final ResourceLocation CLOUDS = AkujoBestiary.id("textures/environment/clouds.png"), MOON = AkujoBestiary.id("textures/environment/moon.png");
     /** Do fundo ao topo: horizonte, meio e zênite; depois a cor das nuvens (luz e sombra). */
     private record Look(int low, int mid, int high, int cloud, int shade, float stars) {}
-    private static final Look DUSK = new Look(0xFFC49A, 0xC88AC0, 0x3C4796, 0xFFC4B4, 0xA05C8E, .25f), STORM = new Look(0x3E78C4, 0x173A82, 0x070F34, 0x5C8AD8, 0x0C1A48, 1);
+    private static final Look DUSK = new Look(0xFFC49A, 0xC88AC0, 0x3C4796, 0xFFE2CC, 0xB86C94, .25f), STORM = new Look(0x3E78C4, 0x173A82, 0x070F34, 0x5C8AD8, 0x0C1A48, 1);
     private static Look look(Domain d) {
         return switch (d) {
             case CELESTIAL_DRAGON -> DUSK;

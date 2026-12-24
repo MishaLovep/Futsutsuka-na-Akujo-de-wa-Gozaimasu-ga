@@ -250,7 +250,7 @@
   {
    "id": "seals",
    "title": "Capítulo 5: Os cinco selos",
-   "desc": "Vença cinco guardiões. Cada região tem um covil perto da costa: a raposa de Kou, o Rei Oni de Shu, a tecelã de Kin, o tengu de Ran e a Dama da Neve de Gen.",
+   "desc": "Vença os cinco guardiões. Em cada covil, perto da costa, um chefe de clã protege o altar. Derrote-o, entregue a oferenda ao altar e atravesse para o domínio do guardião.",
    "type": "kill",
    "target": "#akujo_bestiary:guardians",
    "count": 5,
@@ -276,7 +276,7 @@
   {
    "id": "c5",
    "title": "Capítulo final: O Dragão Celestial",
-   "desc": "Queime o Incenso do Dragão e vença o Dragão Celestial. O templo dele fica no norte de Gen.",
+   "desc": "Entregue o Incenso do Dragão a um altar, atravesse o véu e vença o Dragão Celestial no Mar do Firmamento. O templo dele fica no norte de Gen, mas o incenso também abre um altar em qualquer chão.",
    "type": "kill",
    "target": "akujo_bestiary:celestial_dragon",
    "count": 1,

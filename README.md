@@ -4,16 +4,26 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.7.0
+## Baixar a versão 0.8.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.7.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.7.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.8.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.8.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.8.0: Domínios** (24/12/2026)
+
+![Dragão Celestial no Mar do Firmamento](docs/img/firmamento.jpg)
+
+- Batalha nova: vigor, guarda e aparar, esquiva, golpe carregado, trava de mira, postura e golpe fatal
+- Cada guardião e o Dragão Celestial lutam na própria dimensão, aberta por um altar
+- Cinco chefes de clã novos guardam os covis
+- Chefes mais espertos, com mais de quarenta golpes novos, efeitos refeitos e música de batalha
+- Corrigido: dragão que se curava sem parar e mochilas que piscavam
 
 **0.7.0 • O Fio do Destino**
 
@@ -138,24 +148,42 @@ A Corte fica no centro. Em volta, cinco regiões separadas por rios. A forma é 
 
 Plante com uma enxada, regue todo dia e consulte o **Almanaque** (B) para saber o que cada região aceita em cada estação.
 
-## Lendas: chefes e montarias
+## Batalha
 
-![Os cinco guardiões](docs/img/guardioes.jpg)
+| Ação | Tecla | O que faz |
+|---|---|---|
+| Esquiva | Alt esquerdo | Nada acerta você no meio dela. No último instante, dá fôlego e um contra-ataque |
+| Guarda | C (segurar) | Defende de frente e gasta vigor. No instante certo, apara e devolve magias |
+| Golpe carregado | Segurar o ataque | Corte amplo que pesa muito na postura |
+| Trava de mira | Caps Lock | A câmera segue o inimigo. Puxe o mouse para trocar de alvo |
+| Cabaça de Orvalho | Usar o item | Cinco goles de cura. Enche ao dormir, ao vencer um chefe e ao entrar num domínio |
 
-| Guardião | Região | Oferenda | Leva o selo de |
+A barra verde é o **vigor**. A barra dourada sob a vida do chefe é a **postura**: quando ela enche, ele perde o equilíbrio e o próximo golpe é fatal. Quem já jogava com a esquiva no Z continua com ela no Z; mude em Opções > Controles, se quiser.
+
+## Lendas: chefes, domínios e montarias
+
+![Os chefes dos cinco clãs](docs/img/chefes-de-cla.jpg)
+
+1. Vá ao **covil** de uma região, perto da costa, e vença o **chefe do clã**. Ele deixa a oferenda.
+2. Entregue a oferenda ao **altar** no fundo do covil e toque nele de novo. A tela escurece, e o mundo vira outro.
+3. Vença o **guardião** no domínio dele e fique com o selo. Se cair, você volta ao altar sem perder nada, e ele continua aceso.
+4. Junte os cinco selos com um diamante e um cristal de qi: é o **Incenso do Dragão**, que abre o **Mar do Firmamento**.
+
+| Clã | Chefe do clã | Guardião | Domínio |
 |---|---|---|---|
-| Kyūbi, a Raposa de Nove Caudas | Kou | Oferenda de Inari | Kou |
-| Shuten-dōji, o Rei Oni | Shu | Saquê do Rei Oni | Shu |
-| Jorōgumo, a Tecelã Carmesim | Kin | Seda Encarnada | Kin |
-| Dai-Tengu, o Senhor dos Ventos | Ran | Leque de Penas | Ran |
-| Yuki-onna, a Dama da Neve | Gen | Flor que Não Derrete | Gen |
-
-Os cinco selos, com um diamante e um cristal de qi, viram o **Incenso do Dragão**, que chama o **Dragão Celestial**, o chefe final.
+| Kou (terra) | Namazu, o bagre dos terremotos | Raposa de Nove Caudas | Colina dos Mil Portões |
+| Shu (fogo) | Ibaraki-dōji, o oni do braço em chamas | Shuten-dōji, o Rei Oni | Fornalha do Rei Oni |
+| Kin (metal) | Musha Dourado, a armadura sem dono | Jorōgumo, a Tecelã Carmesim | Palácio de Seda |
+| Ran (madeira) | Jubokko, a árvore sedenta | Dai-Tengu, o Senhor dos Ventos | Pico das Tempestades |
+| Gen (água) | Umibōzu, a sombra do mar | Yuki-onna, a Dama da Neve | Vale do Silêncio Branco |
 
 | | |
 |---|---|
-| ![Luta com o Rei Oni](docs/img/rei-oni.jpg) | ![Dragão Celestial](docs/img/dragao.jpg) |
-| ![Epílogo](docs/img/epilogo.jpg) | ![Voo no grou](docs/img/voo.jpg) |
+| ![Colina dos Mil Portões](docs/img/dominio-kyuubi.jpg) | ![Fornalha do Rei Oni](docs/img/dominio-shuten.jpg) |
+| ![Vale do Silêncio Branco](docs/img/dominio-yuki.jpg) | ![Palácio de Seda](docs/img/dominio-jorogumo.jpg) |
+| ![Pico das Tempestades](docs/img/dominio-tengu.jpg) | ![Mar do Firmamento na tempestade](docs/img/firmamento-tempestade.jpg) |
+
+As oferendas também podem ser feitas à mão e usadas em qualquer chão: elas erguem um altar aceso.
 
 ![Montarias](docs/img/montarias.jpg)
 
@@ -188,7 +216,8 @@ Cada um é um jar separado.
 | `akujo-rpg` | 60 níveis, atributos, vocações, técnicas, esquiva e árvore com cinco ramos |
 | `akujo-bonds` | Relacionamentos, diálogos, presentes, namoro, casamento, missões que podem ser recusadas, diário |
 | `akujo-characters` | 14 personagens da obra, moradores, família e pretendentes |
-| `akujo-bestiary` | Oito chefes, sete criaturas, oferendas, selos e barras de vida próprias |
+| `akujo-bestiary` | Treze chefes, seis dimensões, sete criaturas, altares, oferendas, selos e barras de vida próprias |
+| `akujo-duel` | Batalha: vigor, esquiva, guarda, golpe carregado, postura, trava de mira e a Cabaça de Orvalho |
 | `akujo-mounts` | Seis montarias lendárias e o Apito de Jade |
 | `akujo-realm` | O reino: relevo, regiões, biomas, estradas e placas |
 | `akujo-structures` | Corte, sedes, vilas, pousadas e marcos de cada região |

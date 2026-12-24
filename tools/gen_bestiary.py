@@ -162,7 +162,7 @@ px('altar_red', lambda x, y: (light('#9a2430', nz(x, y) * .2 + (.2 if y == 0 els
 def bowl(x, y):
     d = math.hypot(x - 7.5, y - 7.5); return ('#ffffff' if d < 2 else '#b8fff0' if d < 4 else '#5ad8d0' if d < 5.4 else '#2a7a8a', 255)
 px('altar_flame', bowl); px('altar_ash', lambda x, y: (light('#3a3238', nz(x, y, 3) * .5), 255))
-def wat(x, y): v = math.sin((x + y * .6) * .8) + math.sin((x * .5 - y) * .78); return ('#d8f0ff' if v > 1.55 else '#8ab8e8', 92 if v > 1.55 else 58)
+def wat(x, y): v = math.sin((x + y * .6) * .8) + math.sin((x * .5 - y) * .78); return ('#c8e4ff' if v > 1.7 else '#8ab8e8', 66 if v > 1.7 else 54)
 px('mirror', wat)
 px('gate', lambda x, y: ('#fffbe0' if abs(x - 7.5) < 2 else '#ffe08a' if abs(x - 7.5) < 5 else '#f0b040', 255))
 def el(a, b, t, **k): return {'from': a, 'to': b, 'faces': {f: {'texture': k.get(f, t)} for f in ('up', 'down', 'north', 'south', 'east', 'west')}}

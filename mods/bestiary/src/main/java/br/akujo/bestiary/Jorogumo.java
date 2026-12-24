@@ -29,7 +29,7 @@ public class Jorogumo extends GroundBoss {
     private Vec3 mark = Vec3.ZERO;
 
     public Jorogumo(EntityType<? extends Jorogumo> t, Level l) { super(t, l); }
-    public static AttributeSupplier.Builder attributes() { return base(300, 9, 6, .34); }
+    public static AttributeSupplier.Builder attributes() { return base(390, 9, 6, .34); }
     @Override protected SoundEvent roar() { return ModSounds.get("spider_roar"); }
 
     @Override protected int tone() { return 0xFF3E72; }

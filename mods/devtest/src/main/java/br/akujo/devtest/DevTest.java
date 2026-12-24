@@ -78,6 +78,7 @@ public class DevTest implements ClientModInitializer {
     }
 
     private void tick(Minecraft mc) {
+        if (Bot.left > 0) { Bot.tick(mc); return; }
         if (wait > 0) { wait--; return; }
         if (mc.getOverlay() != null || steps.isEmpty()) return;
         String s = steps.peek();
@@ -143,6 +144,7 @@ public class DevTest implements ClientModInitializer {
             }
             case "click" -> { String[] p = a[1].split(" "); mc.screen.mouseClicked(Double.parseDouble(p[0]), Double.parseDouble(p[1]), 0); }
             case "close" -> { if (mc.screen != null) mc.screen.onClose(); }
+            case "bot" -> { String[] q = a[1].split(" "); Bot.begin(Integer.parseInt(q[0]), Float.parseFloat(q[1])); }
             case "audit" -> MeshAudit.all();
             case "expect" -> expect(mc, a[1].split(" "));
             case "locate" -> mc.getSingleplayerServer().execute(() -> { // registra onde a semente pôs cada construção

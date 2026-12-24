@@ -25,7 +25,7 @@ public class Shuten extends GroundBoss {
     private boolean called;
 
     public Shuten(EntityType<? extends Shuten> t, Level l) { super(t, l); }
-    public static AttributeSupplier.Builder attributes() { return base(360, 12, 8, .29); }
+    public static AttributeSupplier.Builder attributes() { return base(430, 12, 8, .29); }
     @Override protected SoundEvent roar() { return ModSounds.get("oni_roar"); }
 
     @Override protected int tone() { return 0xFF5A24; }

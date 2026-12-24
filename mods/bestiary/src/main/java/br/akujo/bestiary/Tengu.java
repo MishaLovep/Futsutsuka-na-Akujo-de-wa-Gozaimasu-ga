@@ -22,7 +22,7 @@ public class Tengu extends GroundBoss {
     private boolean hit;
 
     public Tengu(EntityType<? extends Tengu> t, Level l) { super(t, l); }
-    public static AttributeSupplier.Builder attributes() { return base(270, 10, 5, .33); }
+    public static AttributeSupplier.Builder attributes() { return base(360, 10, 6, .33); }
     @Override protected SoundEvent roar() { return ModSounds.get("tengu_roar"); }
 
     @Override protected int tone() { return 0xB48CFF; }

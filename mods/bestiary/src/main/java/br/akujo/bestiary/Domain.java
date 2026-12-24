@@ -71,18 +71,20 @@ public enum Domain implements StringRepresentable {
     /** Quem está atravessando: quando chega e para onde. */
     private record Crossing(UUID who, Domain to, int at) {}
     private static final List<Crossing> CROSSING = new ArrayList<>();
+    /** Quem caiu neste ciclo: sai do domínio só depois que todos os golpes terminarem de contar. */
+    private static final Set<UUID> FALLEN = new HashSet<>();
     private static int now;
 
     static void init() {
         PayloadTypeRegistry.playS2C().register(Veil.TYPE, Veil.CODEC);
-        ServerLifecycleEvents.SERVER_STOPPED.register(s -> { FIGHTS.clear(); CROSSING.clear(); });
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> { FIGHTS.clear(); CROSSING.clear(); FALLEN.clear(); });
         ServerTickEvents.END_SERVER_TICK.register(Domain::tick);
         PlayerBlockBreakEvents.BEFORE.register((l, p, pos, s, e) -> of(l) == null || p.isCreative());
         UseBlockCallback.EVENT.register((p, l, h, r) -> of(l) != null && !p.isCreative() && p.getItemInHand(h).getItem() instanceof BlockItem ? InteractionResult.FAIL : InteractionResult.PASS);
         // Cair no domínio não custa os itens: a pessoa volta ao altar, ferida, e pode tentar de novo
         ServerLivingEntityEvents.ALLOW_DEATH.register((e, src, n) -> {
             if (!(e instanceof ServerPlayer p) || of(p.level()) == null) return true;
-            p.setHealth(1); p.removeAllEffects(); p.clearFire(); p.setTicksFrozen(0); p.invulnerableTime = 100; send(p, 2, of(p.level())); leave(p, true); return false;
+            p.setHealth(1); p.removeAllEffects(); p.clearFire(); p.setTicksFrozen(0); p.invulnerableTime = 100; if (!FALLEN.contains(p.getUUID())) { send(p, 2, of(p.level())); FALLEN.add(p.getUUID()); } return false;
         });
         // Quem saiu do jogo no meio da luta acorda no altar
         ServerPlayConnectionEvents.JOIN.register((h, s, srv) -> srv.execute(() -> { Domain d = of(h.player.level()); if (d != null && !FIGHTS.containsKey(d)) leave(h.player, false); }));
@@ -120,6 +122,8 @@ public enum Domain implements StringRepresentable {
 
     private static void tick(MinecraftServer s) {
         now = s.getTickCount();
+        for (UUID u : FALLEN) { ServerPlayer p = s.getPlayerList().getPlayer(u); if (p != null && of(p.level()) != null) leave(p, true); }
+        FALLEN.clear();
         for (var it = CROSSING.listIterator(); it.hasNext(); ) { Crossing c = it.next(); if (now >= c.at) { it.remove(); ServerPlayer p = s.getPlayerList().getPlayer(c.who); if (p != null && p.isAlive()) c.to.arrive(p); } }
         FIGHTS.entrySet().removeIf(e -> e.getKey().step(s.getLevel(e.getKey().level), e.getValue()));
         if (now % 40 == 0) for (Domain d : values()) { ServerLevel l = s.getLevel(d.level); if (l != null && !FIGHTS.containsKey(d)) for (ServerPlayer p : List.copyOf(l.players())) if (!p.isSpectator() && !p.isCreative()) leave(p, false); }

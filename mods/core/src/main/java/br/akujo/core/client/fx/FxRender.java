@@ -81,6 +81,7 @@ public final class FxRender {
     }
     /** Cubo sombreado por face, com giro. */
     private static void cube(BufferBuilder b, Vec3 c, double s, double spin, int rgb, double al) {
+        if (c.lengthSqr() < 1.8) return; // nada colado na câmera
         Vec3 x = new Vec3(Math.cos(spin), Math.sin(spin * .7) * .6, Math.sin(spin)).normalize(), z = x.cross(new Vec3(.2, 1, .1)).normalize(), y = z.cross(x);
         x = x.scale(s); y = y.scale(s); z = z.scale(s);
         Vec3[][] f = {{x, y, z}, {x.scale(-1), y, z}, {y, x, z}, {y.scale(-1), x, z}, {z, x, y}, {z.scale(-1), x, y}};
@@ -137,7 +138,7 @@ public final class FxRender {
                 for (int i = 0; i < s * 5; i++) { double x = r.nextDouble() * TAU, k = .55 + r.nextDouble() * .5, hop = Math.sin(p * Math.PI) * (.5 + r.nextDouble() * 1.3); cube(solid, c.add(Math.cos(x) * R * k, hop, Math.sin(x) * R * k), (.05 + r.nextDouble() * .1) * (1 - p * .7), t * .3 + i, mix(col, 0x2A2028, .35 + r.nextDouble() * .4), 1); }
             }
             case Fx.PILLAR -> {
-                double w = s * Math.min(1, t / 3) * (1 - smooth((p - .45) / .55)), H = 9 + s * 5, al = 1 - smooth((p - .5) / .5);
+                double w = s * Math.min(1, t / 3) * (1 - smooth((p - .45) / .55)), H = 9 + s * 5, al = (1 - smooth((p - .5) / .5)) * Mth.clamp((c.horizontalDistance() - .4) / 4, .16, 1);
                 band(c, w, w * 1.08, 0, H, a(col, .55 * al), a(col, 0), 20, t * .05); band(c, w * .6, w * .6, 0, H * .9, a(hot, .6 * al), a(col, 0), 16, -t * .08); band(c, w * .26, w * .26, 0, H, a(0xFFFFFF, .9 * al), a(0xFFFFFF, 0), 10, 0);
                 band(c, w, w + s * 1.4, .06, .05, a(hot, .7 * al), a(col, 0), 32, 0);
                 for (int k = 0; k < 3; k++) for (int i = 0; i < 22; i++) { double x = i * .34 + t * .4 + k * TAU / 3, y = x + .34, R = w * 1.25; quad(glow, c.add(Math.cos(x) * R, i * H / 26, Math.sin(x) * R), c.add(Math.cos(y) * R, (i + 1) * H / 26, Math.sin(y) * R), c.add(Math.cos(y) * R, (i + 1) * H / 26 + .3, Math.sin(y) * R), c.add(Math.cos(x) * R, i * H / 26 + .3, Math.sin(x) * R), a(hot, .7 * al), a(hot, .7 * al), a(col, 0), a(col, 0)); }
@@ -206,7 +207,7 @@ public final class FxRender {
                 double q = p * p; Vec3 o = c.add(f.dir().scale(1 - q)), b = f.dir().normalize(); cube(solid, o, s * .55, t * .3, mix(col, 0x301810, .45), 1); disc(o, s * 1.5, a(hot, .8), a(col, 0));
                 for (int i = 0; i < 5; i++) { double x = i * TAU / 5 + t * .3; Vec3 k = new Vec3(Math.cos(x), 0, Math.sin(x)).scale(s * .45); ribbon(o.add(k), o.add(k.scale(.2)).add(b.scale(s * 5)), s * .35, a(i % 2 == 0 ? hot : col, .8), a(col, 0)); }
             }
-            case Fx.PETALS -> { int n = (int) (14 + s * 9); for (int i = 0; i < n; i++) { double x = r.nextDouble() * TAU + t * (.05 + r.nextDouble() * .1), q = s * (.2 + r.nextDouble()) * ease(p * 1.3), h = .2 + r.nextDouble() * 2.4 + Math.sin(t * .15 + i) * .3 + p * 1.2 * r.nextDouble(), w = (.09 + r.nextDouble() * .09) * (1 - smooth((p - .7) / .3)); Vec3 o = c.add(Math.cos(x) * q, h, Math.sin(x) * q); double z = t * .3 + i; Vec3 u = new Vec3(Math.cos(z), Math.sin(z * .8) * .7, Math.sin(z)).scale(w * 1.6), k = new Vec3(-Math.sin(z), .5, Math.cos(z)).scale(w); int co = a(i % 3 == 0 ? hot : mix(col, 0x301020, r.nextDouble() * .25), 1); quad(solid, o.add(u), o.add(k), o.subtract(u), o.subtract(k), co, co, co, co); } }
+            case Fx.PETALS -> { int n = (int) (14 + s * 9); for (int i = 0; i < n; i++) { double x = r.nextDouble() * TAU + t * (.05 + r.nextDouble() * .1), q = s * (.2 + r.nextDouble()) * ease(p * 1.3), h = .2 + r.nextDouble() * 2.4 + Math.sin(t * .15 + i) * .3 + p * 1.2 * r.nextDouble(), w = (.09 + r.nextDouble() * .09) * (1 - smooth((p - .7) / .3)); Vec3 o = c.add(Math.cos(x) * q, h, Math.sin(x) * q); if (o.lengthSqr() < 3) continue; double z = t * .3 + i; Vec3 u = new Vec3(Math.cos(z), Math.sin(z * .8) * .7, Math.sin(z)).scale(w * 1.6), k = new Vec3(-Math.sin(z), .5, Math.cos(z)).scale(w); int co = a(i % 3 == 0 ? hot : mix(col, 0x301020, r.nextDouble() * .25), 1); quad(solid, o.add(u), o.add(k), o.subtract(u), o.subtract(k), co, co, co, co); } }
             default -> { }
         }
     }

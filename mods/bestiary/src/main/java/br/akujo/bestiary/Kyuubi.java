@@ -21,7 +21,7 @@ public class Kyuubi extends GroundBoss {
     private int hops; private Vec3 trail = Vec3.ZERO;
 
     public Kyuubi(EntityType<? extends Kyuubi> t, Level l) { super(t, l); }
-    public static AttributeSupplier.Builder attributes() { return base(280, 8, 4, .35); }
+    public static AttributeSupplier.Builder attributes() { return base(370, 8, 5, .35); }
     @Override protected SoundEvent roar() { return ModSounds.get("fox_howl"); }
 
     @Override protected int tone() { return enraged() ? 0x5CB8FF : 0xFF8A2E; }

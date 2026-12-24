@@ -14,7 +14,7 @@ import java.util.Random;
 
 /** Constrói o cenário de cada domínio na primeira visita. O chão da luta tem o topo em Y = 64. */
 final class Stage {
-    private static final int VERSION = 1, F = 63;
+    private static final int VERSION = 2, F = 63;
     private final ServerLevel l; private final Random r; private final BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
     /** No mar do dragão tudo é repetido de cabeça para baixo sob a água. */
     private boolean mirror;
@@ -88,7 +88,7 @@ final class Stage {
 
     // ---------- Vale do Silêncio Branco
     private void snow() {
-        disc(29, 3, (x, z, k) -> Math.abs(k - 28) < .8 ? b(Blocks.BLUE_ICE) : Math.abs(k - 13) < .6 || k < 4 && Math.abs(k - 3) < .6 ? b(Blocks.LIGHT_BLUE_CONCRETE) : hash(x, z, 7) < 2 ? b(Blocks.CALCITE) : hash(x, z, 11) == 5 ? b(Blocks.WHITE_CONCRETE) : b(Blocks.SNOW_BLOCK));
+        disc(29, 3, (x, z, k) -> Math.abs(k - 28) < .8 ? b(Blocks.BLUE_ICE) : Math.abs(k - 13) < .6 || k < 4 && Math.abs(k - 3) < .6 ? b(Blocks.LIGHT_BLUE_CONCRETE) : noise(x * 1.7, z * 1.7, 2) > .8 ? b(Blocks.PACKED_ICE) : noise(x * 1.7, z * 1.7, 2) > .62 ? b(Blocks.WHITE_CONCRETE) : b(Blocks.SNOW_BLOCK));
         for (int i = 0; i < 6; i++) { double a = i * Math.PI / 3; for (int k = 4; k < 13; k++) set((int) Math.round(Math.cos(a) * k), F, (int) Math.round(Math.sin(a) * k), b(Blocks.LIGHT_BLUE_CONCRETE)); }
         hills(29, 74, .22, 4.5, (x, z, k) -> hash(x, z, 9) == 0 ? b(Blocks.PACKED_ICE) : b(Blocks.SNOW_BLOCK), b(Blocks.PACKED_ICE));
         for (int i = 0; i < 26; i++) { double a = i * Math.PI * 2 / 26 + r.nextDouble() * .1, k = 33 + r.nextInt(9); if (Math.abs(Math.sin(a) - 1) < .02) continue; spire((int) (Math.cos(a) * k), (int) (Math.sin(a) * k), 9 + r.nextInt(18), 1.6 + r.nextDouble() * 1.8, b(Blocks.PACKED_ICE), b(Blocks.BLUE_ICE)); }
@@ -98,7 +98,7 @@ final class Stage {
 
     // ---------- Colina dos Mil Portões
     private void gates() {
-        disc(28, 3, (x, z, k) -> Math.abs(k - 27) < .8 || Math.abs(k - 10) < .6 ? d("dark_paving") : k < 3.4 ? d("carved_cloud_stone") : hash(x, z, 9) < 3 ? d("paving_stone") : hash(x, z, 13) == 1 ? b(Blocks.MOSS_BLOCK) : b(Blocks.PODZOL));
+        disc(28, 3, (x, z, k) -> Math.abs(k - 27) < .8 || Math.abs(k - 10) < .6 ? d("dark_paving") : k < 3.4 ? d("carved_cloud_stone") : k > 10 && (Math.abs(x) <= 1 || Math.abs(z) <= 1 || Math.abs(Math.abs(x) - Math.abs(z)) <= 1) || k < 10 && hash(x, z, 4) > 0 ? d("paving_stone") : noise(x * 1.8, z * 1.8, 7) > .7 ? b(Blocks.MOSS_BLOCK) : hash(x, z, 5) == 0 ? b(Blocks.COARSE_DIRT) : b(Blocks.PODZOL));
         hills(28, 76, .26, 5, (x, z, k) -> hash(x, z, 6) == 0 ? b(Blocks.PODZOL) : b(Blocks.GRASS_BLOCK), b(Blocks.DIRT));
         for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4; boolean x = Math.abs(Math.cos(a)) > .8, z = Math.abs(Math.sin(a)) > .8; for (int k = 0; k < 9; k++) { int R = 30 + k * 5, cx = (int) Math.round(Math.cos(a) * R), cz = (int) Math.round(Math.sin(a) * R); if (x || z) torii(cx, cz, top(cx, cz) - 1, 4, 8, z); else if (k % 2 == 0) torii(cx, cz, top(cx, cz) - 1, 3, 7, i % 4 == 1); } }
         for (int i = 0; i < 48; i++) { double a = r.nextDouble() * 6.283, k = 33 + r.nextInt(40); if (Math.abs(Math.sin(a * 2)) < .32 || Math.abs(Math.sin(a * 4)) < .2) continue; int x = (int) (Math.cos(a) * k), z = (int) (Math.sin(a) * k); boolean g = r.nextInt(3) > 0; tree(x, top(x, z), z, 6 + r.nextInt(5), 3 + r.nextInt(2), b(Blocks.DARK_OAK_LOG), g ? d("maple_leaves") : d("ginkgo_leaves")); }
@@ -108,7 +108,7 @@ final class Stage {
 
     // ---------- Fornalha do Rei Oni
     private void volcano() {
-        disc(27, 1, (x, z, k) -> k > 25.6 ? b(Blocks.POLISHED_BLACKSTONE_BRICKS) : Math.abs(k - 12) < .6 ? b(Blocks.GILDED_BLACKSTONE) : Math.abs(noise(x * 3.1, z * 3.1, 9)) < .07 ? b(Blocks.ORANGE_STAINED_GLASS) : hash(x, z, 5) == 0 ? b(Blocks.SMOOTH_BASALT) : hash(x, z, 9) == 0 ? b(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS) : b(Blocks.BLACKSTONE));
+        disc(27, 1, (x, z, k) -> k > 25.6 ? b(Blocks.POLISHED_BLACKSTONE_BRICKS) : Math.abs(k - 12) < .6 ? b(Blocks.GILDED_BLACKSTONE) : Math.abs(noise(x * 1.45, z * 1.45, 9)) < .085 ? b(Blocks.ORANGE_STAINED_GLASS) : hash(x, z, 5) == 0 ? b(Blocks.SMOOTH_BASALT) : hash(x, z, 9) == 0 ? b(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS) : b(Blocks.BLACKSTONE));
         for (int x = -27; x <= 27; x++) for (int z = -27; z <= 27; z++) if (Math.hypot(x, z) < 27.3) { set(x, F - 1, z, l.getBlockState(q.set(x, F, z)).is(Blocks.ORANGE_STAINED_GLASS) ? b(Blocks.SHROOMLIGHT) : b(Blocks.BLACKSTONE)); set(x, F - 2, z, b(Blocks.BLACKSTONE)); }
         for (int x = -80; x <= 80; x++) for (int z = -80; z <= 80; z++) { double k = Math.hypot(x, z); if (k <= 27.3 || k > 80) continue; double h = noise(x, z, 5) * 3.4 + Math.max(0, k - 52) * .75 - 2.6; set(x, F - 3, z, b(Blocks.LAVA)); set(x, F - 4, z, b(Blocks.BLACKSTONE)); for (int y = -2; y <= h; y++) set(x, F + y, z, hash(x, z + y, 8) == 0 ? b(Blocks.SMOOTH_BASALT) : b(Blocks.BLACKSTONE)); }
         for (int i = 0; i < 22; i++) { double a = i * Math.PI * 2 / 22 + .1, k = 32 + r.nextInt(12); int x = (int) (Math.cos(a) * k), z = (int) (Math.sin(a) * k), h = 10 + r.nextInt(20), w = 1 + r.nextInt(3); for (int dx = 0; dx < w + 1; dx++) for (int dz = 0; dz < w + 1; dz++) { int t = h - r.nextInt(5); for (int y = -4; y < t; y++) set(x + dx, F + y, z + dz, y > t - 2 && r.nextInt(3) == 0 ? b(Blocks.MAGMA_BLOCK) : b(Blocks.BASALT)); } }

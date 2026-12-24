@@ -42,7 +42,7 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting,
     private static final EntityDataAccessor<Float> POSTURE = SynchedEntityData.defineId(Boss.class,EntityDataSerializers.FLOAT);
     private float preparation, lastPreparation;
     public float preparation(float partial) { return Mth.lerp(partial,lastPreparation,preparation); }
-    private int lonely, recovery, windup, strikes, circling, side = 1, last, kept, calm;
+    private int closing, lonely, recovery, windup, strikes, circling, side = 1, last, kept, calm;
     private float pressure;
     private LivingEntity striking;
     protected Vec3 locked = Vec3.ZERO;
@@ -86,11 +86,13 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting,
         boolean chase = healing(t) && random.nextInt(4) == 0 || kept > 50;
         if (pressure > getMaxHealth() * .055f && d < prefer() + 1 && onGround() && random.nextInt(3) > 0) { pressure = 0; evade(t); return; }
         if (pressure > getMaxHealth() * .055f) pressure = 0;
+        // De longe, solta um golpe e vem para cima: não fica atirando sem parar
+        if (closing > 0) { closing--; if (d < prefer() + 2 || chase) closing = 0; else { roam(l, t, d); return; } }
         if ((cooldown <= 0 || chase) && hasLineOfSight(t)) {
             boolean close = d < reach(t) + 1.4;
             if (close && !chase && random.nextInt(10) < (enraged() ? 4 : 5) && melee()) { strikes = random.nextInt(enraged() ? 3 : 2) + (enraged() ? 1 : 0); strike(l, t); return; }
             Move m = pick(l, t, d, chase);
-            if (m != null) { kept = 0; last = m.id; setAction(m.id, m.ticks); getNavigation().stop(); begin(l, t, m.id); return; }
+            if (m != null) { kept = 0; if (d > 9) closing = 55; last = m.id; setAction(m.id, m.ticks); getNavigation().stop(); begin(l, t, m.id); return; }
             if (close && melee()) { strikes = random.nextInt(2); strike(l, t); return; }
         }
         roam(l, t, d);
@@ -115,7 +117,7 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting,
     /** Entre um golpe e outro: aproxima, rodeia de frente para o alvo ou abre espaço. */
     protected void roam(ServerLevel l, LivingEntity t, double d) {
         double p = prefer();
-        if (d > p + 2.5) { circling = 0; getNavigation().moveTo(t, d > 12 ? 1.45 : 1.1); return; }
+        if (d > p + 2.5) { circling = 0; getNavigation().moveTo(t, d > 14 ? 1.75 : d > 9 ? 1.45 : 1.15); return; }
         if (circling-- <= 0) { circling = 25 + random.nextInt(40); side = random.nextBoolean() ? 1 : -1; }
         getNavigation().stop(); lookAt(t, 24, 24); yBodyRot = getYRot();
         // Rodear em volta: a velocidade vem da perpendicular ao alvo
@@ -306,6 +308,7 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting,
             if (!committed()) think(l, t);
             else if (action() != 0) act(l, t, action(), actionTicks);
         }
+        if (action() == INTRO) { Player p = l.getNearestPlayer(this, 48); if (p != null) face(p); } // entra encarando quem chegou
         if (action() == INTRO || action() == FURY || action() == STAGGER) { getNavigation().stop(); if (t != null && action() != STAGGER) getLookControl().setLookAt(t); }
         if (actionTicks > 0 && --actionTicks == 0) {
             int done = action(); entityData.set(ACTION, 0);
