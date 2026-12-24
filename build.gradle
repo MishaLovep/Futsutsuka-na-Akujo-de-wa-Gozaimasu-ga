@@ -5,7 +5,8 @@ plugins {
 // Dependências entre os mods do pacote (cada um gera o próprio jar).
 def modDeps = [
     core      : [],
-    rpg       : ['core'],
+    duel      : ['core'],
+    rpg       : ['core', 'duel'],
     bonds     : ['core'],
     characters: ['core', 'bonds'],
     decor     : [],
@@ -16,13 +17,13 @@ def modDeps = [
     map       : ['core', 'realm'],
     recipes   : ['core'],
     arsenal   : ['core'],
-    origins   : ['core', 'bonds', 'characters', 'realm', 'rpg'],
-    bestiary  : ['core'],
+    origins   : ['core', 'bonds', 'characters', 'realm', 'rpg', 'duel'],
+    bestiary  : ['core', 'duel', 'decor'],
     mounts    : ['core', 'realm'],
     harvest   : ['core', 'realm', 'seasons'],
     jobs      : ['core'],
     // Só para testes: abre o jogo, roda um roteiro e tira capturas. Não entra no pacote.
-    devtest   : ['core', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons', 'mounts'],
+    devtest   : ['core', 'duel', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons', 'mounts'],
 ]
 
 subprojects {

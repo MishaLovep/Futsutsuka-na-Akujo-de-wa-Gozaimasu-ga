@@ -52,7 +52,7 @@ public final class CorePackets {
     }
 
     public static void init() {
-        Anims.init();
+        Anims.init(); Fx.init();
         PayloadTypeRegistry.playS2C().register(Sync.TYPE, Sync.CODEC);
         PayloadTypeRegistry.playS2C().register(OpenClans.TYPE, OpenClans.CODEC);
         PayloadTypeRegistry.playC2S().register(Action.TYPE, Action.CODEC);

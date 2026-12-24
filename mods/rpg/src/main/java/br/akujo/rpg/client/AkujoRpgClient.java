@@ -22,7 +22,7 @@ public class AkujoRpgClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(RpgPackets.State.TYPE, (s, c) -> state = s);
         ClientPlayNetworking.registerGlobalReceiver(RpgPackets.Cooldown.TYPE, (s, c) -> { cooldown = s.ticks(); total = Math.max(1, s.ticks()); });
-        KeyMapping sheet = AkujoCoreClient.key("sheet", GLFW.GLFW_KEY_N), art = AkujoCoreClient.key("technique", GLFW.GLFW_KEY_X), dodge = AkujoCoreClient.key("dodge", GLFW.GLFW_KEY_Z);
+        KeyMapping sheet = AkujoCoreClient.key("sheet", GLFW.GLFW_KEY_N), art = AkujoCoreClient.key("technique", GLFW.GLFW_KEY_X), dodge = AkujoCoreClient.key("dodge", GLFW.GLFW_KEY_LEFT_ALT);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (cooldown > 0) cooldown--;
             while (sheet.consumeClick()) mc.setScreen(new StatusScreen());

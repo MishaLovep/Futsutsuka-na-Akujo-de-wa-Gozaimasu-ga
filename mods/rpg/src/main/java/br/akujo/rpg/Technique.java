@@ -27,8 +27,7 @@ import java.util.UUID;
 
 /** Esquiva e técnicas de vocação. */
 final class Technique {
-    static final int DODGE_COST = 6, DODGE_COOLDOWN = 22;
-    private static final Map<UUID, Long> SAFE = new HashMap<>(), NEXT_DODGE = new HashMap<>(), NEXT_ART = new HashMap<>();
+    private static final Map<UUID, Long> SAFE = new HashMap<>(), NEXT_ART = new HashMap<>();
 
     static void init() {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> !(e instanceof ServerPlayer p) || src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || SAFE.getOrDefault(p.getUUID(), 0L) < p.level().getGameTime());
@@ -42,20 +41,7 @@ final class Technique {
         return true;
     }
 
-    /** Passo rápido na direção em que se anda; por um instante nada acerta o jogador. */
-    static void dodge(ServerPlayer p, float side, float front) {
-        long now = p.level().getGameTime();
-        if (p.isSpectator() || p.isPassenger() || p.isSleeping() || now < NEXT_DODGE.getOrDefault(p.getUUID(), 0L) || !p.onGround() && !p.isInWater() || !pay(p, DODGE_COST)) return;
-        NEXT_DODGE.put(p.getUUID(), now + DODGE_COOLDOWN);
-        SAFE.put(p.getUUID(), now + 9);
-        if (!Float.isFinite(side) || !Float.isFinite(front) || Math.abs(side) + Math.abs(front) < .1f) { side = 0; front = -1; }
-        Vec3 d = new Vec3(side, 0, front).normalize().yRot(-p.getYRot() * (float) Math.PI / 180);
-        push(p, d.scale(.95).add(0, .22, 0));
-        br.akujo.core.net.Anims.play(p, "roll");
-        ServerLevel l = p.serverLevel();
-        l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + .1, p.getZ(), 8, .25, .05, .25, .02);
-        l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, .4f, 1.7f);
-    }
+    static void dodge(ServerPlayer p, float side, float front) { br.akujo.duel.Duel.dodge(p, side, front); }
 
     private static void push(ServerPlayer p, Vec3 v) { p.setDeltaMovement(v); p.hurtMarked = true; p.fallDistance = 0; }
 

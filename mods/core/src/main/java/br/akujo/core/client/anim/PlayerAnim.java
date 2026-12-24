@@ -93,6 +93,7 @@ public final class PlayerAnim {
         }
         if (atk > 0 && upright) strike(m, held, atk, combo(p));
         float q = Moves.progress(p, dt);
+        if (q >= 0) duel(m, Moves.name(p), q, Moves.age(p, dt), age);
         if (q >= 0) act(m, Moves.name(p), q, age);
     }
 
@@ -112,6 +113,19 @@ public final class PlayerAnim {
                 default -> { to(R, k, .3f * w - 2.5f * c, -.4f * w + .2f * c, .2f); m.body.yRot = .3f * w - .2f * c; }
             }
             to(L, k * .7f, .35f, .2f, -.45f); lean(m, .18f * c);
+        }
+    }
+
+    /** Guarda, golpe carregado e as reações do duelo. */
+    private static void duel(HumanoidModel<?> m, String name, float p, float t, float age) {
+        ModelPart R = m.rightArm, L = m.leftArm;
+        switch (name) {
+            case "guard" -> { float k = Moves.ease(t / 3); to(R, k, -1.25f, -.75f, -.35f); to(L, k, -1.35f, .55f, 0); lean(m, .1f * k); m.body.yRot += .12f * k; }
+            case "parry" -> { float k = Moves.ease(p / .25f) * (1 - Moves.ease((p - .6f) / .4f)); to(R, 1, -1.25f - .9f * k, -.75f + 1.3f * k, -.35f); to(L, k, -.4f, .2f, -.5f); m.body.yRot += .5f * k; lean(m, -.12f * k); }
+            case "charge" -> { float k = Moves.ease(t / 7), z = Mth.sin(age * 1.9f) * .02f * Math.min(1, t / 18); to(R, k, -2.75f + z, .55f, .45f); to(L, k, -2.3f + z, .75f, .2f); m.body.yRot += .45f * k; lean(m, -.1f * k); turn(m.rightLeg, .3f * k, 0, .08f); turn(m.leftLeg, -.35f * k, 0, -.08f); }
+            case "heavy" -> { float c = Moves.ease(p / .35f), o = 1 - Moves.ease((p - .6f) / .4f); to(R, o, -2.75f + 2.45f * c, .55f - 1.1f * c, .45f - .45f * c); to(L, o, -2.3f + 1.7f * c, .75f, .2f); m.body.yRot += (.45f - 1.0f * c) * o; lean(m, .42f * c * o); turn(m.rightLeg, .4f * o, 0, 0); turn(m.leftLeg, -.55f * o, 0, 0); }
+            case "broken" -> { float k = Moves.hold(p, .12f, .7f); lean(m, .3f * k); to(R, k, .35f, .2f, .7f); to(L, k, .35f, -.2f, -.7f); m.head.xRot += .45f * k; m.head.zRot += Mth.sin(age * .5f) * .12f * k; }
+            default -> { }
         }
     }
 

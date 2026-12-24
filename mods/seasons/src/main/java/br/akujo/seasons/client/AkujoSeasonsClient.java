@@ -171,7 +171,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         Season s = Season.of(mc.level);
         Component a = Component.translatable("hud.akujo.date", s.display(), Season.date(mc.level)), b = AkujoSeasons.name(sky, here());
         int time = (int) ((mc.level.getDayTime() + 6000) % 24000), hh = time / 1000, mm = time % 1000 * 6 / 100;
-        String clock = String.format("%02d:%d0", hh, mm);
+        String clock = String.format("%02d:%d0", hh, mm / 10);
         int w = Math.max(mc.font.width(a) + 10 + mc.font.width(clock), mc.font.width(b)) + 32;
         // Em telas estreitas a barra do chefe chega até aqui: o painel desce
         int down = 5 + w > g.guiWidth() / 2 - 145 ? Ui.topUsed : 0;

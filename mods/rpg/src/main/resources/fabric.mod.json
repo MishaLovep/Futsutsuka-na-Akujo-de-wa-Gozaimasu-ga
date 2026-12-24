@@ -4,5 +4,5 @@
   "description": "Níveis, pontos de habilidade e uma árvore com cinco ramos elementais.",
   "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_rpg/icon.png", "environment": "*",
   "entrypoints": {"main": ["br.akujo.rpg.AkujoRpg"], "client": ["br.akujo.rpg.client.AkujoRpgClient"]},
-  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_duel": "*"}
 }

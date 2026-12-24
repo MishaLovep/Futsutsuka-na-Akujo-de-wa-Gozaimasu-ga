@@ -257,5 +257,66 @@
    "akujo_core:chop1",
    "akujo_core:chop2"
   ]
+ },
+ "parry": {
+  "sounds": [
+   "akujo_core:parry0",
+   "akujo_core:parry1"
+  ]
+ },
+ "critical": {
+  "sounds": [
+   "akujo_core:critical0"
+  ]
+ },
+ "stagger": {
+  "sounds": [
+   "akujo_core:stagger0"
+  ]
+ },
+ "veil": {
+  "sounds": [
+   "akujo_core:veil0"
+  ]
+ },
+ "thunder": {
+  "sounds": [
+   "akujo_core:thunder0"
+  ]
+ },
+ "water": {
+  "sounds": [
+   "akujo_core:water0"
+  ]
+ },
+ "roots": {
+  "sounds": [
+   "akujo_core:roots0"
+  ]
+ },
+ "blade": {
+  "sounds": [
+   "akujo_core:blade0"
+  ]
+ },
+ "catfish_roar": {
+  "sounds": [
+   "akujo_core:catfish_roar0"
+  ]
+ },
+ "armor_roar": {
+  "sounds": [
+   "akujo_core:armor_roar0"
+  ]
+ },
+ "tree_roar": {
+  "sounds": [
+   "akujo_core:tree_roar0"
+  ]
+ },
+ "sea_roar": {
+  "sounds": [
+   "akujo_core:sea_roar0"
+  ]
  }
 }

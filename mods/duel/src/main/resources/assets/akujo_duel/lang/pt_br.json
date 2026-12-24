@@ -1,0 +1,12 @@
+{
+ "item.akujo_duel.spirit_gourd": "Cabaça de Orvalho",
+ "key.akujo.guard": "Guarda (no instante certo, apara)",
+ "key.akujo.lock": "Travar a mira no inimigo",
+ "duel.akujo.cue1": "Aparado!",
+ "duel.akujo.cue2": "Esquiva perfeita!",
+ "duel.akujo.cue3": "Guarda quebrada",
+ "duel.akujo.cue4": "Golpe fatal!",
+ "msg.akujo.gourd_empty": "A cabaça está vazia. Durma ou vença um chefe para enchê-la",
+ "tooltip.akujo.gourd": "Goles: %s de %s",
+ "tooltip.akujo.gourd2": "Cura e devolve vigor. Enche ao dormir ou ao vencer um chefe"
+}

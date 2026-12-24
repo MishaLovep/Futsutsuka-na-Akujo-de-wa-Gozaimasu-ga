@@ -1,0 +1,12 @@
+{
+ "item.akujo_duel.spirit_gourd": "Dew Gourd",
+ "key.akujo.guard": "Guard (just in time, parries)",
+ "key.akujo.lock": "Lock on to enemy",
+ "duel.akujo.cue1": "Parried!",
+ "duel.akujo.cue2": "Perfect dodge!",
+ "duel.akujo.cue3": "Guard broken",
+ "duel.akujo.cue4": "Critical blow!",
+ "msg.akujo.gourd_empty": "The gourd is empty. Sleep or defeat a boss to refill it",
+ "tooltip.akujo.gourd": "Sips: %s of %s",
+ "tooltip.akujo.gourd2": "Heals and restores vigor. Refills when you sleep or defeat a boss"
+}

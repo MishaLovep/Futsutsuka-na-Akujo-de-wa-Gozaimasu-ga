@@ -8,7 +8,7 @@ P = dict(l.strip().split('=', 1) for l in open('gradle.properties') if '=' in l)
 NAME = 'Futsutsuka-na-Akujo-Modpack'
 shutil.rmtree('dist', ignore_errors=True); os.makedirs('dist/mods')
 jars = []
-for m in 'core rpg bonds characters decor realm structures bestiary harvest jobs map recipes arsenal origins woods seasons mounts'.split():
+for m in 'core duel rpg bonds characters decor realm structures bestiary harvest jobs map recipes arsenal origins woods seasons mounts'.split():
     j = f'mods/{m}/build/libs/akujo-{m}-{V}.jar'; assert os.path.exists(j), 'falta ' + j; shutil.copy(j, 'dist/mods'); jars.append(j)
 third = json.load(open('pack/thirdparty.json')) if os.path.exists('pack/thirdparty.json') else []
 index = {'formatVersion': 1, 'game': 'minecraft', 'versionId': V, 'name': 'Futsutsuka na Akujo: Corte das Donzelas', 'summary': 'RPG de fã inspirado em Futsutsuka na Akujo de wa Gozaimasu ga: personagens, laços, magia, chefes e palácios.',

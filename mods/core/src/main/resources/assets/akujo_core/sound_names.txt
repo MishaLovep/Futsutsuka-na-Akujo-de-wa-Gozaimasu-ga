@@ -46,3 +46,15 @@ gust
 koto
 harvest
 chop
+parry
+critical
+stagger
+veil
+thunder
+water
+roots
+blade
+catfish_roar
+armor_roar
+tree_roar
+sea_roar

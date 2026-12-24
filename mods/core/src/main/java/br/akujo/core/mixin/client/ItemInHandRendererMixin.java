@@ -28,6 +28,10 @@ abstract class ItemInHandRendererMixin {
         if (mv >= 0 && t <= 0) { // colher, plantar e regar: a mão desce até a planta
             String n = Moves.name(p); float h = Moves.hold(mv, .3f, .7f);
             if (n.equals("harvest") || n.equals("plant")) { ps.translate(0, -.32 * h, -.25 * h); ps.mulPose(Axis.XP.rotationDegrees(-38 * h)); }
+            else if (n.equals("guard") || n.equals("parry")) { float k = n.equals("parry") ? 1 : Moves.ease(Moves.age(p, 0) / 3), f = n.equals("parry") ? Moves.hold(mv, .2f, .5f) : 0; int i = arm == HumanoidArm.RIGHT ? 1 : -1; ps.translate(-i * .34 * k + i * .3 * f, .1 * k + .12 * f, -.08 * k); ps.mulPose(Axis.ZP.rotationDegrees(i * (68 * k - 60 * f))); ps.mulPose(Axis.YP.rotationDegrees(i * 18 * k)); }
+            else if (n.equals("charge")) { float k = Moves.ease(Moves.age(p, 0) / 7), z = Mth.sin(p.tickCount * 1.9f) * .006f; ps.translate(.06 * k + z, .22 * k, .16 * k); ps.mulPose(Axis.XP.rotationDegrees(48 * k)); ps.mulPose(Axis.ZP.rotationDegrees(-20 * k)); }
+            else if (n.equals("heavy")) { float c = Moves.ease(mv / .35f), o = 1 - Moves.ease((mv - .6f) / .4f); ps.translate(-.2 * c * o, (.22 - .5 * c) * o, -.35 * c * o); ps.mulPose(Axis.XP.rotationDegrees((48 - 128 * c) * o)); ps.mulPose(Axis.ZP.rotationDegrees((-20 + 50 * c) * o)); }
+            else if (n.equals("broken")) { ps.translate(0, -.4 * h, 0); ps.mulPose(Axis.ZP.rotationDegrees(24 * h)); }
             else if (n.equals("water")) { ps.mulPose(Axis.XP.rotationDegrees(-30 * h)); ps.mulPose(Axis.ZP.rotationDegrees(Mth.sin(mv * 9) * 10 * h)); }
         }
         ItemStack s = p.getMainHandItem();

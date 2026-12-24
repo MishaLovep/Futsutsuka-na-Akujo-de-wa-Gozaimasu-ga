@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SGS",
+  "G G",
+  "GQG"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "G": {
+   "item": "minecraft:pumpkin"
+  },
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  }
+ },
+ "result": {
+  "id": "akujo_duel:spirit_gourd",
+  "count": 1
+ }
+}

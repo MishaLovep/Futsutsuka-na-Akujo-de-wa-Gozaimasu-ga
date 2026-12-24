@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_duel", "version": "${version}",
+  "name": "Akujo: Arte do Duelo",
+  "description": "Vigor, esquiva, guarda, golpe carregado, postura, trava de mira e a Cabaça de Orvalho.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_duel/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.duel.Duel"], "client": ["br.akujo.duel.client.DuelClient"]},
+  "mixins": ["akujo_duel.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+}
