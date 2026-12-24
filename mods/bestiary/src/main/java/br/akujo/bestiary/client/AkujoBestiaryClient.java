@@ -10,10 +10,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
 public class AkujoBestiaryClient implements ClientModInitializer {
-    private static <T extends LivingEntity> void reg(EntityType<T> t, String n, float scale, float shadow, Beast.Animator<T> a) { EntityRendererRegistry.register(t, c -> new Beast<>(c, AkujoBestiary.id(n), scale, shadow, a)); }
+    private static <T extends LivingEntity> void reg(EntityType<T> t, String n, float scale, float shadow, Beast.Animator<T> a) { EntityRendererRegistry.register(t, c -> new Beast<>(c, AkujoBestiary.id(n), scale, shadow, (r, e, w) -> { a.pose(r, e, w); if (e instanceof br.akujo.bestiary.Boss b) Poses.common(r, b, w); })); }
 
     @Override public void onInitializeClient() {
-        Sigil.init();
+        Sigil.init(); Curtain.init(); Skies.init(); BossMusic.init();
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(AkujoBestiary.MIRROR, net.minecraft.client.renderer.RenderType.translucent());
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(AkujoBestiary.ALTAR, net.minecraft.client.renderer.RenderType.cutout());
+        reg(AkujoBestiary.IBARAKI, "ibaraki", 1.1f, .7f, Poses::champion); reg(AkujoBestiary.NAMAZU, "namazu", 1.05f, 1.5f, Poses::namazu); reg(AkujoBestiary.MUSHA, "musha", 1.12f, .6f, Poses::champion); reg(AkujoBestiary.JUBOKKO, "jubokko", 1.05f, 1.4f, Poses::champion); reg(AkujoBestiary.UMIBOZU, "umibozu", 1.05f, 1.6f, Poses::champion);
         EntityRendererRegistry.register(AkujoBestiary.CELESTIAL_DRAGON, Chained.Dragon::new);
         EntityRendererRegistry.register(AkujoBestiary.KODOKU_QUEEN, Chained.Queen::new);
         reg(AkujoBestiary.TRIAL_LION, "trial_lion", 1.1f, 1, Poses::lion); reg(AkujoBestiary.KYUUBI, "kyuubi", 1.1f, 1, Poses::kyuubi); reg(AkujoBestiary.YUKI_ONNA, "yuki_onna", 1.1f, .5f, Poses::yuki);

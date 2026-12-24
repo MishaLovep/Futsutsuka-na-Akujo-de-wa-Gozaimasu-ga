@@ -1,0 +1,18 @@
+{
+ "type": "akujo_bestiary:yuki_onna",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "akujo_bestiary:yuki_onna",
+   "lakes": false,
+   "features": false,
+   "layers": [
+    {
+     "height": 1,
+     "block": "minecraft:air"
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}

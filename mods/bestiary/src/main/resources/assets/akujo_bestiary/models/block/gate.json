@@ -1,0 +1,106 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "akujo_bestiary:block/gate",
+  "t": "akujo_bestiary:block/gate",
+  "g": "akujo_bestiary:block/altar_gold"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    1,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#g"
+    },
+    "down": {
+     "texture": "#g"
+    },
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    },
+    "east": {
+     "texture": "#g"
+    },
+    "west": {
+     "texture": "#g"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    1,
+    6
+   ],
+   "to": [
+    10,
+    14,
+    10
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t"
+    },
+    "down": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    14,
+    5
+   ],
+   "to": [
+    11,
+    15,
+    11
+   ],
+   "faces": {
+    "up": {
+     "texture": "#g"
+    },
+    "down": {
+     "texture": "#g"
+    },
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    },
+    "east": {
+     "texture": "#g"
+    },
+    "west": {
+     "texture": "#g"
+    }
+   }
+  }
+ ]
+}

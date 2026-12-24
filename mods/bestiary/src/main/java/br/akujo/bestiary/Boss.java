@@ -2,6 +2,7 @@ package br.akujo.bestiary;
 
 import br.akujo.core.ModSounds;
 import br.akujo.core.magic.SpiritBolt;
+import br.akujo.core.net.Fx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -30,42 +32,154 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /** Base dos chefes: entrada, golpes anunciados, fúria, lar fixo e corpo articulado que segue a cabeça. */
-public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting {
+public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting, br.akujo.duel.Poised {
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Boss.class, EntityDataSerializers.INT);
     public static final int INTRO = 99, FURY = 98;
+    public static final int STAGGER = 97, EVADE = 96;
     protected BlockPos home;
-    protected int actionTicks, cooldown = 40;
+    protected int actionTicks, cooldown = 30;
     private static final EntityDataAccessor<Boolean> WINDUP = SynchedEntityData.defineId(Boss.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> POSTURE = SynchedEntityData.defineId(Boss.class,EntityDataSerializers.FLOAT);
     private float preparation, lastPreparation;
     public float preparation(float partial) { return Mth.lerp(partial,lastPreparation,preparation); }
-    private int lonely, recovery, windup;
+    private int lonely, recovery, windup, strikes, circling, side = 1, last, kept, calm;
+    private float pressure;
     private LivingEntity striking;
     protected Vec3 locked = Vec3.ZERO;
     protected float heading;
     protected boolean committed() { return busy() || recovery>0 || windup>0; }
+    /** Centro e raio do domínio, quando a luta acontece numa arena. */
+    public Vec3 arena; public double arenaRadius = 30;
 
-    // Ataque básico com antecipação e janela curta para desviar ou defender.
-    protected final void meleeGoal() {
-        goalSelector.addGoal(2,new net.minecraft.world.entity.ai.goal.MeleeAttackGoal(this,1.1,true) {
-            @Override public boolean canUse() { return !committed() && super.canUse(); }
-            @Override public boolean canContinueToUse() { return !committed() && super.canContinueToUse(); }
-            @Override protected void checkAndPerformAttack(LivingEntity t) {
-                if (!committed() && cooldown>0 && canPerformAttack(t)) {
-                    face(t);
-                    striking=t;
-                    windup=enraged()?10:13;
-                    entityData.set(WINDUP,true);
-                    heading=getYRot();
-                    Signal.send(Boss.this,position(),reach(t),heading,1.19f,windup-1);
-                    getNavigation().stop();
-                    resetAttackCooldown();
-                }
-            }
-        });
+    /**
+     * Um golpe do repertório. min e max: distância em que ele faz sentido; phase: 1 só depois da fúria;
+     * gap: serve para encurtar distância e para punir quem se cura.
+     */
+    public record Move(int id, int ticks, double min, double max, int weight, int phase, boolean gap) {
+        static Move of(int id, int ticks, double min, double max, int weight) { return new Move(id, ticks, min, max, weight, 0, false); }
+        Move rage() { return new Move(id, ticks, min, max, weight, 1, gap); }
+        Move chase() { return new Move(id, ticks, min, max, weight, phase, true); }
     }
+    protected abstract List<Move> moves();
+    /** Cor dos efeitos do chefe. */
+    protected abstract int tone();
+    public final int color() { return tone(); }
+    /** Alcance em que gosta de rodear o adversário. */
+    protected double prefer() { return 4.5 + getBbWidth() / 2; }
+    protected boolean usable(ServerLevel l, LivingEntity t, Move m) { return true; }
+    /** No começo de cada golpe do repertório. */
+    protected void begin(ServerLevel l, LivingEntity t, int id) {}
 
     private double reach(LivingEntity target) {
         return 2.05+(getBbWidth()+target.getBbWidth())*.5;
+    }
+
+    // ---------- Decisões
+
+    private static boolean healing(LivingEntity t) { return t.isUsingItem() && (t.getUseItem().is(br.akujo.duel.Duel.GOURD) || t.getUseItem().has(net.minecraft.core.component.DataComponents.FOOD) || t.getUseItem().is(net.minecraft.world.item.Items.POTION)); }
+
+    private void think(ServerLevel l, LivingEntity t) {
+        double d = distanceTo(t);
+        getLookControl().setLookAt(t, 30, 30);
+        kept = d > prefer() + 5 ? kept + 1 : 0;
+        // Curar-se perto dele é um risco, e fugir demais também
+        boolean chase = healing(t) && random.nextInt(4) == 0 || kept > 50;
+        if (pressure > getMaxHealth() * .055f && d < prefer() + 1 && onGround() && random.nextInt(3) > 0) { pressure = 0; evade(t); return; }
+        if (pressure > getMaxHealth() * .055f) pressure = 0;
+        if ((cooldown <= 0 || chase) && hasLineOfSight(t)) {
+            boolean close = d < reach(t) + 1.4;
+            if (close && !chase && random.nextInt(10) < (enraged() ? 4 : 5) && melee()) { strikes = random.nextInt(enraged() ? 3 : 2) + (enraged() ? 1 : 0); strike(l, t); return; }
+            Move m = pick(l, t, d, chase);
+            if (m != null) { kept = 0; last = m.id; setAction(m.id, m.ticks); getNavigation().stop(); begin(l, t, m.id); return; }
+            if (close && melee()) { strikes = random.nextInt(2); strike(l, t); return; }
+        }
+        roam(l, t, d);
+    }
+    protected boolean melee() { return true; }
+    /** Golpe que vem obrigatoriamente depois de outro. */
+    protected Move after(int done) { return null; }
+
+    private Move pick(ServerLevel l, LivingEntity t, double d, boolean chase) {
+        List<Move> can = new java.util.ArrayList<>(); int sum = 0;
+        for (Move m : moves()) {
+            if (m.phase == 1 && !enraged() || d < m.min || d > m.max || chase && !m.gap || !usable(l, t, m)) continue;
+            can.add(m); sum += weigh(m);
+        }
+        if (sum == 0) return null;
+        int r = random.nextInt(sum);
+        for (Move m : can) if ((r -= weigh(m)) < 0) return m;
+        return null;
+    }
+    private int weigh(Move m) { return m.id == last ? Math.max(1, m.weight / 4) : m.weight * 2; }
+
+    /** Entre um golpe e outro: aproxima, rodeia de frente para o alvo ou abre espaço. */
+    protected void roam(ServerLevel l, LivingEntity t, double d) {
+        double p = prefer();
+        if (d > p + 2.5) { circling = 0; getNavigation().moveTo(t, d > 12 ? 1.45 : 1.1); return; }
+        if (circling-- <= 0) { circling = 25 + random.nextInt(40); side = random.nextBoolean() ? 1 : -1; }
+        getNavigation().stop(); lookAt(t, 24, 24); yBodyRot = getYRot();
+        // Rodear em volta: a velocidade vem da perpendicular ao alvo
+        Vec3 to = t.position().subtract(position()).multiply(1, 0, 1).normalize(), v = to.yRot((float) Math.PI / 2 * side).scale(.8).add(to.scale(d < p - 1 ? -.7 : d > p + .8 ? .5 : 0));
+        double s = getAttributeValue(Attributes.MOVEMENT_SPEED) * (enraged() ? .5 : .38);
+        Vec3 next = position().add(v.scale(1.2));
+        if (horizontalCollision || arena != null && next.subtract(arena).horizontalDistance() > arenaRadius - 2 || arena == null && onGround() && level().getBlockState(BlockPos.containing(next.x, getY() - .6, next.z)).isAir() && level().getBlockState(BlockPos.containing(next.x, getY() - 1.6, next.z)).isAir()) side = -side;
+        else if (onGround() || isNoGravity()) { setDeltaMovement(v.x * s, getDeltaMovement().y, v.z * s); walkAnimation.setSpeed(.5f); }
+    }
+
+    /** Salta para trás quando apanha demais. */
+    protected void evade(LivingEntity t) {
+        Vec3 away = position().subtract(t.position()).multiply(1, 0, 1).normalize().yRot((random.nextFloat() - .5f) * .9f);
+        if (arena != null && position().add(away.scale(7)).subtract(arena).horizontalDistance() > arenaRadius - 2) away = arena.subtract(position()).multiply(1, 0, 1).normalize();
+        face(t); setAction(EVADE, 16); setDeltaMovement(away.scale(1.05).add(0, .42, 0)); hasImpulse = true; cooldown = 4;
+        Fx.send(level(), Fx.PETALS, position(), tone(), 2.2, 20); playSound(ModSounds.get("whoosh"), 1.6f, .9f);
+    }
+
+    // ---------- Golpe simples em sequência
+
+    private void strike(ServerLevel l, LivingEntity t) {
+        face(t); striking = t; windup = (enraged() ? 9 : 12) + (random.nextInt(4) == 0 ? 7 : 0); // às vezes segura o golpe para enganar
+        entityData.set(WINDUP, true); heading = getYRot(); getNavigation().stop();
+        Signal.send(this, position(), reach(t) + .8, heading, 1.19f, windup - 1);
+        if (distanceTo(t) > reach(t) - .6) { Vec3 f = Vec3.directionFromRotation(0, heading).scale(.34); setDeltaMovement(f.x, getDeltaMovement().y, f.z); hasImpulse = true; }
+    }
+
+    // ---------- Postura
+
+    @Override public void posture(float p) { entityData.set(POSTURE, p); }
+    public float posture() { return entityData.get(POSTURE); }
+    @Override public float poise() { return 34 + getMaxHealth() * .16f; }
+    @Override public void stagger(int ticks) {
+        windup = strikes = recovery = 0; striking = null; hazards.removeIf(h -> h.owned()); setAction(STAGGER, ticks); getNavigation().stop(); setDeltaMovement(getDeltaMovement().multiply(.2, 1, .2)); playSound(roar(), 2.5f, .6f); staggered();
+    }
+    protected void staggered() {}
+
+    // ---------- Perigos soltos no cenário
+
+    protected final List<Hazard> hazards = new java.util.ArrayList<>();
+    protected void add(Hazard h) { hazards.add(h); }
+    /** Terremoto: o anel corre pelo chão e só pega quem está pisando nele. Pule ou esquive. */
+    protected void quake(Vec3 c, double r, int ticks, float dmg) { add(Hazard.quake(this, c, r, ticks, dmg)); }
+    /** Lua que avança: sai do caminho ou esquiva através. */
+    protected void crescent(Vec3 from, Vec3 dir, double len, double width, int ticks, float dmg) { add(Hazard.crescent(this, from, dir, len, width, ticks, dmg)); }
+    /** Fileira de espinhos, anunciada no chão. */
+    protected void spikes(Vec3 from, Vec3 dir, double len, double width, int delay, float dmg) { add(Hazard.line(this, from, dir, len, width, delay, dmg, Fx.SPIKES)); }
+    protected void cut(Vec3 from, Vec3 dir, double len, double width, int delay, float dmg) { add(Hazard.line(this, from, dir, len, width, delay, dmg, Fx.BEAM)); }
+    /** Ponto marcado que explode: coluna, meteoro, raio ou espinhos. */
+    protected void blast(Vec3 at, double r, int delay, float dmg, int kind) { add(Hazard.blast(this, at, r, delay, dmg, kind)); }
+
+    /** Leva o ponto até o chão mais próximo. */
+    public Vec3 floor(Vec3 p) {
+        BlockPos.MutableBlockPos q = BlockPos.containing(p.x, p.y + 1.5, p.z).mutable();
+        for (int i = 0; i < 14; i++, q.move(0, -1, 0)) { var s = level().getBlockState(q); if (!s.getCollisionShape(level(), q).isEmpty()) return new Vec3(p.x, q.getY() + s.getCollisionShape(level(), q).max(net.minecraft.core.Direction.Axis.Y), p.z); }
+        return p;
+    }
+    protected Vec3 forward() { return Vec3.directionFromRotation(0, heading); }
+    protected void slash(double size, int tilt) { Fx.send(level(), Fx.SLASH, position().add(0, getBbHeight() * .5, 0).add(forward().scale(getBbWidth() * .3)), forward(), tone(), size, 11, tilt); }
+    protected void dash(Vec3 dir, double speed) { setDeltaMovement(dir.x * speed, Math.max(getDeltaMovement().y, 0), dir.z * speed); hasImpulse = true; }
+    /** Mais gente na luta, mais vida para o chefe. */
+    public void scale(int players) {
+        var a = getAttribute(Attributes.MAX_HEALTH); if (a == null || players < 2) return;
+        a.addOrReplacePermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(AkujoBestiary.id("party"), (players - 1) * .45, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); setHealth(getMaxHealth());
     }
 
     protected void lock(LivingEntity target) {
@@ -102,7 +216,7 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting 
         xpReward = 200;
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(ACTION, 0); b.define(WINDUP,false); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(ACTION, 0); b.define(WINDUP,false); b.define(POSTURE,0f); }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> d) { super.onSyncedDataUpdated(d); if (d.equals(ACTION)) actionAge = 0; }
     @Override public int actionAge() { return actionAge; }
     public int action() { return entityData.get(ACTION); }
@@ -111,8 +225,6 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting 
     /** Metade da vida ou menos: golpes mais rápidos e numerosos. */
     public boolean enraged() { return getHealth() < getMaxHealth() * .5f; }
     protected abstract SoundEvent roar();
-    /** Escolhe o próximo golpe; só é chamado com alvo vivo e sem golpe em curso. */
-    protected abstract void choose(ServerLevel l, LivingEntity t);
     /** Executa o golpe em curso. */
     protected abstract void act(ServerLevel l, LivingEntity t, int action, int left);
 
@@ -153,57 +265,71 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting 
         super.customServerAiStep();
         ServerLevel l = (ServerLevel) level();
         if (home == null) home = blockPosition();
+        if (calm > 0) calm--;
         if (tickCount % 20 == 0) {
-            boolean near = !players(48).isEmpty();
-            lonely = near ? 0 : lonely + 1;
-            // Sem ninguém por perto, o chefe volta ao lar e se recupera
-            if (lonely > 15) { heal(getMaxHealth() / 20); setTarget(null); raged = raged && enraged(); if (lonely == 40 && distanceToSqr(Vec3.atCenterOf(home)) > 900) teleportTo(home.getX() + .5, home.getY() + 1, home.getZ() + .5); }
+            pressure *= .6f;
+            // Só descansa longe de qualquer pessoa, em qualquer modo de jogo, e muito depois do último golpe
+            boolean near = l.players().stream().anyMatch(p -> !p.isSpectator() && p.distanceToSqr(this) < 80 * 80);
+            lonely = near || calm > 0 ? 0 : lonely + 1;
+            if (lonely > 30 && arena == null) { heal(getMaxHealth() / 40); setTarget(null); raged = raged && enraged(); if (lonely == 40 && distanceToSqr(Vec3.atCenterOf(home)) > 900) teleportTo(home.getX() + .5, home.getY() + 1, home.getZ() + .5); }
         }
-        if (action() == INTRO && actionTicks == 34 || action() == FURY && actionTicks == 26) { playSound(roar(), 4, action() == FURY ? .85f : 1); wave(l, position(), 6, 0, .5, ParticleTypes.CLOUD); }
+        hazards.removeIf(h -> h.tick(l));
+        if (arena != null && getY() < arena.y - 8 && action() != EVADE && !submerged()) teleportTo(arena.x, arena.y + 1, arena.z);
+        if (action() == INTRO && actionTicks == 34 || action() == FURY && actionTicks == 26) {
+            boolean f = action() == FURY; playSound(roar(), 4, f ? .85f : 1); Fx.shake(l, position(), f ? 2.6 : 1.8, 1);
+            Fx.send(l, Fx.RING, floor(position()), tone(), f ? 11 : 8, 22); if (f) { Fx.send(l, Fx.PILLAR, position(), tone(), 1.6 + getBbWidth() * .4, 34); Fx.send(l, Fx.CRACK, floor(position()), tone(), 6, 60); Fx.send(l, Fx.FLASH, position(), Vec3.ZERO, tone(), 2.6, 1); for (Player p : players(6)) push(p, position(), 1.1, .4); }
+        }
         if (!raged && enraged() && !committed()) { raged = true; setAction(FURY, 40); getNavigation().stop(); }
         LivingEntity t = getTarget();
         if (cooldown > 0) cooldown--;
         if (recovery>0) { recovery--; getNavigation().stop(); }
         if (windup>0) {
-            if (busy() || striking!=t || t==null || !t.isAlive()) { windup=0; striking=null; }
+            if (busy() || striking!=t || t==null || !t.isAlive()) { windup=0; striking=null; strikes=0; }
             else {
                 getNavigation().stop();
+                if (windup > 5) { face(t); heading = getYRot(); } // acompanha o alvo até quase o fim
                 setYRot(heading);
                 yBodyRot=yHeadRot=heading;
                 if (--windup==0) {
                     swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-                    Signal.send(this,position(),reach(t),heading,1.19f,-8);
-                    if (inArc(t,reach(t),.37)) doHurtTarget(t);
-                    else if (this instanceof GroundBoss && onGround()) {
-                        // Só reposiciona após errar. Quem esquivou ainda tem tempo para atacar.
-                        Vec3 step=Vec3.directionFromRotation(0,heading+(random.nextBoolean()?110:-110));
-                        var floor=BlockPos.containing(position().add(step)).below();
-                        if (l.getBlockState(floor).isFaceSturdy(l,floor,net.minecraft.core.Direction.UP)
-                                && l.noCollision(this,getBoundingBox().move(step))) {
-                            setDeltaMovement(step.scale(.31));
-                            hasImpulse=true;
-                        }
-                    }
+                    slash(reach(t) + .7, new int[]{-24, 28, 72, -60}[random.nextInt(4)]); playSound(ModSounds.get("blade"), 1.1f, .75f + random.nextFloat() * .15f);
+                    if (inArc(t,reach(t)+.6,.37)) doHurtTarget(t);
                     striking=null;
-                    recovery=enraged()?12:17;
+                    if (strikes-- > 0 && distanceTo(t) < reach(t) + 4) { recovery = 0; strike(l, t); windup = enraged() ? 7 : 9; }
+                    else { strikes = 0; recovery=enraged()?9:14; cooldown = pace() / 2; }
                 }
             }
         }
         if (windup==0 && entityData.get(WINDUP)) entityData.set(WINDUP,false);
-        if (busy() && action()!=INTRO && action()!=FURY && (t==null || !t.isAlive())) {
-            actionTicks=1;
-        }
-        if (t != null && t.isAlive() && action() != INTRO && action() != FURY) {
-            if (!committed() && cooldown == 0 && hasLineOfSight(t)) choose(l, t);
+        if (busy() && action() < EVADE && (t==null || !t.isAlive())) actionTicks=1;
+        if (t != null && t.isAlive() && action() < EVADE) {
+            if (!committed()) think(l, t);
             else if (action() != 0) act(l, t, action(), actionTicks);
         }
-        if (action() == INTRO || action() == FURY) { getNavigation().stop(); if (t != null) getLookControl().setLookAt(t); }
-        if (actionTicks > 0 && --actionTicks == 0) { entityData.set(ACTION, 0);
-            cooldown=enraged()?33:48;
-            recovery=enraged()?10:16; }
+        if (action() == INTRO || action() == FURY || action() == STAGGER) { getNavigation().stop(); if (t != null && action() != STAGGER) getLookControl().setLookAt(t); }
+        if (actionTicks > 0 && --actionTicks == 0) {
+            int done = action(); entityData.set(ACTION, 0);
+            if (done == EVADE) { cooldown = 3; return; }
+            if (done == STAGGER) { cooldown = 12; return; }
+            Move next = after(done); if (next != null) { setAction(next.id, next.ticks); return; }
+            // Às vezes emenda outro golpe; em fúria, quase sempre
+            boolean chain = random.nextInt(10) < (enraged() ? 5 : 2);
+            cooldown = chain ? 3 : pace(); recovery = chain ? 3 : enraged() ? 8 : 14;
+        }
     }
+    /** Intervalo entre golpes especiais, pela dificuldade do mundo. */
+    private int pace() { int n = switch (level().getDifficulty()) { case HARD -> 22; case EASY, PEACEFUL -> 40; default -> 30; }; return (enraged() ? n * 2 / 3 : n) + random.nextInt(12); }
+    /** Está sob o chão de propósito. */
+    protected boolean submerged() { return false; }
 
-    @Override public boolean isInvulnerableTo(DamageSource s) { return super.isInvulnerableTo(s) || action() == INTRO && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY); }
+    @Override public boolean isInvulnerableTo(DamageSource s) { return super.isInvulnerableTo(s) || (action() == INTRO || submerged()) && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY); }
+
+    @Override public boolean hurt(DamageSource s, float n) {
+        // Nenhum golpe sozinho decide a luta
+        boolean b = super.hurt(s, s.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? n : Math.min(n, getMaxHealth() * .085f));
+        if (b && s.getEntity() instanceof LivingEntity) { pressure += n; calm = 20 * 60; }
+        return b;
+    }
 
     // ---------- Ferramentas dos golpes
 
@@ -221,7 +347,8 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting 
     /** Onda que varre em volta, ferindo e arremessando. */
     protected void wave(ServerLevel l, Vec3 c, double r, float dmg, double lift, ParticleOptions p) {
         Signal.send(this,c,r,0,0,-12);
-        for (int i = 0; i < r * 10; i++) { double a = Math.PI * 2 * i / (r * 10); l.sendParticles(p, c.x + Math.cos(a), c.y + .2, c.z + Math.sin(a), 0, Math.cos(a), .05, Math.sin(a), r * .09); }
+        Fx.send(l, Fx.RING, c, tone(), r, 14); if (dmg > 0) { Fx.shake(l, c, Math.min(2, r * .3), 1); Fx.send(l, Fx.CRACK, floor(c), tone(), r * .8, 34); }
+        for (int i = 0; i < r * 5; i++) { double a = Math.PI * 2 * i / (r * 5); l.sendParticles(p, c.x + Math.cos(a), c.y + .2, c.z + Math.sin(a), 0, Math.cos(a), .05, Math.sin(a), r * .09); }
         for (Player q : l.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(c, c).inflate(r, 3, r), q -> !q.isSpectator() && !q.isCreative())) if (q.position().subtract(c).horizontalDistance() <= r && hasLineOfSight(q)) {
             if (dmg > 0 && q.hurt(damageSources().mobAttack(this), dmg)) push(q,c,.78,lift);
         }

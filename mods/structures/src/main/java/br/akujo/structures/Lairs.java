@@ -46,7 +46,7 @@ final class Lairs {
         }
         // Altar da oferenda, ao fundo
         for (int x = -3; x <= 3; x++) for (int z = -13; z <= -10; z++) c.set(x, 0, z, Math.abs(x) == 3 || z == -10 ? slab(clan.equals("shu") ? "lacquer_black" : "lacquer_red", SlabType.BOTTOM) : d("carved_cloud_stone"));
-        c.set(0, 1, -12, facing("incense_burner", SOUTH)); c.chest(-2, 1, -12, SOUTH, "lair"); c.set(2, 1, -12, facing("bronze_ding", SOUTH)); c.set(0, 1, -13, facing("screen_" + clan, SOUTH));
+        c.set(0, 1, -12, AkujoBestiary.ALTAR.defaultBlockState().setValue(br.akujo.bestiary.Altar.DOMAIN, switch (clan) { case "kou" -> br.akujo.bestiary.Domain.KYUUBI; case "shu" -> br.akujo.bestiary.Domain.SHUTEN; case "kin" -> br.akujo.bestiary.Domain.JOROGUMO; case "ran" -> br.akujo.bestiary.Domain.TENGU; default -> br.akujo.bestiary.Domain.YUKI_ONNA; })); c.chest(-2, 1, -12, SOUTH, "lair"); c.set(2, 1, -12, facing("bronze_ding", SOUTH)); c.set(0, 1, -13, facing("screen_" + clan, SOUTH));
         for (int s : new int[]{-1, 1}) { c.set(4 * s, 0, -11, facing("stone_lantern", SOUTH)); c.set(5 * s, 0, 15, facing("stone_lantern", SOUTH)); }
         torii(c, 0, 15, 0);
         switch (clan) {
@@ -56,7 +56,7 @@ final class Lairs {
             case "ran" -> { for (int s : new int[]{-1, 1}) { for (int y = 0; y < 9; y++) c.set(7 * s, y, -11, d("stripped_camphor_log")); c.set(7 * s, 8, -10, facing("banner_ran", SOUTH)); c.set(7 * s, 9, -11, hanging("lantern_violet").setValue(LanternBlock.HANGING, false)); } }
             default -> { for (int s : new int[]{-1, 1}) { for (int y = 0; y < 5; y++) c.set(6 * s, y, -11, b(Blocks.BLUE_ICE)); c.set(6 * s, 5, -11, b(Blocks.SOUL_LANTERN)); tree(c, 11 * s, -9, "pine", 0); } }
         }
-        c.mob(switch (clan) { case "kou" -> AkujoBestiary.KYUUBI; case "shu" -> AkujoBestiary.SHUTEN; case "kin" -> AkujoBestiary.JOROGUMO; case "ran" -> AkujoBestiary.TENGU; default -> AkujoBestiary.YUKI_ONNA; }, 0, 0, -4);
+        c.mob(switch (clan) { case "kou" -> AkujoBestiary.NAMAZU; case "shu" -> AkujoBestiary.IBARAKI; case "kin" -> AkujoBestiary.MUSHA; case "ran" -> AkujoBestiary.JUBOKKO; default -> AkujoBestiary.UMIBOZU; }, 0, 0, -4);
     }
     private Lairs() {}
 }

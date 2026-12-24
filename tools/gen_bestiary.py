@@ -97,7 +97,6 @@ kyuubi|A Raposa de Nove Caudas de Kou|The Nine-Tailed Fox of Kou
 shuten|O Rei dos Oni de Shu|The Oni King of Shu
 tengu|O Senhor dos Ventos de Ran|The Lord of Winds of Ran
 jorogumo|A Tecelã Carmesim de Kin|The Crimson Weaver of Kin'''.splitlines(): k, a_, b_ = l.split('|'); m.tr('boss.akujo.' + k, a_, b_)
-m.tag('entity_type', 'can_breathe_under_water', [B + 'kappa'])
 m.data('tags/entity_type/guardians', {'values': [B + x for x in O]})
 from gen_medallions import themes, atlas
 for k, colors in themes.items():
@@ -120,4 +119,78 @@ for boss, cues in {
 }.items():
     for i, (pt, en) in enumerate(cues,1):
         m.tr(f'cue.akujo.{boss}.{i}',pt,en)
+# ================================================ 0.8: chefes de clã, altares e domínios
+CH = {'ibaraki': ('Ibaraki-dōji', 'Ibaraki-dōji', 'O Braço em Chamas de Shu', 'The Burning Arm of Shu', 'sake_offering', 'shu', [('Palma ardente · saia da frente', 'Burning palm · sidestep'), ('Salto · afaste-se e pule', 'Leap · back off, then jump'), ('Braço errante · ele volta', 'Stray arm · it comes back'), ('Três socos · o último demora', 'Three fists · the last one waits')]),
+ 'namazu': ('Namazu', 'Namazu', 'O Bagre que Sacode Kou', 'The Catfish that Shakes Kou', 'fox_offering', 'kou', [('Sob a terra · continue andando', 'Burrowed · keep moving'), ('Terremoto · pule os anéis', 'Earthquake · jump the rings'), ('Cauda · recue', 'Tail · retreat'), ('Chuva de rochas · evite os círculos', 'Falling rocks · avoid the rings')]),
+ 'musha': ('Musha Dourado', 'Golden Musha', 'A Armadura sem Dono de Kin', 'The Ownerless Armor of Kin', 'silk_offering', 'kin', [('Saque relâmpago · esquive de lado', 'Flash draw · sidestep'), ('Cinco cortes · conte o ritmo', 'Five cuts · count the rhythm'), ('Guarda · não ataque agora', 'Guard · do not strike now'), ('Espadas de ouro · saia da cruz', 'Golden swords · leave the cross')]),
+ 'jubokko': ('Jubokko', 'Jubokko', 'A Árvore Sedenta de Ran', 'The Thirsting Tree of Ran', 'feather_offering', 'ran', [('Raízes · fique entre elas', 'Roots · stand between them'), ('Sementes · evite os círculos', 'Seeds · avoid the rings'), ('Aperto · não pare', 'Grasp · do not stop'), ('Pólen · afaste-se', 'Pollen · move away'), ('Sob a terra · olhe para o chão', 'Rooted · watch the ground')]),
+ 'umibozu': ('Umibōzu', 'Umibōzu', 'A Sombra do Mar de Gen', 'The Sea Shadow of Gen', 'ice_offering', 'gen', [('Marés · esquive através', 'Tides · dodge through'), ('Colunas de água · continue andando', 'Water spouts · keep moving'), ('Redemoinho · fuja do centro', 'Maelstrom · flee the center'), ('Murros · o terceiro é maior', 'Fists · the third is bigger')])}
+for k, (pt, en, a, b, of, c, cues) in CH.items():
+    m.tr('entity.akujo_bestiary.' + k, pt, en); m.tr(f'item.akujo_bestiary.{k}_spawn_egg', 'Convocar: ' + pt, 'Spawn: ' + en); m.asset(f'models/item/{k}_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'}); m.tr('boss.akujo.' + k, a, b)
+    for i, (x, y) in enumerate(cues, 1): m.tr(f'cue.akujo.{k}.{i}', x, y)
+    m.data('loot_table/entities/' + k, {'type': 'minecraft:entity', 'pools': [drop(B + of, 1, 1), drop(K + 'qi_crystal', 3, 6), drop(K + 'imperial_coin', 18, 36), drop(K + 'essence_' + c, 4, 8), drop('minecraft:diamond', 1, 2, .5)]})
+m.data('tags/entity_type/champions', {'values': [B + x for x in CH]}); m.tag('entity_type', 'can_breathe_under_water', [B + 'kappa', B + 'umibozu', B + 'namazu']); m.tag('entity_type', 'fall_damage_immune', [B + x for x in list(CH) + list(O)])
+for boss, k, pt, en in (('yuki_onna', 4, 'Jardim de gelo · fique nos vãos', 'Ice garden · stand in the gaps'), ('yuki_onna', 5, 'Lança de gelo · esquive através', 'Ice lance · dodge through'), ('yuki_onna', 6, 'Lua congelada · vá ao centro e saia', 'Frozen moon · to the center, then out'), ('shuten', 5, 'Pisões · pule os anéis', 'Stomps · jump the rings'), ('shuten', 6, 'Clava giratória · corra', 'Spinning club · run'), ('shuten', 7, 'Erupção · não pare', 'Eruption · do not stop'), ('kyuubi', 5, 'Três travessias · saia da faixa', 'Three rushes · leave the lane'), ('kyuubi', 6, 'Estrelas de raposa · não pare', 'Fox stars · do not stop'), ('tengu', 5, 'Luas de vento · esquive através', 'Wind moons · dodge through'), ('tengu', 6, 'Três cortes · saia da linha', 'Three cuts · leave the line'), ('jorogumo', 5, 'Teia cortante · fique entre os fios', 'Cutting web · stand between threads'), ('jorogumo', 6, 'Patas em leque · vá para o flanco', 'Fanned legs · flank'), ('trial_lion', 3, 'Patadas · vá para o flanco', 'Paw strikes · flank'), ('kodoku_queen', 3, 'Poças · não pare', 'Pools · do not stop'), ('kodoku_queen', 4, 'Bote em espiral · recue e pule', 'Coil · back off and jump'),
+ ('celestial_dragon', 5, 'Maré · pule os anéis', 'Tide · jump the rings'), ('celestial_dragon', 6, 'Sob o espelho · olhe para baixo', 'Beneath the mirror · look down'), ('celestial_dragon', 7, 'Cansado · ataque agora!', 'Exhausted · strike now!'), ('celestial_dragon', 8, 'Cerco · fique entre os feixes', 'Coil · stand between the beams')): m.tr(f'cue.akujo.{boss}.{k}', pt, en)
+m.tr('boss.akujo.celestial_dragon', 'O Fim do Caminho entre os Mundos', 'The End of the Path between Worlds')
+DM = {'kyuubi': ('Colina dos Mil Portões', 'Hill of a Thousand Gates', 'Cada portão guarda um olhar', 'Behind every gate, a gaze'), 'shuten': ('Fornalha do Rei Oni', "The Oni King's Furnace", 'O saquê ferve, e ele ri', 'The sake boils, and he laughs'), 'jorogumo': ('Palácio de Seda', 'Palace of Silk', 'Não toque nos fios', 'Do not touch the threads'), 'tengu': ('Pico das Tempestades', 'Peak of Storms', 'Acima das nuvens só há vento', 'Above the clouds, only wind'), 'yuki_onna': ('Vale do Silêncio Branco', 'Vale of White Silence', 'Aqui até o som congela', 'Here even sound freezes'), 'celestial_dragon': ('Mar do Firmamento', 'Sea of the Firmament', 'Onde o céu se deita sobre a água', 'Where the sky lies upon the water')}
+FG = {'kyuubi': (0x8A4A34, 6000, .22), 'shuten': (0x8C3618, 18000, .32), 'jorogumo': (0x5A2844, 18000, .3), 'tengu': (0xE0D4C0, 6000, .2), 'yuki_onna': (0x5A88B0, 18000, .34), 'celestial_dragon': (0xE8B498, 13000, .55)}
+for k, (pt, en, a, b) in DM.items():
+    m.tr('domain.akujo.' + k, pt, en); m.tr(f'domain.akujo.{k}.line', a, b); m.tr(f'biome.akujo_bestiary.{k}', pt, en); fog, tm, amb = FG[k]
+    m.data('dimension_type/' + k, {'ultrawarm': False, 'natural': False, 'piglin_safe': False, 'respawn_anchor_works': False, 'bed_works': False, 'has_raids': False, 'has_skylight': True, 'has_ceiling': False, 'coordinate_scale': 1.0, 'ambient_light': amb, 'fixed_time': tm, 'logical_height': 192, 'effects': B + k, 'infiniburn': '#minecraft:infiniburn_overworld', 'min_y': 0, 'height': 192, 'monster_spawn_light_level': 0, 'monster_spawn_block_light_limit': 0})
+    m.data('dimension/' + k, {'type': B + k, 'generator': {'type': 'minecraft:flat', 'settings': {'biome': B + k, 'lakes': False, 'features': False, 'layers': [{'height': 1, 'block': 'minecraft:air'}], 'structure_overrides': []}}})
+    part = {'yuki_onna': ('minecraft:snowflake', .012), 'shuten': ('minecraft:ash', .03), 'kyuubi': ('minecraft:cherry_leaves', .002), 'jorogumo': ('minecraft:white_ash', .006), 'tengu': ('minecraft:white_ash', .004), 'celestial_dragon': ('minecraft:end_rod', .0006)}[k]
+    m.data('worldgen/biome/' + k, {'has_precipitation': False, 'temperature': .8, 'downfall': .4, 'effects': {'fog_color': fog, 'sky_color': fog, 'water_color': 0x3A6AC0, 'water_fog_color': 0x0A1430, 'grass_color': {'kyuubi': 0xB08A3A, 'tengu': 0x6A9A5A}.get(k, 0x7A8A5A), 'particle': {'options': {'type': part[0]}, 'probability': part[1]}}, 'spawners': {}, 'spawn_costs': {}, 'carvers': {}, 'features': []})
+for l in '''block.akujo_bestiary.altar|Altar do Véu|Altar of the Veil
+block.akujo_bestiary.gate|Passagem de volta|Way back
+block.akujo_bestiary.mirror|Espelho d'água|Water mirror
+tooltip.akujo.offering|Use no chão ou num altar para abrir o domínio de %s|Use on the ground or an altar to open the domain of %s
+msg.akujo.altar|O altar espera uma oferenda: %s|The altar awaits an offering: %s
+msg.akujo.peaceful|No modo pacífico o guardião não aparece|On Peaceful, the guardian will not appear
+msg.akujo.no_domain|Este mundo ainda não tem os domínios. Feche e abra o mundo de novo|This world does not have the domains yet. Close and reopen the world
+msg.akujo.closing|A passagem se fecha em %s segundos|The way closes in %s seconds
+domain.akujo.fell|VOCÊ CAIU|YOU FELL
+domain.akujo.won|GUARDIÃO VENCIDO|GUARDIAN FELLED'''.splitlines(): m.tr(*l.split('|'))
+# Altar, passagem e espelho
+from pixel import *
+import numpy as np
+def px(n, f): im = Image.new('RGBA', (16, 16)); [im.putpixel((x, y), rgb(c) + (al,)) for x in range(16) for y in range(16) for c, al in [f(x, y)]]; m.tex('block/' + n, im)
+def nz(x, y, s=0): return ((x * 73 + y * 151 + s * 37 + (x * y * 13)) % 17) / 17 - .5
+px('altar_stone', lambda x, y: (light(mix('#4a4252', '#2e2836', y / 15), nz(x, y) * .16 + (.18 if y in (0, 8) else -.14 if y in (7, 15) else 0)), 255))
+px('altar_gold', lambda x, y: (light('#d8a83e', nz(x, y) * .3 + (.25 if (x + y) % 6 == 0 else 0) - (.25 if y % 5 == 4 else 0)), 255))
+px('altar_red', lambda x, y: (light('#9a2430', nz(x, y) * .2 + (.2 if y == 0 else 0)), 255))
+def bowl(x, y):
+    d = math.hypot(x - 7.5, y - 7.5); return ('#ffffff' if d < 2 else '#b8fff0' if d < 4 else '#5ad8d0' if d < 5.4 else '#2a7a8a', 255)
+px('altar_flame', bowl); px('altar_ash', lambda x, y: (light('#3a3238', nz(x, y, 3) * .5), 255))
+def wat(x, y): v = math.sin((x + y * .6) * .8) + math.sin((x * .5 - y) * .78); return ('#d8f0ff' if v > 1.55 else '#8ab8e8', 92 if v > 1.55 else 58)
+px('mirror', wat)
+px('gate', lambda x, y: ('#fffbe0' if abs(x - 7.5) < 2 else '#ffe08a' if abs(x - 7.5) < 5 else '#f0b040', 255))
+def el(a, b, t, **k): return {'from': a, 'to': b, 'faces': {f: {'texture': k.get(f, t)} for f in ('up', 'down', 'north', 'south', 'east', 'west')}}
+def altar(lit): return {'ambientocclusion': False, 'textures': {'particle': '#s', 's': B + 'block/altar_stone', 'g': B + 'block/altar_gold', 'r': B + 'block/altar_red', 'f': B + ('block/altar_flame' if lit else 'block/altar_ash')}, 'elements': [el([1, 0, 1], [15, 3, 15], '#s'), el([2, 3, 2], [14, 4, 14], '#g'), el([4, 4, 4], [12, 10, 12], '#r'), el([3.5, 6, 3.5], [12.5, 7, 12.5], '#g'), el([2, 10, 2], [14, 12, 14], '#s'), el([1, 12, 1], [15, 14, 15], '#g'), el([3, 13.5, 3], [13, 14.5, 13], '#f')] + [el([x, 14, z], [x + 2, 16, z + 2], '#g') for x in (1, 13) for z in (1, 13)]}
+m.asset('models/block/altar', altar(False)); m.asset('models/block/altar_lit', altar(True)); m.asset('models/item/altar', {'parent': B + 'block/altar_lit', 'display': {'gui': {'rotation': [30, 225, 0], 'scale': [.62, .62, .62]}, 'ground': {'scale': [.3, .3, .3], 'translation': [0, 3, 0]}, 'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [.375, .375, .375]}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'scale': [.4, .4, .4]}}})
+m.asset('blockstates/altar', {'variants': {'lit=false': {'model': B + 'block/altar'}, 'lit=true': {'model': B + 'block/altar_lit'}}})
+m.asset('models/block/mirror', {'ambientocclusion': False, 'textures': {'particle': B + 'block/mirror', 't': B + 'block/mirror'}, 'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'faces': {'up': {'texture': '#t', 'cullface': 'up'}}}]}); m.asset('blockstates/mirror', {'variants': {'': [{'model': B + 'block/mirror', 'y': r_} for r_ in (0, 90, 180, 270)]}})
+m.asset('models/block/gate', {'ambientocclusion': False, 'textures': {'particle': B + 'block/gate', 't': B + 'block/gate', 'g': B + 'block/altar_gold'}, 'elements': [el([3, 0, 3], [13, 1, 13], '#g'), el([6, 1, 6], [10, 14, 10], '#t'), el([5, 14, 5], [11, 15, 11], '#g')]}); m.asset('blockstates/gate', {'variants': {'': {'model': B + 'block/gate'}}})
+m.loot_self('altar'); m.tag('block', 'mineable/pickaxe', [B + 'altar']); m.shaped('altar', ['GQG', 'RSR', 'SSS'], {'G': 'gold_ingot', 'Q': K + 'qi_crystal', 'R': 'red_terracotta', 'S': 'polished_blackstone'}, 'altar')
+# Nuvens (quatro, empilhadas) e lua do céu dos domínios
+def cloud(seed):
+    from scipy.ndimage import gaussian_filter
+    g = np.random.default_rng(seed); W, H = 256, 128; Y, X = np.mgrid[0:H, 0:W]; hgt = np.zeros((H, W))
+    towers = [(128 + g.normal() * 46, 30 + g.random() * 34) for _ in range(5)]
+    for i in range(170):
+        tx, ty = towers[i % 5]; k = g.random(); cx = tx + g.normal() * (10 + 34 * k); cy = ty + k * (100 - ty) + abs(cx - 128) * .12; R = 5 + g.random() * 9 + k * 8
+        d = 1 - ((X - cx) ** 2 + ((Y - cy) * 1.1) ** 2) / R ** 2; hgt = np.maximum(hgt, np.where(d > 0, np.sqrt(np.maximum(d, 0)) * R + 6 * (1 - k), 0))
+    solid = hgt > 0; h2_ = gaussian_filter(hgt, 1.3); gy, gx = np.gradient(h2_); L = .66 + gy * .24 + gx * .11 + (62 - Y) * .0052
+    q = np.clip(np.round((L + ((X + Y) % 2) * .03) * 9) / 9, .22, 1); base = 100 + 5 * np.sin(X * .09 + seed) + 3 * np.sin(X * .23 + seed); al = np.where(solid, 255 * np.clip((base + 8 - Y) / 18, 0, 1), 0) * np.clip(np.minimum(X, W - 1 - X) / 14, 0, 1); al = np.round(al / 32) * 32
+    v = (q * 255).astype('uint8'); return Image.merge('RGBA', [Image.fromarray(v)] * 3 + [Image.fromarray(np.clip(al, 0, 255).astype('uint8'))])
+sheet_ = Image.new('RGBA', (256, 512)); [sheet_.paste(cloud(11 + i * 5), (0, 128 * i)) for i in range(4)]; m.tex('environment/clouds', sheet_)
+def moon():
+    N = 96; im = Image.new('RGBA', (N, N)); g = np.random.default_rng(4); cr = [(g.uniform(20, 76), g.uniform(20, 76), g.uniform(3, 9)) for _ in range(13)]
+    for x in range(N):
+        for y in range(N):
+            d = math.hypot(x - 47.5, y - 47.5)
+            if d < 34: v = 1 - .1 * (d / 34) ** 3 - sum(.09 for a, b, r_ in cr if math.hypot(x - a, y - b) < r_) + (.05 if (x + y) % 2 else 0); im.putpixel((x, y), tuple(int(255 * min(1, max(.6, round(v * 12) / 12))) for _ in range(3)) + (255,))
+            elif d < 47: im.putpixel((x, y), (255, 255, 255, int(120 * (1 - (d - 34) / 13) ** 2)))
+    return im
+m.tex('environment/moon', moon())
 m.done(('#2a88b8', '#2a1a6a', 'dragon', '#ffe898', '#ffffff'))

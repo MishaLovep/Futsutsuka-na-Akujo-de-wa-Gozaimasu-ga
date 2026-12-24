@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "akujo_bestiary:block/altar"
+  },
+  "lit=true": {
+   "model": "akujo_bestiary:block/altar_lit"
+  }
+ }
+}

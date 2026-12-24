@@ -1,0 +1,18 @@
+{
+ "type": "akujo_bestiary:tengu",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "akujo_bestiary:tengu",
+   "lakes": false,
+   "features": false,
+   "layers": [
+    {
+     "height": 1,
+     "block": "minecraft:air"
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}

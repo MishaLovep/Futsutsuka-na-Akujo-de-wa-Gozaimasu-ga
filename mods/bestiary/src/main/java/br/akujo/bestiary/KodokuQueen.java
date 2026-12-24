@@ -1,6 +1,7 @@
 package br.akujo.bestiary;
 
 import br.akujo.core.ModSounds;
+import br.akujo.core.net.Fx;
 import br.akujo.core.ModEffects;
 import br.akujo.core.magic.SpiritBolt;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,9 +24,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+
 /** Rainha Kodoku: o inseto que sobrou no jarro. Envenena, cospe maldição e chama larvas. */
 public class KodokuQueen extends Boss {
-    public static final int SPIT = 1, BROOD = 2;
+    public static final int SPIT = 1, BROOD = 2, POOLS = 3, COIL = 4;
 
     public KodokuQueen(EntityType<? extends KodokuQueen> t, Level l) { super(t, l, 13, 0.62); }
 
@@ -36,7 +39,6 @@ public class KodokuQueen extends Boss {
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        meleeGoal();
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, KodokuLarva.class));
@@ -45,13 +47,14 @@ public class KodokuQueen extends Boss {
 
     @Override protected SoundEvent roar() { return ModSounds.get("queen_roar"); }
 
-    @Override protected void choose(ServerLevel l, LivingEntity t) {
-        int brood = l.getEntitiesOfClass(KodokuLarva.class, getBoundingBox().inflate(20)).size();
-        if (brood < 6 && random.nextInt(3) == 0) setAction(BROOD, 40); else if (distanceTo(t) > 4 || random.nextBoolean()) setAction(SPIT, 40); else cooldown = 20;
-    }
+    @Override protected int tone() { return 0xD85CFF; }
+    @Override protected List<Move> moves() { return List.of(Move.of(SPIT, 40, 3, 22, 5).chase(), Move.of(BROOD, 40, 0, 26, 2), Move.of(POOLS, 70, 0, 24, 5), Move.of(COIL, 50, 0, 7, 5)); }
+    @Override protected boolean usable(ServerLevel l, LivingEntity t, Move m) { return m.id() != BROOD || l.getEntitiesOfClass(KodokuLarva.class, getBoundingBox().inflate(20)).size() < 5; }
 
     @Override protected void act(ServerLevel l, LivingEntity t, int a, int left) {
         getNavigation().stop();
+        if (a == POOLS && left > 12 && left % 8 == 0) { blast(t.position(), 2, 20, 6, Fx.PILLAR); blast(t.position().add(random.nextGaussian() * 5, 0, random.nextGaussian() * 5), 2.2, 22, 6, Fx.PILLAR); }
+        if (a == COIL) { if (left == 49) warn(position(), 5.4, 22); if (left == 26) { wave(l, position(), 5.4, 8, .5, ParticleTypes.WITCH); quake(position(), 12, 22, 6); } }
         if (a==SPIT && left==39) {
             lock(t);
             Signal.send(this,position(),Math.min(15,distanceTo(t)+3),heading,.48f,19);

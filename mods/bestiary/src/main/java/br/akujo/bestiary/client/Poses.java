@@ -15,6 +15,99 @@ final class Poses {
         return 0;
     }
 
+    /** Preparo e impacto de cada batida da lista (idade da ação, em ticks): devolve {preparo, impacto, qual}. */
+    private static float[] beat(Now n, float... at) {
+        float w = 0, h = 0; int k = 0;
+        for (int i = 0; i < at.length; i++) { float a = n.hump(at[i] - 9, at[i] - 2, at[i] - 1, at[i] + 1), b = n.hump(at[i] - 1, at[i] + 1.5f, at[i] + 4, at[i] + 10); if (a > w || b > h) k = i; w = Math.max(w, a); h = Math.max(h, b); }
+        return new float[]{w, h, k};
+    }
+    private static void smash(Rig r, float w, float h) { r.get("armR").turn(-2.6 * w - .7 * h, 0, .1 * w); r.get("armL").turn(-2.6 * w - .7 * h, 0, -.1 * w); r.get("torso").turn(-.25 * w + .65 * h, 0, 0); r.get("head").turn(-.2 * w, 0, 0); r.get("hips").oy -= 2.5f * h; }
+    private static void sweep(Rig r, float w, float h, int side) { r.get("armR").turn(-1.5 * Math.max(w, h), (side > 0 ? -.9 : 1.1) * w + (side > 0 ? 1.2 : -1.2) * h, .3 * w); r.get("torso").turn(.15 * h, (side > 0 ? -.55 : .55) * w + (side > 0 ? .65 : -.65) * h, 0); r.get("armL").turn(.3 * h, 0, .4 * Math.max(w, h)); }
+    private static void raise(Rig r, Now n, float k) { r.get("armR").turn(-2.5 * k + n.sin(.4, 0) * .06 * k, 0, .35 * k); r.get("armL").turn(-2.5 * k + n.sin(.4, 1) * .06 * k, 0, -.35 * k); r.get("head").turn(-.35 * k, 0, 0); r.get("torso").turn(-.12 * k, 0, 0); }
+    private static void spread(Rig r, Now n, float k) { r.get("armR").turn(-.4 * k, 0, -1.35 * k + n.sin(.3, 0) * .08 * k); r.get("armL").turn(-.4 * k, 0, 1.35 * k - n.sin(.3, 0) * .08 * k); r.get("torso").turn(-.15 * k, 0, 0); r.get("head").turn(-.25 * k, 0, 0); }
+
+    /** O que vale para todos: perder o equilíbrio, saltar para trás e os golpes novos dos guardiões. */
+    static void common(Rig r, Boss e, Now n) {
+        int act = e.action();
+        if (act == Boss.STAGGER) { float k = n.hump(0, 6, 64, 76), z = Mth.sin(n.t() * .35f) * .05f * k; r.get("torso").turn(.55 * k, 0, z); r.get("head").turn(.55 * k, 0, z * 2); r.get("armR").turn(.35 * k, 0, -.2 * k); r.get("armL").turn(.35 * k, 0, .2 * k); if (r.has("legR")) { r.get("hips").oy -= 4 * k; r.get("legR").turn(-1.1 * k, 0, 0); r.get("shinR").turn(1.5 * k, 0, 0); r.get("legL").turn(.4 * k, 0, 0); r.get("shinL").turn(.9 * k, 0, 0); } else if (r.has("body")) { r.get("body").oy -= 4.5f * k; r.get("body").turn(.08 * k, 0, .1 * k); r.get("neck").turn(.5 * k, 0, 0); } return; }
+        if (act == Boss.EVADE) { float k = n.hump(0, 3, 11, 16); r.get("root").turn(-.3 * k, 0, 0); r.get("armR").turn(-.7 * k, 0, -.5 * k); r.get("armL").turn(-.7 * k, 0, .5 * k); r.get("legR").turn(-.7 * k, 0, 0); r.get("legL").turn(-.3 * k, 0, 0); return; }
+        if (e instanceof YukiOnna) switch (act) {
+            case YukiOnna.GARDEN -> { float[] b = beat(n, 10, 28, 48); smash(r, b[0] * .8f, b[1] * .6f); }
+            case YukiOnna.LANCE -> { float k = n.hump(6, 18, 52, 58); r.get("armR").turn(-1.5 * k, -.25 * k, 0); r.get("armL").turn(-1.5 * k, .25 * k, 0); r.get("torso").turn(.1 * k, 0, 0); }
+            case YukiOnna.MOON -> { float k = n.hump(2, 14, 84, 96); raise(r, n, k); r.get("root").oy += 7 * k + n.sin(.1, 0) * k; }
+            default -> { }
+        } else if (e instanceof Shuten) switch (act) {
+            case Shuten.STOMP -> { float[] b = beat(n, 18, 32, 46); r.get("legR").turn(-1.3 * b[0], 0, 0); r.get("shinR").turn(1.1 * b[0], 0, 0); r.get("torso").turn(-.2 * b[0] + .35 * b[1], 0, 0); r.get("armR").turn(0, 0, -.8 * b[0]); r.get("armL").turn(0, 0, .8 * b[0]); r.get("hips").oy -= 2 * b[1]; }
+            case Shuten.WHEEL -> { float k = n.hump(4, 16, 68, 76); r.get("armR").turn(-1.45 * k, -1.0 * k, 0); r.get("armL").turn(-1.45 * k, .4 * k, 0); r.get("torso").turn(.25 * k, 0, 0); }
+            case Shuten.ERUPT -> { float[] b = beat(n, 14, 35, 56, 72); spread(r, n, n.hump(2, 10, 74, 84) * .7f); smash(r, b[0] * .6f, b[1] * .8f); }
+            default -> { }
+        } else if (e instanceof Kyuubi) switch (act) {
+            case Kyuubi.RUSH -> { float k = n.hump(0, 6, 66, 74); r.get("neck").turn(.5 * k, 0, 0); r.get("head").turn(-.3 * k, 0, 0); r.get("body").oy -= 2 * k; for (int i = 0; i < 9; i++) r.get("t" + i + "a").turn(-.35 * k, 0, 0); }
+            case Kyuubi.FALL -> { float k = n.hump(2, 12, 78, 88); r.get("neck").turn(-.5 * k, 0, 0); r.get("head").turn(-.35 * k, 0, 0); r.get("jaw").turn(.4 * k, 0, 0); for (int i = 0; i < 9; i++) { r.get("t" + i + "a").turn(.55 * k, (i - 4) * .09 * k, 0); r.get("t" + i + "b").turn(.2 * k, 0, 0); } }
+            default -> { }
+        } else if (e instanceof Tengu) switch (act) {
+            case Tengu.BLADES -> { float[] b = beat(n, 2, 18, 35, 52); sweep(r, b[0], b[1], b[2] % 2 == 0 ? 1 : -1); }
+            case Tengu.FLASH -> { float[] b = beat(n, 20, 45, 70); r.get("torso").turn(.35 * b[0] + .5 * b[1], 0, 0); r.get("armR").turn(-.4 * b[0] - 1.7 * b[1], 1.1 * b[0] - .9 * b[1], 0); r.get("wingL").turn(0, -.5 * b[1], .5 * b[0]); r.get("wingR").turn(0, .5 * b[1], -.5 * b[0]); }
+            default -> { }
+        } else if (e instanceof Jorogumo) switch (act) {
+            case Jorogumo.LATTICE -> raise(r, n, n.hump(0, 8, 58, 70));
+            case Jorogumo.STAB -> { float[] b = beat(n, 18, 33, 51); for (int s = -1; s <= 1; s += 2) { String x = s > 0 ? "L" : "R"; r.get("l0" + x).turn(0, 0, .75 * s * b[0] - .25 * s * b[1]); r.get("k0" + x).turn(0, 0, .5 * s * b[0]); } r.get("torso").turn(-.25 * b[0] + .4 * b[1], 0, 0); r.get("body").turn(-.12 * b[0] + .1 * b[1], 0, 0); }
+            default -> { }
+        } else if (e instanceof TrialLion && act == TrialLion.PAWS) { float[] b = beat(n, 2, 20, 38); String x = b[2] == 1 ? "fl" : "fr"; r.get("leg_" + x).turn(-1.5 * b[0] - .5 * b[1], 0, 0); r.get("body").turn(-.15 * b[0] + .08 * b[1], 0, 0); r.get("jaw").turn(.4 * b[1], 0, 0); }
+    }
+
+    /** Chefes de clã de duas pernas (ou sem elas, no caso do Umibōzu). */
+    static void champion(Rig r, Boss e, Now n) {
+        Beast.alive(r, n, .7f); Beast.stride(r, n, .55f, e instanceof Jubokko ? .5f : .8f);
+        float q = roar(e, n), a = Mth.sin(n.attack() * Mth.PI), p = e.preparation(n.dt()); int act = e.action();
+        r.get("armR").turn(-.2, 0, 0); r.get("armR").turn(-1.7 * a - 1.8 * p, -.5 * a + .4 * p, -.3 * p); r.get("torso").turn(.2 * a - .12 * p, -.45 * a + .4 * p, 0);
+        spread(r, n, q); r.get("torso").scale = 1 + .05f * q; r.get("flag").turn(n.speed() * -.3 + n.sin(.09, 0) * .05, 0, n.sin(.07, 1) * .05); r.get("beads").turn(n.speed() * .1, 0, n.sin(.07, 0) * .05);
+        if (r.has("skirt")) { r.get("skirt").turn(n.sin(.07, 0) * .04, n.t() * .01, n.sin(.06, 1) * .05); r.get("skirt2").turn(n.sin(.09, 1) * .06, -n.t() * .02, n.sin(.08, 0) * .06); if (e instanceof Umibozu) r.get("root").oy += n.sin(.08, 0) * 1.6f; }
+        if (e instanceof Ibaraki) { r.get("foreR").scale = 1 + n.sin(.6, 0) * .04f; switch (act) {
+            case Ibaraki.PALM -> { float[] b = beat(n, 18, 34); r.get("armR").turn(1.0 * b[0] - 1.7 * b[1], .3 * b[0], 0); r.get("torso").turn(0, .5 * b[0] - .55 * b[1], 0); r.get("legL").turn(-.5 * b[1], 0, 0); r.get("legR").turn(.4 * b[1], 0, 0); }
+            case Ibaraki.LEAP -> { float c = n.hump(2, 8, 11, 14), f = n.hump(12, 16, 26, 32); r.get("hips").oy -= 4 * c; r.get("legL").turn(-.7 * c - .8 * f, 0, 0); r.get("legR").turn(-.7 * c + .2 * f, 0, 0); r.get("shinL").turn(1.1 * c + .9 * f, 0, 0); r.get("shinR").turn(1.1 * c + .7 * f, 0, 0); r.get("armR").turn(-2.7 * f, 0, 0); r.get("armL").turn(-2.4 * f, 0, 0); float h = n.hump(30, 33, 40, 48); r.get("torso").turn(.7 * h, 0, 0); }
+            case Ibaraki.ARM -> { float[] b = beat(n, 20); sweep(r, b[0], b[1], 1); float g = n.hump(20, 21, 62, 64); r.get("foreR").scale = 1 - .97f * g; r.get("armR").turn(-.9 * g, 0, -.5 * g); }
+            case Ibaraki.RUSH -> { float[] b = beat(n, 13, 33, 59); String x = b[2] == 1 ? "armL" : "armR"; r.get(x).turn(.9 * b[0] - 1.7 * b[1], 0, 0); r.get("torso").turn(.2 * b[0] + .3 * b[1], (b[2] == 1 ? -.5 : .5) * b[0] + (b[2] == 1 ? .5 : -.5) * b[1], 0); }
+            default -> { } } }
+        if (e instanceof Musha) switch (act) {
+            case Musha.IAI -> { float s = n.hump(0, 8, 30, 32), h = n.hump(31, 33, 40, 44); r.get("armR").turn(-.4 * s - 1.6 * h, .9 * s - 1.1 * h, 0); r.get("armL").turn(-.5 * s, -.7 * s, 0); r.get("torso").turn(.35 * s + .3 * h, .55 * s - .7 * h, 0); r.get("hips").oy -= 3 * s; r.get("legL").turn(-.6 * s - .3 * h, 0, 0); r.get("legR").turn(.5 * s + .4 * h, 0, 0); r.get("shinL").turn(.6 * s, 0, 0); r.get("shinR").turn(.4 * s, 0, 0); r.get("blade").turn(-1.5 * s, 0, 0); }
+            case Musha.FLURRY -> { float[] b = beat(n, 12, 23, 34, 50, 62); if (b[2] == 4) smash(r, b[0], b[1]); else sweep(r, b[0], b[1], b[2] % 2 == 0 ? 1 : -1); }
+            case Musha.COUNTER -> { float g = n.hump(2, 8, 41, 44), h = n.hump(47, 50, 53, 56); r.get("armR").turn(-1.35 * g - .5 * h, -.7 * g + 1.1 * h, 0); r.get("armL").turn(-1.3 * g, .6 * g, 0); r.get("blade").turn(0, 0, 1.2 * g); r.get("torso").turn(0, .25 * g - .7 * h, 0); }
+            case Musha.SWORDS -> { float k = n.hump(4, 14, 62, 74); r.get("armR").turn(-2.7 * k, 0, 0); r.get("head").turn(-.3 * k, 0, 0); }
+            default -> { }
+        }
+        if (e instanceof Jubokko) switch (act) {
+            case Jubokko.ROOTS -> { float[] b = beat(n, 6, 24, 44); smash(r, b[0], b[1]); }
+            case Jubokko.SEEDS -> { float k = n.hump(2, 10, 56, 66); raise(r, n, k * .8f); r.get("head").turn(Mth.sin(n.t() * 1.1f) * .12 * k, 0, Mth.sin(n.t() * .9f) * .12 * k); }
+            case Jubokko.GRASP -> { float k = n.hump(2, 12, 66, 76); r.get("torso").turn(.45 * k, 0, 0); r.get("armR").turn(-.8 * k + n.sin(.5, 0) * .1 * k, 0, 0); r.get("armL").turn(-.8 * k + n.sin(.5, 1) * .1 * k, 0, 0); }
+            case Jubokko.POLLEN -> spread(r, n, n.hump(4, 14, 60, 70));
+            case Jubokko.STRIDE -> { float d = n.hump(6, 14, 34, 38); r.get("root").oy -= 74 * d; r.get("root").turn(0, d * 3, 0); }
+            default -> { }
+        }
+        if (e instanceof Umibozu) switch (act) {
+            case Umibozu.TIDE -> { float[] b = beat(n, 16, 32, 48); if (b[2] == 2) smash(r, b[0], b[1]); else sweep(r, b[0], b[1], b[2] == 0 ? 1 : -1); }
+            case Umibozu.SPOUTS -> raise(r, n, n.hump(2, 12, 68, 78));
+            case Umibozu.MAELSTROM -> { spread(r, n, n.hump(4, 14, 62, 66)); float[] b = beat(n, 66); smash(r, b[0], b[1]); r.get("skirt2").turn(0, n.t() * .3, 0); }
+            case Umibozu.FISTS -> { float[] b = beat(n, 14, 32, 50); if (b[2] == 2) smash(r, b[0], b[1]); else { r.get(b[2] == 0 ? "armR" : "armL").turn(-2.5 * b[0] - .7 * b[1], 0, 0); r.get("torso").turn(.4 * b[1] - .15 * b[0], 0, 0); } }
+            default -> { }
+        }
+    }
+
+    static void namazu(Rig r, Namazu e, Now n) {
+        float w = n.sin(.12, 0), k = n.speed(), q = roar(e, n), a = Mth.sin(n.attack() * Mth.PI), p = e.preparation(n.dt());
+        r.get("body").turn(w * .02 - .1 * p, Mth.sin(n.walk() * .5f) * .12 * k, Mth.sin(n.walk() * .5f) * .05 * k); r.get("body").oy += n.sin(.08, 0) * .5f;
+        r.get("head").turn(n.pitch() * .4 - .3 * q - .25 * p + .3 * a, n.yaw() * .5, 0); r.get("jaw").turn(.06 + w * .03 + .55 * q + .5 * p, 0, 0);
+        for (int s = -1; s <= 1; s += 2) { String x = s > 0 ? "L" : "R"; r.get("whisker" + x).turn(n.sin(.09, s) * .18, n.sin(.07, 0) * .25 * s, 0); r.get("whisk2" + x).turn(n.sin(.09, s - 1) * .3, n.sin(.07, -1) * .3 * s, 0); r.get("fin" + x).turn(0, 0, (Mth.sin(n.walk() * .5f + s) * .5 * k + n.sin(.1, 0) * .1) * s); }
+        double t = Mth.sin(n.walk() * .5f - .6f) * .4 * k + n.sin(.08, 0) * .12; r.get("tail").turn(0, t, 0); r.get("tail2").turn(0, t * 1.2, 0); r.get("tail3").turn(0, t * 1.5, 0); r.get("dorsal").turn(-.25 * q, 0, 0);
+        switch (e.action()) {
+            case Namazu.BURROW -> { float d = n.hump(8, 17, 70, 75), up = n.hump(74, 77, 82, 90); r.get("root").oy -= 44 * d; r.get("body").turn(.5 * n.hump(5, 10, 14, 20) - .9 * up, 0, 0); r.get("jaw").turn(.7 * up, 0, 0); }
+            case Namazu.QUAKE -> { float[] b = beat(n, 20, 34, 48); r.get("body").oy += 5 * b[0] - 3 * b[1]; r.get("body").turn(-.18 * b[0] + .08 * b[1], 0, 0); r.get("tail").turn(-.6 * b[0] + .3 * b[1], 0, 0); }
+            case Namazu.TAIL -> { float s = n.ramp(14, 24), c = n.hump(2, 12, 15, 18); r.get("root").turn(0, -.5 * c + s * Math.PI * 2, 0); r.get("tail").turn(0, .8 * c, 0); }
+            case Namazu.ROCKS -> { float g = n.hump(2, 10, 62, 72); r.get("body").turn(-.3 * g, 0, 0); r.get("jaw").turn((.4 + .2 * Mth.sin(n.t() * .9f)) * g, 0, 0); }
+            default -> { }
+        }
+    }
+
     static void lion(Rig r, TrialLion e, Now n) {
         Beast.alive(r, n, .8f); Beast.gait(r, n, .55f, .95f);
         r.get("mane").scale = 1 + n.sin(.075, 0) * .012f;

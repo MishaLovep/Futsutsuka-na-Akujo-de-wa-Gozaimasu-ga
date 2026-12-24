@@ -318,5 +318,20 @@
   "sounds": [
    "akujo_core:sea_roar0"
   ]
+ },
+ "battle_clan": {
+  "sounds": [
+   "akujo_core:battle_clan0"
+  ]
+ },
+ "battle_legend": {
+  "sounds": [
+   "akujo_core:battle_legend0"
+  ]
+ },
+ "battle_dragon": {
+  "sounds": [
+   "akujo_core:battle_dragon0"
+  ]
  }
 }

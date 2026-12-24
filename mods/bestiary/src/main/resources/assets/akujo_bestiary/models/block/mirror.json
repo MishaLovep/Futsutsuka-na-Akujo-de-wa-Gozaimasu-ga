@@ -1,0 +1,28 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "akujo_bestiary:block/mirror",
+  "t": "akujo_bestiary:block/mirror"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "texture": "#t",
+     "cullface": "up"
+    }
+   }
+  }
+ ]
+}

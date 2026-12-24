@@ -44,11 +44,10 @@ final class BossBar {
     }
     private static final Map<Integer, View> SEEN = new HashMap<>();
     /** Luz usada no título de entrada e na porcentagem. */
-    private static final Map<String, Integer> COLOR = Map.of(
-            "celestial_dragon", 0x8AF4FF, "kodoku_queen", 0xFF9CEF,
-            "trial_lion", 0xFFD060, "yuki_onna", 0xF0FBFF,
-            "kyuubi", 0xFFC050, "shuten", 0xFFAA6D,
-            "tengu", 0xD4BCFF, "jorogumo", 0xF0C840);
+    private static final Map<String, Integer> COLOR = Map.ofEntries(
+            Map.entry("celestial_dragon", 0x8AF4FF), Map.entry("kodoku_queen", 0xFF9CEF), Map.entry("trial_lion", 0xFFD060), Map.entry("yuki_onna", 0xF0FBFF),
+            Map.entry("kyuubi", 0xFFC050), Map.entry("shuten", 0xFFAA6D), Map.entry("tengu", 0xD4BCFF), Map.entry("jorogumo", 0xF0C840),
+            Map.entry("ibaraki", 0xFFB070), Map.entry("namazu", 0xF0D090), Map.entry("musha", 0xFFE8A0), Map.entry("jubokko", 0xFFA8A8), Map.entry("umibozu", 0x9ADCFF));
 
     static void clear() { SEEN.clear(); }
 
@@ -89,11 +88,14 @@ final class BossBar {
         marker(g, bx + WIDTH / 2, by);
         if (id.equals("celestial_dragon")) marker(g, bx + Math.round(WIDTH * .34f), by);
         motes(g, v.atlas, id, bx, by, age, b.enraged());
+        // Postura: cresce do centro para as pontas; cheia, o chefe perde o equilíbrio
+        float stance = b.action() == Boss.STAGGER ? 1 : b.posture();
+        if (stance > .01f) { int half = Math.round(70 * stance), sy = by + 9, hue = b.action() == Boss.STAGGER ? (now / 120 % 2 == 0 ? 0xFFFF5A48 : 0xFFFFD0A0) : stance > .75f ? 0xFFFF9A3A : 0xFFF0C860; g.fill(cx - 71, sy - 1, cx + 71, sy + 3, 0xC0100A14); g.fill(cx - half, sy, cx + half, sy + 2, hue); g.fill(cx - 1, sy - 1, cx + 1, sy + 3, 0xFFFFF4D0); }
         Component name = b.getDisplayName();
         String percent = (int)Math.ceil(hp * 100) + "%";
         g.drawCenteredString(mc.font, mc.font.plainSubstrByWidth(name.getString(), 154), bx + 87, y + 8, b.enraged() ? 0xFFFF9A7A : 0xFFFFF4DC);
         g.drawString(mc.font, percent, bx + 193 - mc.font.width(percent), y + 8, 0xFF000000 | accent);
-        if (first && SEEN.size()==1 && b.action()>0 && b.action()<Boss.FURY) {
+        if (first && SEEN.size()==1 && b.action()>0 && b.action()<Boss.EVADE) {
             var cue=Component.translatable("cue.akujo."+id+"."+b.action());
             int width=mc.font.width(cue)+16;
             int left=cx-width/2;

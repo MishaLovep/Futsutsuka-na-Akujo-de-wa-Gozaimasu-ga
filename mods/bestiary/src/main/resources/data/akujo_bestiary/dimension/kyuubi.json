@@ -1,0 +1,18 @@
+{
+ "type": "akujo_bestiary:kyuubi",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "akujo_bestiary:kyuubi",
+   "lakes": false,
+   "features": false,
+   "layers": [
+    {
+     "height": 1,
+     "block": "minecraft:air"
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}

@@ -23,7 +23,6 @@ public abstract class GroundBoss extends Boss {
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        meleeGoal();
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, .6) {
             @Override public boolean canUse() { return getTarget()==null && !committed() && super.canUse(); }
             @Override public boolean canContinueToUse() { return getTarget()==null && !committed() && super.canContinueToUse(); }

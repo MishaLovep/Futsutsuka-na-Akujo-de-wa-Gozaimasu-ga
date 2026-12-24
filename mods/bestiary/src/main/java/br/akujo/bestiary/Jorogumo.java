@@ -1,6 +1,7 @@
 package br.akujo.bestiary;
 
 import br.akujo.core.ModSounds;
+import br.akujo.core.net.Fx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,22 +21,25 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+
 /** Jorōgumo, a aranha que se veste de dama: fios que prendem, bote e chuva de veneno. Guarda o selo de Kin. */
 public class Jorogumo extends GroundBoss {
-    public static final int WEB = 1, POUNCE = 2, RAIN = 3, BROOD = 4;
+    public static final int WEB = 1, POUNCE = 2, RAIN = 3, BROOD = 4, LATTICE = 5, STAB = 6;
     private Vec3 mark = Vec3.ZERO;
 
     public Jorogumo(EntityType<? extends Jorogumo> t, Level l) { super(t, l); }
     public static AttributeSupplier.Builder attributes() { return base(300, 9, 6, .34); }
     @Override protected SoundEvent roar() { return ModSounds.get("spider_roar"); }
 
-    @Override protected void choose(ServerLevel l, LivingEntity t) {
-        double d = distanceTo(t);
-        int r = random.nextInt(10);
-        if (r < 3) setAction(WEB, 40);
-        else if (r < 6 && d > 4 && onGround()) { setAction(POUNCE, 44); mark = t.position(); }
-        else if (r < 9 || l.getEntitiesOfClass(KodokuLarva.class, getBoundingBox().inflate(20)).size() > 5) setAction(RAIN, 60);
-        else setAction(BROOD, 40);
+    @Override protected int tone() { return 0xFF3E72; }
+    @Override public float poise() { return 95; }
+    @Override protected List<Move> moves() { return List.of(Move.of(WEB, 40, 4, 19, 5).chase(), Move.of(POUNCE, 44, 5, 20, 5).chase(), Move.of(RAIN, 60, 3, 26, 3), Move.of(BROOD, 40, 0, 26, 2), Move.of(LATTICE, 70, 0, 24, 5), Move.of(STAB, 58, 0, 9, 6)); }
+    @Override protected boolean usable(ServerLevel l, LivingEntity t, Move m) { return m.id() != BROOD || l.getEntitiesOfClass(KodokuLarva.class, getBoundingBox().inflate(24)).size() < 4; }
+    @Override protected void begin(ServerLevel l, LivingEntity t, int id) {
+        if (id == POUNCE) mark = t.position();
+        if (id == LATTICE) { Fx.attach(this, Fx.GLYPH, Vec3.ZERO, tone(), 5, 60); playSound(ModSounds.get("spider_roar"), 2, 1.1f); }
+        if (id == STAB) lock(t);
     }
 
     @Override protected void act(ServerLevel l, LivingEntity t, int a, int left) {
@@ -46,7 +50,7 @@ public class Jorogumo extends GroundBoss {
                 Vec3 m = position().add(0, 1.8, 0), v = locked.add(0, 1, 0).subtract(m);
                 if (left > 16) return;
                 for (double k = 0; k < 1; k += .06) { Vec3 q = m.add(v.scale(k)); l.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.STRING)), q.x, q.y, q.z, 1, .03, .03, .03, 0); }
-                if (left == 16) playSound(ModSounds.get("whoosh"), 2, 1.4f);
+                if (left == 16) { playSound(ModSounds.get("whoosh"), 2, 1.4f); Fx.send(l, Fx.BEAM, m, v, 0xFFE8F0, .12, 14); }
                 if (left == 12 && v.length() < 18 && t.position().distanceTo(locked)<=1.2 && hasLineOfSight(t)) { t.hurt(damageSources().mobAttack(this), 4); t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, enraged() ? 54 : 38, 1), this); push(t, position(), -Math.min(2.2, v.length() * .16), .35); }
             }
             case POUNCE -> {
@@ -64,6 +68,12 @@ public class Jorogumo extends GroundBoss {
                 }
             }
             case BROOD -> { if (left == 12) for (int i = 0; i < 3; i++) { KodokuLarva k = AkujoBestiary.KODOKU_LARVA.spawn(l, blockPosition().offset(random.nextInt(5) - 2, 1, random.nextInt(5) - 2), MobSpawnType.MOB_SUMMONED); if (k != null) k.setTarget(t); } }
+            case LATTICE -> { // teia de fios que se retesam e cortam
+                if (left == 68 || left == 44 || left == 24 && enraged()) { double o = random.nextDouble() * 3.14; for (int i = 0; i < 5; i++) { double q = o + i * Math.PI / 5; Vec3 d = new Vec3(Math.cos(q), 0, Math.sin(q)), n = new Vec3(-d.z, 0, d.x).scale((i - 2) * 1.3); cut(t.position().add(n).subtract(d.scale(12)), d, 24, .8, 22, 7); } playSound(ModSounds.get("koto"), 3, .7f); }
+            }
+            case STAB -> { // patas dianteiras fincam o chão em leque
+                if (left == 56 || left == 36 || left == 18) { face(t); heading = getYRot(); for (int i = -1; i <= 1; i++) spikes(position().add(forward()), forward().yRot(i * .42f), 9, 1.5, left == 56 ? 16 : 11, 7); playSound(ModSounds.get("spider_idle"), 2, .7f); }
+            }
             default -> { }
         }
     }

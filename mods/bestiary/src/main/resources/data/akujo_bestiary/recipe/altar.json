@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GQG",
+  "RSR",
+  "SSS"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "R": {
+   "item": "minecraft:red_terracotta"
+  },
+  "S": {
+   "item": "minecraft:polished_blackstone"
+  }
+ },
+ "result": {
+  "id": "akujo_bestiary:altar",
+  "count": 1
+ }
+}

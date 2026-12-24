@@ -58,3 +58,6 @@ catfish_roar
 armor_roar
 tree_roar
 sea_roar
+battle_clan
+battle_legend
+battle_dragon

@@ -24,6 +24,8 @@ public final class FxRender {
     private record Live(Fx f, long born, net.minecraft.client.multiplayer.ClientLevel level) {}
     private static final List<Live> LIVE = new ArrayList<>();
     private static final double TAU = Math.PI * 2;
+    /** Altura de um chão espelhado, ou NaN: os efeitos aparecem também refletidos. */
+    public static double mirror = Double.NaN;
     private static float shake, flash; private static int flashColor;
 
     private static BufferBuilder glow, solid;
@@ -103,6 +105,7 @@ public final class FxRender {
             Vec3 at = x.f.at();
             if (x.f.source() >= 0) { var e = level.getEntity(x.f.source()); if (e == null) continue; at = at.yRot(-e.getViewYRot(dt) * Mth.DEG_TO_RAD).add(e.getPosition(dt)); }
             shape(x.f, at.subtract(cam), now - x.born + dt);
+            if (!Double.isNaN(mirror) && at.y > mirror - .5 && cam.y > mirror) { Matrix4f keep = m; m = new Matrix4f(m).translate(0, (float) (2 * (mirror - cam.y)), 0).scale(1, -1, 1); shape(x.f, at.subtract(cam), now - x.born + dt); m = keep; }
         }
         RenderSystem.setShader(GameRenderer::getPositionColorShader); RenderSystem.enableDepthTest(); RenderSystem.disableCull(); RenderSystem.enableBlend(); RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.defaultBlendFunc(); RenderSystem.depthMask(true);
@@ -128,7 +131,7 @@ public final class FxRender {
                 }
             }
             case Fx.RING -> {
-                double q = ease(p), R = s * q, h = (1.1 + s * .16) * (1 - p) * Math.min(1, t / 2);
+                double q = f.seed() == 1 ? p : ease(p), R = s * q, h = (1.1 + s * .16) * (1 - p) * Math.min(1, t / 2);
                 band(c, R, R + h * .35, .04, h, a(hot, .85 * (1 - p)), a(col, 0), 44, 0); band(c, R, Math.max(0, R - 1.2 - s * .2), .06, .05, a(col, .75 * (1 - p)), a(col, 0), 44, 0);
                 band(c, R * .72, R * .72 + .2, .04, h * .5, a(col, .4 * (1 - p)), a(col, 0), 36, .1);
                 for (int i = 0; i < s * 5; i++) { double x = r.nextDouble() * TAU, k = .55 + r.nextDouble() * .5, hop = Math.sin(p * Math.PI) * (.5 + r.nextDouble() * 1.3); cube(solid, c.add(Math.cos(x) * R * k, hop, Math.sin(x) * R * k), (.05 + r.nextDouble() * .1) * (1 - p * .7), t * .3 + i, mix(col, 0x2A2028, .35 + r.nextDouble() * .4), 1); }

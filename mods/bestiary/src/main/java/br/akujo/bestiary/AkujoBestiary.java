@@ -53,6 +53,19 @@ public class AkujoBestiary implements ModInitializer {
     public static final EntityType<Yokai> KARAKASA = type("karakasa", (t, l) -> new Yokai(t, l, "karakasa", true), MobCategory.MONSTER, .8f, 1.6f, 8);
     public static final EntityType<Yokai> KAPPA = type("kappa", (t, l) -> new Yokai(t, l, "kappa", false), MobCategory.MONSTER, .7f, 1.5f, 8);
 
+    public static final EntityType<Ibaraki> IBARAKI = type("ibaraki", Ibaraki::new, MobCategory.MONSTER, 1.1f, 2.5f, 12);
+    public static final EntityType<Namazu> NAMAZU = type("namazu", Namazu::new, MobCategory.MONSTER, 2.2f, 1.7f, 12);
+    public static final EntityType<Musha> MUSHA = type("musha", Musha::new, MobCategory.MONSTER, 1f, 2.5f, 12);
+    public static final EntityType<Jubokko> JUBOKKO = type("jubokko", Jubokko::new, MobCategory.MONSTER, 1.9f, 3.6f, 12);
+    public static final EntityType<Umibozu> UMIBOZU = type("umibozu", Umibozu::new, MobCategory.MONSTER, 2.2f, 3.6f, 12);
+    public static final net.minecraft.tags.TagKey<EntityType<?>> LEGENDS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, id("guardians"));
+
+    private static <T extends net.minecraft.world.level.block.Block> T block(String n, T b) { return Registry.register(BuiltInRegistries.BLOCK, id(n), b); }
+    public static final Altar ALTAR = block("altar", new Altar(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(4, 1200).noOcclusion().lightLevel(s -> s.getValue(Altar.LIT) ? 14 : 4).sound(net.minecraft.world.level.block.SoundType.STONE)));
+    public static final Altar.Gate GATE = block("gate", new Altar.Gate(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(-1, 3600000).noOcclusion().noCollission().lightLevel(s -> 15).noLootTable()));
+    /** Espelho d'água do domínio do dragão. */
+    public static final net.minecraft.world.level.block.Block MIRROR = block("mirror", new net.minecraft.world.level.block.TransparentBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(-1, 3600000).noOcclusion().noLootTable().lightLevel(s -> 9).sound(net.minecraft.world.level.block.SoundType.GLASS).isValidSpawn((s, g, p, t) -> false).isSuffocating((s, g, p) -> false).isViewBlocking((s, g, p) -> false)));
+
     private static <T extends Item> T item(String n, T i) { TAB.add(i); return Registry.register(BuiltInRegistries.ITEM, id(n), i); }
 
     public static final Item DRAGON_SCALE = item("dragon_scale", new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
@@ -106,14 +119,27 @@ public class AkujoBestiary implements ModInitializer {
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { t.add(Component.translatable("tooltip.akujo.summon", boss.get().getDescription()).withStyle(ChatFormatting.GRAY)); }
     }
 
-    public static final Item DRAGON_INCENSE = item("dragon_incense", new SummonItem(() -> CELESTIAL_DRAGON, 10));
+    /** Oferenda: no chão, ergue um altar aceso; num altar apagado, acende-o. */
+    private static class Offering extends Item {
+        private final Domain domain;
+        Offering(Domain d) { super(new Properties().stacksTo(8).rarity(Rarity.RARE)); domain = d; }
+        @Override public InteractionResult useOn(UseOnContext c) {
+            var l = c.getLevel(); BlockPos p = c.getClickedPos().relative(c.getClickedFace());
+            if (l.getBlockState(c.getClickedPos()).is(ALTAR) || !l.getBlockState(p).canBeReplaced() || Domain.of(l) != null) return InteractionResult.PASS;
+            if (!l.isClientSide) { Altar.light(l, p, domain); c.getItemInHand().consume(1, c.getPlayer()); }
+            return InteractionResult.sidedSuccess(l.isClientSide);
+        }
+        @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { t.add(Component.translatable("tooltip.akujo.offering", domain.boss().getDescription()).withStyle(ChatFormatting.GRAY)); }
+    }
+
+    public static final Item ALTAR_ITEM = item("altar", new BlockItem(ALTAR, new Item.Properties().rarity(Rarity.RARE)));
+    public static final Item DRAGON_INCENSE = item("dragon_incense", new Offering(Domain.CELESTIAL_DRAGON));
     public static final Item QUEEN_JAR = item("queen_jar", new SummonItem(() -> KODOKU_QUEEN, 0));
     public static final Item TRIAL_BELL = item("trial_bell", new SummonItem(() -> TRIAL_LION, 0));
 
     /** Oferendas chamam o guardião de cada região; cada guardião deixa um selo, e os cinco abrem o caminho até o dragão. */
     static {
-        item("fox_offering", new SummonItem(() -> KYUUBI, 0)); item("sake_offering", new SummonItem(() -> SHUTEN, 0)); item("silk_offering", new SummonItem(() -> JOROGUMO, 0));
-        item("feather_offering", new SummonItem(() -> TENGU, 0)); item("ice_offering", new SummonItem(() -> YUKI_ONNA, 0));
+        item("fox_offering", new Offering(Domain.KYUUBI)); item("sake_offering", new Offering(Domain.SHUTEN)); item("silk_offering", new Offering(Domain.JOROGUMO)); item("feather_offering", new Offering(Domain.TENGU)); item("ice_offering", new Offering(Domain.YUKI_ONNA));
         for (String c : new String[]{"kou", "shu", "kin", "ran", "gen"}) item("seal_" + c, new Item(new Item.Properties().fireResistant().stacksTo(16).rarity(Rarity.EPIC)) { @Override public void appendHoverText(ItemStack s, TooltipContext x, List<Component> t, TooltipFlag f) { t.add(Component.translatable("tooltip.akujo.seal").withStyle(ChatFormatting.GRAY)); } });
     }
 
@@ -131,6 +157,9 @@ public class AkujoBestiary implements ModInitializer {
         FabricDefaultAttributeRegistry.register(YUKI_ONNA, YukiOnna.attributes()); FabricDefaultAttributeRegistry.register(KYUUBI, Kyuubi.attributes()); FabricDefaultAttributeRegistry.register(SHUTEN, Shuten.attributes());
         FabricDefaultAttributeRegistry.register(TENGU, Tengu.attributes()); FabricDefaultAttributeRegistry.register(JOROGUMO, Jorogumo.attributes());
         FabricDefaultAttributeRegistry.register(ONI, Yokai.attributes(40, 7, .25)); FabricDefaultAttributeRegistry.register(KARAKASA, Yokai.attributes(18, 4, .3)); FabricDefaultAttributeRegistry.register(KAPPA, Yokai.attributes(24, 4, .27));
+        Domain.init();
+        FabricDefaultAttributeRegistry.register(IBARAKI, Ibaraki.attributes()); FabricDefaultAttributeRegistry.register(NAMAZU, Namazu.attributes()); FabricDefaultAttributeRegistry.register(MUSHA, Musha.attributes()); FabricDefaultAttributeRegistry.register(JUBOKKO, Jubokko.attributes()); FabricDefaultAttributeRegistry.register(UMIBOZU, Umibozu.attributes());
+        egg(IBARAKI, 0x5E4A78, 0xFF8A2A); egg(NAMAZU, 0x5A6E78, 0xE09A3A); egg(MUSHA, 0xF0C048, 0xA81C28); egg(JUBOKKO, 0x5A3C2C, 0xD8485E); egg(UMIBOZU, 0x0E1C40, 0x6AC8F8);
         egg(YUKI_ONNA, 0xF0F8FF, 0x5A8AD0); egg(KYUUBI, 0xFFF4E4, 0xF07A2A); egg(SHUTEN, 0xC83428, 0x2A0A0A); egg(TENGU, 0x26264A, 0xD0402E); egg(JOROGUMO, 0x2A1230, 0xF0C030); egg(ONI, 0x4A7AC8, 0xE8A030); egg(KARAKASA, 0x7A3AA0, 0xF8ECD0); egg(KAPPA, 0x5AA84A, 0xF0C040);
         egg(CELESTIAL_DRAGON, 0x3FA8C8, 0xF0C860); egg(KODOKU_QUEEN, 0x3A1448, 0xB05AD0); egg(TRIAL_LION, 0xD8A048, 0x7A3A18); egg(KODOKU_LARVA, 0x5A2A6A, 0xD08AE0);
         egg(CURSED_RAT, 0x4A4048, 0xA040D0); egg(ONRYO, 0xE8ECF4, 0x14101C); egg(SPIRIT_BUTTERFLY, 0xFFD0E8, 0x9AC8FF);

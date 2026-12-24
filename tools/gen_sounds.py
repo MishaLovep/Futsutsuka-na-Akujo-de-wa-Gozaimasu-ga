@@ -69,6 +69,35 @@ add('veil', verb(whoosh(2.2, 90, 900, .75) * 1.4 + sine(curve(2.2, (0, 55), (1, 
 add('thunder', verb(band(noise(1.8), 30, 900) * np.exp(-T(1.8) * 3) * 1.6 + band(noise(1.8), 1500, 9000) * np.exp(-T(1.8) * 22) * 1.8, 1.2, .5))
 add('water', verb(band(noise(1.2), 200, 2600) * curve(1.2, (0, 0), (.15, 1), (.5, .5), (1, 0)) * (1 + .4 * np.sin(2 * np.pi * 9 * T(1.2))), .7, .4)); add('roots', at(1.0, *((i * .07, band(noise(.12), 150, 1800) * np.exp(-T(.12) * 30) + drum(90, .12, .5) * .6, .7 + .3 * (i % 2)) for i in range(11))))
 add('blade', verb(whoosh(.4, 900, 5200, .4) + bell((3136, 4186), .4, 12) * .5, .5, .4)); add('catfish_roar', verb(growl(1.7, 58, 40, 9, ((180, 1.3), (420, .8), (900, .3)), .5) * env(1.7, .1, .5), .9)); add('armor_roar', verb(growl(1.5, 104, 70, 40, ((700, 1), (1500, .9), (3100, .6)), .8) * env(1.5, .06, .5) + bell((392, 587, 1175), 1.5, 3) * .35, .9)); add('tree_roar', verb(growl(1.9, 50, 38, 7, ((240, 1), (520, 1), (1300, .5)), .9) * env(1.9, .2, .5), 1.0)); add('sea_roar', verb(growl(2.0, 46, 60, 5, ((160, 1.4), (330, 1), (760, .4)), .4) * env(2.0, .3, .4) + band(noise(2.0), 100, 1200) * env(2.0, .5, .4) * .5, 1.4, .7))
+# Temas de batalha: koto, taiko, cordas graves e flauta numa escala japonesa. Cada volta fecha sem emenda.
+def theme(bpm, root, bars, lead, bass, beat, drive, choir=0.0, seed=1):
+    g = np.random.default_rng(seed); q = 60 / bpm; L = int(bars * 4 * q * SR); out = np.zeros(L); IN = [0, 1, 5, 7, 8]
+    def f(n): o, d = divmod(n, 5); return root * 2 ** (o + IN[d] / 12)
+    def put_(t, x, v):
+        i = int(t * SR) % L; x = np.asarray(x) * v
+        while len(x): k = min(len(x), L - i); out[i:i + k] += x[:k]; x = x[k:]; i = 0
+    def pad(fr, d): t = T(d); return band(sum(saw(np.full(len(t), fr * m), d, 10) for m in (1, 1.005, .995)), 60, 1500) * np.minimum(1, t / .25) * np.minimum(1, (d - t) / .4).clip(0)
+    def flute(fr, d): t = T(d); v = 1 + .008 * np.sin(2 * np.pi * 5.4 * t) * np.minimum(1, t / .3); return (sine(fr * v, d) + .3 * sine(2 * fr * v, d) + band(noise(d), fr, fr * 3) * .12) * np.minimum(1, t / .06) * np.minimum(1, (d - t) / .12).clip(0)
+    kit = {'O': drum(56, 1.1, .7) * 1.3, 'o': drum(78, .6, .6) * .8, 'x': band(noise(.09), 1200, 6500) * np.exp(-T(.09) * 55) * .55, 'c': bell((1865, 2793), .7, 7) * .35}
+    for b in range(bars):
+        for i, ch in enumerate(beat[b % len(beat)]):
+            if ch in kit: put_((b * 4 + i * 4 / len(beat[b % len(beat)])) * q, kit[ch], .55 * (.9 + .2 * g.random()))
+        n = bass[b % len(bass)]; put_(b * 4 * q, pad(f(n - 5), 4.3 * q), .16); put_(b * 4 * q, pad(f(n - 5) * 1.5, 4.3 * q), .09)
+        if choir: put_(b * 4 * q, pad(f(n + 2), 4.2 * q) + pad(f(n + 4), 4.2 * q), choir)
+        for i in range(drive): put_((b * 4 + i * 4 / drive) * q, ks(f(n - 5 + (0 if i % 4 else 5)) , .35, .99), .30 if i % 4 == 0 else .2)
+    t = 0
+    for n, d in lead:
+        if n is not None:
+            fr = f(n); put_(t * q, ks(fr * 2, 1.3, .996), .42); put_(t * q, ks(fr, 1.3, .997), .3)
+            if d >= 1: put_(t * q, flute(fr * 2, d * q * .95), .15)
+        t += d
+    w = band(np.concatenate([out, out, out]), 35, 13000); w = verb(w, .9, .22)[L:2 * L]; return np.tanh(w / np.abs(w).max() * 1.5)
+_ = None
+A1 = [(5, 1), (6, .5), (7, .5), (8, 1.5), (7, .5), (6, 1), (5, 1), (3, 2), (5, .5), (6, .5), (8, 1), (10, 2), (9, 1), (8, 1), (7, 1.5), (6, .5), (5, 2)]
+A2 = [(10, .75), (9, .25), (8, .5), (7, .5), (8, 1), (5, 1), (6, .5), (7, .5), (8, .5), (6, .5), (5, 2), (3, .75), (5, .25), (6, 1), (8, 1), (7, 1), (6, 1), (5, .5), (6, .5), (3, 2)]
+add('battle_clan', theme(132, 146.83, 12, A2 + A1 + A2, [0, 0, 3, 1, 0, 3, 4, 0], ['O.o.x.o.O.oox.o.', 'O.o.x.o.OxoOx.oo'], 16))
+add('battle_legend', theme(146, 130.81, 16, A1 + [(_, 2)] + A2 + [(12, 1.5), (11, .5), (10, 1), (8, 1), (9, 2), (8, 2)] + A1, [0, 1, 3, 0, 4, 3, 1, 0], ['O.xoO.xoO.xoOoxo', 'O.xoO.xoOOxoOoxc'], 16, .05, 2))
+add('battle_dragon', theme(156, 110.0, 20, [(5, 2), (8, 2), (10, 3), (9, 1), (8, 2), (7, 1), (6, 1), (5, 4)] + A2 + [(13, 1), (12, 1), (10, 2), (11, 1), (10, 1), (8, 2)] + A1 + [(10, 2), (12, 2), (15, 4)], [0, 3, 4, 1, 0, 0, 3, 1, 4, 0], ['OoxoOoxoOoxoOOxo', 'OoxoOoxoOOxcOoxc'], 16, .09, 3))
 import multiprocessing as mp
 def put(n, i, x):
     x = np.asarray(x, 'float64'); x = x - x.mean(); x = x / (np.abs(x).max() + 1e-9) * .84; k = min(len(x), int(.012 * SR)); x[-k:] *= np.linspace(1, 0, k); sf.write(f'{OUT}/sounds/{n}{i}.ogg', x.astype('float32'), SR, format='OGG', subtype='VORBIS')

@@ -549,7 +549,7 @@ final class Build {
         }
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) c.set(x, 3, z, Math.abs(x) == 2 && Math.abs(z) == 2 ? d("golden_beam") : slab("roof_blue", SlabType.BOTTOM));
         c.set(0, 3, 0, d("golden_beam")); c.set(0, 4, 0, facing("incense_burner", SOUTH)); for (int s : new int[]{-1, 1}) { c.set(2 * s, 4, 2, d("lantern_blue")); c.set(2 * s, 4, -2, d("lantern_gold")); }
-        c.set(0, 3, -9, facing("gong", SOUTH)); c.chest(3, 3, -9, SOUTH, "dragon"); c.chest(-3, 3, -9, SOUTH, "dragon");
+        c.set(0, 3, -9, br.akujo.bestiary.AkujoBestiary.ALTAR.defaultBlockState().setValue(br.akujo.bestiary.Altar.DOMAIN, br.akujo.bestiary.Domain.CELESTIAL_DRAGON)); c.chest(3, 3, -9, SOUTH, "dragon"); c.chest(-3, 3, -9, SOUTH, "dragon");
         // O dragão só desperta com o incenso feito dos cinco selos
     }
 

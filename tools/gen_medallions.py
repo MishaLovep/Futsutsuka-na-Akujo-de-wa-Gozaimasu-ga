@@ -13,8 +13,25 @@ themes = {
     'tengu': ('#452d99', '#be9dfd', '#dfd4ff', '#181332'),
     'trial_lion': ('#b95916', '#ffd455', '#ffe3a3', '#36142a'),
     'kodoku_queen': ('#691089', '#f169f3', '#edabff', '#2b0b39'),
+    'ibaraki': ('#7a2a4a', '#ff9a3a', '#f0b858', '#26101e'),
+    'namazu': ('#4a6a78', '#ffd06a', '#d8b878', '#1a2228'),
+    'musha': ('#b8882a', '#fff0a8', '#ffe28a', '#2a1c10'),
+    'jubokko': ('#8a2438', '#ff8a8a', '#c8905a', '#24100e'),
+    'umibozu': ('#1a4a9a', '#7ae4ff', '#a8d8f0', '#0a1430'),
     'celestial_dragon': ('#1261a3', '#39f6ee', '#ffd777', '#10214b')
 }
+
+
+def champion(im, name):
+    """Rosto recortado do próprio modelo."""
+    import os, tempfile, gen_rigs
+    from rig import preview
+    f = tempfile.mktemp('.png'); preview([gen_rigs.R[name]], f, gen_rigs.b_, scale=7, yaw=8 if name != 'namazu' else 0, pitch=2, cols=1, cell=520); p = Image.open(f).convert('RGBA'); os.remove(f); bg = p.getpixel((0, 0)); px = p.load()
+    for x in range(p.width):
+        for y in range(p.height):
+            if px[x, y] == bg: px[x, y] = (0, 0, 0, 0)
+    b = p.getbbox(); w, h = b[2] - b[0], b[3] - b[1]; k, cx, cy = {'ibaraki': (.42, .5, .27), 'namazu': (.62, .5, .62), 'musha': (.34, .5, .37), 'jubokko': (.5, .5, .5), 'umibozu': (.42, .5, .17)}[name]; s = int(max(w, h) * k); x, y = int(b[0] + w * cx), int(b[1] + h * cy)
+    face = p.crop((x - s // 2, y - s // 2, x - s // 2 + s, y - s // 2 + s)).resize((34, 34), Image.LANCZOS); mask = Image.new('L', (34, 34)); ImageDraw.Draw(mask).ellipse((0, 0, 33, 33), fill=255); im.paste(face, (5, 4), Image.composite(face.getchannel('A'), Image.new('L', (34, 34)), mask))
 
 
 def portrait(d, name, base, bright, gold, dark):
@@ -129,7 +146,8 @@ def atlas(name, colors):
         d.polygon([(260-r,23),(260,23-r),(260+r,23),(260,23+r)],c)
     for r,c in ((21,dark),(20,gold),(19,base),(17,dark)):
         d.ellipse((22-r,21-r,22+r,21+r),c)
-    portrait(d,name,*colors)
+    if name in ('ibaraki','namazu','musha','jubokko','umibozu'): champion(im,name)
+    else: portrait(d,name,*colors)
     # Faixa contínua de 204 px, com 84 px de sobra para rolagem.
     for x in range(288):
         for y in range(7):

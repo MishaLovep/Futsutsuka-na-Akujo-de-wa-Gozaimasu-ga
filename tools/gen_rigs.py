@@ -155,6 +155,8 @@ def wing(s, x, y, W, H, z):
     return '#b4efff' if (x+y)%5==0 else '#f6edff'
 for s, q in (('L', 1), ('R', -1)): r.bone('wing' + s, 'body', (.5 * q, 3.4, 0)); r.cube('wing' + s, (.5 if q > 0 else -6.5, 3.2, -1), (6, 1, 5), wing, -.45, seed=2) if q < 0 else r.cube('wing' + s, (.5, 3.2, -1), (6, 1, 5), lambda s_, x, y, W, H, z: wing(s_, x, y, W, H, z), -.45, seed=2); r.bone('hind' + s, 'body', (.5 * q, 3.3, -1)); r.cube('hind' + s, (.5 if q > 0 else -4.5, 3.1, -5), (4, 1, 4), wing, -.46, seed=3)
 R['spirit_butterfly'] = r
+from gen_champions import build
+build(biped, R)
 # Adereços em relevo. As peças pequenas acompanham o osso que as sustenta.
 brass = metal('#edbb58')
 jade = ice('#c0fbdd','#19968d')

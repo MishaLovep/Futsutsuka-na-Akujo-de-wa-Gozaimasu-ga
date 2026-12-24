@@ -23,16 +23,7 @@ final class Sigil {
         ClientPlayNetworking.registerGlobalReceiver(Signal.TYPE,(s,ctx) -> {
             var l=ctx.client().level;
             if (l==null || !(l.getEntity(s.source()) instanceof Boss boss)) return;
-            int rgb=switch (boss) {
-                case YukiOnna ice -> 0x68EFFF;
-                case Shuten fire -> 0xFF532C;
-                case Kyuubi fox -> 0xFF9228;
-                case Tengu wind -> 0xBD97FF;
-                case TrialLion lion -> 0xFFD159;
-                case Jorogumo spider -> 0xFF4875;
-                case KodokuQueen queen -> 0xEE71FF;
-                default -> 0x47FFD2;
-            };
+            int rgb=boss.color();
             if (active.size()>=100) active.removeFirst();
             active.add(new Mark(s,l.getGameTime(),rgb,l));
         });
