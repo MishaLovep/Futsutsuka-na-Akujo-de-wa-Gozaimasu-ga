@@ -84,14 +84,68 @@ def icon(k):
     elif f == 'cabbage': i.oval(3, 6, 29, 29, [(0, light(g, .2)), (1, dark(g, .2))]); i.oval(7, 8, 25, 26, S_); [i.line([(16, 26), (x, y)], light(a, .5), 1.1) for x, y in ((9, 13), (13, 10), (16, 8), (19, 10), (23, 13))]
     return i.out(dark(b, .55))
 SE = 'spring summer autumn winter'.split()
+def beds(h):
+    # O topo da terra arada fica um pixel abaixo do bloco da planta.
+    # A lâmina de água fica um pouco acima do solo para não piscar.
+    for wet in (False, True):
+        n = 'watered' if wet else 'mulch'
+        soil = Image.new('RGBA', (16,16))
+        d = ImageDraw.Draw(soil)
+        r = random.Random(17)
+        for x in range(16):
+            for y in range(16):
+                ridge = x % 5
+                if ridge < 2 and 0 < y < 15:
+                    d.point((x,y),r.choice(('#443033','#513531','#3e2724') if wet else ('#795034','#9a6a3f','#71432a')))
+                if r.random() < .09:
+                    d.point((x,y),'#583624' if wet else '#d59c58')
+        if wet:
+            for x,y in ((0,4),(5,11),(10,2),(10,9)):
+                d.line((x,y,x,y+2),'#557f8e')
+                d.point((x+1,y+1),'#9acece')
+        h.tex('block/'+n,soil)
+        h.asset('models/block/'+n, {'textures':{'soil':A+'block/'+n},
+            'elements':[{'from':[0,-.94,0],'to':[16,-.94,16],
+                         'faces':{'up':{'texture':'#soil','uv':[0,0,16,16]}}}]})
+    # Duas fileiras de grãos, touceiras para bagas e folhagem aberta nas raízes.
+    for name, layers in {'rows':[(4,16,16,0),(12,16,16,0),(8,14,15,90)],
+                         'bush':[(8,16,16,-45),(8,16,16,45),(5,11,12,0)],
+                         'leaf':[(8,16,16,-45),(8,16,16,45),(8,13,13,0)]}.items():
+        parts = []
+        for z,w,height,angle in layers:
+            vertical = angle==90
+            part = {'from':[8,-1,8-w/2] if vertical else [8-w/2,-1,z],
+                    'to':[8,height-1,8+w/2] if vertical else [8+w/2,height-1,z],
+                    'shade':False, 'faces':{side:{'texture':'#cross','uv':[0,0,16,16]}
+                                          for side in (('east','west') if vertical else ('north','south'))}}
+            if not vertical and angle:
+                part['rotation']={'axis':'y','angle':angle,'origin':[8,0,8]}
+            parts.append(part)
+        h.asset('models/block/garden_'+name,{'ambientocclusion':False,'textures':{'particle':'#cross'},'elements':parts})
+
+
 def build(h):
+    beds(h)
     for k, (f, a, b, g, pt, en) in C.items():
-        for st in range(5): h.tex(f'block/farm_{k}_{st}', sprite(k, st)); h.asset(f'models/block/farm_{k}_{st}', {'parent': 'minecraft:block/cross', 'textures': {'cross': f'{A}block/farm_{k}_{st}'}})
-        h.asset(f'blockstates/farm_{k}', {'variants': {f'stage={s},watered={w}': {'model': f'{A}block/farm_{k}_{s}'} for s in range(5) for w in ('true', 'false')}}); h.tr(f'block.akujo_harvest.farm_{k}', pt, en)
-        h.item(k, pt, en, icon(k)); i = Icon(); i.poly([(6, 8), (26, 8), (28, 29), (4, 29)], [(0, '#f0dcb0'), (1, '#b89058')]); i.poly([(7, 8), (10, 3), (22, 3), (25, 8)], [(0, '#e0c890'), (1, '#c8a468')]); i.line([(6, 8.5), (26, 8.5)], '#a83a2a', 1.6); i.oval(10, 13, 22, 25, [(0, light(a, .2)), (1, b)]); i.line([(16, 14), (19, 11)], g, 2); h.item(k + '_seeds', 'Sementes de ' + pt, en + ' Seeds', i.out('#4a2e14'))
+        family = 'rows' if f in ('grain','leek','corn') else 'leaf' if f in ('root','squash','lotus','cabbage') else 'bush'
+        parts = []
+        for st in range(5):
+            path = f'block/farm_{k}_{st}'
+            h.tex(path, sprite(k,st))
+            h.asset('models/'+path, {'parent':A+'block/garden_'+family,'textures':{'cross':A+path}})
+            parts.append({'when':{'stage':str(st)}, 'apply':{'model':A+path}})
+        for watered, soil in [('true','watered'),('false','mulch')]:
+            parts.append({'when':{'watered':watered},'apply':{'model':A+'block/'+soil}})
+        h.asset('blockstates/farm_'+k,{'multipart':parts})
+        h.tr('block.akujo_harvest.farm_'+k,pt,en)
+        h.item(k, pt, en, icon(k)); i = Icon(); i.poly([(6, 8), (26, 8), (28, 29), (4, 29)], [(0, '#f0dcb0'), (1, '#b89058')]); i.poly([(7, 8), (10, 3), (22, 3), (25, 8)], [(0, '#e0c890'), (1, '#c8a468')]); i.line([(6, 8.5), (26, 8.5)], '#a83a2a', 1.6); i.oval(10, 13, 22, 25, [(0, light(a, .2)), (1, b)]); i.line([(16, 14), (19, 11)], g, 2); i.line([(8,11),(6,27),(26,27),(24,11)],'#fff1c6',1)
+        i.line([(15,14),(17,12),(20,12)],'#fff5a8',1)
+        i.poly([(15,14),(10,10),(14,10),(17,12)],[(0,light(g,.5)),(1,g)])
+        i.line([(8,6),(24,6)],'#875331',1)
+        h.item(k + '_seeds', 'Sementes de ' + pt, en + ' Seeds', i.out('#4a2e14'))
     r = random.Random(2); im = Image.new('RGBA', (16, 16)); [im.putpixel((x + (q // 4) * d, 15 - q), rgb(['#6a5436', '#8a7048', '#4a3a26'][(q + x) % 3]) + (255,)) for x, d in ((5, -1), (8, 0), (11, 1)) for q in range(9)]; h.tex('block/withered_crop', im); h.asset('models/block/withered_crop', {'parent': 'minecraft:block/cross', 'textures': {'cross': A + 'block/withered_crop'}}); h.asset('blockstates/withered_crop', {'variants': {'': {'model': A + 'block/withered_crop'}}}); h.tr('block.akujo_harvest.withered_crop', 'Planta Murcha', 'Withered Crop')
     for n, pt, en, c1, c2 in (('watering_can', 'Regador', 'Watering Can', '#c8d0d8', '#5a6a7a'), ('jade_watering_can', 'Regador de Jade', 'Jade Watering Can', '#a8f0c8', '#2a7a5a')):
-        i = Icon(); i.poly([(12, 13), (27, 13), (28, 28), (11, 28)], [(0, c1), (1, c2)]); i.line([(12, 22), (5, 14), (3, 10)], c2, 3.4); i.line([(12, 21), (5, 13)], c1, 1.4); i.poly([(0, 9), (6, 6), (7, 9), (2, 12)], [(0, c1), (1, c2)]); i.shape(lambda d, p: d.arc(p(14, 4, 26, 22), 180, 360, fill=255, width=20), [(0, c1), (1, c2)]); i.motif('wave', 19.5, 21, 4, light(c1, .5), light(c1, .5)); h.item(n, pt, en, i.out('#1a2430'))
+        i = Icon(); i.poly([(12, 13), (27, 13), (28, 28), (11, 28)], [(0, c1), (1, c2)]); i.line([(12, 22), (5, 14), (3, 10)], c2, 3.4); i.line([(12, 21), (5, 13)], c1, 1.4); i.poly([(0, 9), (6, 6), (7, 9), (2, 12)], [(0, c1), (1, c2)]); i.shape(lambda d, p: d.arc(p(14, 4, 26, 22), 180, 360, fill=255, width=20), [(0, c1), (1, c2)]); i.line([(12,14),(27,14)],'#ffe6a4',1.4); i.line([(12,26),(27,26)],'#d59b4c',1.6); i.motif('peony' if n.startswith('jade') else 'wave',19.5,21,5,'#fff4cf','#e39844'); h.item(n, pt, en, i.out('#1a2430'))
     for n, pt, en, c in (('compost', 'Adubo', 'Compost', '#8a6a40'), ('spirit_compost', 'Adubo Espiritual', 'Spirit Compost', '#6a7ab0')):
         i = Icon(); i.poly([(3, 27), (8, 17), (16, 12), (24, 17), (29, 27)], [(0, light(c, .3)), (1, dark(c, .35))]); [i.oval(x, y, x + 3, y + 2.4, [(0, light(c, .5)), (1, dark(c, .2))]) for x, y in ((9, 20), (15, 16), (20, 21), (13, 24))]; i.line([(16, 13), (16, 6)], '#5aa03a', 1.8); i.poly([(16, 8), (22, 4), (21, 9)], [(0, '#9ae05a'), (1, '#3a8a2a')]); i.poly([(16, 10), (10, 6), (11, 11)], [(0, '#9ae05a'), (1, '#3a8a2a')]); h.item(n, pt, en, i.out(dark(c, .6)))
     i = Icon(); i.poly([(6, 4), (26, 3), (28, 28), (7, 30)], [(0, '#4a8a4a'), (1, '#1e4a2e')]); i.poly([(24, 5), (28, 6), (29, 28), (27, 28)], [(0, '#fff4d8'), (1, '#c8b080')]); i.rect(10, 8, 22, 20, [(0, '#fff4d8'), (1, '#e0cc98')]); i.motif('flower', 16, 14, 4, '#e8a83a', '#fff0a0'); h.item('almanac', 'Almanaque das Estações', 'Seasons Almanac', i.out('#0e2a1a'))

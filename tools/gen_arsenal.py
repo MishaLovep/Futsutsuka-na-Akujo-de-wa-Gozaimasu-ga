@@ -8,7 +8,7 @@ GR = [('apprentice', 'de Aprendiz', 'Apprentice'), ('master', 'de Mestre', "Mast
 NM = {'guandao': ('Guandao', 'Guandao', 'o'), 'kanabo': ('Kanabō', 'Kanabō', 'o'), 'katana': ('Katana', 'Katana', 'a'), 'twin_blades': ('Lâminas Gêmeas', 'Twin Blades', 'as'), 'jian': ('Jian', 'Jian', 'o'), 'war_fan': ('Leque de Guerra', 'War Fan', 'o'), 'yari': ('Yari', 'Yari', 'a'), 'bo_staff': ('Bastão Bō', 'Bō Staff', 'o'), 'naginata': ('Naginata', 'Naginata', 'a'), 'kama': ('Foice Kama', 'Kama', 'a'),
       'pickaxe': ('Picareta', 'Pickaxe', 'a'), 'axe': ('Machado', 'Axe', 'o'), 'shovel': ('Pá', 'Shovel', 'a'), 'hoe': ('Enxada', 'Hoe', 'a')}
 W = {'kou': ('guandao', 'kanabo'), 'shu': ('katana', 'twin_blades'), 'kin': ('jian', 'war_fan'), 'ran': ('yari', 'bo_staff'), 'gen': ('naginata', 'kama')}
-def art(kind, c, g):
+def art(kind, c, g, frame=0):
     (a, b, d), wood, orn, glow, _ = CL[c]; i = Icon(); M = [(0, a), (.5, b), (1, d)] if g else [(0, mix(a, '#c8c8c8', .45)), (.6, mix(b, '#8a8a8a', .5)), (1, mix(d, '#4a4a4a', .4))]; gold = '#f0c050' if g else mix(orn, '#8a7a6a', .5)
     def shaft(x0, y0, x1, y1, w=2.6): i.line([(x0, y0), (x1, y1)], dark(wood, .35), w + 1); i.line([(x0, y0), (x1, y1)], wood, w); i.line([(x0 - .5, y0 - .7), (x1 - .5, y1 - .7)], light(wood, .3), w * .3)
     def wrap(n, x0, y0, x1, y1): [i.line([(x0 + (x1 - x0) * t - 1.2, y0 + (y1 - y0) * t - 1.2), (x0 + (x1 - x0) * t + 1.2, y0 + (y1 - y0) * t + 1.2)], orn if q % 2 else gold, 1.1) for q, t in enumerate(k / n for k in range(1, n))]
@@ -32,14 +32,41 @@ def art(kind, c, g):
         elif kind == 'shovel': i.poly([(18, 9), (23, 3), (29, 3), (29, 9), (23, 14)], M); i.line([(20, 9), (24, 4.6), (28, 4.4)], light(a, .6), .9)
         else: i.poly([(12, 5), (20, 5), (27, 10), (28, 14), (24, 13), (19, 9), (12, 9)], M); i.line([(13, 6), (20, 6), (26, 10.6)], light(a, .6), .9)
         if g == 2: gem(20.4, 11.4, 1.7)
-    if g == 2: [i.line([(x, y), (x + .1, y + .1)], light(glow, .6), 1.5) for x, y in ((25, 24), (8, 9), (28, 27))]
-    return i.out(dark(d, .5))
+    # Talão de metal, nó de seda e berloque com o esmalte do clã.
+    hx,hy = (8,27) if kind == 'war_fan' else (5,29) if kind in ('pickaxe','axe','hoe','shovel','kama') else (3.5,28)
+    i.line([(hx-1.6,hy-1.6),(hx+1.6,hy+1.6)],gold,1.6)
+    if g:
+        tassel = {'kou':'#e83c33','shu':'#ffac29','ran':'#a886ff','kin':'#e55b81','gen':'#37cdfc'}[c]
+        i.line([(hx,hy),(hx+4,hy-2),(hx+7,hy-2),(hx+10,hy+1)],dark(tassel,.5),2.4)
+        i.line([(hx,hy),(hx+4,hy-2),(hx+7,hy-2),(hx+11,hy+.5)],tassel,1.3)
+        i.line([(hx+6,hy-3),(hx+5,hy-1)],gold,1.2)
+        if g==2:
+            gem(hx,hy,1.35)
+            i.motif({'kou':'peony','shu':'flame','ran':'cloud','kin':'flower','gen':'wave'}[c],
+                    hx+12,hy-3,3,tassel,light(glow,.65))
+    # Reflexo do fio, mantendo a mesma silhueta em todos os quadros.
+    if frame:
+        for y in range(1,22):
+            for x in range(8,31):
+                if abs(x-y+14-frame*6) <= 2:
+                    px = i.im.getpixel((x*i.k,y*i.k))
+                    if px[3] == 255 and sum(px[:3]) > 350:
+                        i.line([(x,y),(x+.85,y)],light(glow,.78),.95)
+    return i.out(dark(d,.58))
+
 for c, v in CL.items():
     for k in W[c] + ('pickaxe', 'axe', 'shovel', 'hoe'):
         pt, en, gen = NM[k]
         for g, (gid, gpt, gen_) in enumerate(GR):
             n = f'{c}_{gid}_{k}'; suf = gpt if g < 2 else {'o': 'Lendário', 'a': 'Lendária', 'as': 'Lendárias'}[gen]
             m.item(n, f'{pt} {suf} de {v[4]}', f'{gen_} {v[4]} {en}', art(k, c, g), 'item/handheld')
+            if g==2:
+                strip = Image.new('RGBA',(32,32*8))
+                for frame in range(8):
+                    strip.paste(art(k,c,g,frame),(0,32*frame))
+                m.tex('item/'+n,strip)
+                m.json('assets/akujo_arsenal/textures/item/'+n+'.png.mcmeta',
+                       {'animation':{'frametime':2,'frames':[{'index':0,'time':46},1,2,3,4,5,6,7]}})
         E = f'akujo_core:essence_{c}'; P = {'guandao': [' II', 'ES ', 'S  '], 'katana': ['  I', ' I ', 'SE '], 'jian': [' I ', ' I ', 'ESE'], 'yari': [' EI', ' S ', 'S  '], 'naginata': [' EI', ' SI', 'S  '], 'kanabo': [' II', 'EII', 'S  '], 'twin_blades': ['I I', 'I I', 'SES'], 'war_fan': ['III', 'PEP', ' S '], 'bo_staff': ['  S', 'ISE', 'S  '], 'kama': ['II ', 'ES ', ' S '],
              'pickaxe': ['III', 'ES ', ' S '], 'axe': ['II ', 'IS ', 'ES '], 'shovel': [' I ', 'ES ', ' S '], 'hoe': ['II ', 'ES ', ' S ']}[k]
         m.shaped(f'{c}_apprentice_{k}', P, {q: x for q, x in {'I': 'iron_ingot', 'E': E, 'S': 'stick', 'P': 'paper'}.items() if any(q in r for r in P)}, f'{c}_apprentice_{k}', cat='equipment')
@@ -77,5 +104,5 @@ m.done(('#8a2a2a', '#2a0c14', 'flame', '#ffd878', '#fff0c0'))
 if len(sys.argv) > 1:
     S_ = Image.new('RGBA', (18 * 66, 5 * 66), (70, 72, 80, 255))
     for r, c in enumerate(CL):
-        for j, (k, g) in enumerate((k, g) for k in W[c] + ('pickaxe', 'axe', 'shovel', 'hoe') for g in range(3)): S_.alpha_composite(Image.open(m.path(f'assets/akujo_arsenal/textures/item/{c}_{GR[g][0]}_{k}.png')).resize((64, 64), 0), (j * 66, r * 66))
+        for j, (k, g) in enumerate((k, g) for k in W[c] + ('pickaxe', 'axe', 'shovel', 'hoe') for g in range(3)): S_.alpha_composite(Image.open(m.path(f'assets/akujo_arsenal/textures/item/{c}_{GR[g][0]}_{k}.png')).crop((0,0,32,32)).resize((64, 64), 0), (j * 66, r * 66))
     S_.save(sys.argv[1])

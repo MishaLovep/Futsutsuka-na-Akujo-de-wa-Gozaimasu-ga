@@ -14,6 +14,11 @@ public final class Ui {
     /** Espaço já ocupado no alto da tela pelas barras de chefe. */
     public static int topUsed;
 
+    /** Mantém o Qi e a vocação juntos, acima da barra de atalhos nas telas estreitas. */
+    public static int statusY(GuiGraphics g) {
+        return g.guiHeight() - (g.guiWidth() < 500 ? 92 : 38);
+    }
+
     public static int mix(int a, int b, float t) {
         int r = 0;
         for (int s = 0; s <= 24; s += 8) {

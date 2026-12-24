@@ -1,0 +1,96 @@
+nobirth
+wait 125
+shot inicio
+world flat 2871
+wait 70
+cmd gamerule sendCommandFeedback false
+cmd gamerule doMobLoot false
+cmd gamerule doDaylightCycle false
+cmd clear @s
+cmd tp @s 0 -60 0 0 1
+cmd time set 11500
+cmd akujo_ceu clear
+cmd fill -10 -61 -2 10 -61 10 akujo_decor:dark_paving
+cmd fill -7 -60 8 7 -56 8 akujo_decor:plaster_cream
+cmd fill -7 -56 8 7 -56 8 akujo_decor:painted_beam_blue[axis=x]
+cmd fill -8 -55 7 8 -55 9 akujo_decor:roof_black
+cmd fill -8 -54 8 8 -54 8 akujo_decor:roof_black
+cmd fill -4 -60 7 -4 -56 7 akujo_decor:lacquer_red_pillar
+cmd fill 4 -60 7 4 -56 7 akujo_decor:lacquer_red_pillar
+cmd setblock -3 -56 7 akujo_decor:lantern_red[hanging=true]
+cmd setblock 3 -56 7 akujo_decor:lantern_red[hanging=true]
+cmd summon akujo_bestiary:yuki_onna 0.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f]}
+wait 138
+shot yuki
+cmd akujo_ceu snow
+cmd damage @e[type=akujo_bestiary:yuki_onna,limit=1] 120 minecraft:generic
+cmd summon akujo_bestiary:shuten 3 -60 5 {NoAI:1b}
+wait 110
+shot nevada
+cmd kill @e[type=!minecraft:player]
+cmd akujo_ceu clear
+cmd time set 1000
+cmd fill -4 -61 2 4 -61 5 minecraft:farmland[moisture=7]
+cmd fill -4 -60 2 -2 -60 5 akujo_harvest:farm_pearl_rice[stage=4,watered=true]
+cmd fill -1 -60 2 0 -60 5 akujo_harvest:farm_strawberry[stage=4,watered=true]
+cmd fill 1 -60 2 2 -60 5 akujo_harvest:farm_jade_melon[stage=4,watered=false]
+cmd fill 3 -60 2 4 -60 5 akujo_harvest:farm_ember_lily[stage=4,watered=false]
+cmd tp @s 0 -60 0 0 16
+cmd summon akujo_characters:reirin 0.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f]}
+cmd give @s akujo_arsenal:gen_legend_naginata
+wait 90
+shot jardim
+cmd tp @s 0 -60 -10 180 6
+cmd clear @s
+cmd give @s minecraft:wheat 2
+cmd summon minecraft:cow 0 -60 -13 {NoAI:1b,Rotation:[0f,0f]}
+wait 12
+talk cow
+wait 12
+shot alimentar
+wait 35
+cmd kill @e[type=!minecraft:player]
+cmd akujo_ceu clear
+cmd clear @s
+cmd tp @s 0 -60 -2 0 0
+cmd fill -4 -60 2 4 -60 5 minecraft:air
+cmd fill -4 -61 2 4 -61 5 akujo_decor:dark_paving
+cmd time set 12000
+wait 20
+cmd summon akujo_bestiary:kyuubi 0.5 -60 4 {NoAI:1b,Rotation:[180f,0f]}
+wait 133
+expect count kyuubi 1
+shot kyuubi
+cmd kill @e[type=!minecraft:player]
+wait 22
+cmd summon akujo_bestiary:tengu 0.5 -60 4 {NoAI:1b,Rotation:[180f,0f]}
+wait 133
+expect count tengu 1
+shot tengu
+cmd kill @e[type=!minecraft:player]
+wait 22
+cmd summon akujo_bestiary:trial_lion 0.5 -60 4 {NoAI:1b,Rotation:[180f,0f]}
+wait 133
+expect count trial_lion 1
+shot trial_lion
+cmd kill @e[type=!minecraft:player]
+wait 22
+cmd summon akujo_bestiary:jorogumo 0.5 -60 4 {NoAI:1b,Rotation:[180f,0f]}
+wait 133
+expect count jorogumo 1
+shot jorogumo
+cmd kill @e[type=!minecraft:player]
+wait 22
+cmd summon akujo_bestiary:kodoku_queen 0.5 -60 4 {NoAI:1b,Rotation:[180f,0f]}
+wait 133
+expect count kodoku_queen 1
+shot kodoku_queen
+cmd kill @e[type=!minecraft:player]
+wait 22
+cmd summon akujo_bestiary:celestial_dragon 0.5 -60 4 {NoAI:1b,Rotation:[180f,0f]}
+wait 133
+expect count celestial_dragon 1
+shot celestial_dragon
+cmd kill @e[type=!minecraft:player]
+wait 22
+quit

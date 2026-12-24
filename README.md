@@ -4,16 +4,31 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.5.0
+## Baixar a versão 0.6.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.5.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.5.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.6.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.6.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.6.0 • Jardim ao Luar**
+
+![Abertura da Corte das Donzelas](docs/img/palacio.png)
+
+- Abertura ilustrada, botões laqueados e atalhos com filetes de ouro.
+- Os oito chefes ganharam miniaturas, molduras e animações próprias. A barra mostra a vida em porcentagem e os pontos de mudança de fase.
+- Os moradores provam presentes comestíveis que aceitam. Animais reagem ao alimento e o grou abre as asas aos poucos ao levantar voo.
+- Os cinco clãs ganharam detalhes nos cabos das armas e ferramentas. Um reflexo percorre o metal dos equipamentos lendários.
+- Canteiros com sulcos e sinais de rega, lanternas que pulsam, telhas vitrificadas e pilares com aros dourados.
+
+![Yuki-onna e a barra de gelo](docs/img/yuki.png)
+![Canteiros da corte](docs/img/canteiros.png)
+
+[Detalhes e roteiro para reproduzir as cenas](docs/VISUAL.md)
 
 **0.5.0: Lendas** (24/12/2026)
 - Cinco guardiões das lendas japonesas e o Dragão Celestial como chefe final, com epílogo

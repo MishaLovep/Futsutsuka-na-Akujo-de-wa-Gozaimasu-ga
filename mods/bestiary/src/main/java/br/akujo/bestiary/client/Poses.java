@@ -54,7 +54,15 @@ final class Poses {
         r.get("root").oy = 5 + n.sin(.07, 0) * 1.6f; r.get("root").turn(n.speed() * .28, 0, n.sin(.04, 0) * .04);
         r.get("skirt").turn(n.speed() * .35 + n.sin(.08, 0) * .04, 0, 0); r.get("skirt2").turn(n.speed() * .35 + n.sin(.08, -.9) * .07, 0, n.sin(.05, 0) * .05); r.get("mist").turn(n.speed() * .3 + n.sin(.08, -1.8) * .1, 0, n.sin(.05, -1) * .07); r.get("mist").sx = r.get("mist").sz = 1 + n.sin(.09, 0) * .05f;
         r.get("armR").turn(-.45, .3, .1); r.get("armL").turn(-.45, -.3, -.1); r.get("foreR").turn(-.5, 0, 0); r.get("foreL").turn(-.5, 0, 0);
-        float o = n.t() * .06f; r.get("shardL").ox = Mth.cos(o) * 15 - 13; r.get("shardL").oz = Mth.sin(o) * 15; r.get("shardR").ox = -Mth.cos(o) * 15 + 13; r.get("shardR").oz = -Mth.sin(o) * 15; r.get("shardL").oy = n.sin(.1, 0) * 3; r.get("shardR").oy = n.sin(.1, 2) * 3; r.get("shardL").yr = r.get("shardR").yr = o * 3;
+        // Na frente do rosto os cristais descem até a faixa da veste.
+        float o = n.t() * .06f, orbit = Mth.sin(o);
+        r.get("shardL").ox = Mth.cos(o) * 15 - 13;
+        r.get("shardL").oz = orbit * 15;
+        r.get("shardR").ox = -Mth.cos(o) * 15 + 13;
+        r.get("shardR").oz = -orbit * 15;
+        r.get("shardL").oy = n.sin(.1, 0)*2 - 18*Math.max(0, orbit)*Math.max(0, orbit);
+        r.get("shardR").oy = n.sin(.1, 2)*2 - 18*Math.min(0, orbit)*Math.min(0, orbit);
+        r.get("shardL").yr = r.get("shardR").yr = o * 3;
         r.get("orb").yr = o * 2; r.get("orb").xr = o; r.get("orb").scale = .5f + n.sin(.12, 0) * .08f; r.get("orb").oy = -6; r.get("orb").oz = -1;
         int act = e.action(); float q = roar(e, n), a = Mth.sin(n.attack() * Mth.PI);
         r.get("armR").turn(-1.2 * a, 0, -.3 * a); r.get("torso").turn(.2 * a, .3 * a, 0);
@@ -133,11 +141,18 @@ final class Poses {
 
     static void larva(Rig r, KodokuLarva e, Now n) {
         float w = n.t() * .22f + n.walk() * .9f;
+        float bite = Mth.sin(n.attack() * Mth.PI);
+        r.get("head").oz += 1.6f*bite;
+        r.get("head").sy = 1 + .09f*bite;
         r.get("head").turn(n.pitch() * .5 - Mth.sin(n.attack() * Mth.PI) * .6, n.yaw() * .6 + Mth.sin(w) * .14, 0);
         for (int i = 0; i < 3; i++) { r.get("s" + i).turn(0, Mth.sin(w - (i + 1) * .9f) * .2, 0); r.get("s" + i).oy = Math.max(0, Mth.sin(w - i * 1.1f)) * (.3f + n.speed()); }
     }
 
     static void rat(Rig r, KodokuLarva e, Now n) {
+        float twitch = Math.max(0, n.sin(.065,0)-.8f) * n.sin(.8,0);
+        r.get("earL").turn(0,0,twitch*1.4);
+        r.get("earR").turn(0,0,-twitch);
+        r.get("head").oz += Mth.sin(n.attack()*Mth.PI)*1.4f;
         r.get("head").turn(n.pitch() * .6 + n.sin(.5, 0) * .03, n.yaw() * .7, 0); r.get("body").oy = Math.abs(Mth.sin(n.walk() * 1.1f)) * n.speed() * .9f; r.get("body").turn(-.25 * Mth.sin(n.attack() * Mth.PI), 0, Mth.sin(n.walk() * 1.1f) * n.speed() * .05);
         String[] id = {"fl", "fr", "bl", "br"}; float[] ph = {0, Mth.PI, Mth.PI, 0};
         for (int i = 0; i < 4; i++) r.get("leg_" + id[i]).turn(Mth.cos(n.walk() * 1.1f + ph[i]) * n.speed() * 1.1, 0, 0);
@@ -152,7 +167,9 @@ final class Poses {
     }
 
     static void butterfly(Rig r, SpiritButterfly e, Now n) {
-        float f = Mth.sin(n.t() * .75f) * .95f + .25f; r.get("root").oy = n.sin(.75, 1.4) * .8f; r.get("body").turn(-.25, 0, 0);
+        float rest = 1 - n.speed();
+        float f = n.sin(.75,0) * (.95f - rest*.22f) + .25f;
+        r.get("body").turn(-.14*n.speed(), .22*n.sin(.043,0), .18*n.sin(.09,1)); r.get("root").oy = n.sin(.75, 1.4) * .8f; r.get("body").turn(-.25, 0, 0);
         r.get("wingL").turn(0, 0, f); r.get("wingR").turn(0, 0, -f); r.get("hindL").turn(0, .25, f * .8); r.get("hindR").turn(0, -.25, -f * .8);
     }
     private Poses() {}

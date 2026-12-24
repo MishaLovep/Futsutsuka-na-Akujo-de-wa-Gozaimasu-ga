@@ -48,6 +48,11 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     private BlockPos home;
     private Player partner, customer;
     private int talkTicks;
+    private float previousGesture, gesture;
+
+    public float speaking(float dt) {
+        return net.minecraft.util.Mth.lerp(dt, previousGesture, gesture);
+    }
     private CourtNpc chatWith;
     /** Dono da família, nome próprio, cônjuge e quem está sendo acompanhado. */
     private java.util.UUID owner, spouse, leader;
@@ -108,6 +113,10 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     @Override public void aiStep() {
         updateSwingTime();
         super.aiStep();
+        if (level().isClientSide) {
+            previousGesture = gesture;
+            gesture = net.minecraft.util.Mth.approach(gesture, isTalking() ? 1 : 0, .12f);
+        }
         if (level().isClientSide) return;
         if (home == null) setHome(blockPosition());
         if (tickCount % 60 == 0 && partner == null && chatWith == null && random.nextInt(5) == 0 && level().getNearestPlayer(this, 8) instanceof ServerPlayer p && !p.isSpectator() && hasLineOfSight(p) && br.akujo.bonds.Bonds.of(p).with(personaFor(p)).affection >= 45) { getLookControl().setLookAt(p); br.akujo.core.net.Anims.play(this, "wave"); }

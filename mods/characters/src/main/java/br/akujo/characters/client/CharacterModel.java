@@ -13,7 +13,7 @@ public class CharacterModel {
     // Retalhos para peças pequenas
     private static final double[] GOLD = {112, 50}, GEM = {120, 50}, PETAL = {112, 58}, TRIM = {120, 58}, RIBBON = {0, 64}, SASH = {0, 50}, SKIN = {0, 58}, DARK = {8, 58}, HAIR = {100, 62};
 
-    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, foreR, foreL, legR, legL, shinR, shinL, skirt, hair, shawl, cloak, held;
+    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, foreR, foreL, legR, legL, shinR, shinL, skirt, hair, shawl, cloak, held, pendant, bite;
     public final boolean female, clasped;
     private final Cast cast;
     private final int variant;
@@ -37,6 +37,15 @@ public class CharacterModel {
         foreR = armR.child(0, -4.5, 0); foreL = armL.child(0, -4.5, 0);
         arm(armR, foreR, aw, -1); arm(armL, foreL, aw, 1);
         held = foreR.child(0, -5.5, 1.6);
+        // Pequena porção de alimento usada no gesto de provar um presente.
+        bite = foreR.child(0,-6,0);
+        bite.add(p(-1,-1,-1,2,2,2,PETAL)).add(p(-.8,-1.4,-.8,1.6,.5,1.6,TRIM));
+        pendant = torso.child(female ? 3.1 : -3.1, female ? 2.4 : 1.4, 3);
+        pendant.add(p(-.65,-.55,-.4,1.3,1.3,.85,GOLD))
+                .add(p(-.4,-.3,.45,.8,.8,.25,GEM))
+                .add(p(-.15,-2.6,-.15,.3,2.2,.3,GOLD))
+                .add(p(-.48,-3.4,-.4,.96,1,.8,GEM))
+                .add(p(-.55,-5.3,-.3,1.1,2,.6,RIBBON));
         head = torso.child(0, 12, 0);
         head.lift = .9f; skirt.lift = .8f; // o queixo e a barra vistos de baixo não ficam pretos
         head.add(Mesh.box(-4, 0, -4, 8, 8, 8, 0, 0, T, 0)).add(Mesh.box(-4, 0, -4, 8, 8, 8, 32, 0, T, 0.45));
@@ -68,6 +77,11 @@ public class CharacterModel {
         a.add(Mesh.box(-w / 2, -4.5, -2, w, 6, 4, 40, 16, T, 0)).add(Mesh.box(-w / 2, -4.5, -2, w, 6, 4, 40, 32, T, 0.27));
         f.add(Mesh.box(-w / 2, -6, -2, w, 6, 4, 40, 22, T, -0.01)).add(Mesh.box(-w / 2, -6, -2, w, 6, 4, 40, 38, T, 0.25));
         boolean tight = switch (cast) { case SHINU, KEIKOU, UNRAN, EAGLE_GUARD, TOUSETSU, SOUTHERN_VILLAGER, LEELEE, INNKEEPER, TRAVELER, BROTHER, SISTER -> true; case SUITOR_MAN -> variant == 1 || variant == 4; case SUITOR_WOMAN -> variant == 4 || variant == 0; default -> false; };
+        // Punho bordado em duas camadas, com a cor secundária da veste.
+        if (tight) {
+            f.add(p(-w/2-.32,-4.6,-2.32,w+.64,1.1,4.64,TRIM));
+            f.add(p(-w/2-.34,-4.7,-2.34,w+.68,.34,4.68,GOLD));
+        }
         if (!tight) f.add(Mesh.box(-2.5, -5.1, -4.4, 5, 5, 7, 64, 36, T, female ? -0.1 : 0));
         if (cast == Cast.SHINU || cast == Cast.EAGLE_GUARD || cast == Cast.KEIKOU) {
             a.add(Mesh.box(-2.5 + .3 * s, -2, -2.5, 5, 4, 5, 80, 62, T, .15));

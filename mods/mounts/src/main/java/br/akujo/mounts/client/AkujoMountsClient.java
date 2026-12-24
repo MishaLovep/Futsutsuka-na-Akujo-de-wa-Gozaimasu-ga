@@ -1,6 +1,7 @@
 package br.akujo.mounts.client;
 
 import br.akujo.core.client.Beast;
+import br.akujo.core.client.anim.Moves;
 import br.akujo.core.client.Beast.Now;
 import br.akujo.core.mesh.Rig;
 import br.akujo.mounts.AkujoMounts;
@@ -14,8 +15,23 @@ public class AkujoMountsClient implements ClientModInitializer {
         AkujoMounts.TYPES.forEach((k, t) -> EntityRendererRegistry.register(t, c -> new Beast<>(c, AkujoMounts.id(k.id()), k == Mount.Kind.SNOW_WOLF ? 1.12f : 1.1f, .8f, k.flies() ? AkujoMountsClient::crane : AkujoMountsClient::ground)));
     }
 
+    private static void feeding(Rig r, Mount e, Now n) {
+        float p = Moves.progress(e, n.dt());
+        if (p < 0) return;
+        float k = Moves.hold(p, .23f, .79f);
+        if ("eat".equals(Moves.name(e))) {
+            r.get("neck").turn(.27 * k, 0, 0);
+            r.get("head").turn((.24 + .08 * Mth.sin(p * 25)) * k, 0, 0);
+            r.get("jaw").turn((.2 + .18 * Mth.sin(p * 25)) * k, 0, 0);
+        } else if ("respond".equals(Moves.name(e))) {
+            r.get("head").turn(.14 * k, 0, .12 * k);
+            r.get("tail").turn(0, n.sin(.45, 0) * .38 * k, 0);
+        }
+    }
+
     /** Empinar, pastar, abanar a cauda e o voo da crina no galope. */
     private static void ground(Rig r, Mount e, Now n) {
+        feeding(r, e, n);
         r.get("saddle").visible = e.isSaddled();
         Beast.alive(r, n, .45f); Beast.gait(r, n, .6f, .95f);
         float eat = e.getEatAnim(n.dt()), stand = e.getStandAnim(n.dt()), mouth = e.getMouthAnim(n.dt()), k = n.speed(), nod = Mth.sin(n.walk() * .6f) * k;
@@ -34,19 +50,29 @@ public class AkujoMountsClient implements ClientModInitializer {
     }
 
     private static void crane(Rig r, Mount e, Now n) {
+        feeding(r, e, n);
         r.get("saddle").visible = e.isSaddled();
-        float eat = e.getEatAnim(n.dt()), k = n.speed(), fly = e.airborne() ? 1 : 0, spd = (float) e.getDeltaMovement().length(), climb = (float) Mth.clamp(e.getDeltaMovement().y * 2, -1, 1);
+        float eat = e.getEatAnim(n.dt()), k = n.speed(), fly = Moves.ease(e.flight(n.dt())), climb = (float) Mth.clamp(e.getDeltaMovement().y * 2, -1, 1);
         Beast.alive(r, n, .4f);
         for (int s = -1; s <= 1; s += 2) {
             String x = s > 0 ? "L" : "R", l = s > 0 ? "l" : "r";
-            float f = n.sin(.32 + .1 * Math.max(0, climb), 0), glide = climb < -.15f ? .2f : 1;
-            r.get("wing" + x).turn(0, (fly > 0 ? 0 : -1.15 - .2 * n.sin(.03, 0) * 0) * s, (fly > 0 ? .12 + f * .62 * glide : -1.05) * s);
-            r.get("tip" + x).turn(0, (fly > 0 ? -.12 : -.5) * s, (fly > 0 ? n.sin(.32 + .1 * Math.max(0, climb), -.95) * .55 * glide : -.35) * s);
-            float w = Mth.cos(n.walk() * .7f + (s > 0 ? 0 : Mth.PI)) * k * .8f;
-            r.get("leg_b" + l).turn(fly > 0 ? 1.35 : -w, 0, 0); r.get("shin_b" + l).turn(fly > 0 ? .15 : Math.max(0, Mth.sin(n.walk() * .7f + (s > 0 ? 0 : Mth.PI))) * k * 1.1, 0, 0);
+            float f = n.sin(.35, 0), glide = .2f + .8f * Moves.ease((climb + .35f) / .42f);
+            r.get("wing" + x).turn(0, -1.15 * (1-fly) * s,
+                    Mth.lerp(fly, -1.05f, .12f + f*.62f*glide) * s);
+            r.get("tip" + x).turn(0, Mth.lerp(fly, -.5f, -.12f)*s,
+                    Mth.lerp(fly, -.35f, n.sin(.35,-.95)*.55f*glide)*s);
+            float phase = n.walk()*.7f + (s > 0 ? 0 : Mth.PI);
+            float lift = Math.max(0, Mth.sin(phase)) * k;
+            r.get("leg_b" + l).turn(Mth.lerp(fly, -Mth.cos(phase)*k*.8f, 1.35f), 0, 0);
+            r.get("shin_b" + l).turn(Mth.lerp(fly, lift*1.1f, .15f), 0, 0);
         }
-        r.get("root").oy = fly > 0 ? n.sin(.32, 2.4) * -1.8f - 3 : Math.abs(Mth.sin(n.walk() * .7f)) * k; r.get("body").turn(fly * (-climb * .4), 0, 0);
-        r.get("neck").turn(fly > 0 ? .75 : 1.5 * eat + Mth.sin(n.walk() * 1.4f) * k * .12 + n.sin(.045, 0) * .05, n.yaw() * .4, 0); r.get("neck2").turn(fly > 0 ? .35 : .5 * eat - n.sin(.045, 0) * .06, n.yaw() * .3, 0); r.get("head").turn(fly > 0 ? -.75 + climb * .3 : .2 * eat, 0, 0); r.get("jaw").turn(e.getMouthAnim(n.dt()) * .4, 0, 0);
+        r.get("root").oy = Mth.lerp(fly, Math.abs(Mth.sin(n.walk()*.7f))*k, n.sin(.35,2.4)*-1.8f-3);
+        r.get("body").turn(-fly*climb*.4,0,0);
+        float nod = Mth.sin(n.walk()*1.4f)*k*.12f + n.sin(.045,0)*.05f;
+        r.get("neck").turn(Mth.lerp(fly, 1.5f*eat+nod, .75f), n.yaw()*.4, 0);
+        r.get("neck2").turn(Mth.lerp(fly, .5f*eat-n.sin(.045,0)*.06f, .35f), n.yaw()*.3, 0);
+        r.get("head").turn(Mth.lerp(fly, .2f*eat, -.75f+climb*.3f), 0, 0);
+        r.get("jaw").turn(e.getMouthAnim(n.dt())*.4,0,0);
         r.get("tail").turn(-fly * .2 + n.sin(.08, 0) * .06, 0, 0);
     }
 }

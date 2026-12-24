@@ -5,6 +5,8 @@ import br.akujo.bestiary.Boss;
 import br.akujo.core.client.Ui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -18,10 +20,34 @@ import java.util.Map;
 
 /** Barra própria de cada chefe, com moldura, cores e apresentação do nome. */
 final class BossBar {
-    private static final class View { float hp = 1, ghost = 1; long since = System.currentTimeMillis(), hit; }
+    private static final int WIDTH = 204;
+    private static final class View {
+        final ResourceLocation atlas;
+        final long since = Util.getMillis();
+        long last = since, hit = since - 1000;
+        float hp, ghost, target;
+
+        View(String id, float health) {
+            atlas = AkujoBestiary.id("textures/gui/boss_" + id + ".png");
+            hp = ghost = target = health;
+        }
+
+        void update(float health, long now) {
+            if (health < target - .001f) hit = now;
+            target = health;
+            hp += (health - hp) * (1 - (float) Math.exp((last - now) / 80.0));
+            long elapsed = Math.max(0, now - Math.max(last, hit + 400));
+            ghost = Math.max(hp, hp + (ghost - hp) * (float) Math.exp(-elapsed / 240.0));
+            last = now;
+        }
+    }
     private static final Map<Integer, View> SEEN = new HashMap<>();
-    /** Cor do preenchimento: início, fim. */
-    private static final Map<String, int[]> COLOR = Map.of("celestial_dragon", new int[]{0x1E6AB8, 0x8AF4FF}, "kodoku_queen", new int[]{0x5A1A78, 0xF070E0}, "trial_lion", new int[]{0xA04A14, 0xFFD060}, "yuki_onna", new int[]{0x4A8AD8, 0xF0FBFF}, "kyuubi", new int[]{0xC83A1A, 0xFFC050}, "shuten", new int[]{0x7A0A0A, 0xFF5A2A}, "tengu", new int[]{0x2A2A6A, 0xA88AF0}, "jorogumo", new int[]{0x7A1040, 0xF0C840});
+    /** Luz usada no título de entrada e na porcentagem. */
+    private static final Map<String, Integer> COLOR = Map.of(
+            "celestial_dragon", 0x8AF4FF, "kodoku_queen", 0xFF9CEF,
+            "trial_lion", 0xFFD060, "yuki_onna", 0xF0FBFF,
+            "kyuubi", 0xFFC050, "shuten", 0xFFAA6D,
+            "tengu", 0xD4BCFF, "jorogumo", 0xF0C840);
 
     static void clear() { SEEN.clear(); }
 
@@ -31,44 +57,72 @@ final class BossBar {
         if (mc.player == null || mc.level == null || mc.options.hideGui) return;
         List<Boss> l = new ArrayList<>();
         for (var e : mc.level.entitiesForRendering()) if (e instanceof Boss b && b.distanceToSqr(mc.player) < 64 * 64 && (b.isAlive() || b.deathTime < 20)) l.add(b);
-        if (l.isEmpty()) { if (!SEEN.isEmpty()) SEEN.clear(); return; }
+        SEEN.keySet().removeIf(id -> l.stream().noneMatch(b -> b.getId() == id));
+        if (l.isEmpty()) return;
         l.sort(Comparator.comparingDouble(b -> b.distanceToSqr(mc.player)));
-        for (int i = 0; i < Math.min(2, l.size()); i++) { bar(g, mc, l.get(i), 8 + i * 42, i == 0); Ui.topUsed = 44 + i * 42; }
+        for (int i = 0; i < Math.min(2, l.size()); i++) { bar(g, mc, l.get(i), 4 + i * 45, i == 0); Ui.topUsed = 48 + i * 45; }
     }
 
     private static void bar(GuiGraphics g, Minecraft mc, Boss b, int y, boolean first) {
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(b.getType()).getPath();
-        View v = SEEN.computeIfAbsent(b.getId(), k -> new View());
-        long now = System.currentTimeMillis();
-        float hp = Mth.clamp(b.getHealth() / b.getMaxHealth(), 0, 1), in = Mth.clamp((now - v.since) / 700f, 0, 1);
-        in = 1 - (1 - in) * (1 - in) * (1 - in);
-        if (hp < v.hp - .001f) v.hit = now;
-        v.hp += (hp - v.hp) * .3f; if (now - v.hit > 450) v.ghost += (v.hp - v.ghost) * .06f; v.ghost = Math.max(v.ghost, v.hp);
-        int w = 244, cx = g.guiWidth() / 2, x = cx - 128, shake = now - v.hit < 160 ? (int) (Math.sin(now * .09) * 2) : 0;
-        x += shake;
+        float hp = Mth.clamp(b.getHealth() / b.getMaxHealth(), 0, 1);
+        View v = SEEN.computeIfAbsent(b.getId(), k -> new View(id, hp));
+        long now = Util.getMillis(), age = now - v.since;
+        v.update(hp, now);
+        float enter = 1 - (float) Math.pow(1 - Math.min(1, age / 650f), 3);
+        int cx = g.guiWidth() / 2;
+        int shake = now - v.hit < 140 ? Math.round(Mth.sin((now - v.hit) * .08f) * 1.5f) : 0;
+        int x = cx - 144 + shake, bx = x + 41, by = y + 20;
+        int fill = Math.round(WIDTH * v.hp * enter);
+        int accent = COLOR.getOrDefault(id, 0xFFF4DC);
         RenderSystem.enableBlend();
-        int[] c = COLOR.getOrDefault(id, new int[]{0x801010, 0xFF6060});
-        int bx = x + 28, by = y + 19, bw = 200, fill = Math.round(bw * v.hp * in), gh = Math.round(bw * v.ghost * in);
-        g.fill(bx, by, bx + bw, by + 7, 0xD0100810);
-        g.fill(bx, by, bx + gh, by + 7, 0xFFFFF0D0);
-        for (int i = 0; i < fill; i++) { int k = Ui.mix(c[0], c[1], i / (float) bw); g.fill(bx + i, by, bx + i + 1, by + 7, 0xFF000000 | k); }
-        int glint = (int) (now / 9 % (bw + 90)) - 40; // reflexo que corre
-        for (int i = 0; i < 24; i++) { int q = glint + i; if (q >= 0 && q < fill) g.fill(bx + q, by, bx + q + 1, by + 7, Ui.alpha(0xFFFFFF, (int) (90 * Math.sin(i / 24.0 * Math.PI)))); }
-        g.fill(bx, by, bx + fill, by + 1, 0x60FFFFFF); g.fill(bx, by + 6, bx + fill, by + 7, 0x50000000);
-        g.fill(bx + bw / 2, by, bx + bw / 2 + 1, by + 7, 0xC0100810); // marca da fúria
-        if (id.equals("celestial_dragon")) g.fill(bx + bw / 3, by, bx + bw / 3 + 1, by + 7, 0xC0100810);
-        g.blit(AkujoBestiary.id("textures/gui/boss_" + id + ".png"), x, y, 0, 0, 256, 40, 256, 40);
+        g.blit(v.atlas, x, y, 0, 0, 288, 44, 288, 64);
+        int end = Math.round(WIDTH * v.ghost * enter);
+        if (end > fill) g.fill(bx + fill, by, bx + end, by + 7, 0xFFFFE1B4);
+        // Duas ondas sobrepostas completam o ciclo em 84 pixels.
+        int u = (int) (age / 38 % 84);
+        if (fill > 0) g.blit(v.atlas, bx, by, u, 44, fill, 7, 288, 64);
+        marker(g, bx + WIDTH / 2, by);
+        if (id.equals("celestial_dragon")) marker(g, bx + Math.round(WIDTH * .34f), by);
+        motes(g, v.atlas, id, bx, by, age, b.enraged());
         Component name = b.getDisplayName();
-        g.drawCenteredString(mc.font, name, cx + shake, y + 7, b.enraged() ? 0xFFFF9A7A : 0xFFFFF4DC);
+        String percent = (int)Math.ceil(hp * 100) + "%";
+        g.drawCenteredString(mc.font, mc.font.plainSubstrByWidth(name.getString(), 154), bx + 87, y + 8, b.enraged() ? 0xFFFF9A7A : 0xFFFFF4DC);
+        g.drawString(mc.font, percent, bx + 193 - mc.font.width(percent), y + 8, 0xFF000000 | accent);
         // Apresentação
-        long age = now - v.since;
         if (age < 4200 && first) {
             float a = Mth.clamp(Math.min(age / 500f, (4200 - age) / 700f), 0, 1);
-            int al = Math.max(5, (int) (255 * a)), my = g.guiHeight() / 3;
+            int al = Math.max(5, (int) (255 * a)), my = Math.max(Math.min(2, SEEN.size()) * 45 + 10, g.guiHeight() / 3);
             g.fillGradient(0, my - 18, g.guiWidth(), my + 12, 0, Ui.alpha(0x000000, (int) (150 * a))); g.fillGradient(0, my + 12, g.guiWidth(), my + 44, Ui.alpha(0x000000, (int) (150 * a)), 0);
-            Ui.title(g, name, cx, my, 2.4f + (1 - a) * .4f, Ui.alpha(c[1], al)); Component t = Component.translatable("boss.akujo." + id);
+            Ui.title(g, name, cx, my, Math.min(2.4f + (1 - a) * .4f, (g.guiWidth() - 12f) / Math.max(1, mc.font.width(name))), Ui.alpha(accent, al)); Component t = Component.translatable("boss.akujo." + id);
             g.drawString(mc.font, t, cx - mc.font.width(t) / 2, my + 25, Ui.alpha(0xF0E4D0, al));
         }
+    }
+
+    private static void marker(GuiGraphics g, int x, int y) {
+        g.fill(x - 1, y, x + 2, y + 7, 0xA0151022);
+        g.fill(x, y - 2, x + 1, y + 2, 0xFFFFE7AD);
+    }
+
+    private static void motes(GuiGraphics g, ResourceLocation atlas, String id, int x, int y, long age, boolean rage) {
+        for (int i = 0; i < (rage ? 10 : 6); i++) {
+            float p = (age % 1800 / 1800f + i * .38197f) % 1;
+            float wave = Mth.sin(p * Mth.TWO_PI);
+            int dx = (i * 79 + 8) % 190, dy = 7;
+            switch (id) {
+                case "yuki_onna" -> { dx += (int)(wave * 6); dy += (int)(p * 15); }
+                case "shuten" -> dy -= (int)(p * 13);
+                case "kyuubi" -> { dx += (int)(wave * 7); dy += (int)(4 * Mth.cos(p * Mth.TWO_PI)); }
+                case "jorogumo" -> dy += (int)(p * 7);
+                case "tengu" -> { dx = (int)(p * WIDTH); dy += (int)(wave * 5); }
+                case "kodoku_queen" -> { dx += (int)(wave * 2); dy -= (int)(p * p * 11); }
+                case "trial_lion" -> dy += (int)(wave * 2);
+                case "celestial_dragon" -> { dx = (int)((1-p) * WIDTH); dy += (int)(Mth.sin(p * 19) * 4); }
+            }
+            g.setColor(1, 1, 1, Mth.sin(p * Mth.PI) * .85f);
+            g.blit(atlas, x + dx - 4, y + dy - 4, (int)(p * 8) * 10, 53, 9, 9, 288, 64);
+        }
+        g.setColor(1, 1, 1, 1);
     }
     private BossBar() {}
 }

@@ -359,7 +359,8 @@ public final class Conversation {
         else if (matches(held, who.liked)) { score = 8; key = "gift_liked"; }
         else { score = 2; key = "gift_neutral"; }
         bond.giftDay = day;
-        br.akujo.core.net.Anims.play(p, "gift"); act("gift");
+        br.akujo.core.net.Anims.play(p, "gift");
+        act(score > 0 && held.has(net.minecraft.core.component.DataComponents.FOOD) ? "eat" : "gift");
         String name = held.getHoverName().getString();
         if (score > 0) held.shrink(1);
         if (key.equals("gift_loved")) bond.memory = "gift";

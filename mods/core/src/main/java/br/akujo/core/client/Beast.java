@@ -98,6 +98,11 @@ public class Beast<T extends LivingEntity> extends EntityRenderer<T> {
         float tw = Math.max(0, n.sin(.047, 0) - .93f) * 9 * Mth.sin(n.t * 1.7f);
         r.get("earL").turn(0, 0, tw * .5); r.get("earR").turn(0, 0, -tw * .35);
         for (String h : new String[]{"hair", "lockL", "lockR", "mane"}) r.get(h).turn(n.speed * .16 + n.sin(.06, 1.3) * .03, 0, n.sin(.05, 0) * .025);
+        if (r.has("dropL")) {
+            float swing = Mth.sin(n.walk*.65f-.8f)*n.speed*.38f + n.sin(.097,0)*.09f;
+            r.get("dropL").turn(.18*n.speed-n.pitch*.4,0,swing);
+            r.get("dropR").turn(.18*n.speed-n.pitch*.4,0,swing*.85);
+        }
         r.get("hair2").turn(n.speed * .14 + n.sin(.06, .4) * .05, 0, 0);
     }
 }

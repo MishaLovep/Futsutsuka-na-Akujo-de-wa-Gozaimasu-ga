@@ -30,9 +30,10 @@ public class DriftParticle extends TextureSheetParticle {
         if (age++ >= lifetime) { remove(); return; }
         float t = age * .08f + phase;
         double wind = AkujoSeasonsClient.wind;
-        move(xd + Mth.sin(t) * s.sway + wind, yd + Mth.sin(t * 1.7f) * s.sway * .4, zd + Mth.cos(t * .8f) * s.sway + wind * .4);
-        if (!onGround) roll += s.spin * Mth.sin(t * .6f);
-        else if (lifetime - age > 30) lifetime = age + 30;
+        if (!onGround) move(xd + Mth.sin(t) * s.sway + wind, yd + Mth.sin(t * 1.7f) * s.sway * .4, zd + Mth.cos(t * .8f) * s.sway + wind * .4);
+        if (!onGround) roll += s.spin * (Mth.sin(t * .6f) + (float)wind * 4);
+        else if (s.fall > 0) roll += (float)Math.sin(phase)*.016f;
+        if (onGround && lifetime - age > 30) lifetime = age + 30;
         alpha = Mth.clamp(Math.min(age / 12f, (lifetime - age) / 14f), 0, 1) * (s.glow && s.fall == 0 ? .55f + .45f * Mth.sin(t * 2.4f) : 1);
     }
 

@@ -34,7 +34,7 @@ public class AkujoRpgClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register((g, dt) -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.options.hideGui || mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen) || mc.player.isSpectator()) return;
-            int y = g.guiHeight() - 38;
+            int y = Ui.statusY(g);
             Ui.bar(g, 42, y + 27, 72, 2, state.xp() / (float) RpgData.needed(state.level()), 0xFF7A5A22, 0xFFFFE28A, br.akujo.core.client.Theme.mine());
             g.drawString(mc.font, String.valueOf(state.level()), 8, y - 7, 0xFFFFD66A);
             if (state.points() + state.free() > 0) g.drawString(mc.font, "✦" + (state.points() + state.free()), 8, y - 17, 0xFF9AF0A0);

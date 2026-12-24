@@ -1,0 +1,9 @@
+{
+  "overlay": {
+    "overlayAnchorX": 1.0,
+    "overlayAnchorY": 0.5,
+    "overlayPosX": 0.985,
+    "overlayPosY": 0.5,
+    "overlayScale": 0.9
+  }
+}

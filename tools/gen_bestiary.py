@@ -59,27 +59,12 @@ tengu|O Senhor dos Ventos de Ran|The Lord of Winds of Ran
 jorogumo|A Tecelã Carmesim de Kin|The Crimson Weaver of Kin'''.splitlines(): k, a_, b_ = l.split('|'); m.tr('boss.akujo.' + k, a_, b_)
 m.tag('entity_type', 'can_breathe_under_water', [B + 'kappa'])
 m.data('tags/entity_type/guardians', {'values': [B + x for x in O]})
-# ---------- Molduras das barras, 256x40; o vão útil vai de (28, 19) a (228, 26)
-FR = {'celestial_dragon': ('#1a4a7a', '#f0c850', '#a8f4ff', 'scale'), 'kodoku_queen': ('#3a1248', '#a04ac0', '#ff90d0', 'spike'), 'trial_lion': ('#5a2412', '#e0a040', '#fff0c0', 'curl'), 'yuki_onna': ('#3a6ab0', '#c8e8ff', '#ffffff', 'ice'), 'kyuubi': ('#8a1e18', '#fff0dc', '#ffb040', 'fire'), 'shuten': ('#2a0a0a', '#b83020', '#ffd070', 'horn'), 'tengu': ('#1e1e3e', '#8a5ad8', '#ffe090', 'wing'), 'jorogumo': ('#2a1230', '#e0b030', '#ff5a7a', 'web')}
-def frame(k):
-    d1, d2, d3, kind = FR[k]; im = Image.new('RGBA', (256, 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c1, c2, c3 = (tuple(rgb(x)) + (255,) for x in (d1, d2, d3)); bk = tuple(dark(d1, .55)) + (255,)
-    for a, c in ((4, bk), (3, c2), (2, c1), (1, bk)): d.rectangle([28 - a, 19 - a, 227 + a, 25 + a], outline=c)
-    d.rectangle([64, 3, 191, 15], fill=tuple(dark(d1, .25)) + (235,), outline=c2); d.rectangle([62, 5, 193, 13], outline=bk); d.line([66, 5, 189, 5], fill=tuple(light(d1, .2)) + (255,))
-    for sx in (0, 1):
-        X = lambda x: 255 - x if sx else x
-        def R(x0, y0, x1, y1, c): d.rectangle([min(X(x0), X(x1)), y0, max(X(x0), X(x1)), y1], fill=c)
-        def T(pts, c): d.polygon([(X(x), y) for x, y in pts], fill=c)
-        d.ellipse([min(X(4), X(28)), 10, max(X(4), X(28)), 34], fill=bk); d.ellipse([min(X(5), X(27)), 11, max(X(5), X(27)), 33], fill=c2); d.ellipse([min(X(7), X(25)), 13, max(X(7), X(25)), 31], fill=c1); d.ellipse([min(X(12), X(20)), 18, max(X(12), X(20)), 26], fill=c3); d.ellipse([min(X(14), X(17)), 20, max(X(14), X(17)), 23], fill=(255, 255, 255, 255))
-        if kind == 'scale': [T([(30 + i * 9, 16), (34 + i * 9, 9 - i % 2 * 2), (38 + i * 9, 16)], c3 if i % 2 else c2) for i in range(4)]; T([(10, 12), (4, 2), (14, 8)], c2); T([(18, 11), (16, 0), (22, 9)], c2); [d.line([X(28), 32 + q, X(56), 36 - q], fill=c3) for q in (0, 1)]
-        elif kind == 'spike': [T([(30 + i * 7, 28), (33 + i * 7, 36 - i), (36 + i * 7, 28)], c2) for i in range(9)]; T([(6, 14), (0, 4), (12, 11)], c3); T([(22, 12), (26, 2), (26, 13)], c3)
-        elif kind == 'curl': [(d.ellipse([min(X(a), X(a + 9)), b, max(X(a), X(a + 9)), b + 9], fill=c1, outline=c2), d.ellipse([min(X(a + 3), X(a + 6)), b + 3, max(X(a + 3), X(a + 6)), b + 6], fill=c3)) for a, b in ((0, 5), (8, 1), (17, 3), (0, 27), (9, 30), (19, 29))]
-        elif kind == 'ice': [T([(a, 14), (a + 2, h_), (a + 5, 14)], c3 if i % 2 else c2) for i, (a, h_) in enumerate(((2, 4), (8, 0), (14, 3), (20, 6), (32, 9), (40, 11), (48, 12)))]; [T([(30 + i * 8, 29), (32 + i * 8, 38 - i % 3 * 3), (35 + i * 8, 29)], c2) for i in range(10)]
-        elif kind == 'fire': [T([(4 + i * 5, 14), (2 + i * 7, 1 + abs(i - 2) * 2), (10 + i * 5, 13)], ('#ff7a2a', '#ffb040', '#fff0dc')[i % 3]) for i in range(5)]; T([(30, 16), (36, 8), (46, 12), (58, 15)], c3); T([(30, 28), (36, 36), (46, 33), (58, 29)], c3)
-        elif kind == 'horn': T([(6, 14), (0, 0), (5, 2), (13, 11)], c3); T([(20, 11), (30, 0), (30, 6), (26, 15)], c3); [d.line([X(32 + i * 6), 29, X(35 + i * 6), 34], fill=c2, width=2) for i in range(7)]; R(30, 13, 58, 14, c2)
-        elif kind == 'wing': [T([(8 + i * 3, 13), (i * 7 - 2, 1 + i), (14 + i * 4, 11)], c2 if i % 2 else c1) for i in range(5)]; [T([(28, 29), (32 + i * 9, 38 - i * 2), (36 + i * 8, 29)], c2 if i % 2 else tuple(light(d1, .15)) + (255,)) for i in range(4)]
-        else: [d.line([X(16), 12, X(a), b], fill=c2) for a, b in ((0, 2), (10, 0), (24, 0), (40, 6), (56, 14))]; d.line([X(5), 5, X(12), 3, X(22), 4, X(34), 9], fill=c3); [d.line([X(16), 32, X(a), b], fill=c2) for a, b in ((0, 39), (12, 39), (28, 38), (48, 33))]
-    m.tex('gui/boss_' + k, im)
-for k in FR: frame(k)
+from gen_medallions import themes, atlas
+for k, colors in themes.items():
+    m.tex('gui/boss_' + k, atlas(k, colors))
 if len(sys.argv) > 3:
-    S_ = Image.new('RGBA', (512, len(FR) * 84), (70, 80, 90, 255)); [S_.alpha_composite(Image.open(m.path(f'assets/akujo_bestiary/textures/gui/boss_{k}.png')).resize((512, 80), 0), (0, i * 84)) for i, k in enumerate(FR)]; S_.save(sys.argv[3])
+    sheet = Image.new('RGBA', (576, len(themes)*88), '#201b2e')
+    for i, (k, colors) in enumerate(themes.items()):
+        sheet.alpha_composite(atlas(k,colors).crop((0,0,288,44)).resize((576,88),0), (0,i*88))
+    sheet.save(sys.argv[3])
 m.done(('#2a88b8', '#2a1a6a', 'dragon', '#ffe898', '#ffffff'))

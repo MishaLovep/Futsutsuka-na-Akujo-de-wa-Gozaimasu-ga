@@ -53,7 +53,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(AkujoSeasons.State.TYPE, (s, c) -> { sky = Sky.values()[s.sky()]; if (s.realm() == 0) realm = null; else if (realm == null || realm.key != s.realm()) realm = new Realm(s.realm()); });
-        ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> { realm = null; sky = Sky.CLEAR; shownBiome = candidate = ""; SEEN.clear(); tint = null; });
+        ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> { realm = null; sky = Sky.CLEAR; shownBiome = candidate = ""; SEEN.clear(); tint = null; wind = haze = 0; bannerSince = 0; Aurora.clear(); });
         Map<String, DriftParticle.Style> st = Map.of(
                 "ginkgo_leaf", new DriftParticle.Style(.11f, .032f, .022f, .12f, false, 160), "maple_leaf", new DriftParticle.Style(.12f, .036f, .026f, .14f, false, 160),
                 "plum_petal", new DriftParticle.Style(.07f, .022f, .024f, .1f, false, 180), "wisteria_petal", new DriftParticle.Style(.07f, .024f, .016f, .08f, false, 170),
@@ -76,6 +76,8 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         wind += ((storm ? .09 : .012) * (1 + .5 * Mth.sin(l.getGameTime() * .011f)) - wind) * .05;
         float want = !over ? 0 : sky == Sky.WONDER && c == Clan.RAN ? .8f : sky == Sky.WONDER && c == Clan.SHU ? .6f : sky == Sky.SNOW && c == Clan.GEN ? 1 : sky.wet() ? .3f : 0;
         haze += (want - haze) * .02f;
+        long day = l.getDayTime() % 24000;
+        Aurora.tick(over && sky == Sky.WONDER && c == Clan.GEN && day > 13000 && day < 23200);
         if (over) ambient(mc, l, s, c);
         if (mc.player.tickCount % 10 == 0) banner(mc, l);
     }
@@ -134,7 +136,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.level == null) return;
         long age = System.currentTimeMillis() - bannerSince;
-        if (age < 4600 && mc.screen == null) drawBanner(g, mc, age);
+        if (age < 4600 && mc.screen == null && Ui.topUsed == 0) drawBanner(g, mc, age);
         if (mc.level.dimension() == Level.OVERWORLD && !mc.getDebugOverlay().showDebugScreen() && (mc.screen == null || mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen)) calendar(g, mc);
     }
 
@@ -173,7 +175,9 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         // Em telas estreitas a barra do chefe chega até aqui: o painel desce
         int down = 5 + w > g.guiWidth() / 2 - 145 ? Ui.topUsed : 0;
         g.pose().pushPose(); g.pose().translate(0, down, 0);
-        g.fill(5, 5, 5 + w, 31, 0x90100810);
+        g.fillGradient(5, 5, 5+w, 31, 0xD034172C, 0xCA170E22);
+        g.fill(7, 5, 5+w, 6, 0xBBDDA869);
+        g.fill(7, 30, 5+w, 31, 0xBB986249);
         g.fill(5, 5, 7, 31, 0xFF000000 | t.accent);
         g.blit(AkujoSeasons.id("textures/gui/season_" + s.id() + ".png"), 10, 10, 0, 0, 16, 16, 16, 16);
         g.drawString(mc.font, a, 30, 9, 0xFFFFF0DC);

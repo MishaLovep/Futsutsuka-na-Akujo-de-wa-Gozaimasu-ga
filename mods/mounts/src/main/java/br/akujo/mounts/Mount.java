@@ -42,6 +42,11 @@ public class Mount extends AbstractHorse {
     }
 
     public final Kind kind;
+    private float previousFlight, flight;
+
+    public float flight(float dt) {
+        return net.minecraft.util.Mth.lerp(dt, previousFlight, flight);
+    }
 
     public Mount(EntityType<? extends Mount> t, Level l, Kind k) { super(t, l); kind = k; if (k == Kind.EMBER_STEED) { setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.LAVA, 0); } }
 
@@ -84,6 +89,8 @@ public class Mount extends AbstractHorse {
     @Override public void aiStep() {
         super.aiStep();
         if (level().isClientSide) {
+            previousFlight = flight;
+            flight = net.minecraft.util.Mth.approach(flight, airborne() ? 1 : 0, .14f);
             if (getDeltaMovement().horizontalDistanceSqr() > .01 && random.nextInt(2) == 0 || random.nextInt(24) == 0) level().addParticle(kind.trail, getRandomX(.8), getY() + (kind == Kind.EMBER_STEED ? random.nextDouble() * .4 : random.nextDouble() * 1.4), getRandomZ(.8), 0, .01, 0);
         } else if (tickCount % 40 == 0 && getFirstPassenger() instanceof Player p && isTamed()) {
             p.addEffect(new MobEffectInstance(kind.gift, kind.gift == MobEffects.REGENERATION ? 60 : 100, 0, true, false, true));

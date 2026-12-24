@@ -65,12 +65,26 @@ public final class SkyRender {
                 Random q = new Random(x * x * 3121 + x * 45238971 ^ z * z * 418711 + z * 13761);
                 float d = (float) Math.sqrt(dx * dx + dz * dz) / r, t = ticks + dt, u = 0, v;
                 float a = ((1 - d * d) * (snow ? .3f : .5f) + .5f) * f;
-                if (snow) { v = -((ticks & 511) + dt) / 512f * (clan == Clan.GEN ? 2 : 1) + q.nextFloat() + t * .01f * (float) q.nextGaussian() * .2f; u = q.nextFloat() + t * .01f * (float) q.nextGaussian() * (clan == Clan.GEN ? 2 : 1); if (fire) v = -v * .35f; }
-                else v = -((ticks + (q.nextInt(32)) & 31) + dt) / 32f * (3 + q.nextFloat()) * (clan == Clan.KOU || clan == Clan.RAN ? .55f : 1);
+                // O deslocamento contínuo evita os saltos de UV de 32 em 32 ticks.
+                float gust = (float)AkujoSeasonsClient.wind;
+                float flutter = Mth.sin(t*.045f + x*.27f + z*.33f);
+                float near = Mth.clamp((float)(dx*dx+dz*dz)*.25f,0,1);
+                a = Mth.clamp(a,0,1) * (.18f + .82f*near) * (snow ? .82f : .68f);
+                if (snow) {
+                    float speed = (.003f + q.nextFloat()*.004f) * (clan == Clan.GEN ? 1.7f : 1);
+                    v = q.nextFloat() + t * speed * (fire ? .35f : -1);
+                    u = q.nextFloat() + flutter*.09f + t*.003f*(q.nextFloat()-.5f);
+                } else {
+                    float speed = (.09f + q.nextFloat()*.03f) * (clan == Clan.KOU || clan == Clan.RAN ? .55f : 1);
+                    v = q.nextFloat() - t * speed;
+                }
+                u -= Math.floor(u);
+                v -= Math.floor(v);
                 int lt = fire || clan == Clan.KOU && !snow ? 0xF000F0 : LevelRenderer.getLightColor(l, p);
                 float X0 = (float) (dx - ox), X1 = (float) (dx + ox), Z0 = (float) (dz - oz), Z1 = (float) (dz + oz), lo = (float) (y0 - cy), hi = (float) (y1 - cy);
-                b.addVertex(X0, hi, Z0).setUv(u, y0 * .25f + v).setColor(1f, 1f, 1f, a).setLight(lt);
-                b.addVertex(X1, hi, Z1).setUv(1 + u, y0 * .25f + v).setColor(1f, 1f, 1f, a).setLight(lt);
+                float drift = gust * (snow ? 1.4f : .65f) * (hi-lo) * (1+.18f*flutter);
+                b.addVertex(X0-drift, hi, Z0-drift*.4f).setUv(u, y0 * .25f + v).setColor(1f, 1f, 1f, a).setLight(lt);
+                b.addVertex(X1-drift, hi, Z1-drift*.4f).setUv(1 + u, y0 * .25f + v).setColor(1f, 1f, 1f, a).setLight(lt);
                 b.addVertex(X1, lo, Z1).setUv(1 + u, y1 * .25f + v).setColor(1f, 1f, 1f, a).setLight(lt);
                 b.addVertex(X0, lo, Z0).setUv(u, y1 * .25f + v).setColor(1f, 1f, 1f, a).setLight(lt);
                 any = true;

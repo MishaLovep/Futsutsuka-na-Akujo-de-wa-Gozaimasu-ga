@@ -13,15 +13,20 @@ import org.joml.Matrix4f;
 
 /** Cortinas de luz no céu de Gen, nas noites de aurora. */
 final class Aurora {
-    private static float shown;
+    private static float previous, shown;
+
+    static void tick(boolean visible) {
+        previous = shown;
+        shown += ((visible ? 1 : 0) - shown) * .035f;
+    }
+
+    static void clear() { previous = shown = 0; }
 
     static void render(WorldRenderContext c) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        long day = mc.level.getDayTime() % 24000;
-        boolean on = AkujoSeasonsClient.sky == Sky.WONDER && AkujoSeasonsClient.here() == Clan.GEN && day > 13000 && day < 23200;
-        shown += ((on ? 1 : 0) - shown) * .01f;
-        if (shown < .02f) return;
+        float opacity = Mth.lerp(c.tickCounter().getGameTimeDeltaPartialTick(false), previous, shown);
+        if (opacity < .02f) return;
         float t = (mc.level.getGameTime() + c.tickCounter().getGameTimeDeltaPartialTick(false)) * .012f, far = Math.min(190, mc.options.getEffectiveRenderDistance() * 16 * .9f);
         Matrix4f m = c.matrixStack().last().pose();
         RenderSystem.enableBlend(); RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
@@ -33,7 +38,7 @@ final class Aurora {
             int n = 56;
             for (int i = 0; i < n; i++) {
                 float[] p = at(i, k, t, r0), q = at(i + 1, k, t, r0);
-                float a0 = p[2] * shown, a1 = q[2] * shown, h0 = 30 + 16 * Mth.sin(i * .5f + t + k), h1 = 30 + 16 * Mth.sin((i + 1) * .5f + t + k);
+                float a0 = p[2] * opacity, a1 = q[2] * opacity, h0 = 30 + 16 * Mth.sin(i * .5f + t + k), h1 = 30 + 16 * Mth.sin((i + 1) * .5f + t + k);
                 b.addVertex(m, p[0], base, p[1]).setColor(.25f, 1f, .62f, a0); b.addVertex(m, q[0], base, q[1]).setColor(.25f, 1f, .62f, a1);
                 b.addVertex(m, q[0], base + h1, q[1]).setColor(.62f, .34f, 1f, 0); b.addVertex(m, p[0], base + h0, p[1]).setColor(.62f, .34f, 1f, 0);
             }

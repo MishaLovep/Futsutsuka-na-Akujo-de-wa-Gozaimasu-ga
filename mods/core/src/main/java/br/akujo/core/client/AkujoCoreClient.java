@@ -64,10 +64,13 @@ public class AkujoCoreClient implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen) || mc.player.isSpectator()) return;
         Theme t = Theme.mine();
-        int x = 6, y = g.guiHeight() - 38, accent = clan == null ? 0xC79BFF : clan == Clan.GEN ? 0x7E9AD0 : clan.color, dark = clan == null ? 0x3A2060 : clan.dark;
+        int x = 6, y = Ui.statusY(g), accent = clan == null ? 0xC79BFF : clan == Clan.GEN ? 0x7E9AD0 : clan.color, dark = clan == null ? 0x3A2060 : clan.dark;
         float max = Math.max(1, Cultivator.maxQi(mc.player));
         // Brasão do clã com a arte selecionada
         boolean flash = System.currentTimeMillis() - lastCast < 160;
+        g.fillGradient(x+15, y-9, x+111, y+32, 0xAD241225, 0xD21A0C1D);
+        g.fill(x+15, y-10, x+111, y-9, Ui.alpha(t.accent,190));
+        g.fill(x+15, y+32, x+111, y+33, Ui.alpha(t.accent,190));
         Ui.crest(g, x, y, 32, t);
         if (flash) g.fill(x + 6, y + 6, x + 26, y + 26, 0x60FFFFFF);
         Spell s = Spells.get(selected);

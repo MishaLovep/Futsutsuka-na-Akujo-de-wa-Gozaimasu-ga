@@ -148,9 +148,62 @@ def wing(s, x, y, W, H, z):
     if s not in ('top', 'bottom'): return None
     a, b = (x + .5) / W, (y + .5) / H; e = min(a, 1 - a, b, 1 - b)
     if (a > .86 and (b < .14 or b > .86)) or (a < .2 and (b < .1 or b > .9)): return None
-    return '#4a3a5a' if e < .12 else '#ffffff' if math.hypot(a - .55, b - .5) > .17 else '#c8b8e8'
+    ring = math.hypot(a-.55,b-.5)
+    if e < .12: return '#443369'
+    if ring < .09: return '#fff0a4'
+    if ring < .19: return '#835bc1'
+    return '#b4efff' if (x+y)%5==0 else '#f6edff'
 for s, q in (('L', 1), ('R', -1)): r.bone('wing' + s, 'body', (.5 * q, 3.4, 0)); r.cube('wing' + s, (.5 if q > 0 else -6.5, 3.2, -1), (6, 1, 5), wing, -.45, seed=2) if q < 0 else r.cube('wing' + s, (.5, 3.2, -1), (6, 1, 5), lambda s_, x, y, W, H, z: wing(s_, x, y, W, H, z), -.45, seed=2); r.bone('hind' + s, 'body', (.5 * q, 3.3, -1)); r.cube('hind' + s, (.5 if q > 0 else -4.5, 3.1, -5), (4, 1, 4), wing, -.46, seed=3)
 R['spirit_butterfly'] = r
+# Adereços em relevo. As peças pequenas acompanham o osso que as sustenta.
+brass = metal('#edbb58')
+jade = ice('#c0fbdd','#19968d')
+frost = ice('#eeffff','#57bcf9')
+r = R['yuki_onna']
+r.bones2('drop{}','head',(5,31,3.9))
+r.pair('drop{}',(4.5,27,3.9),(1,4,1),metal('#accfff'),-.18)
+r.pair('drop{}',(4,25.5,3.5),(2,2,2),frost,-.15)
+r.cube('torso',(-1.5,16,2.5),(3,3,1),metal('#e6fbff'))
+r.cube('torso',(-1,16.5,3.4),(2,2,1),frost)
+r.pair('shard{}',(11.5,27,-1.5),(3,4,3),frost,-.15)
+r = R['jorogumo']
+r.bones2('drop{}','head',(5,40,9))
+r.pair('drop{}',(4.5,33,9),(1,7,1),brass,-.22)
+r.pair('drop{}',(4,31.5,8.5),(2,2,2),metal('#db2652'))
+r.pair('head',(4,39,8),(3,2,2),brass)
+r = R['kyuubi']
+r.pair('neck',(2,22,16.7),(1,4,1),brass)
+r.pair('neck',(1.5,20.5,16.6),(2,2,2),metal('#df4130'))
+r.pair('ear{}',(5,39,12),(2,1,2),brass)
+r = R['trial_lion']
+r.pair('mane',(8,21,13),(3,3,2),brass)
+r.pair('mane',(8.5,21.5,15),(2,2,1),jade)
+r.cube('mane',(-2,29,14),(4,3,2),brass)
+r = R['celestial_dragon']
+r.cube('head',(-2,6,6),(4,4,3),brass)
+r.cube('head',(-1.5,6.5,8.8),(3,3,2),jade)
+r.pair('head',(7,2,1),(4,2,6),brass)
+r = R['kodoku_queen']
+r.pair('ant{}',(2.5,22,6.5),(2,3,2),ice('#ffa8df','#bc39f9'))
+r.pair('head',(7,-2,2),(4,3,3),horn('#e592ff','#7632a0'))
+r = R['tengu']
+r.pair('wing{}',(5,22,-6),(4,4,4),brass)
+r.pair('wing{}',(6,22.5,-2.1),(2,3,1),metal('#bd2345'))
+r.cube('head',(-1,38,.8),(2,2,1),brass)
+for name, y, w, z in (('shuten',30,10,6), ('oni',19,5,3), ('kappa',14,4,3)):
+    r = R[name]
+    for x in range(1,w,2):
+        r.pair('torso',(x-.8,y-2+(x*2)//w,z-.2),(2,2,2),jade if name=='kappa' else brass,-.1)
+    r.cube('torso',(-1,y-3,z+.2),(2,2,2),brass if name=='kappa' else metal('#731832'))
+r = R['karakasa']
+r.cube('body',(-7,8,-7),(14,1,14),brass,.14)
+r.pair('body',(5,5,6),(1,3,1),metal('#e33b52'))
+r = R['onryo']
+r.pair('torso',(2,16,1.7),(2,4,1),cloth('#914459','#452247','#ebb871'))
+r = R['cursed_rat']
+r.pair('head',(1,3,9),(3,1,1),solid('#edcddd'),-.32)
+r = R['kodoku_larva']
+r.pair('head',(1,5,6),(1,3,1),horn('#ffc0e2','#9038bd'))
 for r in R.values(): r.export(b_)
 if len(sys.argv) > 1 and sys.argv[1] != '-': preview(list(R.values()), sys.argv[1], b_)
 print(len(R), 'criaturas')

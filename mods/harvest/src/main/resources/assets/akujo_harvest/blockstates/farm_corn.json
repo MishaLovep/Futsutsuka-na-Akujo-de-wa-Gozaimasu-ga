@@ -1,34 +1,60 @@
 {
- "variants": {
-  "stage=0,watered=true": {
-   "model": "akujo_harvest:block/farm_corn_0"
+ "multipart": [
+  {
+   "when": {
+    "stage": "0"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/farm_corn_0"
+   }
   },
-  "stage=0,watered=false": {
-   "model": "akujo_harvest:block/farm_corn_0"
+  {
+   "when": {
+    "stage": "1"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/farm_corn_1"
+   }
   },
-  "stage=1,watered=true": {
-   "model": "akujo_harvest:block/farm_corn_1"
+  {
+   "when": {
+    "stage": "2"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/farm_corn_2"
+   }
   },
-  "stage=1,watered=false": {
-   "model": "akujo_harvest:block/farm_corn_1"
+  {
+   "when": {
+    "stage": "3"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/farm_corn_3"
+   }
   },
-  "stage=2,watered=true": {
-   "model": "akujo_harvest:block/farm_corn_2"
+  {
+   "when": {
+    "stage": "4"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/farm_corn_4"
+   }
   },
-  "stage=2,watered=false": {
-   "model": "akujo_harvest:block/farm_corn_2"
+  {
+   "when": {
+    "watered": "true"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/watered"
+   }
   },
-  "stage=3,watered=true": {
-   "model": "akujo_harvest:block/farm_corn_3"
-  },
-  "stage=3,watered=false": {
-   "model": "akujo_harvest:block/farm_corn_3"
-  },
-  "stage=4,watered=true": {
-   "model": "akujo_harvest:block/farm_corn_4"
-  },
-  "stage=4,watered=false": {
-   "model": "akujo_harvest:block/farm_corn_4"
+  {
+   "when": {
+    "watered": "false"
+   },
+   "apply": {
+    "model": "akujo_harvest:block/mulch"
+   }
   }
- }
+ ]
 }

@@ -13,7 +13,7 @@ import java.util.WeakHashMap;
 /** Movimentos do jogador em terceira pessoa, somados aos do jogo. */
 public final class PlayerAnim {
     /** Conta os golpes de cada um para alternar o lado do corte. */
-    private static final class Swings { float last; int n; float air; }
+    private static final class Swings { float last; int n; float air, sprint, sampled = -1; }
     private static final Map<Player, Swings> SWINGS = new WeakHashMap<>();
     public static int combo(Player p) { Swings s = SWINGS.get(p); return s == null ? 0 : s.n; }
 
@@ -43,15 +43,26 @@ public final class PlayerAnim {
             float still = 1 - Math.min(1, speed * 3), b = Mth.sin(age * .07f);
             turn(R, 0, 0, (.03f + b * .02f) * still); turn(L, 0, 0, -(.03f + b * .02f) * still); m.body.yRot += Mth.sin(age * .021f) * .04f * still; m.head.zRot += Mth.sin(age * .017f) * .02f * still;
             // Corrida: tronco à frente e braços em contrapeso fechados junto ao corpo
-            if (p.isSprinting() && ground && !p.isCrouching()) {
-                float s = Math.min(1, speed), c = Mth.cos(walk * .6662f);
-                lean(m, .2f * s); m.head.xRot -= .04f * s; m.body.yRot += c * .13f * s; m.body.zRot += Mth.sin(walk * .6662f) * .04f * s;
-                if (atk <= 0) { R.xRot = -.55f * s + -c * 1.05f * s; L.xRot = -.55f * s + c * 1.05f * s; R.yRot = -.3f * s; L.yRot = .3f * s; }
-                m.rightLeg.xRot *= 1.12f; m.leftLeg.xRot *= 1.12f;
-            } else if (ground && speed > .05f) { m.body.yRot += Mth.cos(walk * .6662f) * .07f * speed; m.body.zRot += Mth.sin(walk * .6662f) * .03f * speed; }
-            // No ar
             Swings s = SWINGS.computeIfAbsent(p, k -> new Swings());
-            s.air += ((ground || p.getAbilities().flying ? 0 : 1) - s.air) * .12f;
+            // Um jogador pode passar por várias camadas do renderizador no mesmo quadro.
+            float elapsed = s.sampled < 0 ? 1 : Mth.clamp(age - s.sampled, 0, 6);
+            s.sampled = age;
+            float weight = 1 - (float)Math.exp(-elapsed * .48);
+            s.sprint = Mth.lerp(weight, s.sprint, p.isSprinting() && ground && !p.isCrouching() ? 1 : 0);
+            s.air = Mth.lerp(weight, s.air, ground || p.getAbilities().flying ? 0 : 1);
+            float stride = Math.min(1, speed), c = Mth.cos(walk * .6662f);
+            float run = stride * s.sprint;
+            lean(m, .2f * run);
+            m.head.xRot -= .04f * run;
+            m.body.yRot += c * (.07f * stride + .06f * run);
+            m.body.zRot += Mth.sin(walk * .6662f) * (.03f * stride + .01f * run);
+            if (atk <= 0 && !p.isUsingItem() && s.sprint > .001f) {
+                to(R, s.sprint, (-.55f - c * 1.05f)*stride, -.3f*stride, R.zRot);
+                to(L, s.sprint, (-.55f + c * 1.05f)*stride, .3f*stride, L.zRot);
+            }
+            m.rightLeg.xRot *= 1 + .12f*s.sprint;
+            m.leftLeg.xRot *= 1 + .12f*s.sprint;
+            // No ar
             if (s.air > .02f && atk <= 0) { float v = (float) Mth.clamp(p.getDeltaMovement().y * 1.4, -1, .5), fall = Math.max(0, -v); turn(R, -.3f * s.air, 0, (.35f + fall * .9f) * s.air); turn(L, -.3f * s.air, 0, -(.35f + fall * .9f) * s.air); turn(m.rightLeg, -.45f * s.air, 0, .06f); turn(m.leftLeg, .3f * s.air, 0, -.06f); }
         }
         if (atk > 0 && upright) strike(m, held, atk, combo(p));

@@ -1,5 +1,5 @@
 {
- "parent": "minecraft:block/cross",
+ "parent": "akujo_harvest:block/garden_leaf",
  "textures": {
   "cross": "akujo_harvest:block/farm_kabocha_2"
  }

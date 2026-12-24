@@ -53,7 +53,7 @@ def tile_side(c):
 RF = dict(yellow=('#e0a230', 'Telha Amarela', 'Yellow Roof Tile', 'yellow'), red=('#b0322a', 'Telha Vermelha', 'Red Roof Tile', 'red'), ivory=('#dcceA4', 'Telha Marfim', 'Ivory Roof Tile', 'white'), blue=('#3560a0', 'Telha Azul', 'Blue Roof Tile', 'blue'), black=('#383c4a', 'Telha Negra', 'Black Roof Tile', 'black'), jade=('#2f8a72', 'Telha de Jade', 'Jade Roof Tile', 'green'), violet=('#6e4a96', 'Telha Violeta', 'Violet Roof Tile', 'purple'))
 for k, (c, pt, en, dye) in RF.items():
     n = 'roof_' + k; tx = []
-    for i in range(3): T(f'{n}_{i}', tile(c, hash_ := sum(map(ord, k)) * 7 + i)); model(f'{n}_{i}', 'cube_all', {'all': f'{n}_{i}'}); tx.append(f'{n}_{i}')
+    for i in range(3): T(f'{n}_{i}', tile(c, hash_ := sum(map(ord, k)) * 7 + i)); model(f'{n}_{i}', 'cube_bottom_top', {'top':f'{n}_{i}', 'side':n+'_side', 'bottom':'lacquer_brown_planks'}); tx.append(f'{n}_{i}')
     state(n, {'variants': {'': variants(tx)}}); im_item(n, n + '_0'); m.loot_self(n); name(n, pt, en); T(n + '_side', tile_side(c)); stairs(n, tx, pt, en, side=n + '_side', top=tx); PICK += [n, n + '_stairs', n + '_slab']
     m.shaped(n, ['BBB', 'BDB', 'BBB'], {'D': dye + '_dye', 'B': 'bricks'}, n, 8); m.shaped(n + '_stairs', ['T  ', 'TT ', 'TTT'], {'T': I + n}, n + '_stairs', 4); m.shaped(n + '_slab', ['TTT'], {'T': I + n}, n + '_slab', 6)
 
@@ -78,7 +78,15 @@ def planks(c, seed):
         for _ in range(3): x = r.randrange(N) * s; d.line([x, y + r.randrange(2, 6) * s, x + r.randrange(4, 12) * s, y + r.randrange(2, 6) * s], fill=dark(q, .15), width=2)
     return fin(im, seed, 2)
 def pillar(c, seed, band='#e0b04a'):
-    im = gradient(N * s, N * s, [(0, dark(c, .45)), (.25, c), (.42, light(c, .32)), (.6, c), (1, dark(c, .5))], True); return fin(im, seed, 2)
+    im = gradient(N * s, N * s, [(0, dark(c, .45)), (.25, c), (.42, light(c, .32)), (.6, c), (1, dark(c, .5))], True)
+    d = ImageDraw.Draw(im)
+    for y in (0,29):
+        im.paste(G((0, '#fbe1a0'),(.4,band),(1,'#865023'),h=3,hz=True),(0,y*s))
+    for x in (0,8,16,24,32):
+        d.polygon([(x*s,7*s),((x-3)*s,3*s),((x+3)*s,3*s)],fill=rgb('#a1642f'))
+        d.line([(x*s,6*s),((x-2)*s,3*s),((x+2)*s,3*s),(x*s,6*s)],fill=rgb('#f8d981'),width=s//2)
+        d.ellipse([(x-1)*s,26*s,(x+1)*s,28*s],fill=rgb('#f7cd77'))
+    return fin(im,seed,2)
 def pillar_top(c):
     im = G((0, dark(c, .3)), (1, dark(c, .4))); d = ImageDraw.Draw(im); d.ellipse([2 * s, 2 * s, 30 * s, 30 * s], fill=rgb(c), outline=rgb('#e0b04a'), width=2 * s); motif(d, 'peony', 16 * s, 16 * s, 8 * s, rgb('#e8be5a'), rgb('#fff0b8')); return fin(im, 1, 2)
 def pillarblock(n, side, end, pt, en):
@@ -173,9 +181,31 @@ def F(n, *st, seed=1, nz=2, hz=False): T(n, fin(gradient(N * s, N * s, list(st),
 F('gold', (0, '#fff2a8'), (.4, '#e8b848'), (.75, '#b8802a'), (1, '#f0cc68')); F('porcelain', (0, '#ffffff'), (1, '#cfdcec')); F('bronze', (0, '#a88a58'), (.5, '#6e5636'), (1, '#46361f')); F('stone', (0, '#b8b6ae'), (1, '#807e7a'), nz=8); F('glowpaper', (0, '#fff8d8'), (.5, '#ffe49a'), (1, '#ffc860')); F('foliage', (0, '#7ab04a'), (1, '#2e5a2a'), nz=14); F('bark', (0, '#6a4a34'), (1, '#4a3222'), nz=8); F('tea', (0, '#c8d87a'), (1, '#8aa040'))
 LC = dict(red=('#ff6a4a', '#c01c20', 'Vermelha', 'Red'), white=('#fffbea', '#e8d8b0', 'Branca', 'White'), gold=('#ffe07a', '#e09a24', 'Dourada', 'Golden'), blue=('#8ac8ff', '#2a5ac0', 'Azul', 'Blue'), violet=('#d8a8ff', '#7a3ac0', 'Violeta', 'Violet'))
 for k, (a, b, pt, en) in LC.items():
-    im = G((0, b), (.2, a), (.5, light(a, .45)), (.8, a), (1, b)); d = ImageDraw.Draw(im); [d.line([0, y * s, N * s, y * s], fill=dark(b, .15), width=s // 2) for y in range(2, 32, 4)]; [motif(d, 'peony', x * s, 16 * s, 5 * s, rgb('#e8b040') if k != 'gold' else rgb('#c03020'), rgb('#fff2b8')) for x in (8, 24)]; T('lantern_' + k, fin(im, 1, 1))
     n = 'lantern_' + k; body = lambda o: [el([4, 3 + o, 4], [12, 11 + o, 12], 'l'), el([3, 4.5 + o, 3], [13, 9.5 + o, 13], 'l'), el([5, 11 + o, 5], [11, 12.2 + o, 11], 'g'), el([5, 1.8 + o, 5], [11, 3 + o, 11], 'g')]
-    model(n, 'block', {'l': n, 'g': 'gold', 'particle': n}, elements=body(-1.8) + [el([7, 10.4, 7], [9, 12, 9], 'g')]); model(n + '_hanging', 'block', {'l': n, 'g': 'gold', 'particle': n}, elements=body(1) + [el([7.5, 13, 7.5], [8.5, 16, 8.5], 'g'), el([7.4, 0, 7.4], [8.6, 3, 8.6], 'l')])
+    model(n, 'block', {'l': n, 'g': 'gold', 'particle': n}, elements=body(-1.8) + [el([7, 10.4, 7], [9, 12, 9], 'g')])
+    # Travessas, aros de latão e borla com pingente.
+    hanging = body(1)
+    for height in (5.4,10.45):
+        hanging.append(el([2.9,height,2.9],[13.1,height+.27,13.1],'g'))
+    for x in (3,12.55):
+        for z in (3,12.55):
+            hanging.append(el([x,5.4,z],[x+.45,10.7,z+.45],'g'))
+    hanging.extend([el([7.5,13,7.5],[8.5,16,8.5],'g'),el([7.5,1.9,7.5],[8.5,3,8.5],'g'),
+                    el([7,1.5,7],[9,2.1,9],'g'),el([7.2,0,7.2],[8.8,1.5,8.8],'l')])
+    model(n+'_hanging','block',{'l':n,'g':'gold','particle':n},elements=hanging)
+    # A chama respira, sem alterar a luz do bloco nem pedir atualizações do mundo.
+    frames=Image.new('RGBA',(N,N*5))
+    for j,intensity in enumerate((0,.14,.06,.19,.08)):
+        lamp=G((0,b),(.25,light(a,intensity)),(.5,light(a,.28+intensity)),(.75,light(a,intensity)),(1,b))
+        brush=ImageDraw.Draw(lamp)
+        for y in range(2,32,4):
+            brush.line([0,y*s,N*s,y*s],fill=dark(b,.18),width=s//2)
+        for x in (8,24):
+            motif(brush,'peony',x*s,16*s,6*s,rgb('#ffd067' if k!='gold' else '#bd3034'),rgb('#fff5cc'))
+        frames.paste(fin(lamp,1,1),(0,j*N))
+    T(n,frames)
+    m.json('assets/akujo_decor/textures/block/'+n+'.png.mcmeta',
+           {'animation':{'frametime':9,'interpolate':True}})
     state(n, {'variants': {'hanging=false': {'model': I + 'block/' + n}, 'hanging=true': {'model': f'{I}block/{n}_hanging'}}}); im_item(n, n + '_hanging'); m.loot_self(n); name(n, f'Lanterna de Papel {pt}', f'{en} Paper Lantern'); AXE.append(n); m.shaped(n, ['PGP', 'PTP', 'PDP'], {'D': {'red': 'red', 'white': 'white', 'gold': 'yellow', 'blue': 'blue', 'violet': 'purple'}[k] + '_dye', 'P': 'paper', 'G': 'gold_nugget', 'T': 'torch'}, n, 4)
 CD = dict(kou=('#f0c04a', '#a8641a', 'peony', 'Kou', '#fff4c8', '#c84a2a'), shu=('#d83a30', '#6e0f1c', 'flame', 'Shu', '#ffc060', '#fff0b0'), kin=('#fbf4de', '#cfa84e', 'peony', 'Kin', '#d8a03a', '#fffdf0'), ran=('#6a94e0', '#26407e', 'bamboo', 'Ran', '#d8ecff', '#a8d8a0'), gen=('#4c556c', '#181b26', 'wave', 'Gen', '#c8dcf0', '#8ab0d0'))
 WD = dict(kou='yellow_wool', shu='red_wool', kin='white_wool', ran='blue_wool', gen='black_wool')
@@ -257,14 +287,11 @@ m.tag('block', 'wooden_fences', q(x for x in AXE if x.endswith('fence'))); m.tag
 for t in ('stairs', 'slabs'): m.tag('block', t, q(x for x in PICK + AXE if x.endswith('_' + t.rstrip('s') if t == 'slabs' else '_stairs')))
 m.tag('item', 'planks', q(x for x in AXE if x.endswith('_planks')))
 m.tr('itemGroup.akujo_decor', 'Akujo: Decoração da Corte', 'Akujo: Court Decor')
-# ---------- Texturas de construção no padrão 16x16 do jogo
+# ---------- Texturas de construção
 import pixel as px
-for k, (c, *_x) in RF.items():
-    for i in range(3): T(f'roof_{k}_{i}', px.roof(c, sum(map(ord, k)) + i))
-    T(f'roof_{k}_side', px.eave(c))
 for k, c in (('white', '#ece6da'), ('cream', '#e8d4a8'), ('rose', '#d8a898'), ('slate', '#8f9aae')):
     for i in range(3): T(f'plaster_{k}_{i}', px.plaster(c, 40 + i * 7 + len(k)))
-for k, c in (('red', '#a8241e'), ('black', '#38303e'), ('brown', '#6e3a20'), ('green', '#2a6a50')): T(f'lacquer_{k}_planks', px.planks(c, 5 + len(k), .3)); T(f'lacquer_{k}_pillar', px.pillar(c, len(k))); T(f'lacquer_{k}_pillar_top', px.pillar_top(c))
+for k, c in (('red', '#a8241e'), ('black', '#38303e'), ('brown', '#6e3a20'), ('green', '#2a6a50')): T(f'lacquer_{k}_planks', px.planks(c, 5 + len(k), .3)); T(f'lacquer_{k}_pillar', pillar(c,len(k))); T(f'lacquer_{k}_pillar_top', px.pillar_top(c))
 for n, c in (('paving_stone', '#b4aea2'), ('dark_paving', '#5e6270')):
     for i in range(3): T(f'{n}_{i}', px.paving(c, 60 + i * 5))
 for k, a, b, f in (('ginkgo', '#ffdc5a', '#b8781c', None), ('maple', '#f0602a', '#7a1a18', None), ('plum', '#f0a0b8', '#a84a6a', ('#fff0f4', '#ffd860')), ('wisteria', '#b890e8', '#4a3088', ('#e8d4ff', '#fff0ff'))): T(k + '_leaves', px.leaves(a, b, 9 + len(k), f, cluster=((0, 0), (0, 1), (1, 1), (0, 2)) if k == 'wisteria' else ((0, 0), (1, 0), (1, 1))))

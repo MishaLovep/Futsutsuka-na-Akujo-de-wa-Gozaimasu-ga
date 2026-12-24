@@ -2,6 +2,26 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.6.0 Jardim ao Luar (24/12/2026)
+
+A atualização mantém os identificadores dos blocos, itens e entidades. Para experimentar, importe o pacote em uma instância separada e faça uma cópia do seu mundo.
+
+### A corte
+- Nova tela inicial com palácio ao luar e pétalas. Botões, barra de atalhos, calendário e painel de Qi receberam acabamentos em laca e ouro.
+- Os oito chefes têm retratos em pixel art, efeitos de partículas e barras com porcentagem de vida. A barra de Yuki-onna tem pingentes de gelo e flocos de neve.
+- Os 15 modelos do bestiário ganharam detalhes, incluindo brincos móveis, plumas, adornos, antenas e cristais.
+- Os trajes dos moradores têm punhos bordados e pingentes. As mãos se soltam na corrida, os gestos de conversa entram aos poucos e os moradores provam os presentes comestíveis que aceitam.
+
+### Movimento e clima
+- Transições da corrida e dos saltos do jogador ajustadas ao tempo decorrido. Os quadrúpedes alternam o passo com o galope, e os animais e montarias reagem ao receber comida.
+- As asas, o pescoço e as patas do grou acompanham a decolagem e o pouso.
+- Chuva e neve mudam de inclinação com o vento e ficam mais discretas perto da câmera. A aurora aparece e desaparece gradualmente.
+
+### Construção e cultivo
+- Telhas com acabamento lateral, pilares de laca ornamentados e cinco cores de lanternas com brilho animado.
+- 24 cultivos sazonais com novas fileiras de folhas, sulcos e reflexos de água. Novos detalhes nos sacos de sementes e regadores.
+- 90 armas e ferramentas com acabamentos por graduação e clã. Os 30 equipamentos lendários têm um reflexo animado.
+
 ## 0.5.0: Lendas (24/12/2026)
 
 Mundos das versões anteriores continuam funcionando. Os covis aparecem em áreas ainda não exploradas perto da costa; com as oferendas, os guardiões podem ser chamados em qualquer lugar.
