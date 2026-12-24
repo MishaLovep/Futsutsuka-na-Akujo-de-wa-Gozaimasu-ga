@@ -61,6 +61,7 @@ public class CharacterModel {
         scabbard = torso.child(4.8,1.35,0);
         blade = foreR.child(0,-5.05,0);
         extras();
+        root.settle();
     }
 
     private static Mesh p(double x, double y, double z, double w, double h, double d, double[] patch) { return Mesh.patch(x, y, z, w, h, d, patch[0], patch[1], T); }

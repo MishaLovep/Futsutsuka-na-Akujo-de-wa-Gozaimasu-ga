@@ -19,7 +19,7 @@ public final class Part {
     /** Pose de repouso, somada à animação. */
     public float bx, by, bz;
     private Mesh mesh;
-    private final List<Mesh> pending = new ArrayList<>();
+    final List<Mesh> pending = new ArrayList<>();
     public final List<Part> children = new ArrayList<>();
 
     public Part(double x, double y, double z) { px = (float) x; py = (float) y; pz = (float) z; }
@@ -32,6 +32,9 @@ public final class Part {
         children.add(p);
         return p;
     }
+
+    /** Chamar uma vez, com o modelo pronto: tira as faces que dividiriam o mesmo plano. */
+    public Part settle() { Layers.settle(this); return this; }
 
     public void rot(double x, double y, double z) { xr = (float) x; yr = (float) y; zr = (float) z; }
 

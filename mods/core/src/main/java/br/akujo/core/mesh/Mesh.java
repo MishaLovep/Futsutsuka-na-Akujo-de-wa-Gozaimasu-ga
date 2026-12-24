@@ -14,6 +14,7 @@ public final class Mesh {
     private final float[] d;
 
     private Mesh(float[] d) { this.d = d; }
+    float[] data() { return d; }
 
     /** Constrói a partir de uma grade [linha][coluna]{x,y,z,u,v}. Os extremos coincidentes compartilham a normal. */
     static Mesh grid(float[][][] p, boolean closed) {

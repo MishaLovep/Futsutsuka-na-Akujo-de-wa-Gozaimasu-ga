@@ -143,6 +143,7 @@ public class DevTest implements ClientModInitializer {
             }
             case "click" -> { String[] p = a[1].split(" "); mc.screen.mouseClicked(Double.parseDouble(p[0]), Double.parseDouble(p[1]), 0); }
             case "close" -> { if (mc.screen != null) mc.screen.onClose(); }
+            case "audit" -> MeshAudit.all();
             case "expect" -> expect(mc, a[1].split(" "));
             case "locate" -> mc.getSingleplayerServer().execute(() -> { // registra onde a semente pôs cada construção
                 var l = mc.getSingleplayerServer().overworld();

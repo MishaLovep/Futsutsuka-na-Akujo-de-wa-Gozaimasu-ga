@@ -35,6 +35,7 @@ public class Rig {
                 for (JsonElement c : b.getAsJsonArray("cubes")) { double[] q = nums(c.getAsJsonArray()); p.add(Mesh.box(q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], size, q[8])); }
                 bones.put(b.get("name").getAsString(), p);
             }
+            roots.forEach(Part::settle);
         } catch (Exception e) { throw new IllegalStateException("Modelo ilegível: " + path, e); }
     }
 
