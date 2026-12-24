@@ -4,16 +4,23 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.8.0
+## Baixar a versão 0.9.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.8.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.8.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.9.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.9.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.9.0: Armário** (24/12/2026)
+
+![Roupas do armário](docs/img/roupas.jpg)
+
+- Armário com 28 roupas em três tons e 12 adereços, para vestir no lugar da roupa da sua skin
+- Cada clã, guardião e momento da história rende peças novas
 
 **0.8.0: Domínios** (24/12/2026)
 
@@ -160,6 +167,23 @@ Plante com uma enxada, regue todo dia e consulte o **Almanaque** (B) para saber 
 
 A barra verde é o **vigor**. A barra dourada sob a vida do chefe é a **postura**: quando ela enche, ele perde o equilíbrio e o próximo golpe é fatal. Quem já jogava com a esquiva no Z continua com ela no Z; mude em Opções > Controles, se quiser.
 
+## Armário
+
+![Tela do armário](docs/img/armario.jpg)
+
+Coloque o armário no chão e toque nele. Escolha a aba de um clã, dos guardiões ou dos adereços e clique numa peça para provar. As que têm cadeado mostram como consegui-las.
+
+| Peça | Como ganhar |
+|---|---|
+| Veste simples | Ser do clã, ou 25 de amizade com a donzela dele |
+| Hanfu de corte | Ser da corte do clã (ou nível 6), ou 50 de amizade |
+| Traje de duelo | Vencer o chefe do clã |
+| Veste cerimonial | Ser do clã e vencer o guardião dele, ou 80 de amizade |
+| Roupas dos guardiões e do dragão | Vencer cada um |
+| Veste de núpcias | Casar |
+
+O botão **Corpo** alterna entre slim e clássico, e o botão **Armadura** esconde a armadura sem tirar a proteção.
+
 ## Lendas: chefes, domínios e montarias
 
 ![Os chefes dos cinco clãs](docs/img/chefes-de-cla.jpg)
@@ -218,6 +242,7 @@ Cada um é um jar separado.
 | `akujo-characters` | 14 personagens da obra, moradores, família e pretendentes |
 | `akujo-bestiary` | Treze chefes, seis dimensões, sete criaturas, altares, oferendas, selos e barras de vida próprias |
 | `akujo-duel` | Batalha: vigor, esquiva, guarda, golpe carregado, postura, trava de mira e a Cabaça de Orvalho |
+| `akujo-wardrobe` | Armário com roupas dos clãs e dos guardiões, adereços e ajuste de corpo |
 | `akujo-mounts` | Seis montarias lendárias e o Apito de Jade |
 | `akujo-realm` | O reino: relevo, regiões, biomas, estradas e placas |
 | `akujo-structures` | Corte, sedes, vilas, pousadas e marcos de cada região |

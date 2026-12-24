@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_wardrobe", "version": "${version}",
+  "name": "Akujo: Armário",
+  "description": "Roupas dos cinco clãs e dos guardiões para vestir por cima da skin, com adereços e ajuste para braço fino ou largo.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_wardrobe/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.wardrobe.Wardrobe"], "client": ["br.akujo.wardrobe.client.WardrobeClient"]},
+  "mixins": ["akujo_wardrobe.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_bonds": "*", "akujo_origins": "*", "akujo_rpg": "*", "akujo_bestiary": "*"}
+}

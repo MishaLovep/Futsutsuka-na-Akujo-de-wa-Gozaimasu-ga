@@ -1,0 +1,40 @@
+outfit simple_kou kou simple
+outfit court_kou kou court
+outfit duel_kou kou duel
+outfit rite_kou kou rite
+outfit simple_shu shu simple
+outfit court_shu shu court
+outfit duel_shu shu duel
+outfit rite_shu shu rite
+outfit simple_kin kin simple
+outfit court_kin kin court
+outfit duel_kin kin duel
+outfit rite_kin kin rite
+outfit simple_ran ran simple
+outfit court_ran ran court
+outfit duel_ran ran duel
+outfit rite_ran ran rite
+outfit simple_gen gen simple
+outfit court_gen gen court
+outfit duel_gen gen duel
+outfit rite_gen gen rite
+outfit travel other free
+outfit wedding other wed
+outfit kyuubi legend boss:kyuubi
+outfit shuten legend boss:shuten
+outfit jorogumo legend boss:jorogumo
+outfit tengu legend boss:tengu
+outfit yuki_onna legend boss:yuki_onna
+outfit celestial_dragon legend boss:celestial_dragon
+acc flower free
+acc hairpin level:5
+acc crown noble
+acc straw_hat free
+acc fox_mask boss:kyuubi
+acc fox_ears boss:kyuubi
+acc oni_horns boss:shuten
+acc spider_comb boss:jorogumo
+acc tengu_mask boss:tengu
+acc ice_crown boss:yuki_onna
+acc dragon_horns boss:celestial_dragon
+acc veil wed

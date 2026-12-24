@@ -16,7 +16,7 @@ def inspect(folder):
         index = json.loads(archive.read('modrinth.index.json'))
         version = index['versionId']
         jars = [p for p in archive.namelist() if p.endswith('.jar')]
-        assert len(jars) == 18
+        assert len(jars) == 19
         for path in jars:
             data = archive.read(path)
             assert data == alternative.read(path.removeprefix('overrides/'))
@@ -60,7 +60,7 @@ def inspect(folder):
             dimensions(path.replace('rigs/', 'textures/entity/').replace('.json','.png'))
             rigs += 1
 
-    assert rigs == 26
+    assert rigs == 66
     assert dimensions('assets/akujo_core/textures/gui/palace.png') == (1672,941)
     assert dimensions('assets/akujo_core/textures/gui/title.png') == (1280,320)
     bosses = [key.split('.')[-1] for key in read('assets/akujo_bestiary/lang/pt_br.json')

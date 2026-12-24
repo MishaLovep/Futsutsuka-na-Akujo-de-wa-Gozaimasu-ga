@@ -1,0 +1,139 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "akujo_wardrobe:block/closet_side",
+  "s": "akujo_wardrobe:block/closet_side",
+  "d": "akujo_wardrobe:block/closet_top",
+  "g": "akujo_wardrobe:block/closet_gold"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    14,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#d"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    1,
+    1.4
+   ],
+   "to": [
+    7,
+    4,
+    2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#g"
+    },
+    "down": {
+     "texture": "#g"
+    },
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    },
+    "east": {
+     "texture": "#g"
+    },
+    "west": {
+     "texture": "#g"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    1,
+    1.4
+   ],
+   "to": [
+    10,
+    4,
+    2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#g"
+    },
+    "down": {
+     "texture": "#g"
+    },
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    },
+    "east": {
+     "texture": "#g"
+    },
+    "west": {
+     "texture": "#g"
+    }
+   }
+  },
+  {
+   "from": [
+    -0.5,
+    13.5,
+    1
+   ],
+   "to": [
+    16.5,
+    16,
+    15.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

@@ -2,6 +2,20 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.9.0: Armário (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando. Quem já joga recebe o armário ao entrar.
+
+### Armário
+- Bloco novo: toque nele para trocar de roupa, com prova em 3D. Todo mundo ganha um; também dá para fabricar
+- A roupa substitui a da skin, em vez de ir por cima. A cabeça continua a sua, e as mãos usam o tom de pele do seu rosto
+- 28 roupas: quatro para cada clã (simples, de corte, de duelo e cerimonial), seis dos guardiões, uma de viagem e uma de núpcias, cada uma em três tons
+- 12 adereços de cabeça, que também podem ser usados com a sua skin
+- As peças têm volume e movimento: saias que abrem com o passo, mangas largas, capas, caudas e asas
+- Braço slim ou clássico, seguindo a skin ou à sua escolha
+- A armadura protege do mesmo jeito, e você decide se ela aparece
+- As roupas são conquistadas: pelo seu clã, por amizade, posição, casamento e chefes vencidos. Dá para provar as que ainda faltam
+
 ## 0.8.0: Domínios (24/12/2026)
 
 Mundos das versões anteriores continuam funcionando. Os covis novos, com chefe de clã e altar, aparecem em áreas ainda não exploradas. Em mundos já explorados, use a oferenda em qualquer chão: ela ergue o altar.

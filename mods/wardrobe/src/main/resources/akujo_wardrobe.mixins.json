@@ -1,0 +1,1 @@
+{"required": true, "package": "br.akujo.wardrobe.mixin", "compatibilityLevel": "JAVA_21", "client": ["PlayerRendererMixin", "ArmorLayerMixin"], "injectors": {"defaultRequire": 1}}
