@@ -76,11 +76,30 @@ for k, (c, pt, en, dpt, den) in SP.items():
 m.tr('item.akujo_core.scroll', 'Pergaminho: %s', 'Scroll: %s')
 # Arco Exorcista: parado e três estágios de tensão
 def bow(pull):
-    i = Icon(); b = [(8, 3), (17, 4), (25, 9), (28, 16), (27, 25)] ; i.line([(5, 5), (13, 4), (22, 8), (27, 15), (28, 26)], '#7a1a1e', 3); i.line([(6, 4.6), (13, 3.6), (22, 7.4), (27.6, 15), (28.6, 25)], '#f0a070', .9)
-    for x, y in ((13, 4), (22, 8.2), (27, 15)): i.oval(x - 2, y - 2, x + 2, y + 2, [(0, '#fff0a8'), (1, '#b07a20')])
-    q = (16 - pull * 3, 17 + pull * 3); i.line([(5, 5), q, (28, 26)], '#fffbe0', .8)
-    if pull: i.line([q, (q[0] + 14, q[1] - 14)], '#c8a060', 1.2); i.poly([(q[0] + 17, q[1] - 17), (q[0] + 15, q[1] - 12), (q[0] + 12, q[1] - 15)], [(0, '#ffffff'), (1, '#a8d8f0')])
-    i.poly([(27, 25), (31, 30), (27, 29)], [(0, '#ff5a4a'), (1, '#a01818')]); return i.out('#2a0a0c')
+    # Arco de duas fênix. A corda e a flecha compartilham o mesmo entalhe.
+    i=Icon()
+    q=(15-3.4*pull,17+3.4*pull)
+    tip=4+pull
+    i.line([(tip,5),q,(27,32-tip)],'#ffe3ba',.88)
+    for side in [0,1]:
+        def reflect(pts): return [(32-y,32-x) if side else (x,y) for x,y in pts]
+        arm=reflect([(tip,5),(10,7),(15,4),(20,6),(24,9)])
+        i.line(arm,'#471327',3.6)
+        i.line(arm,'#e34532',2.2)
+        i.line(arm,'#ffda77',.88)
+        for x,y in [(8,5),(14,4),(19,6)]:
+            i.poly(reflect([(x-5,y-3),(x+1,y-2),(x+3,y+2),(x,y+1)]),[(0,'#fff69c'),(1,'#ed3828')])
+        i.poly(reflect([(14,6),(18,10),(11,9),(7,12),(10,7)]),[(0,'#ffe594'),(1,'#b61343')])
+    i.line([(19,6),(26,13)],'#2f203d',3)
+    for k in (0,3,6):
+        i.line([(18+k,7+k),(20+k,5+k)],'#ffc751',1.4)
+    if pull:
+        i.line([q,(29,3)],'#fd9664',1.6)
+        i.line([q,(29,3)],'#fff4bf',.7)
+        i.poly([(30,2),(28,9),(26,6),(23,4)],[(0,'#ffffff'),(1,'#71e3f7')])
+    else:
+        i.oval(19.5,7,25,12,[(0,'#ffffcc'),(1,'#1fcbd0')])
+    return i.out('#210c2a')
 m.item('exorcist_bow', 'Arco Exorcista', 'Exorcist Bow', bow(0), 'item/bow')
 b = json.load(open(m.path('assets/akujo_core/models/item/exorcist_bow.json'))); b['overrides'] = [{'predicate': {'pulling': 1, **({'pull': p} if p else {})}, 'model': f'akujo_core:item/exorcist_bow_pulling_{n}'} for n, p in ((0, 0), (1, .65), (2, .9))]; m.asset('models/item/exorcist_bow', b)
 for n in range(3): m.tex(f'item/exorcist_bow_pulling_{n}', bow(n + 1)); m.asset(f'models/item/exorcist_bow_pulling_{n}', {'parent': 'minecraft:item/bow', 'textures': {'layer0': f'akujo_core:item/exorcist_bow_pulling_{n}'}})

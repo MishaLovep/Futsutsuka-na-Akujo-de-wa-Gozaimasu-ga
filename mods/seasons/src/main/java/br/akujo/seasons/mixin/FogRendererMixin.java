@@ -16,9 +16,9 @@ abstract class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("TAIL"))
     private static void akujo$haze(Camera c, FogRenderer.FogMode m, float far, boolean thick, float dt, CallbackInfo ci) {
         float h = AkujoSeasonsClient.haze;
-        if (h < .02f || c.getFluidInCamera() != FogType.NONE || m != FogRenderer.FogMode.FOG_TERRAIN) return;
+        if (net.minecraft.client.Minecraft.getInstance().level.dimension() != net.minecraft.world.level.Level.OVERWORLD || h < .02f || c.getFluidInCamera() != FogType.NONE || m != FogRenderer.FogMode.FOG_TERRAIN) return;
         float end = RenderSystem.getShaderFogEnd();
         RenderSystem.setShaderFogStart(RenderSystem.getShaderFogStart() * (1 - h) + 4 * h);
-        RenderSystem.setShaderFogEnd(end * (1 - h * .72f) + 30 * h * .72f);
+        RenderSystem.setShaderFogEnd(Math.min(end, end * (1 - h * .72f) + 30 * h * .72f));
     }
 }

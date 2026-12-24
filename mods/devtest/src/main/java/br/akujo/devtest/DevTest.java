@@ -86,6 +86,18 @@ public class DevTest implements ClientModInitializer {
         steps.poll();
         System.out.println("[devtest] " + s);
         switch (a[0]) {
+            case "story" -> mc.setScreen(new br.akujo.origins.client.RebirthScreen(
+                    new br.akujo.origins.AkujoOrigins.Story("gen","common",java.util.List.of())));
+            case "walk" -> {
+                String[] q=a[1].split(" ");
+                var server=mc.getSingleplayerServer();
+                server.execute(() -> {
+                    var pl=server.getPlayerList().getPlayers().getFirst();
+                    pl.serverLevel().getEntitiesOfClass(br.akujo.characters.CourtNpc.class,pl.getBoundingBox().inflate(18))
+                            .stream().filter(e -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals(q[0]))
+                            .forEach(e -> {e.setNoAi(false); e.getNavigation().moveTo(Double.parseDouble(q[1]),e.getY(),Double.parseDouble(q[2]),1.15);});
+                });
+            }
             case "nobirth" -> br.akujo.origins.AkujoOrigins.enabled = false;
             case "load" -> { mc.createWorldOpenFlows().openWorld(java.util.Objects.requireNonNull(new java.io.File(mc.gameDirectory, "saves").list())[0], () -> System.out.println("[devtest] ? mundo não abriu")); wait = 40; }
             case "world" -> {

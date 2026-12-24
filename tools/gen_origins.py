@@ -35,8 +35,9 @@ def s1():
     q = random.Random(8); im = gradient(W, H, [(0, '#05040c'), (.5, '#100c24'), (1, '#05040c')]).convert('RGB'); glow(im, 192, 60, 130, '#5a4a9a', .5); d = ImageDraw.Draw(im)
     for _ in range(170): x, y = q.randrange(W), q.randrange(H); d.point([x, y], fill=mix('#100c24', '#c8d0ff', q.random()))
     pts = [(192 + math.sin(t * .22) * (12 + t * 1.5) + math.sin(t * .07) * 40, t * 2.2) for t in range(100)]; d.line(pts, fill=rgb('#7a0a20'), width=4); d.line(pts, fill=rgb('#ff4a5e'), width=2)
-    x, y = 214, 132; d.polygon([(x - 8, y - 22), (x + 6, y - 26), (x + 10, y - 6), (x - 6, y + 4)], fill=rgb('#4a3a7a')); d.ellipse([x - 5, y - 24, x + 5, y - 14], fill=rgb('#f0e4f0')); d.polygon([(x - 6, y - 13), (x + 6, y - 13), (x + 8, y + 6), (x + 22, y + 30), (x + 2, y + 34), (x - 6, y + 8)], fill=rgb('#c8b8f0')); d.polygon([(x - 6, y - 12), (x - 4, y - 4), (x - 26, y - 10), (x - 28, y - 18)], fill=rgb('#b0a0e0')); d.line([x - 7, y - 1, x + 8, y - 1], fill=rgb('#e0506a'), width=3)
-    for _ in range(50): xx, yy = x + q.gauss(0, 34), y + q.gauss(0, 34); d.rectangle([xx, yy, xx + 1, yy + 1], fill=rgb(q.choice(['#ffd0ec', '#ffffff', '#c8b8f0'])))
+    for _ in range(80):
+        xx, yy = q.choice(pts)
+        d.point((xx+q.gauss(0,9), yy+q.gauss(0,5)),fill=rgb(q.choice(['#ffd0ec','#ff786b','#ffb080'])))
     save('scene_1', im)
 def s2():
     q = random.Random(15); im = gradient(W, H, [(0, '#0c1236'), (.55, '#4a3a7a'), (.62, '#c87a9a'), (1, '#1a1a44')]).convert('RGB'); d = ImageDraw.Draw(im)
@@ -54,9 +55,9 @@ def s3():
     save('scene_3', im)
 for f in (s0, s1, s2, s3): f()
 for l in '''story.akujo.0|Naquela noite chovia. Você voltava para casa com o guarda-chuva vermelho, pensando no que faria no dia seguinte. O dia seguinte não veio.|It was raining that night. You were walking home under a red umbrella, thinking about tomorrow. Tomorrow never came.
-story.akujo.1|Não doeu. Houve silêncio, e depois um fio vermelho, fino e quente, puxando você com cuidado pela mão.|It did not hurt. There was silence, and then a red thread, thin and warm, gently pulling you by the hand.
-story.akujo.2|Num rio de lanternas, uma voz perguntou: "Se pudesse florescer outra vez, em solo desconhecido, você aceitaria?"|On a river of lanterns, a voice asked: "If you could bloom again, in unknown soil, would you accept?"
-story.akujo.3|Você disse que sim. Cinco portas se abriram: terra, fogo, metal, madeira e água. O destino, e não você, escolheria uma.|You said yes. Five doors opened: earth, fire, metal, wood and water. Fate, not you, would choose one.
+story.akujo.1|O ruído da chuva cessou. Um fio vermelho se enrolou no seu dedo. Do outro lado, alguém puxou de leve.|The rain fell silent. A red thread wound itself around your finger. Someone at the other end gave it a gentle tug.
+story.akujo.2|A deusa do rio de lanternas estendeu a mão. “Trouxe você até aqui. Se eu lhe der outra vida, o que fará com ela?”|The goddess of the lantern river held out her hand. “I brought you here. If I give you another life, what will you do with it?”
+story.akujo.3|Você segurou o fio. A deusa sorriu. “Então renasça.” Cinco portas se abriram sobre as águas, uma para cada clã.|You held on to the thread. The goddess smiled. “Then be reborn.” Five gates opened above the water, one for each clan.
 story.akujo.wheel|O fio vermelho gira entre os cinco clãs...|The red thread spins among the five clans...
 story.akujo.chosen|%s. O seu elemento é %s.|%s. Your element is %s.
 story.akujo.child_common|Você nasceu numa casa simples da vila do %s. Cresceu com as mãos na terra e o riso fácil. Hoje, aos vinte anos, acordou lembrando de tudo.|You were born in a humble village house of the %s. You grew up with your hands in the soil. Today, at twenty, you woke up remembering everything.

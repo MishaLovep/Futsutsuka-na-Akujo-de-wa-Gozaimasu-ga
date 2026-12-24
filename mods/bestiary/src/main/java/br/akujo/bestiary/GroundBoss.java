@@ -23,11 +23,11 @@ public abstract class GroundBoss extends Boss {
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
-            @Override public boolean canUse() { return !busy() && super.canUse(); }
-            @Override public boolean canContinueToUse() { return !busy() && super.canContinueToUse(); }
+        meleeGoal();
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, .6) {
+            @Override public boolean canUse() { return getTarget()==null && !committed() && super.canUse(); }
+            @Override public boolean canContinueToUse() { return getTarget()==null && !committed() && super.canContinueToUse(); }
         });
-        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, .6));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 14));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, Monster.class));

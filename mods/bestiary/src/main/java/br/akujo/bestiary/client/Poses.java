@@ -28,6 +28,7 @@ final class Poses {
             for (String s : new String[]{"bl", "br"}) { r.get("leg_" + s).turn(-.5 * crouch + .95 * air, 0, 0); r.get("shin_" + s).turn(.9 * crouch, 0, 0); }
             r.get("jaw").turn(.6 * air, 0, 0);
         }
+        if (e.preparation(n.dt())>0) { float k=e.preparation(n.dt()); r.get("mane").turn(-.18*k,0,0); r.get("leg_fr").turn(-.8*k,0,-.28*k); }
     }
 
     static void kyuubi(Rig r, Kyuubi e, Now n) {
@@ -47,6 +48,7 @@ final class Poses {
         r.get("leg_fr").turn(-.9 * a, 0, 0); r.get("leg_fl").turn(-.6 * a, 0, 0);
         if (act == Kyuubi.POUNCE) { float c = n.hump(0, 9, 11, 14), f = n.hump(12, 15, 30, 36); r.get("body").oy -= 5 * c; r.get("body").turn(.2 * c - .35 * f, 0, 0); for (String s : new String[]{"fl", "fr"}) { r.get("leg_" + s).turn(.5 * c - 1.3 * f, 0, 0); r.get("shin_" + s).turn(-.8 * c, 0, 0); } for (String s : new String[]{"bl", "br"}) { r.get("leg_" + s).turn(-.6 * c + 1.1 * f, 0, 0); r.get("shin_" + s).turn(1.1 * c, 0, 0); } r.get("jaw").turn(.6 * f, 0, 0); }
         if (act == Kyuubi.MIRAGE) { float s = 1 - n.hump(2, 9, 10, 18); for (String b : new String[]{"root"}) { r.get(b).sx = r.get(b).sz = Math.max(.05f, s); r.get(b).sy = 1 + (1 - s) * .5f; } }
+        if (e.preparation(n.dt())>0) { float k=e.preparation(n.dt()); r.get("neck").turn(-.21*k,.35*k,0); r.get("jaw").turn(.54*k,0,0); }
     }
 
     static void yuki(Rig r, YukiOnna e, Now n) {
@@ -71,6 +73,7 @@ final class Poses {
         if (act == YukiOnna.BLIZZARD) r.get("root").yr = n.ramp(10, 64) * 12.566f;
         if (act == YukiOnna.SHARDS) { float c = n.hump(2, 14, 36, 44), j = Math.max(0, n.sin(.8, 0)) * c; r.get("armR").turn(-1.1 * c - .25 * j, 0, 0); r.get("armL").turn(-1.1 * c - .25 * j, 0, 0); r.get("orb").scale += .7f * c; r.get("orb").oz += 5 * c; }
         if (act == YukiOnna.VANISH) { float s = Math.max(.02f, 1 - n.hump(0, 5, 7, 14)); r.get("root").sx = r.get("root").sz = s; float up = n.hump(12, 26, 31, 35); r.get("armR").turn(-2.4 * up, 0, 0); r.get("armL").turn(-2.4 * up, 0, 0); float down = n.hump(32, 35, 40, 46); r.get("armR").turn(.4 * down, 0, 0); r.get("armL").turn(.4 * down, 0, 0); r.get("torso").turn(.4 * down, 0, 0); }
+        if (e.preparation(n.dt())>0) { float k=e.preparation(n.dt()); r.get("armR").turn(-1.1*k,.32*k,-.41*k); r.get("torso").turn(-.14*k,.24*k,0); }
     }
 
     static void shuten(Rig r, Shuten e, Now n) {
@@ -86,6 +89,7 @@ final class Poses {
             case Shuten.CALL -> { float c = n.hump(4, 14, 30, 40); r.get("armR").turn(-2.9 * c, 0, 0); r.get("head").turn(-.5 * c, 0, 0); }
             default -> { }
         }
+        if (e.preparation(n.dt())>0) { float k=e.preparation(n.dt()); r.get("armR").turn(-1.9*k,.32*k,-.48*k); r.get("torso").turn(-.14*k,.52*k,0); }
     }
 
     static void tengu(Rig r, Tengu e, Now n) {
@@ -102,6 +106,7 @@ final class Poses {
         if (act == Tengu.FEATHERS) { float c = n.hump(4, 14, 48, 56); r.get("wingL").turn(0, .5 * c, .5 * c); r.get("wingR").turn(0, -.5 * c, -.5 * c); r.get("armR").turn(-1.3 * c + n.sin(1, 0) * .3 * c, 0, 0); }
         if (act == Tengu.DIVE) { float d = n.ramp(30, 34) * (1 - n.ramp(58, 66)); r.get("root").turn(1.25 * d, 0, 0); r.get("wingL").turn(0, -.9 * d, .6 * d); r.get("wingR").turn(0, .9 * d, -.6 * d); r.get("armL").turn(-2.4 * d, 0, 0); r.get("head").turn(-.8 * d, 0, 0); }
         if (act == Tengu.WHIRL) { float c = n.hump(4, 14, 80, 90); r.get("armR").turn(-2.6 * c, 0, 0); r.get("fan").turn(0, 0, n.t() * .6 * c); r.get("armL").turn(-.7 * c, 0, .5 * c); }
+        if (e.preparation(n.dt())>0) { float k=e.preparation(n.dt()); r.get("armR").turn(-1.7*k,.28*k,-.62*k); r.get("torso").turn(-.17*k,.37*k,0); }
     }
 
     static void jorogumo(Rig r, Jorogumo e, Now n) {
@@ -118,6 +123,7 @@ final class Poses {
         for (String s : new String[]{"0L", "0R"}) { int g = s.endsWith("L") ? 1 : -1; r.get("l" + s).turn(0, -.5 * a * g, .9 * a * g); r.get("k" + s).turn(0, 0, .5 * a * g); }
         r.get("armR").turn(-.55, .4, 0); r.get("armL").turn(-.55, -.4, 0); r.get("foreR").turn(-.8, 0, 0); r.get("foreL").turn(-.8, 0, 0);
         r.get("armR").turn(-1.6 * rain - .8 * web - .6 * q, 0, -.5 * rain - .8 * q); r.get("armL").turn(-1.6 * rain - .8 * web - .6 * q, 0, .5 * rain + .8 * q); r.get("head").turn(-.4 * rain - .3 * q, 0, n.sin(.03, 0) * .1); r.get("torso").turn(.2 * web, n.sin(.04, 0) * .06, 0);
+        if (e.preparation(n.dt())>0) { float k=e.preparation(n.dt()); r.get("l0R").turn(0,-.4*k,-.48*k); r.get("l0L").turn(0,.4*k,.48*k); }
     }
 
     static void oni(Rig r, Oni e, Now n) {

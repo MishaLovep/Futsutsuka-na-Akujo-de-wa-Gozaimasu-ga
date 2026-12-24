@@ -1,0 +1,103 @@
+nobirth
+wait 60
+world flat 2561
+wait 70
+cmd gamerule sendCommandFeedback false
+cmd gamerule doMobLoot false
+cmd gamerule keepInventory true
+cmd time set 11000
+cmd tp @s 0 -60 0 0 4
+cmd clear @s
+cmd akujo_ceu clear
+cmd fill -14 -61 -10 14 -61 18 akujo_decor:dark_paving
+cmd fill -14 -60 14 14 -56 14 akujo_decor:plaster_cream
+cmd fill -14 -55 13 14 -55 15 akujo_decor:roof_black
+cmd fill -6 -60 13 -6 -56 13 akujo_decor:lacquer_red_pillar
+cmd fill 6 -60 13 6 -56 13 akujo_decor:lacquer_red_pillar
+cmd setblock -5 -56 13 akujo_decor:lantern_red[hanging=true]
+cmd setblock 5 -56 13 akujo_decor:lantern_red[hanging=true]
+cmd summon akujo_characters:shinu -3 -60 5 {Rotation:[-90f,0f]}
+wait 15
+walk shinu 5 5
+wait 13
+shot caminho
+wait 23
+walk shinu -5 5
+wait 17
+shot volta
+wait 40
+cmd kill @e[type=!minecraft:player]
+cmd give @s akujo_arsenal:gen_legend_naginata
+cmd give @s akujo_arsenal:shu_legend_katana
+cmd give @s akujo_arsenal:kin_legend_war_fan
+cmd give @s akujo_arsenal:ran_legend_yari
+cmd give @s akujo_arsenal:kou_legend_kanabo
+cmd give @s akujo_arsenal:gen_legend_pickaxe
+cmd give @s akujo_arsenal:shu_legend_axe
+cmd give @s akujo_arsenal:kou_legend_guandao
+cmd give @s akujo_arsenal:ran_legend_bo_staff
+wait 22
+shot arsen
+cam THIRD_PERSON_FRONT
+wait 30
+shot arma
+swing
+wait 3
+shot corte
+wait 19
+key key.keyboard.3
+wait 25
+shot leque
+swing
+wait 14
+key key.keyboard.2
+wait 25
+shot katana
+swing
+wait 12
+cmd item replace entity @s weapon.mainhand with akujo_core:exorcist_bow
+hold use on
+wait 27
+shot arco
+hold use off
+wait 12
+cmd item replace entity @s weapon.mainhand with akujo_arsenal:shu_legend_katana
+cam FIRST_PERSON
+cmd item replace entity @s armor.head with minecraft:diamond_helmet
+cmd item replace entity @s armor.chest with minecraft:diamond_chestplate
+cmd item replace entity @s armor.legs with minecraft:diamond_leggings
+cmd item replace entity @s armor.feet with minecraft:diamond_boots
+cmd gamemode survival
+cmd summon akujo_bestiary:yuki_onna 0.5 -60 10 {Rotation:[180f,0f]}
+wait 68
+key key.mouse.left
+wait 22
+stats
+wait 26
+shot yuki
+stats
+wait 48
+stats
+wait 40
+stats
+wait 32
+stats
+cmd kill @e[type=!minecraft:player]
+wait 45
+cmd tp @s 0 -60 0 0 8
+cmd effect give @s instant_health 1 5 true
+cmd summon akujo_bestiary:shuten 0.5 -60 10 {Rotation:[180f,0f]}
+wait 95
+stats
+wait 27
+shot shuten
+stats
+wait 45
+stats
+wait 40
+stats
+wait 55
+stats
+cmd kill @e[type=!minecraft:player]
+wait 36
+quit

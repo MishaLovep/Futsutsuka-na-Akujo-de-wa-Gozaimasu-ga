@@ -42,24 +42,24 @@ public class Jorogumo extends GroundBoss {
         getNavigation().stop();
         switch (a) {
             case WEB -> { // linha de seda: quem estiver no caminho fica preso e é puxado
-                face(t);
-                Vec3 m = position().add(0, 1.8, 0), v = t.position().add(0, 1, 0).subtract(m);
+                if (left==39) { lock(t); lane(1.2f,27); }
+                Vec3 m = position().add(0, 1.8, 0), v = locked.add(0, 1, 0).subtract(m);
                 if (left > 16) return;
                 for (double k = 0; k < 1; k += .06) { Vec3 q = m.add(v.scale(k)); l.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.STRING)), q.x, q.y, q.z, 1, .03, .03, .03, 0); }
                 if (left == 16) playSound(ModSounds.get("whoosh"), 2, 1.4f);
-                if (left == 12 && v.length() < 18 && hasLineOfSight(t)) { t.hurt(damageSources().mobAttack(this), 4); t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, enraged() ? 90 : 60, 3), this); push(t, position(), -Math.min(2.2, v.length() * .16), .35); }
+                if (left == 12 && v.length() < 18 && t.position().distanceTo(locked)<=1.2 && hasLineOfSight(t)) { t.hurt(damageSources().mobAttack(this), 4); t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, enraged() ? 54 : 38, 1), this); push(t, position(), -Math.min(2.2, v.length() * .16), .35); }
             }
             case POUNCE -> {
-                if (left > 24) { face(t); circle(l, mark, 3.4, ParticleTypes.WITCH); }
+                if (left==43) { face(t); warn(mark,4,37); }
                 if (left == 24) { Vec3 v = mark.subtract(position()); setDeltaMovement(v.x * .1, .95, v.z * .1); hasImpulse = true; playSound(ModSounds.get("spider_roar"), 2, 1.3f); }
-                if (left < 20 && onGround()) { playSound(ModSounds.get("slam"), 3, 1.1f); wave(l, position(), 4, 10, .55, ParticleTypes.WITCH); actionTicks = 1; }
+                if (left < 20 && onGround()) { playSound(ModSounds.get("slam"), 3, 1.1f); wave(l, mark, 4, 9, .55, ParticleTypes.WITCH); actionTicks = 1; }
             }
             case RAIN -> {
                 if (left % (enraged() ? 5 : 8) == 0 && left > 10) {
                     BlockPos p = t.blockPosition().offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
                     Vec3 from = Vec3.atBottomCenterOf(p).add(0, 9, 0);
                     bolt(l, from, new Vec3(0, -1, 0), "curse", 5, .75f, 0);
-                    circle(l, Vec3.atBottomCenterOf(p), 1, ParticleTypes.WITCH);
+                    warn(Vec3.atBottomCenterOf(p),1,11);
                     playSound(ModSounds.get("spider_idle"), 1, 1);
                 }
             }

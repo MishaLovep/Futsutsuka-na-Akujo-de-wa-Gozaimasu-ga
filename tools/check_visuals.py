@@ -66,6 +66,18 @@ def inspect(folder):
     bosses = [key.split('.')[-1] for key in read('assets/akujo_bestiary/lang/pt_br.json')
               if key.startswith('boss.akujo.')]
     assert len(bosses) == 8
+    assert dimensions('assets/akujo_origins/textures/gui/story/goddess.png') == (1672,941)
+    for suffix in ('','_pulling_0','_pulling_1','_pulling_2'):
+        assert dimensions('assets/akujo_core/textures/item/exorcist_bow'+suffix+'.png') == (32,32)
+    for item in ('venom_hairpin','lion_dagger','celestial_blade'):
+        assert dimensions('assets/akujo_bestiary/textures/item/'+item+'.png') == (64,64)
+    for locale in ('pt_br','en_us'):
+        strings=read('assets/akujo_bestiary/lang/'+locale+'.json')
+        cues={key for key,value in strings.items() if key.startswith('cue.akujo.') and value.strip()}
+        assert len(cues)==27
+        for boss in bosses:
+            count=sum(key.startswith('cue.akujo.'+boss+'.') for key in cues)
+            assert count>=2 and all(f'cue.akujo.{boss}.{i+1}' in cues for i in range(count))
     for boss in bosses:
         assert dimensions('assets/akujo_bestiary/textures/gui/boss_'+boss+'.png') == (288,64)
 
@@ -84,7 +96,7 @@ def inspect(folder):
     gear = [p for p in resources if p.startswith('assets/akujo_arsenal/textures/item/') and p.endswith('.png')]
     assert len(gear) == 90
     for path in gear:
-        assert dimensions(path) == ((32,256) if '_legend_' in path else (32,32))
+        assert dimensions(path) == ((64,512) if '_legend_' in path else (64,64))
         if '_legend_' in path:
             assert path+'.mcmeta' in resources
     print(f'{version} • {len(jars)} mods • {rigs} modelos articulados • {len(bosses)} barras • '

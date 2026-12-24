@@ -8,11 +8,51 @@ for f in glob.glob(m.path('assets/akujo_bestiary/textures/entity/*.mcmeta')) + g
 i = Icon(); i.poly([(16, 2), (27, 9), (26, 21), (16, 31), (6, 21), (5, 9)], [(0, '#a8f4ff'), (.5, '#3a98d8'), (1, '#5a3ab8')]); i.poly([(16, 6), (23, 11), (16, 26)], [(0, '#e0fcff'), (1, '#4aa8e8')]); [i.line([(8, y), (16, y + 5), (24, y)], '#f0d070', 1) for y in (12, 17)]; m.item('dragon_scale', 'Escama Celestial', 'Celestial Scale', i.out('#0e2450'))
 i = Icon(); i.poly([(7, 4), (20, 4), (22, 14), (15, 31), (12, 18)], [(0, '#fffdf0'), (.6, '#f0dcb0'), (1, '#c8a468')]); i.rect(5, 2, 22, 7, [(0, '#f8d870'), (1, '#9a6a20')], 2); m.item('lion_fang', 'Presa do Leão', 'Lion Fang', i.out('#4a2e10'))
 i = Icon(); i.oval(3, 6, 29, 27, [(0, '#d07af0'), (.5, '#6a2a88'), (1, '#1e0828')]); [i.line([(6 + q * 5, 25), (9 + q * 4.4, 9)], '#f0a0ff', 1) for q in range(5)]; i.oval(8, 9, 16, 14, [(0, '#ffffff'), (1, '#c080e0')]); m.item('queen_chitin', 'Quitina da Rainha', 'Queen Chitin', i.out('#10021a'))
-def blade(n, pt, en, a, b, g1, g2, L=1, curve=0):
-    i = Icon(); i.poly([(9, 21), (24 * L + 3 * (1 - L), 4 + 6 * (1 - L)), (29 * L + 1.5 * (1 - L), 2 + 6 * (1 - L)), (28 * L + 2 * (1 - L), 8 + 6 * (1 - L)), (12, 24)], [(0, a), (1, b)]); i.line([(11, 22), (27 * L + 2 * (1 - L), 4 + 6 * (1 - L))], '#ffffff', .9)
-    i.line([(6, 18), (15, 27)], g1, 3.4); i.line([(3, 30), (10, 23)], g2, 3); i.oval(1.5, 27, 6, 31.5, [(0, light(g1, .5)), (1, g1)]); i.line([(4, 29), (2, 22), (4, 18)], '#d83a3a', 1); m.item(n, pt, en, i.out('#141020'), 'item/handheld')
-blade('celestial_blade', 'Lâmina do Dragão Celestial', 'Celestial Dragon Blade', '#d8fcff', '#3a88e0', '#f0c050', '#3a2a7a'); blade('lion_dagger', 'Adaga da Presa', 'Fang Dagger', '#fffbe8', '#d8b070', '#c8862a', '#6a2a18', .72)
-i = Icon(); i.line([(4, 29), (22, 10)], '#c89a3a', 2.4); i.line([(4, 29), (22, 10)], '#fff0a8', .8); i.motif('peony', 24, 8, 7, '#c040c0', '#ffb0f0'); i.line([(20, 13), (22, 20)], '#d8a840', .9); i.oval(20, 19, 24, 24, [(0, '#ff80c0'), (1, '#8a1a60')]); m.item('venom_hairpin', 'Grampo Envenenado', 'Venom Hairpin', i.out('#20081e'), 'item/handheld')
+# Relíquias com silhuetas próprias: chifres duplos, uma presa recurva e ferrão de lótus.
+def relic(name, pt, en, kind, tone):
+    i = Icon(64,4)
+    ink,low,mid,hi,glint=tone
+    i.line([(5,58),(26,37)],ink,8)
+    i.line([(5,58),(26,37)],low,5)
+    for x in range(6,23,4):
+        i.line([(x-2,61-x),(x+2,65-x)],'#ffd28b',2)
+    if kind=='dragon':
+        i.poly([(18,40),(31,23),(32,28),(45,10),(45,15),(61,2),(55,21),(51,18),(40,35),(39,31),(26,47)],[(0,glint),(.4,mid),(1,low)])
+        i.line([(23,40),(42,25),(56,9)],hi,3)
+        i.line([(27,37),(42,24),(56,8)],glint,1)
+        for a in range(3):
+            x=30+a*7
+            i.poly([(x,61-x),(x+6,57-x),(x+4,63-x)],[(0,glint),(1,glint)])
+        for f in (lambda x,y:(x,y), lambda x,y:(63-y,63-x)):
+            i.poly([f(*p) for p in [(23,42),(13,32),(12,20),(17,27),(21,24),(19,33),(27,39)]],[(0,'#fff3ad'),(1,'#c25117')])
+            i.line([f(14,25),f(17,34),f(22,38)],'#fff4b3',2)
+        i.line([(6,56),(4,37),(10,26)],'#47fdf5',2)
+        i.line([(7,56),(13,48),(9,36)],mid,2)
+    elif kind=='fang':
+        i.poly([(18,36),(30,18),(39,23),(52,21),(61,12),(57,28),(44,40),(27,47)],[(0,glint),(.5,hi),(1,low)])
+        i.poly([(24,40),(36,28),(51,26),(40,35)],[(0,mid),(1,mid)])
+        i.line([(28,45),(46,36),(58,23)],glint,2)
+        i.poly([(9,30),(20,33),(21,22),(30,30),(36,42),(45,49),(32,49),(30,58),(20,45)],[(0,'#fff5a4'),(.48,'#ed8d26'),(1,'#80253b')])
+        i.motif('flame',25,39,10,'#9a2520','#ffe749')
+    else:
+        i.line([(5,57),(55,8)],'#ffe49a',5)
+        i.line([(5,57),(55,8)],glint,1)
+        for j in range(6):
+            a=j*math.pi/3
+            b=math.cos(a); c=math.sin(a)
+            i.poly([(42,21),(42+8*b-7*c,21+8*c+7*b),(42+19*b,21+19*c),(42+8*b+7*c,21+8*c-7*b)],[(0,glint),(.48,mid),(1,low)])
+        i.motif('peony',42,21,11,low,hi)
+        i.line([(45,31),(49,44),(43,51)],'#ecc45e',2)
+        i.poly([(43,46),(48,53),(42,61),(39,54)],[(0,glint),(1,low)])
+    x,y=(42,21) if kind=='lotus' else (23,40)
+    i.oval(x-6,y-6,x+6,y+6,[(0,'#fffaaf'),(1,'#d77939')])
+    i.poly([(x,y-6),(x+4,y),(x,y+5),(x-4,y)],[(0,glint),(.3,mid),(1,ink)])
+    i.oval(2,54,10,62,[(0,glint),(.5,mid),(1,low)])
+    m.item(name,pt,en,i.out(ink),'item/handheld')
+
+relic('celestial_blade','Lâmina do Dragão Celestial','Celestial Dragon Blade','dragon',('#181738','#382c88','#2672dd','#44ffff','#f3ffff'))
+relic('lion_dagger','Adaga da Presa','Fang Dagger','fang',('#341930','#a44427','#f07c26','#ffda78','#fffde4'))
+relic('venom_hairpin','Grampo Envenenado','Venom Hairpin','lotus',('#20081e','#5c1266','#ed3b85','#ff9ab6','#fff6cb'))
 def incense(n, pt, en, a, b, k, c1, c2): i = Icon(); i.oval(5, 14, 27, 30, [(0, a), (1, b)]); i.rect(7, 12, 25, 17, [(0, '#f8dc80'), (1, '#9a6a20')], 1.5); i.motif(k, 16, 23, 4.6, c1, c2); [i.line([(x, 11), (x + 2, 8), (x - 1, 5), (x + 1.4, 1.5)], c1, 1.4) for x in (11, 16, 21)]; m.item(n, pt, en, i.out('#1a1020'))
 incense('dragon_incense', 'Incenso do Dragão', 'Dragon Incense', '#4ac0d8', '#1e4a98', 'dragon', '#ffe898', '#ffffff'); incense('queen_jar', 'Jarro da Rainha', "Queen's Jar", '#8a4aa0', '#280a38', 'flame', '#ff9af0', '#ffe0ff')
 i = Icon(); i.poly([(11, 7), (21, 7), (26, 25), (6, 25)], [(0, '#fff0a8'), (.6, '#d8a038'), (1, '#8a5a1a')]); i.oval(13, 23, 19, 30, [(0, '#c8862a'), (1, '#5a2a0a')]); i.rect(13.5, 2, 18.5, 8, [(0, '#d83a3a'), (1, '#7a1218')], 2); i.motif('coin', 16, 17, 4, '#7a4a12', '#fff4b8'); m.item('trial_bell', 'Sino da Provação', 'Trial Bell', i.out('#3a1e08'))
@@ -67,4 +107,17 @@ if len(sys.argv) > 3:
     for i, (k, colors) in enumerate(themes.items()):
         sheet.alpha_composite(atlas(k,colors).crop((0,0,288,44)).resize((576,88),0), (0,i*88))
     sheet.save(sys.argv[3])
+# Ordem dos golpes corresponde aos códigos de ação usados pelo servidor.
+for boss, cues in {
+    'yuki_onna': [('Estilhaços · saia da mira','Shards · sidestep'), ('Nevasca · afaste-se','Blizzard · back away'), ('Prisão de gelo · saia do círculo','Frost prison · leave the ring')],
+    'shuten': [('Esmagamento · recue','Smash · retreat'), ('Investida · saia da faixa','Charge · sidestep'), ('Sopro de fogo · vá para o flanco','Fire breath · flank'), ('Chamado dos oni','Call of the oni')],
+    'kyuubi': [('Fogo-fátuo · mova-se','Foxfire · keep moving'), ('Bote · desvie de lado','Pounce · sidestep'), ('Nove caudas · recue','Nine tails · retreat'), ('Miragem · procure a raposa','Mirage · find the fox')],
+    'jorogumo': [('Fio de seda · saia da linha','Silk · sidestep'), ('Salto · saia do círculo','Leap · leave the ring'), ('Chuva de veneno · corra','Venom rain · run'), ('Ninhada','Brood')],
+    'tengu': [('Rajada · flanqueie','Gust · flank'), ('Penas cortantes · desvie','Feathers · dodge'), ('Mergulho · saia do círculo','Dive · leave the ring'), ('Turbilhão · afaste-se','Whirlwind · move away')],
+    'kodoku_queen': [('Veneno · desvie de lado','Venom · sidestep'), ('Eclosão · prepare-se','Hatching · get ready')],
+    'trial_lion': [('Rugido · recue','Roar · retreat'), ('Salto · desvie de lado','Leap · sidestep')],
+    'celestial_dragon': [('Mergulho · saia do círculo','Dive · leave the ring'), ('Sopro celeste · corra','Sky breath · run'), ('Raios · evite os círculos','Lightning · avoid the rings'), ('Cinco selos · entre as rajadas','Five seals · weave between bursts')]
+}.items():
+    for i, (pt, en) in enumerate(cues,1):
+        m.tr(f'cue.akujo.{boss}.{i}',pt,en)
 m.done(('#2a88b8', '#2a1a6a', 'dragon', '#ffe898', '#ffffff'))

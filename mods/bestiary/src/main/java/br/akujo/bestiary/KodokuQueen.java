@@ -36,7 +36,7 @@ public class KodokuQueen extends Boss {
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+        meleeGoal();
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, KodokuLarva.class));
@@ -51,9 +51,15 @@ public class KodokuQueen extends Boss {
     }
 
     @Override protected void act(ServerLevel l, LivingEntity t, int a, int left) {
+        getNavigation().stop();
+        if (a==SPIT && left==39) {
+            lock(t);
+            Signal.send(this,position(),Math.min(15,distanceTo(t)+3),heading,.48f,19);
+        }
+        if (a==BROOD && left==39) warn(position(),3,29);
         if (a == SPIT && (left == 20 || enraged() && left == 8)) {
             Vec3 m = position().add(0, 1.8, 0).add(getLookAngle());
-            for (int i = -2; i <= 2; i++) bolt(l, m, aim(t, m).yRot(i * .2f), "curse", 4, 1, 2);
+            for (int i = -2; i <= 2; i++) bolt(l, m, locked.add(0,1,0).subtract(m).yRot(i * .2f), "curse", 4, 1, 2);
             playSound(ModSounds.get("queen_hurt"), 2, .8f);
         }
         if (a == BROOD && left == 10) for (int i = 0; i < (enraged() ? 4 : 2); i++) {

@@ -2,6 +2,32 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.7.0 O Fio do Destino (24/12/2026)
+
+A deusa que trouxe você à Corte aparece em silhueta contra a lua. Um fio vermelho atravessa a sequência de renascimento e conduz aos cinco portais.
+
+### Personagens e movimento
+- A barra das vestes longas acompanha o passo. As pernas ficam ocultas sob o tecido e os sapatos se movem por baixo da barra. As túnicas curtas preservam as pernas articuladas.
+- A bainha acompanha o cinto. Ao atacar, o personagem empunha a lâmina com a mão direita.
+- O corpo acompanha corridas, saltos e impactos. O jogador ganhou poses para escalar, rastejar, comer e beber.
+
+### Tempestades
+- Nuvens em movimento escurecem o céu nas tempestades. O vento inclina as gotas e a névoa reduz a visibilidade à distância.
+- Chuva e neve menos densas. A emissão de pétalas para durante temporais e nevascas.
+- As nuvens do mod acompanham a opção de nuvens do jogo. Para ver o efeito, deixe essa opção ligada.
+
+### Chefes e magia
+- Os oito chefes têm avisos de combate em português e inglês para 27 golpes especiais. A dica aparece sob a barra. Círculos, cones e faixas indicam onde o ataque vai atingir.
+- Quando a direção fica definida, aproveite para sair da trajetória. Golpes corpo a corpo têm preparação e uma pausa após o ataque. Chefes terrestres podem dar um passo lateral ao errar.
+- Projéteis em sequência respeitam o intervalo de proteção após o dano. A nevasca de Yuki-onna e o sopro de Shuten-dōji causam menos dano por pulso.
+- Rastros de magia e ondas de impacto acompanham os ataques. As marcas de perigo continuam visíveis mesmo com partículas mínimas.
+
+### Arsenal
+- Novas ilustrações de 64 × 64 pixels para os 90 equipamentos dos clãs. Os 30 lendários têm reflexos animados e as armas deixam rastros de corte nas cores do clã.
+- Novas silhuetas para a Lâmina do Dragão Celestial, a Adaga da Presa e o Grampo Envenenado. O Arco Exorcista agora mostra três estágios de tensão.
+
+Importe o pacote em uma instância separada e faça uma cópia de segurança antes de abrir um mundo existente.
+
 ## 0.6.0 Jardim ao Luar (24/12/2026)
 
 A atualização mantém os identificadores dos blocos, itens e entidades. Para experimentar, importe o pacote em uma instância separada e faça uma cópia do seu mundo.

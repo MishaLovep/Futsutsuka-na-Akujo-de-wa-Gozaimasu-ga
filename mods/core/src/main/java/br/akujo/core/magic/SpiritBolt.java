@@ -42,8 +42,16 @@ public class SpiritBolt extends ThrowableProjectile implements ItemSupplier {
         if (level().isClientSide) {
             Clan c = Clan.byId(kind());
             int col = c == null ? 0x7A2A8C : c.color, dark = c == null ? 0x1A0620 : c.dark;
-            for (int i = 0; i < 2; i++)
-                level().addParticle(Spells.dust(col, dark, 1f), getX() + random.nextGaussian() * 0.06, getY() + random.nextGaussian() * 0.06, getZ() + random.nextGaussian() * 0.06, 0, 0, 0);
+            var dir=getDeltaMovement();
+            var normal=dir.cross(new net.minecraft.world.phys.Vec3(0,1,0)).normalize();
+            var up=normal.cross(dir).normalize();
+            // Hélice dupla e núcleo claro, alinhados com o movimento do projétil.
+            for (int i=0;i<4;i++) {
+                double k=i*.25, angle=(tickCount-k)*1.2+i*Math.PI;
+                var p=position().subtract(dir.scale(k)).add(normal.scale(.13*Math.cos(angle))).add(up.scale(.13*Math.sin(angle)));
+                level().addParticle(Spells.dust(col,dark,1.05f-.13f*i),p.x,p.y,p.z,0,0,0);
+            }
+            level().addParticle(Spells.dust(0xFFF9E7,col,.78f),getX(),getY(),getZ(),0,0,0);
         } else if (tickCount > 80) discard();
     }
 
@@ -55,8 +63,9 @@ public class SpiritBolt extends ThrowableProjectile implements ItemSupplier {
         super.onHitEntity(r);
         if (level().isClientSide) return;
         Entity e = r.getEntity();
-        e.invulnerableTime = 0;
-        e.hurt(damageSources().indirectMagic(this, getOwner()), damage);
+        // Projéteis de uma mesma salva respeitam a proteção após o primeiro acerto.
+        if (!(e instanceof net.minecraft.world.entity.player.Player)) e.invulnerableTime = 0;
+        if (!e.hurt(damageSources().indirectMagic(this, getOwner()), damage)) return;
         if (kind().equals("shu")) e.igniteForSeconds(4);
         if (kind().equals("curse") && e instanceof LivingEntity l)
             l.addEffect(new net.minecraft.world.effect.MobEffectInstance(br.akujo.core.ModEffects.KODOKU, 160, 0));

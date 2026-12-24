@@ -19,6 +19,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import br.akujo.core.ModItems;
 
 import java.util.List;
 
@@ -35,6 +38,10 @@ public class AkujoCoreClient implements ClientModInitializer {
     }
 
     @Override public void onInitializeClient() {
+        ItemProperties.register(ModItems.EXORCIST_BOW,ResourceLocation.withDefaultNamespace("pulling"),
+                (stack,level,user,seed) -> user!=null && user.isUsingItem() && user.getUseItem()==stack ? 1f:0f);
+        ItemProperties.register(ModItems.EXORCIST_BOW,ResourceLocation.withDefaultNamespace("pull"),
+                (stack,level,user,seed) -> user!=null && user.getUseItem()==stack ? user.getTicksUsingItem()/20f:0f);
         ClientPlayNetworking.registerGlobalReceiver(br.akujo.core.net.Anims.Play.TYPE, (a, c) -> br.akujo.core.client.anim.Moves.start(a.entity(), a.name()));
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> br.akujo.core.client.anim.Moves.clear());
         EntityRendererRegistry.register(AkujoCore.SPIRIT_BOLT, c -> new ThrownItemRenderer<>(c, 0.9f, true));

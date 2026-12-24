@@ -13,9 +13,11 @@ public class CharacterModel {
     // Retalhos para peças pequenas
     private static final double[] GOLD = {112, 50}, GEM = {120, 50}, PETAL = {112, 58}, TRIM = {120, 58}, RIBBON = {0, 64}, SASH = {0, 50}, SKIN = {0, 58}, DARK = {8, 58}, HAIR = {100, 62};
 
-    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, foreR, foreL, legR, legL, shinR, shinL, skirt, hair, shawl, cloak, held, pendant, bite;
+    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, foreR, foreL, legR, legL, shinR, shinL, skirt, hair, shawl, cloak, held, pendant, bite, blade, scabbard, hem;
     public final boolean female, clasped;
+    public final Part[] shoes = new Part[2];
     private final Cast cast;
+    public Part sheathed;
     private final int variant;
 
     public CharacterModel(Cast c, int v) {
@@ -30,6 +32,7 @@ public class CharacterModel {
         skirt = root.child(0, 12, 0);
         torso = root.child(0, 12, 0);
         torso.add(Mesh.box(-4, 0, -2, 8, 12, 4, 16, 16, T, 0)).add(Mesh.box(-4, 0, -2, 8, 12, 4, 16, 32, T, 0.3));
+        hem = skirt.child(0, female ? -7.6 : -5.4, 0);
         robe();
         double aw = female ? 3 : 4, ax = 4 + aw / 2;
         armR = torso.child(-ax, 10.5, 0); armL = torso.child(ax, 10.5, 0);
@@ -55,6 +58,8 @@ public class CharacterModel {
         shawl = torso.child(0, 9, 0);
         cloak = torso.child(0, 11, -2.2);
         hairdo();
+        scabbard = torso.child(4.8,1.35,0);
+        blade = foreR.child(0,-5.05,0);
         extras();
     }
 
@@ -62,10 +67,21 @@ public class CharacterModel {
 
     private void robe() {
         boolean shortTunic = cast == Cast.UNRAN || cast == Cast.SOUTHERN_VILLAGER || cast == Cast.TRAVELER || cast == Cast.BROTHER;
-        if (female) skirt.add(Mesh.box(-4.5, -4, -2.5, 9, 4, 5, 64, 0, T, 0)).add(Mesh.box(-5, -8, -3.5, 10, 4, 7, 64, 10, T, 0)).add(Mesh.box(-6, -11.6, -4.5, 12, 4, 9, 64, 22, T, 0));
+        // A veste longa cobre as coxas e canelas. Só os sapatos emergem sob a barra.
+        if (!shortTunic) {
+            legL.visible = legR.visible = false;
+            for (int side : new int[]{-1, 1}) {
+                Part shoe = root.child(side * 2, .05, 0);
+                shoe.add(p(-1.65,0,-1.7,3.3,1.55,4.6,DARK));
+                shoe.add(p(-1.65,.2,2.6,3.3,.38,.5,TRIM));
+                shoes[side < 0 ? 0 : 1] = shoe;
+            }
+        }
+        if (female) skirt.add(Mesh.box(-4.5, -4, -2.5, 9, 4, 5, 64, 0, T, 0)).add(Mesh.box(-5, -8, -3.5, 10, 4, 7, 64, 10, T, 0));
+        if (female) hem.add(Mesh.box(-6, -3.4, -4.5, 12, 4, 9, 64, 22, T, 0));
         else {
             skirt.add(Mesh.box(-4.5, -6, -2.5, 9, 6, 5, 64, 0, T, 0));
-            if (!shortTunic) skirt.add(Mesh.box(-5, -11.4, -3, 10, 6, 6, 64, 12, T, 0));
+            if (!shortTunic) hem.add(Mesh.box(-5, -5.45, -3, 10, 6, 6, 64, 12, T, 0));
         }
         // Faixa e laço
         torso.add(p(-4.4, female ? 1.2 : .2, -2.45, 8.8, 2.4, 4.9, SASH));
@@ -180,7 +196,20 @@ public class CharacterModel {
         }
         if (cast == Cast.GYOUMEI || cast == Cast.KEISHOU || cast == Cast.KENSHUU || cast == Cast.GABI) cloak.add(Mesh.box(-5, -18, -1, 10, 18, 1, 0, 84, T, 0.1));
         if (cast.role == Cast.Role.SWORD) {
-            torso.add(p(4.6, -6, -3.4, 1, 1.2, 9, DARK)).add(p(4.3, -6.3, 5.4, 1.6, 1.8, .8, GOLD)).add(p(4.7, -5.8, 6, .9, .9, 3, SASH)).add(p(4.5, -6, 9, 1.2, 1.2, .8, GOLD));
+            // Bainha presa ao cinto. No golpe só a empunhadura passa à mão.
+            scabbard.bx = -.31f;
+            scabbard.add(p(-.56,-.65,-11,1.12,1.3,13,DARK))
+                    .add(p(-.62,-.7,-11.2,1.24,1.4,1,GOLD))
+                    .add(p(-.67,-.78,-1,1.34,1.56,1.6,SASH));
+            for (Part grip : new Part[]{sheathed = scabbard.child(0,0,4.6), blade}) {
+                grip.add(p(-1.3,-1.6,-2.6,2.6,3.2,.55,GOLD))
+                        .add(p(-.48,-.48,-2.1,.96,.96,4.8,SASH))
+                        .add(p(-.62,-.62,2.6,1.24,1.24,.7,GOLD));
+                for (int i = 0; i < 4; i++) grip.add(p(-.5,-.5,-1.8+i*1.1,1,1,.25,GOLD));
+            }
+            blade.add(p(-.23,-.65,-16,.46,1.3,13.5,TRIM))
+                    .add(p(-.25,-.65,-17,.5,.45,14.3,SKIN));
+            blade.by = (float)Math.PI;
         }
         switch (cast) {
             case SEIKA, GABI, KENSHUU, HOUSHUN -> held.add(p(-.3, -1, 0, .6, .6, 3.4, GOLD)).add(p(-2.4, -1.05, 3, 4.8, .5, 4.8, PETAL)).add(p(-2.8, -.95, 2.7, 5.6, .3, 5.4, GOLD));

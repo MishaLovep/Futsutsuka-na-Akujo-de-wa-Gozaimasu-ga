@@ -74,7 +74,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         Clan c = here();
         boolean storm = sky == Sky.STORM || sky == Sky.SNOW && c == Clan.GEN || sky == Sky.WONDER && (c == Clan.KOU || c == Clan.SHU);
         wind += ((storm ? .09 : .012) * (1 + .5 * Mth.sin(l.getGameTime() * .011f)) - wind) * .05;
-        float want = !over ? 0 : sky == Sky.WONDER && c == Clan.RAN ? .8f : sky == Sky.WONDER && c == Clan.SHU ? .6f : sky == Sky.SNOW && c == Clan.GEN ? 1 : sky.wet() ? .3f : 0;
+        float want = !over ? 0 : sky == Sky.WONDER && c == Clan.RAN ? .8f : sky == Sky.WONDER && c == Clan.SHU ? .6f : sky == Sky.SNOW && c == Clan.GEN ? 1 : sky == Sky.STORM ? .76f : sky == Sky.SNOW ? .48f : sky.wet() ? .28f : 0;
         haze += (want - haze) * .02f;
         long day = l.getDayTime() % 24000;
         Aurora.tick(over && sky == Sky.WONDER && c == Clan.GEN && day > 13000 && day < 23200);
@@ -89,6 +89,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         BlockPos at = mc.gameRenderer.getMainCamera().getBlockPosition();
         if (l.canSeeSky(at) || l.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ()) - at.getY() < 14) {
             boolean night = l.getDayTime() % 24000 > 12800, wonder = sky == Sky.WONDER;
+            if (sky == Sky.STORM || sky == Sky.SNOW || sky.wet() && r.nextInt(5)!=0) return;
             int n = switch (mc.options.particles().get()) { case ALL -> 3; case DECREASED -> 1; case MINIMAL -> 0; };
             for (int i = 0; i < n; i++) {
                 String k = pick(r, s, c, night, wonder);

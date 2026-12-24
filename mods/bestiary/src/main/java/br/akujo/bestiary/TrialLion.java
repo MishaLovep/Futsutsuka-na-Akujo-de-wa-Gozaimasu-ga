@@ -43,12 +43,12 @@ public class TrialLion extends GroundBoss {
     @Override protected void act(ServerLevel l, LivingEntity t, int a, int left) {
         if (a == ROAR) {
             getNavigation().stop();
-            if (left > 16) circle(l, position(), 7.5, ParticleTypes.CRIT);
-            if (left == 16) { wave(l, position(), 8, 6, .45, ParticleTypes.CLOUD); for (Player p : players(8)) p.addEffect(new MobEffectInstance(ModEffects.ILL_OMEN, 200), this); }
+            if (left==33) warn(position(),8,17);
+            if (left == 16) { wave(l, position(), 8, 6, .45, ParticleTypes.CLOUD); for (Player p : players(8)) if (distanceTo(p)<=8 && hasLineOfSight(p)) p.addEffect(new MobEffectInstance(ModEffects.ILL_OMEN, 200), this); }
             return;
         }
-        if (left > 22) { getNavigation().stop(); face(t); }
-        if (left == 22) { Vec3 v = t.position().subtract(position()); setDeltaMovement(v.x * .16, .55, v.z * .16); hasImpulse = true; playSound(ModSounds.get("whoosh"), 2, .8f); }
+        if (left==33) { getNavigation().stop(); lock(t); lane(1.55f,11); }
+        if (left == 22) { Vec3 v = locked.subtract(position()); setDeltaMovement(v.x * .16, .55, v.z * .16); hasImpulse = true; playSound(ModSounds.get("whoosh"), 2, .8f); }
         if (left < 18 && left > 1 && getBoundingBox().inflate(.6).intersects(t.getBoundingBox())) { doHurtTarget(t); push(t, position(), .8, .35); actionTicks = 1; }
     }
 

@@ -44,26 +44,68 @@ public class RebirthScreen extends Screen {
     }
 
     private void art(GuiGraphics g, String n, float a) {
-        float k = Math.max(width / 384f, height / 216f) * (1.04f + .03f * Mth.sin(age() * .25f));
+        float k = Math.max(width / 384f, height / 216f) * (1 + .065f * (1-(float)Math.exp(-age()*.29f)));
         int w = (int) (384 * k), h = (int) (216 * k);
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         g.setColor(1, 1, 1, a);
-        g.blit(ResourceLocation.fromNamespaceAndPath("akujo_origins", "textures/gui/story/" + n + ".png"), (width - w) / 2, (height - h) / 2, w, h, 0, 0, 384, 216, 384, 216);
+        g.blit(ResourceLocation.fromNamespaceAndPath("akujo_origins", "textures/gui/story/" + n + ".png"), (width - w) / 2, (height - h) / (n.equals("goddess") ? 5 : 2), w, h, 0, 0, 384, 216, 384, 216);
         g.setColor(1, 1, 1, 1);
     }
 
+    private static String picture(int i) {
+        return i==2 ? "goddess" : "scene_"+i;
+    }
+
+    private void atmosphere(GuiGraphics g, float t, float a) {
+        if (page==0) {
+            for (int i=0;i<120;i++) {
+                int y=(int)((i*87+t*(130+i%7*12))%(height+12))-10;
+                int x=Math.floorMod(i*167-y/3,width);
+                for(int k=0;k<3;k++) g.fill(x-k,y+3*k,x-k+1,y+3*k+3,Ui.alpha(0xC6DEFF,(int)(a*45)));
+            }
+        } else {
+            Ui.petals(g,Theme.COURT,width,height,16,.36f*a);
+            for(int i=0;i<60;i++) {
+                float q=(i*.618034f+t*(.036f+.008f*(i%5)))%1;
+                int x=(int)(width*(i*.3927f%1)+Mth.sin(q*7+i)*12);
+                int y=(int)((1-q)*height);
+                int alpha=(int)(a*200*Mth.sin(q*Mth.PI));
+                g.fill(x-1,y-1,x+2,y+2,Ui.alpha(0xFF7E47,alpha/4));
+                g.fill(x,y,x+1,y+1,Ui.alpha(0xFFEAA7,alpha));
+            }
+        }
+    }
+
     private void words(GuiGraphics g, Component c) {
-        float t = age();
-        g.fillGradient(0, height - 84, width, height, 0, 0xE0000000);
-        int y = height - 58, a = (int) (255 * Mth.clamp(t / .9f, .03f, 1));
-        for (var l : font.split(c, Math.min(360, width - 60))) { g.drawString(font, l, (width - font.width(l)) / 2, y, 0xFFF4E8 | a << 24, true); y += 12; }
-        if (t > 1.6f && page < PAPER) { Component n = Component.translatable("screen.akujo.click"); g.drawString(font, n, (width - font.width(n)) / 2, height - 12, 0xC8B8A8 | (int) (110 + 80 * Mth.sin(t * 3)) << 24, true); }
+        float t=age();
+        int a=(int)(255*Mth.clamp((t-.32f)/.78f,0,1));
+        if (a<5) return;
+        var lines=font.split(c, Math.min(392,width-48));
+        int y=height-33-lines.size()*12;
+        g.fillGradient(0, y-42,width,height,0,0xF5090516);
+        g.fillGradient(0, y-18,width,height,0,0xBF090516);
+        int center=width/2;
+        g.fill(center-52,y-11,center+52,y-10,Ui.alpha(0xE3AB6A,a*2/3));
+        g.fill(center-2,y-13,center+2,y-8,Ui.alpha(0xFFE2AA,a));
+        for (var line:lines) {
+            g.drawString(font,line,(width-font.width(line))/2,y,0xFFF4E8 | a<<24,true);
+            y+=12;
+        }
+        if (t>1.6f && page<PAPER) {
+            Component n=Component.translatable("screen.akujo.click");
+            g.drawString(font,n,(width-font.width(n))/2,height-17,0xFAD7B6 | (int)(164+65*Mth.sin(t*3))<<24,true);
+        }
     }
 
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float dt) {
         g.fill(0, 0, width, height, 0xFF050308);
         float t = age(), in = Mth.clamp(t / 1.1f, 0, 1);
-        if (page < SCENES) { art(g, "scene_" + page, in); if (page > 0) Ui.petals(g, Theme.COURT, width, height, 26, .6f * in); words(g, Component.translatable("story.akujo." + page)); }
+        if (page < SCENES) {
+            if (page>0 && in<1) art(g,picture(page-1),1);
+            art(g,picture(page),in*in*(3-2*in));
+            atmosphere(g,t,in);
+            words(g,Component.translatable("story.akujo."+page));
+        }
         else if (page == WHEEL) wheel(g, t);
         else if (page == CHILDHOOD) {
             Ui.scene(g, theme, 0, 0, width, height, in, .5f);

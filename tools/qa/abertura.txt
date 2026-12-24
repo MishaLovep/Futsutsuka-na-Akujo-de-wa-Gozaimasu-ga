@@ -1,0 +1,44 @@
+nobirth
+wait 65
+world flat 2561
+wait 65
+cmd gamerule sendCommandFeedback false
+cmd time set 5000
+cmd tp @s 0 -60 0 0 4
+cmd clear @s
+cmd akujo_ceu clear
+story
+wait 58
+click 285 175
+wait 55
+click 285 175
+wait 75
+shot deusa
+wait 25
+click 285 175
+wait 50
+close
+cmd summon akujo_characters:shinu 1.5 -60 4 {NoAI:1b,Rotation:[125f,0f]}
+cmd summon akujo_characters:clan_woman -0.5 -60 4 {NoAI:1b,Rotation:[-115f,0f]}
+wait 55
+shot roupa
+walk shinu 6 4
+walk clan_woman -5 4
+wait 9
+shot passo
+wait 30
+walk shinu -6 5
+walk clan_woman 6 4
+wait 32
+shot andar
+wait 40
+cmd tp @s 0 -60 0 0 -15
+cmd akujo_ceu storm
+wait 160
+shot temporal
+wait 40
+cmd akujo_ceu snow
+wait 110
+shot neve
+wait 30
+quit

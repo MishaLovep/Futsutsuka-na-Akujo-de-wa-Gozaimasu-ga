@@ -96,7 +96,7 @@ abstract class Chained<T extends Boss> extends EntityRenderer<T> {
                 for (int g = -1; g <= 1; g += 2) { String x = g > 0 ? "L" : "R"; r.get("leg" + x).rot(0, w * (.12f + speed * .4f) * g, ((i < 3 ? .55 : 0) + lift) * g); r.get("foot" + x).rot(0, 0, -lift * .6 * g); }
                 draw(i == n - 1 ? "tail" : "seg", ps, p[i], p[i - 1].subtract(p[Math.min(n - 1, i + 1)]), s, vc, light, ov);
             }
-            float at = e.getAttackAnim(dt), snap = at > 0 ? Mth.sin(at * Mth.PI) * .75f : Mth.sin(t * .13f) * .1f + q * .7f;
+            float at = e.getAttackAnim(dt), snap = e.preparation(dt)>0 ? .74f*e.preparation(dt) : at > 0 ? Mth.sin(at * Mth.PI) * .75f : Mth.sin(t * .13f) * .1f + q * .7f;
             r.get("jawL").rot(0, snap, 0); r.get("jawR").rot(0, -snap, 0); r.get("antL").rot(Math.sin(t * .11) * .2, 0, Math.sin(t * .07) * .15); r.get("antR").rot(Math.sin(t * .11 + 1) * .2, 0, -Math.sin(t * .07 + 1) * .15);
             ps.pushPose();
             ps.translate(p[0].x, p[0].y + .1, p[0].z);

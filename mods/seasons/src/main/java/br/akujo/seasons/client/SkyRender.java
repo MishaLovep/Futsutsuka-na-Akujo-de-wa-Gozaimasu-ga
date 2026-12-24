@@ -63,19 +63,22 @@ public final class SkyRender {
                 float len = Math.max(.01f, Mth.sqrt((float) ((x - bx) * (x - bx) + (z - bz) * (z - bz)))), ox = -(z - bz) / len * .5f, oz = (x - bx) / len * .5f;
                 if (x == bx && z == bz) { ox = .5f; oz = 0; }
                 Random q = new Random(x * x * 3121 + x * 45238971 ^ z * z * 418711 + z * 13761);
+                // Máscara estável no mundo evita piscar quando o jogador gira.
+                boolean storm = AkujoSeasonsClient.sky == Sky.STORM;
+                if (!snow && q.nextFloat() > (storm ? .56f : .34f)) continue;
                 float d = (float) Math.sqrt(dx * dx + dz * dz) / r, t = ticks + dt, u = 0, v;
                 float a = ((1 - d * d) * (snow ? .3f : .5f) + .5f) * f;
                 // O deslocamento contínuo evita os saltos de UV de 32 em 32 ticks.
                 float gust = (float)AkujoSeasonsClient.wind;
                 float flutter = Mth.sin(t*.045f + x*.27f + z*.33f);
                 float near = Mth.clamp((float)(dx*dx+dz*dz)*.25f,0,1);
-                a = Mth.clamp(a,0,1) * (.18f + .82f*near) * (snow ? .82f : .68f);
+                a = Mth.clamp(a,0,1) * near * (snow ? .49f : storm ? .33f : .24f) * Mth.clamp((1-d)*3,0,1);
                 if (snow) {
                     float speed = (.003f + q.nextFloat()*.004f) * (clan == Clan.GEN ? 1.7f : 1);
                     v = q.nextFloat() + t * speed * (fire ? .35f : -1);
                     u = q.nextFloat() + flutter*.09f + t*.003f*(q.nextFloat()-.5f);
                 } else {
-                    float speed = (.09f + q.nextFloat()*.03f) * (clan == Clan.KOU || clan == Clan.RAN ? .55f : 1);
+                    float speed = (.06f + q.nextFloat()*.025f) * (clan == Clan.KOU || clan == Clan.RAN ? .55f : 1);
                     v = q.nextFloat() - t * speed;
                 }
                 u -= Math.floor(u);
@@ -105,7 +108,7 @@ public final class SkyRender {
         BlockPos at = BlockPos.containing(cam.getPosition());
         RandomSource r = RandomSource.create(l.getGameTime() * 312987231L);
         BlockPos hit = null;
-        int n = (int) (100 * f * f) / (mc.options.particles().get() == net.minecraft.client.ParticleStatus.DECREASED ? 2 : 1);
+        int n = (int) ((AkujoSeasonsClient.sky==Sky.STORM ? 38 : 18) * f * f) / (mc.options.particles().get() == net.minecraft.client.ParticleStatus.DECREASED ? 2 : 1);
         for (int i = 0; i < n; i++) {
             BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, at.offset(r.nextInt(21) - 10, 0, r.nextInt(21) - 10));
             if (p.getY() <= l.getMinBuildHeight() || p.getY() > at.getY() + 10 || p.getY() < at.getY() - 10 || dry(l, p)) continue;

@@ -26,6 +26,7 @@ final class BossBar {
         final long since = Util.getMillis();
         long last = since, hit = since - 1000;
         float hp, ghost, target;
+        boolean engaged;
 
         View(String id, float health) {
             atlas = AkujoBestiary.id("textures/gui/boss_" + id + ".png");
@@ -60,7 +61,10 @@ final class BossBar {
         SEEN.keySet().removeIf(id -> l.stream().noneMatch(b -> b.getId() == id));
         if (l.isEmpty()) return;
         l.sort(Comparator.comparingDouble(b -> b.distanceToSqr(mc.player)));
-        for (int i = 0; i < Math.min(2, l.size()); i++) { bar(g, mc, l.get(i), 4 + i * 45, i == 0); Ui.topUsed = 48 + i * 45; }
+        for (int i = 0; i < Math.min(2, l.size()); i++) {
+            Ui.topUsed=48+i*45;
+            bar(g, mc, l.get(i), 4+i*45, i==0);
+        }
     }
 
     private static void bar(GuiGraphics g, Minecraft mc, Boss b, int y, boolean first) {
@@ -89,8 +93,19 @@ final class BossBar {
         String percent = (int)Math.ceil(hp * 100) + "%";
         g.drawCenteredString(mc.font, mc.font.plainSubstrByWidth(name.getString(), 154), bx + 87, y + 8, b.enraged() ? 0xFFFF9A7A : 0xFFFFF4DC);
         g.drawString(mc.font, percent, bx + 193 - mc.font.width(percent), y + 8, 0xFF000000 | accent);
+        if (first && SEEN.size()==1 && b.action()>0 && b.action()<Boss.FURY) {
+            var cue=Component.translatable("cue.akujo."+id+"."+b.action());
+            int width=mc.font.width(cue)+16;
+            int left=cx-width/2;
+            g.fill(left,y+42,left+width,y+56,0xD70E0B1B);
+            g.fill(left,y+42,left+2,y+56,0xFF000000|accent);
+            g.fill(left+width-2,y+42,left+width,y+56,0xFF000000|accent);
+            g.drawCenteredString(mc.font,cue,cx,y+45,0xFF000000|accent);
+            Ui.topUsed=Math.max(Ui.topUsed,y+59);
+        }
         // Apresentação
-        if (age < 4200 && first) {
+        if (b.action()!=0 && b.action()!=Boss.INTRO || b.preparation(1)>0 || b.hurtTime>0) v.engaged=true;
+        if (age < 4200 && first && !v.engaged) {
             float a = Mth.clamp(Math.min(age / 500f, (4200 - age) / 700f), 0, 1);
             int al = Math.max(5, (int) (255 * a)), my = Math.max(Math.min(2, SEEN.size()) * 45 + 10, g.guiHeight() / 3);
             g.fillGradient(0, my - 18, g.guiWidth(), my + 12, 0, Ui.alpha(0x000000, (int) (150 * a))); g.fillGradient(0, my + 12, g.guiWidth(), my + 44, Ui.alpha(0x000000, (int) (150 * a)), 0);

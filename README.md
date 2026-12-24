@@ -4,16 +4,29 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.6.0
+## Baixar a versão 0.7.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.6.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.6.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.7.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.7.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.7.0 • O Fio do Destino**
+
+![A deusa aparece no renascimento](docs/img/deusa.png)
+
+- A roupa acompanha o passo dos moradores e a espada fica no cinto até o ataque.
+- Céu encoberto, vento, névoa e precipitação mais leve deixam o campo de visão livre durante a tempestade.
+- Os oito chefes anunciam golpes com sinais no terreno e dicas de esquiva. Há uma janela para contra-atacar entre os golpes.
+- Novas silhuetas para as armas dos cinco clãs, as ferramentas e três relíquias de chefes.
+
+![Arsenal dos cinco clãs](docs/img/arsenal-07.png)
+
+[Veja as cenas de teste e como reproduzi-las](docs/TESTES-0.7.md)
 
 **0.6.0 • Jardim ao Luar**
 

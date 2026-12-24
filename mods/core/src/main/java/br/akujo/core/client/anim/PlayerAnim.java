@@ -65,6 +65,32 @@ public final class PlayerAnim {
             // No ar
             if (s.air > .02f && atk <= 0) { float v = (float) Mth.clamp(p.getDeltaMovement().y * 1.4, -1, .5), fall = Math.max(0, -v); turn(R, -.3f * s.air, 0, (.35f + fall * .9f) * s.air); turn(L, -.3f * s.air, 0, -(.35f + fall * .9f) * s.air); turn(m.rightLeg, -.45f * s.air, 0, .06f); turn(m.leftLeg, .3f * s.air, 0, -.06f); }
         }
+        if (!p.isPassenger() && !p.isSleeping() && !p.isFallFlying() && atk <= 0) {
+            float reach = Mth.sin(walk*.64f);
+            if (p.onClimbable() && !p.isUsingItem()) {
+                float beat = Mth.sin((float)(p.yo + (p.getY()-p.yo)*dt)*3.1f);
+                to(R,.94f,-2.18f+.72f*beat,0,.13f);
+                to(L,.94f,-2.18f-.72f*beat,0,-.13f);
+                m.rightLeg.xRot=-.52f-.5f*beat;
+                m.leftLeg.xRot=-.52f+.5f*beat;
+                m.body.yRot = beat*.11f;
+            } else if (p.isVisuallyCrawling() && !p.isInWater() && !p.isUsingItem()) {
+                to(R,.95f,-2.76f+reach*.38f,0,.23f);
+                to(L,.95f,-2.76f-reach*.38f,0,-.23f);
+                m.rightLeg.xRot=-reach*.38f;
+                m.leftLeg.xRot=reach*.38f;
+                m.body.yRot=reach*.1f;
+            } else if (p.isUsingItem() && upright) {
+                var use = p.getUseItem().getUseAnimation();
+                if (use == UseAnim.EAT || use == UseAnim.DRINK) {
+                    boolean right = (p.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT)==p.getUsedItemHand().equals(net.minecraft.world.InteractionHand.MAIN_HAND);
+                    float a=Moves.ease((p.getTicksUsingItem()+dt)/4f)*Moves.ease((p.getUseItemRemainingTicks()-dt)/4f);
+                    float chew=Mth.sin(age*1.1f);
+                    to(right?R:L,a,-1.46f+m.head.xRot*.45f+chew*.065f,m.head.yRot+(right?-.43f:.43f),0);
+                    m.head.xRot+=a*(use==UseAnim.DRINK?-.34f:.13f+chew*.04f);
+                }
+            }
+        }
         if (atk > 0 && upright) strike(m, held, atk, combo(p));
         float q = Moves.progress(p, dt);
         if (q >= 0) act(m, Moves.name(p), q, age);

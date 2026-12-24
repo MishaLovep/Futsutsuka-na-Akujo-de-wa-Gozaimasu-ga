@@ -64,8 +64,22 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
         m.torso.rot(run * .16 + speed * .04, Mth.cos(ph) * speed * .1 + Mth.sin(t * .023f) * .05 * still, Mth.sin(ph) * speed * .03 + Mth.sin(t * .019f) * .025 * still);
         m.torso.sy = 1 + br * .012f;
         m.head.rot(hp * .9 - run * .1, hy, Mth.sin(t * .027f) * .03);
-        m.skirt.sz = 1 + speed * .14f; m.skirt.rot(-step * .03, step * .08, Mth.sin(ph) * speed * .05);
-        m.hair.rot(speed * .28 - Math.min(0, hp) * .5 + br * .02, 0, Mth.sin(t * .05f) * .03 + Mth.cos(ph) * speed * .05);
+        if (m.shoes[0] != null) {
+            // O tecido acompanha o passo com atraso. O pé de apoio conserva o contato.
+            for (int i=0; i<2; i++) {
+                int side = i==0 ? 1 : -1;
+                var shoe = m.shoes[i];
+                float lift = Math.max(0, side * Mth.sin(ph)) * speed;
+                shoe.oz = side * step * 5;
+                shoe.oy = lift * 1.45f - m.root.oy;
+                shoe.xr = -.18f * lift;
+            }
+            m.hem.rot(.055f * speed, .17f * speed * Mth.cos(ph-.55f), -.07f * step);
+            m.hem.oy = (.3f + Math.abs(step)*.46f) * speed;
+            m.hem.sz = 1 + .19f * speed;
+        }
+        m.skirt.sz = 1 + speed * .09f; m.skirt.rot(-step * .03, step * .08, Mth.sin(ph) * speed * .05);
+        m.hair.rot(speed * .23 + Mth.clamp(-hp * .85f,-.48f,.75f) + br * .02, 0, Mth.sin(t * .05f) * .03 + Mth.cos(ph) * speed * .05);
         m.cloak.rot(speed * .45 + .05 + br * .015, 0, Mth.sin(t * .04f) * .02); m.shawl.rot(speed * .18 + Mth.sin(t * .05f) * .02, 0, 0);
         m.pendant.rot(.16 + speed * .2 + Mth.sin(ph*2-.9f)*speed*.09, 0,
                 Mth.sin(ph-.7f)*speed*.33 + Mth.sin(t*.09f)*.055);
@@ -78,6 +92,29 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
         float speaking = Moves.ease(e.speaking(dt));
         if (still > 0 && speaking < 1) idle(e, t, Moves.ease(still) * (1-speaking));
         if (speaking > 0) talk(t, speaking);
+        float flinch = Mth.sin(Mth.clamp((e.hurtTime-dt)/10f,0,1)*Mth.PI);
+        m.torso.turn(-.22 * flinch, 0, .1 * flinch);
+        m.head.turn(.12 * flinch,0,0);
+        if (e.isInWater()) {
+            float stroke=Mth.sin(t*.22f);
+            m.armR.turn(-.55+.5*stroke,0,-.38);
+            m.armL.turn(-.55-.5*stroke,0,.38);
+        } else if (!e.onGround() && !e.isPassenger()) {
+            float rise=Mth.clamp((float)e.getDeltaMovement().y*2,-1,1);
+            m.armL.turn(-.42*rise,0,.42);
+            m.armR.turn(-.42*rise,0,-.42);
+            m.hem.turn(-.14*rise,0,0);
+        }
+        if (m.sheathed != null) {
+            boolean drawn = e.isAggressive() || attack > 0;
+            m.sheathed.visible = !drawn;
+            m.blade.visible = drawn;
+            m.scabbard.turn(.055*step,0,0);
+            if (drawn) {
+                blend(m.armR, .86f,-.3+.21*step,-.23,-.32);
+                blend(m.foreR, .9f,-.58,0,.1);
+            }
+        }
         m.bite.visible = false;
         m.held.visible = true;
         if (attack > 0) {

@@ -120,6 +120,7 @@ public class AkujoBestiary implements ModInitializer {
     private static void egg(EntityType<? extends Mob> t, int a, int b) { item(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath() + "_spawn_egg", new SpawnEggItem(t, a, b, new Item.Properties())); }
 
     @Override public void onInitialize() {
+        net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(Signal.TYPE, Signal.CODEC);
         FabricDefaultAttributeRegistry.register(CELESTIAL_DRAGON, CelestialDragon.attributes());
         FabricDefaultAttributeRegistry.register(KODOKU_QUEEN, KodokuQueen.attributes());
         FabricDefaultAttributeRegistry.register(TRIAL_LION, TrialLion.attributes());

@@ -74,8 +74,10 @@ public class CelestialDragon extends Boss {
         if (t == null || !t.isAlive()) goal = Vec3.atCenterOf(home).add(Math.cos(a) * 13, 12 + Math.sin(a * 2) * 2, Math.sin(a) * 13);
         else {
             Vec3 tp = t.position();
+            if (action()==DIVE && actionTicks==69) { lock(t); warn(locked,2.6,25); }
+            if (action()==BREATH && actionTicks==59) { lock(t); warn(locked,2.2,18); }
             goal = switch (action()) {
-                case DIVE -> bitten ? tp.add(getDeltaMovement().multiply(1, 0, 1).normalize().scale(14)).add(0, 12, 0) : tp.add(0, 1, 0);
+                case DIVE -> bitten ? tp.add(getDeltaMovement().multiply(1, 0, 1).normalize().scale(14)).add(0, 12, 0) : actionTicks>52 ? locked.add(0,10,0) : locked.add(0,1,0);
                 case BREATH, STORM -> tp.add(Math.cos(a) * 10, 7, Math.sin(a) * 10);
                 case SEALS -> Vec3.atCenterOf(home).add(0, 6, 0);
                 case INTRO, FURY -> position().add(0, .4, 0);
@@ -83,13 +85,16 @@ public class CelestialDragon extends Boss {
             };
             if (action() == DIVE && !bitten) {
                 speed = 1.0;
-                if (getBoundingBox().inflate(0.8).intersects(t.getBoundingBox())) {
+                if (actionTicks<52 && (distanceToSqr(locked)<5 || actionTicks<24)) {
+                    bitten=true;
+                    wave(l,locked,2.6,9,.4,ParticleTypes.ELECTRIC_SPARK);
+                } else if (actionTicks<52 && t.position().distanceTo(locked)<2.6 && getBoundingBox().inflate(0.8).intersects(t.getBoundingBox())) {
                     bitten = true;
                     if (doHurtTarget(t)) push(t, position(), 1.1, 0.5);
                 }
             }
-            if (action() == BREATH && actionTicks < 45 && actionTicks % (enraged() ? 4 : 6) == 0) {
-                Vec3 m = mouth(), d = t.getEyePosition().subtract(m);
+            if (action() == BREATH && actionTicks < 45 && actionTicks>0 && actionTicks % (enraged() ? 4 : 6) == 0) {
+                Vec3 m = mouth(), d = locked.add(0,1,0).subtract(m);
                 SpiritBolt b = new SpiritBolt(l, this, actionTicks % 12 == 0 ? "kin" : "gen", 6);
                 b.setPos(m);
                 b.shoot(d.x, d.y, d.z, 1.3f, 4);
@@ -118,6 +123,7 @@ public class CelestialDragon extends Boss {
             marks.add(around);
             for (int i = 0; i < (enraged() ? 6 : 3); i++) marks.add(around.offset(random.nextInt(13) - 6, 0, random.nextInt(13) - 6));
             marks.replaceAll(p -> l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, p));
+            for (var p : marks) warn(Vec3.atBottomCenterOf(p),2.1,19);
         }
         for (BlockPos p : marks) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + .5, p.getY() + .2, p.getZ() + .5, 5, .6, .1, .6, .05);
         if (actionTicks % 22 == 1) {
@@ -127,7 +133,7 @@ public class CelestialDragon extends Boss {
                 b.moveTo(Vec3.atBottomCenterOf(p));
                 b.setVisualOnly(true); // sem fogo nas construções
                 l.addFreshEntity(b);
-                for (Player q : l.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(p).inflate(1.6, 3, 1.6))) q.hurt(damageSources().indirectMagic(this, this), 8);
+                for (Player q : l.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(p).inflate(1.6, 3, 1.6))) if (q.position().subtract(Vec3.atBottomCenterOf(p)).horizontalDistance()<=2.1) q.hurt(damageSources().indirectMagic(this, this), 7);
             }
             marks.clear();
         }

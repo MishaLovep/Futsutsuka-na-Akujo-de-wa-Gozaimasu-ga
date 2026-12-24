@@ -30,20 +30,22 @@ public class Kyuubi extends GroundBoss {
 
     @Override protected void act(ServerLevel l, LivingEntity t, int a, int left) {
         switch (a) {
-            case FOXFIRE -> { // uma chama por cauda, soltas em sequência
+            case FOXFIRE -> {
+                if (left==59) { lock(t); Signal.send(this,position(),Math.min(16,distanceTo(t)+2),heading,.52f,17); } // uma chama por cauda, soltas em sequência
                 getNavigation().stop(); face(t);
                 int n = enraged() ? 9 : 6, step = 4, i = (60 - 18 - left) / step;
                 for (int k = Math.max(0, i); k < n; k++) { double q = Math.PI * (k + .5) / n; Vec3 p = tail(q); l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 1, .05, .05, .05, 0); }
-                if (left <= 42 && (42 - left) % step == 0 && i < n) { Vec3 p = tail(Math.PI * (i + .5) / n); bolt(l, p, aim(t, p), "shu", 4, 1.1f, 3); playSound(ModSounds.get("flame"), 1, 1.4f); }
+                if (left <= 42 && (42 - left) % step == 0 && i < n) { Vec3 p = tail(Math.PI * (i + .5) / n); bolt(l, p, locked.add(0,1,0).subtract(p), "shu", 4, 1.1f, 3); playSound(ModSounds.get("flame"), 1, 1.4f); }
             }
             case POUNCE -> {
-                if (left == 24) { Vec3 v = t.position().subtract(position()); setDeltaMovement(v.x * .16, .55, v.z * .16); hasImpulse = true; playSound(ModSounds.get("fox_yip"), 2, .8f); }
+                if (left==35) { getNavigation().stop(); lock(t); lane(1.6f,11); }
+                if (left == 24) { Vec3 v = locked.subtract(position()); setDeltaMovement(v.x * .16, .55, v.z * .16); hasImpulse = true; playSound(ModSounds.get("fox_yip"), 2, .8f); }
                 if (left < 20 && left > 2 && getBoundingBox().inflate(.7).intersects(t.getBoundingBox())) { if (doHurtTarget(t)) push(t, position(), .9, .4); actionTicks = 2; }
                 if (left > 24) { getNavigation().stop(); face(t); }
             }
             case TAILS -> {
                 getNavigation().stop();
-                if (left > 12) circle(l, position(), 5.5, ParticleTypes.FLAME);
+                if (left==31) warn(position(),5.6,21);
                 if (left == 10) { playSound(ModSounds.get("whoosh"), 3, .7f); wave(l, position(), 5.6, 7, .55, ParticleTypes.FLAME); }
             }
             case MIRAGE -> {
