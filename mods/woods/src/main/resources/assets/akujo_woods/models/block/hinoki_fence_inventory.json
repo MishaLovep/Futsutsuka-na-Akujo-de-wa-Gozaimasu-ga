@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/fence_inventory",
+ "textures": {
+  "texture": "akujo_woods:block/hinoki_planks"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_decor:plum_leaves"
+  },
+  {
+   "item": "akujo_decor:plum_leaves"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:bone_meal"
+  }
+ ],
+ "result": {
+  "id": "akujo_woods:plum_sapling",
+  "count": 1
+ }
+}

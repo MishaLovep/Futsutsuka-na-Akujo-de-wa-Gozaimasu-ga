@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1, "id": "akujo_harvest", "version": "${version}",
   "name": "Akujo: Colheita Imperial",
-  "description": "Colha com clique direito sem destruir a planta. Arroz, chá, crisântemo e outras culturas e pratos.",
+  "description": "Colha com clique direito sem destruir a planta. Plantio por dias, estações e regiões, com qualidade e caixa de remessa.",
   "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_harvest/icon.png", "environment": "*",
   "entrypoints": {"main": ["br.akujo.harvest.AkujoHarvest"], "client": ["br.akujo.harvest.client.AkujoHarvestClient"]},
-  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_seasons": "*", "akujo_realm": "*"},
+  "mixins": ["akujo_harvest.mixins.json"]
 }

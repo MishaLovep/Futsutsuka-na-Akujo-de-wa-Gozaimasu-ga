@@ -9,17 +9,19 @@ def modDeps = [
     bonds     : ['core'],
     characters: ['core', 'bonds'],
     decor     : [],
-    realm     : ['core', 'decor'],
-    structures: ['core', 'bonds', 'characters', 'decor', 'bestiary', 'realm'],
+    woods     : ['decor'],
+    seasons   : ['core', 'realm', 'decor'],
+    realm     : ['core', 'decor', 'woods'],
+    structures: ['core', 'bonds', 'characters', 'decor', 'woods', 'bestiary', 'realm'],
     map       : ['core', 'realm'],
     recipes   : ['core'],
     arsenal   : ['core'],
     origins   : ['core', 'bonds', 'characters', 'realm', 'rpg'],
     bestiary  : ['core'],
-    harvest   : ['core'],
+    harvest   : ['core', 'realm', 'seasons'],
     jobs      : ['core'],
     // Só para testes: abre o jogo, roda um roteiro e tira capturas. Não entra no pacote.
-    devtest   : ['core', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins'],
+    devtest   : ['core', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons'],
 ]
 
 subprojects {

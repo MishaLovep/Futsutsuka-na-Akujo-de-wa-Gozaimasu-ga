@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "akujo_harvest:indigo_berry"
+     }
+    ]
+   }
+  },
+  "recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "akujo_harvest:indigo_mochi"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has",
+   "recipe"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "akujo_harvest:indigo_mochi"
+  ]
+ }
+}

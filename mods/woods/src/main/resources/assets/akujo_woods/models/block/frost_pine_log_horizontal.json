@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "side": "akujo_woods:block/frost_pine_log",
+  "end": "akujo_woods:block/frost_pine_log_top"
+ }
+}

@@ -1,0 +1,1 @@
+{"required": true, "package": "br.akujo.harvest.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["CropBlockMixin"], "injectors": {"defaultRequire": 1}}

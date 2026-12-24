@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:blood_tomato"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:blood_tomato_seeds",
+  "count": 1
+ }
+}

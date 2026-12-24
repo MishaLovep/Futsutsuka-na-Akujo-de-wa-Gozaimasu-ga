@@ -30,7 +30,8 @@ def book(i): i.poly([(4, 6), (10, 7.4), (10, 15), (4, 13.6)], [(0, '#fff8e4'), (
 def rice(i): [i.line([(10, 16), (10 + k * 2.6, 6)], '#d8a830', 1) for k in (-1, 0, 1)]; [i.oval(9 + k * 2.9, 4 + j * 1.9, 11 + k * 2.9, 6.4 + j * 1.9, [(0, '#fff0a0'), (1, '#d09a28')]) for k in (-1, 0, 1) for j in range(3)]
 icons = [seal('#c03028', house('#e8b040', n=2))] + [seal(CL[k][0] if k != 'gen' else '#5a6a88', mot(mt, '#fffbe8' if k != 'kin' else '#b07a20', '#ffe090' if k != 'kin' else '#fff8e0')) for k, mt in (('kou', 'peony'), ('shu', 'flame'), ('kin', 'flower'), ('ran', 'bamboo'), ('gen', 'wave'))]
 icons += [seal('#b8783a', bed), seal('#8ac0d0', tori), seal('#a8b858', rice), seal('#7a5ab0', house('#d8403a', n=3)), seal('#9ab868', house('#8a6a3a')), seal('#d8a850', swords), seal('#8a7a6a', house('#4a4450', '#b8a890')), seal('#f0b8c8', mot('peony', '#e0567a', '#fff0c0')), seal('#a8c8a0', cup), seal('#6a8ad0', book), seal('#3a88b0', mot('dragon', '#ffe898', '#ffffff')), seal('#5a2a70', mot('butterfly', '#d08aff', '#ff5a7a'))]
-sheet = Image.new('RGBA', (120, 60)); [sheet.paste(ic, (i % 6 * 20, i // 6 * 20)) for i, ic in enumerate(icons)]; m.tex('gui/icons', sheet)
+icons += [seal('#c8a040', house('#8a5a2a')), seal('#6a2a24', mot('flame', '#ff9a3a', '#ffe08a')), seal('#f0e0b0', mot('coin', '#c89a2a', '#fff8d8')), seal('#8a6ac0', mot('bamboo', '#a8e0a0', '#e8d0ff')), seal('#6a94b8', mot('cloud', '#ffffff', '#d8f0ff'))]
+sheet = Image.new('RGBA', (120, 80)); [sheet.paste(ic, (i % 6 * 20, i // 6 * 20)) for i, ic in enumerate(icons)]; m.tex('gui/icons', sheet)
 for l in '''key.akujo.map|Abrir o Mapa do Reino|Open the Map of the Realm
 tooltip.akujo.realm_map|Leve-o consigo: ele se desenha conforme você explora|Carry it with you: it draws itself as you explore
 msg.akujo.no_realm|Este mundo não tem o reino. Crie um mundo novo para explorá-lo.|This world has no realm. Create a new world to explore it.

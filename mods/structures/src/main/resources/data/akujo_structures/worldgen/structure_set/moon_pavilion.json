@@ -1,0 +1,12 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:moon_pavilion",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "akujo_realm:site",
+  "site": "moon_pavilion"
+ }
+}

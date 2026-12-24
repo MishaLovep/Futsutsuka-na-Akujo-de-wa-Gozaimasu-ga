@@ -82,8 +82,11 @@ public class AkujoOrigins implements ModInitializer {
                                 .executes(c -> { rebirth(c.getSource().getPlayerOrException(), Clan.byId(StringArgumentType.getString(c, "cla")), Rank.byId(StringArgumentType.getString(c, "posicao"))); return 1; })))));
     }
 
+    /** Desligado só nos testes automáticos, para começar sem a história. */
+    public static boolean enabled = true;
+
     private static void join(ServerPlayer p) {
-        if (p.hasDisconnected()) return;
+        if (p.hasDisconnected() || !enabled) return;
         Origin o = Origin.of(p);
         if (o.clan.isEmpty()) begin(p, o, Cultivator.of(p).clan(), null, Cultivator.of(p).clan() == null);
         else if (!o.awake) story(p, o);
@@ -188,7 +191,7 @@ public class AkujoOrigins implements ModInitializer {
         String g = "akujo_arsenal:" + o.clan + "_";
         String blade = switch (o.clan) { case "kou" -> "guandao"; case "shu" -> "katana"; case "kin" -> "jian"; case "ran" -> "yari"; default -> "naginata"; };
         switch (r) {
-            case COMMON -> { give(p, g + "apprentice_hoe", 1); give(p, g + "apprentice_axe", 1); give(p, "akujo_harvest:sweet_potato_seeds", 6); give(p, "akujo_harvest:onigiri", 6); }
+            case COMMON -> { give(p, g + "apprentice_hoe", 1); give(p, g + "apprentice_axe", 1); give(p, "akujo_harvest:strawberry_seeds", 9); give(p, "akujo_harvest:watering_can", 1); give(p, "akujo_harvest:onigiri", 6); }
             case COURT -> { give(p, g + "apprentice_pickaxe", 1); give(p, "akujo_core:medicinal_tea", 4); give(p, "akujo_harvest:mantou", 6); }
             case NOBLE -> { give(p, g + "apprentice_" + blade, 1); give(p, "akujo_core:qi_elixir", 3); give(p, "akujo_harvest:dango", 6); }
             case HEIR -> { give(p, g + "master_" + blade, 1); give(p, "akujo_core:qi_elixir", 5); give(p, "akujo_core:essence_" + o.clan, 8); give(p, "akujo_harvest:dango", 8); }

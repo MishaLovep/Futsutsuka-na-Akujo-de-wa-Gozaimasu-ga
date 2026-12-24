@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "akujo_harvest:block/shipping_box_top",
+  "bottom": "akujo_harvest:block/shipping_box_side",
+  "side": "akujo_harvest:block/shipping_box_side"
+ }
+}

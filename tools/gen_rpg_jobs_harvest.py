@@ -169,4 +169,6 @@ h.shapeless('radish_soup', ['bowl', A + 'radish', A + 'radish', A + 'ginger'], '
 h.data('recipe/medicinal_tea', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [ing('bowl'), ing(A + 'chrysanthemum'), ing(A + 'tea_leaves')], 'result': {'id': 'akujo_core:medicinal_tea', 'count': 2}})
 for k, v in CR.items(): h.shapeless(f'{k}_seeds', [A + v[2]], f'{k}_seeds')
 h.tr('itemGroup.akujo_harvest', 'Akujo: Colheita Imperial', 'Akujo: Imperial Harvest')
+import gen_farm
+gen_farm.build(h)
 h.done(('#9cc048', '#2e5a24', 'flower', '#fff2b0', '#f0a030'))

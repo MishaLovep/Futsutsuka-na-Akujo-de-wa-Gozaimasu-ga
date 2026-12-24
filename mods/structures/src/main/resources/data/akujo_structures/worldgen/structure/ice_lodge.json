@@ -1,0 +1,11 @@
+{
+ "type": "akujo_structures:court",
+ "biomes": "#akujo_realm:realm",
+ "spawn_overrides": {},
+ "step": "top_layer_modification",
+ "terrain_adaptation": "beard_box",
+ "layout": "ice_lodge",
+ "clan": "gen",
+ "max_slope": 90,
+ "site": "ice_lodge"
+}

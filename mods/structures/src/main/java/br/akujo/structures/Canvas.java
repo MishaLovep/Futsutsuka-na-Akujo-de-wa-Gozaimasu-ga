@@ -45,7 +45,19 @@ final class Canvas {
 
     BlockPos world(int x, int y, int z) { return origin.offset(new BlockPos(x, y, z).rotate(rot)); }
 
-    static BlockState d(String n) { return AkujoDecor.get(n).defaultBlockState(); }
+    static BlockState d(String n) {
+        String w = wood(n);
+        return w == null ? AkujoDecor.get(n).defaultBlockState() : br.akujo.woods.AkujoWoods.get(w).defaultBlockState();
+    }
+
+    /** Traduz nomes de peças de laca para as madeiras: o pilar de uma madeira é o tronco descascado. */
+    private static String wood(String n) {
+        for (var k : br.akujo.woods.AkujoWoods.Wood.values()) if (n.startsWith(k.id() + "_") || n.startsWith("stripped_" + k.id())) {
+            if (n.equals(k.id() + "_leaves") && k.oldLeaves) return null;
+            return n.endsWith("_pillar") ? "stripped_" + n.replace("_pillar", "_log") : n;
+        }
+        return null;
+    }
 
     void set(int x, int y, int z, BlockState s) {
         BlockPos p = world(x, y, z);

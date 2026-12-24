@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "TTT"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_woods:maple_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:maple_slab",
+  "count": 6
+ }
+}

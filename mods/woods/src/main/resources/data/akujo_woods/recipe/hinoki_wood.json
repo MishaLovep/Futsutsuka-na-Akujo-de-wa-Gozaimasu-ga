@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LL",
+  "LL"
+ ],
+ "key": {
+  "L": {
+   "item": "akujo_woods:hinoki_log"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:hinoki_wood",
+  "count": 3
+ }
+}

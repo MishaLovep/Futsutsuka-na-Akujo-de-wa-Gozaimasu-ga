@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:pearl_rice"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:pearl_rice_seeds",
+  "count": 1
+ }
+}

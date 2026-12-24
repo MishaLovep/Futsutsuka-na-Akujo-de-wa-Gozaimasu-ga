@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "TST",
+  "TST",
+  "TST"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_woods:camphor_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:camphor_slats",
+  "count": 6
+ }
+}

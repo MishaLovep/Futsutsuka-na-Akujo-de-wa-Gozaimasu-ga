@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "akujo_harvest:snow_cabbage"
+  },
+  {
+   "item": "akujo_harvest:leek"
+  },
+  {
+   "item": "akujo_harvest:blue_ginseng"
+  },
+  {
+   "item": "minecraft:cooked_salmon"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:snow_hotpot",
+  "count": 1
+ }
+}

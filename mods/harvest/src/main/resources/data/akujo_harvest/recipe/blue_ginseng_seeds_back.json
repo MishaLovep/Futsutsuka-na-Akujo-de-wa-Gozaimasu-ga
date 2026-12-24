@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:blue_ginseng"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:blue_ginseng_seeds",
+  "count": 1
+ }
+}

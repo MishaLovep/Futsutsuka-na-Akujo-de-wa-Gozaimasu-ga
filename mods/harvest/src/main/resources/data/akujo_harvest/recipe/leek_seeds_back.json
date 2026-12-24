@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:leek"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:leek_seeds",
+  "count": 1
+ }
+}

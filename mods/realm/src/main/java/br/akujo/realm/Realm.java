@@ -197,6 +197,22 @@ public final class Realm {
         roads.forEach(this::index);
         for (Clan c : Clan.values()) houses.put(c, town(c, r));
         lamps(r);
+        landmarks();
+    }
+
+    /** Marcos somados na 0.4. Vêm por último, com sorteio à parte, para não mudar a planta dos mundos antigos. */
+    private void landmarks() {
+        Random r = new Random(key ^ 0x4C616E646DL);
+        int from = sites.size();
+        for (int i = 0; i < 5; i++) place(i, order[i], switch (order[i]) { case KOU -> "watermill"; case SHU -> "ember_springs"; case KIN -> "moon_pavilion"; case RAN -> "wisteria_treehouse"; case GEN -> "ice_lodge"; }, 675, (i % 2 == 0 ? 25 : -25), 17, 17);
+        List<Road> added = new ArrayList<>();
+        for (Site s : sites.subList(from, sites.size())) {
+            double[] a = s.local(0, s.hz + 1), b = nearestPoint(a[0], a[1]);
+            added.add(new Road(line(a, b, Math.min(9, Math.hypot(b[0] - a[0], b[1] - a[1]) / 14), r), false));
+        }
+        roads.addAll(added);
+        added.forEach(this::index);
+        lamps(r, added);
     }
 
     private Post post(double[] p, int off) {
@@ -249,8 +265,10 @@ public final class Realm {
         return out;
     }
 
-    private void lamps(Random r) {
-        for (Road road : roads) {
+    private void lamps(Random r) { lamps(r, roads); }
+
+    private void lamps(Random r, List<Road> which) {
+        for (Road road : which) {
             double left = 12;
             int side = 1;
             for (int i = 0; i + 1 < road.points.size(); i++) {

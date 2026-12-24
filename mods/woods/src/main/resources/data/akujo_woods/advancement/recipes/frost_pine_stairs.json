@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "akujo_woods:frost_pine_planks"
+     }
+    ]
+   }
+  },
+  "recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "akujo_woods:frost_pine_stairs"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has",
+   "recipe"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "akujo_woods:frost_pine_stairs"
+  ]
+ }
+}

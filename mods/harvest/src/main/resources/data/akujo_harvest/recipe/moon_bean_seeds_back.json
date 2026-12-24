@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:moon_bean"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:moon_bean_seeds",
+  "count": 1
+ }
+}

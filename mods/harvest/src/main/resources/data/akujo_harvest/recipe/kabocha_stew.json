@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "akujo_harvest:kabocha"
+  },
+  {
+   "item": "akujo_harvest:daikon"
+  },
+  {
+   "item": "akujo_harvest:taro"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:kabocha_stew",
+  "count": 1
+ }
+}

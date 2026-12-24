@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I  ",
+  "IWI",
+  " I "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:copper_ingot"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  }
+ },
+ "result": {
+  "id": "akujo_harvest:watering_can",
+  "count": 1
+ }
+}

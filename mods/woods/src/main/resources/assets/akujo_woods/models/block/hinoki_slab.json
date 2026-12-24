@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "akujo_woods:block/hinoki_planks",
+  "top": "akujo_woods:block/hinoki_planks",
+  "side": "akujo_woods:block/hinoki_planks"
+ }
+}

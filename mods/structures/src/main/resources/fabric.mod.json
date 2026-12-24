@@ -4,5 +4,5 @@
   "description": "Corte das Donzelas, residências dos cinco clãs, Torre do Festival, arena, santuários e aldeias, dispostos conforme a planta do reino.",
   "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_structures/icon.png", "environment": "*",
   "entrypoints": {"main": ["br.akujo.structures.AkujoStructures"]},
-  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_bonds": "*", "akujo_characters": "*", "akujo_decor": "*", "akujo_bestiary": "*", "akujo_realm": "*"}
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_bonds": "*", "akujo_characters": "*", "akujo_decor": "*", "akujo_woods": "*", "akujo_bestiary": "*", "akujo_realm": "*"}
 }

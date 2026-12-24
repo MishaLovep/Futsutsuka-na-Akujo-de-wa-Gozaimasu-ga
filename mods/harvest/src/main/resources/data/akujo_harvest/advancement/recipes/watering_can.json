@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:copper_ingot"
+     }
+    ]
+   }
+  },
+  "recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "akujo_harvest:watering_can"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has",
+   "recipe"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "akujo_harvest:watering_can"
+  ]
+ }
+}

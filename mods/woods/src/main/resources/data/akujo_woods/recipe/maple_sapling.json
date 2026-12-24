@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_decor:maple_leaves"
+  },
+  {
+   "item": "akujo_decor:maple_leaves"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:bone_meal"
+  }
+ ],
+ "result": {
+  "id": "akujo_woods:maple_sapling",
+  "count": 1
+ }
+}

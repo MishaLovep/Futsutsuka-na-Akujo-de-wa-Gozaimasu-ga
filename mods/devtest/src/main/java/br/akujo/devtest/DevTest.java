@@ -31,6 +31,7 @@ public class DevTest implements ClientModInitializer {
         if (f.isEmpty()) return;
         try { for (String l : Files.readAllLines(Path.of(f))) if (!l.isBlank() && !l.startsWith("#")) steps.add(l.trim()); }
         catch (Exception e) { throw new RuntimeException(e); }
+        if (steps.remove("nobirth")) br.akujo.origins.AkujoOrigins.enabled = false;
         ClientTickEvents.END_CLIENT_TICK.register(mc -> { try { tick(mc); } catch (Exception e) { e.printStackTrace(); mc.stop(); } });
     }
 
@@ -62,6 +63,7 @@ public class DevTest implements ClientModInitializer {
                 case "origin" -> { var o = br.akujo.origins.Origin.of(p); long n = p.serverLevel().getEntitiesOfClass(br.akujo.characters.CourtNpc.class, p.getBoundingBox().inflate(40), e -> p.getUUID().equals(e.owner())).size(); got = o.clan + "/" + br.akujo.core.Cultivator.of(p).rank + " familia " + n + "/" + o.kin.size() + " " + o.kin + " renome " + o.renown; ok = n == o.kin.size() && (q.length < 2 || got.startsWith(q[1])); }
                 case "stage" -> { var b = br.akujo.bonds.Bonds.of(p).with(q[1]); got = b.stage + " amor " + b.love + " afeto " + b.affection; ok = b.stage.equals(q.length > 2 ? q[2] : ""); }
                 case "sheet" -> { var d = br.akujo.rpg.RpgData.of(p); got = d.level + " " + d.stats + " " + d.vocation + " livres " + d.free(); ok = got.contains(q[1]); }
+                case "crop" -> { var b = p.serverLevel().getBlockState(new net.minecraft.core.BlockPos(Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]))); got = b.toString(); ok = got.contains(q[4]); }
                 case "count" -> { long n = p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(90), e -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals(q[1])).size(); got = "" + n; ok = n >= Integer.parseInt(q[2]) && (q.length < 4 || n <= Integer.parseInt(q[3])); }
                 default -> { got = "?"; ok = false; }
             }
@@ -78,6 +80,7 @@ public class DevTest implements ClientModInitializer {
         steps.poll();
         System.out.println("[devtest] " + s);
         switch (a[0]) {
+            case "nobirth" -> br.akujo.origins.AkujoOrigins.enabled = false;
             case "world" -> {
                 if (!(mc.screen instanceof TitleScreen)) mc.setScreen(new TitleScreen());
                 String[] w = a[1].split(" ");
@@ -177,7 +180,7 @@ public class DevTest implements ClientModInitializer {
                     double y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) f[0], (int) f[1]) + Double.parseDouble(q[2]);
                     pl.teleportTo(l, f[0], y, f[1], (float) Math.toDegrees(Math.atan2(t[1] - f[1], t[0] - f[0])) - 90, Float.parseFloat(q[6]));
                 });
-                steps.addFirst("shot " + q[7]); wait = 60;
+                steps.addFirst("shot " + q[7]); steps.addFirst("settle 300"); wait = 12;
             }
             case "mapact" -> { String[] q = a[1].split(" "); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.akujo.map.MapPackets.Action(q[0], q[1])); }
             case "show" -> { var cs = new br.akujo.recipes.client.CompendiumScreen(mc.screen); cs.show(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[1]))), false); mc.setScreen(cs); }
@@ -194,6 +197,15 @@ public class DevTest implements ClientModInitializer {
             case "mine" -> { String[] q = a[1].split(" "); mc.getSingleplayerServer().execute(() -> {
                 var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst(); var b = new net.minecraft.core.BlockPos(Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]));
                 pl.teleportTo(pl.serverLevel(), b.getX() + .5, b.getY() - 1, b.getZ() - 2.5, 0, 0); pl.getInventory().selected = Integer.parseInt(q[0]); pl.gameMode.destroyBlock(b); }); wait = 4; }
+            case "settle" -> { // espera o terreno em volta estar pronto e desenhado, até o limite de ticks
+                String[] q = a[1].split(" "); int left = Integer.parseInt(q[0]), ok = q.length > 1 ? Integer.parseInt(q[1]) : 0;
+                boolean done = mc.player != null && mc.level != null && mc.level.getChunkSource().hasChunk(mc.player.getBlockX() >> 4, mc.player.getBlockZ() >> 4) && mc.levelRenderer.hasRenderedAllSections() && mc.level.getChunkSource().getLoadedChunksCount() > 60;
+                ok = done ? ok + 1 : 0;
+                if (left > 0 && ok < 8) { steps.addFirst("settle " + (left - 4) + " " + ok); wait = 4; } else System.out.println("[devtest] pronto, sobraram " + left);
+            }
+            case "useon" -> { // useon <slot> x y z : usa o item daquele espaço na face de cima do bloco
+                String[] q = a[1].split(" "); mc.player.getInventory().selected = Integer.parseInt(q[0]); var b = new net.minecraft.core.BlockPos(Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]));
+                mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(b).add(0, .4, 0), net.minecraft.core.Direction.UP, b, false)); wait = 3; }
             case "mouse" -> { String[] q = a[1].split(" "); org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getWindow(), Double.parseDouble(q[0]), Double.parseDouble(q[1])); }
             case "quit" -> mc.stop();
             default -> System.out.println("[devtest] ? " + s);

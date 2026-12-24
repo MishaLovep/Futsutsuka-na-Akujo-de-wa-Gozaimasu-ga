@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:frost_berry"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:frost_berry_seeds",
+  "count": 1
+ }
+}

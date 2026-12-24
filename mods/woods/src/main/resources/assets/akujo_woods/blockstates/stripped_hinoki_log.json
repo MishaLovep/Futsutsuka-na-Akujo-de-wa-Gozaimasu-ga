@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_woods:block/stripped_hinoki_log"
+  },
+  "axis=z": {
+   "model": "akujo_woods:block/stripped_hinoki_log_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "akujo_woods:block/stripped_hinoki_log_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

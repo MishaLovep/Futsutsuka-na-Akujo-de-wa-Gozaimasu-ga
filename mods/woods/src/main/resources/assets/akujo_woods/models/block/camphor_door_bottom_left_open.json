@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/door_bottom_left_open",
+ "textures": {
+  "top": "akujo_woods:block/camphor_door_top",
+  "bottom": "akujo_woods:block/camphor_door_bottom"
+ }
+}

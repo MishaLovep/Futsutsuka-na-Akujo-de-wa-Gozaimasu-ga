@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "group": "planks",
+ "ingredients": [
+  {
+   "tag": "akujo_woods:frost_pine_logs"
+  }
+ ],
+ "result": {
+  "id": "akujo_woods:frost_pine_planks",
+  "count": 4
+ }
+}

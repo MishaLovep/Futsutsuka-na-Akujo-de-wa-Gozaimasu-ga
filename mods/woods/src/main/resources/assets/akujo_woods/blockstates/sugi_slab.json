@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "akujo_woods:block/sugi_slab"
+  },
+  "type=top": {
+   "model": "akujo_woods:block/sugi_slab_top"
+  },
+  "type=double": {
+   "model": "akujo_woods:block/sugi_planks"
+  }
+ }
+}

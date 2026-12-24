@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "akujo_woods:block/ginkgo_planks",
+  "top": "akujo_woods:block/ginkgo_planks",
+  "side": "akujo_woods:block/ginkgo_planks"
+ }
+}

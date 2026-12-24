@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EQE",
+  "QWQ",
+  "EQE"
+ ],
+ "key": {
+  "W": {
+   "item": "akujo_harvest:watering_can"
+  },
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "E": {
+   "item": "minecraft:emerald"
+  }
+ },
+ "result": {
+  "id": "akujo_harvest:jade_watering_can",
+  "count": 1
+ }
+}

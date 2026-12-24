@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "TST",
+  "TST"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_woods:black_pine_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:black_pine_fence",
+  "count": 3
+ }
+}

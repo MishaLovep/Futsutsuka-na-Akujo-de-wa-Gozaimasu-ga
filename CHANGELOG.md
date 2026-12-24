@@ -2,6 +2,32 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.4.0: Estações e Céus (24/12/2026)
+
+Mundos da 0.2 e da 0.3 continuam funcionando. As matas novas, as formações de pedra, os marcos e as casas de madeira aparecem só em áreas ainda não exploradas; para ver tudo, crie um mundo novo.
+
+### Estações e clima
+- Ano de 48 dias: primavera, verão, outono e inverno, com 12 dias cada. A grama e as folhagens mudam de cor
+- Cada região tem a sua versão do tempo: chuva dourada em Kou, chuva de brasas e neve de fogo em Shu, chuva de prata e neve de pétalas em Kin, chuva de glicínias em Ran, granizo e nevasca em Gen
+- Fenômenos com efeito: vento dourado (velocidade), cinzas vivas (força e proteção do fogo), dança das pétalas (sorte), névoa das glicínias (qi) e aurora no céu de Gen
+- No inverno a neve se acumula; depois derrete. A neve de fogo brilha
+- Partículas de ambiente: folhas, pétalas, brasas, cinzas, vaga-lumes e cristais de gelo
+- Calendário na tela e barra de bioma, um pergaminho que se abre ao entrar em cada bioma
+
+### Plantação
+- 24 plantas que crescem por dias, cada uma com suas estações; 20 só vingam na região certa
+- Regador, adubos, espantalho contra corvos e estufa de vidro para plantar o ano todo
+- Colheita com qualidade prata, ouro ou imperial
+- Caixa de Remessa: o que estiver dentro ao amanhecer vira moedas
+- Almanaque das Estações (B), sementes nos mercadores e cinco pratos novos
+
+### Madeiras e construções
+- Dez madeiras, duas por região, com árvores, mudas e conjunto completo: tronco, tábuas, ripado, escadas, lajes, cercas, portões, portas e alçapões
+- Casas das vilas feitas com a madeira de cada região
+- Cinco marcos novos: Moinho d'Água, Fontes Termais de Brasa, Pavilhão da Lua, Casa das Glicínias e Abrigo do Gelo
+- Formações naturais: colunas de basalto e fontes quentes em Shu, mármore em Kin, rochas de musgo em Ran, cristais de gelo em Gen e trigais em Kou
+- Telhas, laca, reboco, pavimentos e folhas redesenhados no padrão 16x16 do jogo
+
 ## 0.3.0: Renascer (24/12/2026)
 
 Mundos da 0.2 continuam funcionando: quem já escolheu um clã fica com ele e ganha uma família. As pessoas com quem se pode casar moram nas sedes dos clãs e só aparecem em áreas ainda não exploradas ou em mundos novos.

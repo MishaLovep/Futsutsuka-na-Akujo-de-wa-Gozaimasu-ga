@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_woods", "version": "${version}",
+  "name": "Akujo: Madeiras do Reino",
+  "description": "Dez madeiras, duas por região, com árvores, mudas e conjuntos completos de construção.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_woods/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.woods.AkujoWoods"], "client": ["br.akujo.woods.client.AkujoWoodsClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_decor": "*"}
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:compost"
+  },
+  {
+   "item": "akujo_harvest:compost"
+  },
+  {
+   "item": "akujo_harvest:compost"
+  },
+  {
+   "item": "akujo_core:qi_crystal"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:spirit_compost",
+  "count": 3
+ }
+}

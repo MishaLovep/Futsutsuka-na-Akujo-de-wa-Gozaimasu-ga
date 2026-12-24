@@ -76,6 +76,8 @@ public class AkujoHarvest implements ModInitializer {
         food("ginger_tea", 2, .3f, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400), new MobEffectInstance(ModEffects.PURITY, 60));
         food("green_tea", 2, .3f, new MobEffectInstance(MobEffects.DIG_SPEED, 1200));
 
+        br.akujo.harvest.farm.Farm.init(TAB::add);
+
         UseBlockCallback.EVENT.register((p, l, h, hit) -> {
             if (h != InteractionHand.MAIN_HAND || p.isSpectator() || p.isShiftKeyDown()) return InteractionResult.PASS;
             BlockPos pos = hit.getBlockPos();

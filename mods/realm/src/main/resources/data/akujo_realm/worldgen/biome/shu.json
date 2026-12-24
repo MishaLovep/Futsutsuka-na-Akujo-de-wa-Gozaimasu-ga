@@ -26,11 +26,10 @@
   "water_fog_color": 2763312,
   "grass_color": 12098122,
   "foliage_color": 13131818,
-  "particle": {
-   "options": {
-    "type": "minecraft:ash"
-   },
-   "probability": 0.002
+  "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+  "additions_sound": {
+   "sound": "minecraft:ambient.basalt_deltas.additions",
+   "tick_chance": 0.002
   }
  },
  "features": [
@@ -82,7 +81,11 @@
   [],
   [
    "minecraft:spring_water",
-   "minecraft:spring_lava"
+   "minecraft:spring_lava",
+   "akujo_realm:ember_field",
+   "akujo_realm:basalt",
+   "akujo_realm:hot_spring",
+   "akujo_realm:camp"
   ],
   [
    "minecraft:glow_lichen",
@@ -93,7 +96,7 @@
    "minecraft:red_mushroom_normal",
    "minecraft:patch_sugar_cane",
    "minecraft:patch_pumpkin",
-   "akujo_realm:maple_trees"
+   "akujo_realm:shu_trees"
   ],
   [
    "minecraft:freeze_top_layer"

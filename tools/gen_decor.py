@@ -257,4 +257,15 @@ m.tag('block', 'wooden_fences', q(x for x in AXE if x.endswith('fence'))); m.tag
 for t in ('stairs', 'slabs'): m.tag('block', t, q(x for x in PICK + AXE if x.endswith('_' + t.rstrip('s') if t == 'slabs' else '_stairs')))
 m.tag('item', 'planks', q(x for x in AXE if x.endswith('_planks')))
 m.tr('itemGroup.akujo_decor', 'Akujo: Decoração da Corte', 'Akujo: Court Decor')
+# ---------- Texturas de construção no padrão 16x16 do jogo
+import pixel as px
+for k, (c, *_x) in RF.items():
+    for i in range(3): T(f'roof_{k}_{i}', px.roof(c, sum(map(ord, k)) + i))
+    T(f'roof_{k}_side', px.eave(c))
+for k, c in (('white', '#ece6da'), ('cream', '#e8d4a8'), ('rose', '#d8a898'), ('slate', '#8f9aae')):
+    for i in range(3): T(f'plaster_{k}_{i}', px.plaster(c, 40 + i * 7 + len(k)))
+for k, c in (('red', '#a8241e'), ('black', '#38303e'), ('brown', '#6e3a20'), ('green', '#2a6a50')): T(f'lacquer_{k}_planks', px.planks(c, 5 + len(k), .3)); T(f'lacquer_{k}_pillar', px.pillar(c, len(k))); T(f'lacquer_{k}_pillar_top', px.pillar_top(c))
+for n, c in (('paving_stone', '#b4aea2'), ('dark_paving', '#5e6270')):
+    for i in range(3): T(f'{n}_{i}', px.paving(c, 60 + i * 5))
+for k, a, b, f in (('ginkgo', '#ffdc5a', '#b8781c', None), ('maple', '#f0602a', '#7a1a18', None), ('plum', '#f0a0b8', '#a84a6a', ('#fff0f4', '#ffd860')), ('wisteria', '#b890e8', '#4a3088', ('#e8d4ff', '#fff0ff'))): T(k + '_leaves', px.leaves(a, b, 9 + len(k), f, cluster=((0, 0), (0, 1), (1, 1), (0, 2)) if k == 'wisteria' else ((0, 0), (1, 0), (1, 1))))
 m.done(('#c03028', '#5a1018', 'cloud', '#ffd878', '#ffd878'))

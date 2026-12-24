@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "akujo_harvest:block/farm_lantern_mushroom_0"
+ }
+}

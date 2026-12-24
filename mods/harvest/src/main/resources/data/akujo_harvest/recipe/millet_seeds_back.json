@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:millet"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:millet_seeds",
+  "count": 1
+ }
+}

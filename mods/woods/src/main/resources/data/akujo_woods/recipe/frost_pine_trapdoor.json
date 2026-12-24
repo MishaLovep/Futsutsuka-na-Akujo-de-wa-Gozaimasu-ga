@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "TTT",
+  "TTT"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_woods:frost_pine_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:frost_pine_trapdoor",
+  "count": 2
+ }
+}

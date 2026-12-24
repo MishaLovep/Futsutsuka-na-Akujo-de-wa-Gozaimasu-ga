@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:corn"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:corn_seeds",
+  "count": 1
+ }
+}

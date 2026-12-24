@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/snow_height12",
+ "textures": {
+  "texture": "akujo_seasons:block/ember_snow",
+  "particle": "akujo_seasons:block/ember_snow"
+ }
+}

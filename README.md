@@ -4,16 +4,21 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.3.0
+## Baixar a versão 0.4.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.3.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.3.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.4.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.4.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.4.0: Estações e Céus** (24/12/2026)
+- Quatro estações e um clima próprio em cada região, com neve de fogo, granizo e aurora
+- Plantação por dias, estações e regiões, com qualidade e caixa de remessa
+- Dez madeiras novas, casas e cinco marcos temáticos
 
 **0.3.0: Renascer** (24/12/2026)
 - História isekai: você renasce num clã sorteado, com posição e família
@@ -72,16 +77,32 @@ A Corte fica no centro. Em volta, cinco regiões separadas por rios. A forma é 
 
 | Região | Paisagem | Lugares |
 |---|---|---|
-| Kou | Planícies douradas e ginkgos | Celeiros, Torre do Festival Qixi |
-| Shu | Colinas de bordos vermelhos | Arena da Provação, Aldeia do Sul, Armazém Abandonado |
-| Kin | Vales de ameixeiras | Palco das Peônias, Casa de Chá |
-| Ran | Bosques de glicínia e bambu | Grande Biblioteca, Casa de Chá |
-| Gen | Neve e montanhas | Templo do Dragão Celestial, Santuário Amaldiçoado |
+| Kou | Planícies douradas, ginkgos e sugis | Celeiros, Torre do Festival Qixi, Moinho d'Água |
+| Shu | Colinas de bordos, basalto e brasas | Arena da Provação, Aldeia do Sul, Armazém Abandonado, Fontes Termais |
+| Kin | Vales de ameixeiras e hinokis | Palco das Peônias, Casa de Chá, Pavilhão da Lua |
+| Ran | Bosques de glicínia, cânfora e bambu | Grande Biblioteca, Casa de Chá, Casa das Glicínias |
+| Gen | Neve, pinhos e cristais de gelo | Templo do Dragão Celestial, Santuário Amaldiçoado, Abrigo do Gelo |
 
 | | |
 |---|---|
 | ![Vila de Shu](docs/img/vila-shu.jpg) | ![Pousada](docs/img/pousada.jpg) |
 | ![Região de Gen](docs/img/regiao-gen.jpg) | ![Região de Ran](docs/img/regiao-ran.jpg) |
+
+## Estações, clima e plantação
+
+| | |
+|---|---|
+| ![Fontes termais de Shu](docs/img/termas.jpg) | ![Casa das Glicínias](docs/img/glicinias.jpg) |
+| ![Neve de fogo em Shu](docs/img/neve-de-fogo.jpg) | ![Chuva de glicínias em Ran](docs/img/chuva-de-glicinias.jpg) |
+| ![Moinho de Kou](docs/img/moinho.jpg) | ![Almanaque](docs/img/almanaque.jpg) |
+
+| Tempo | Kou | Shu | Kin | Ran | Gen |
+|---|---|---|---|---|---|
+| Chuva | Chuva dourada | Chuva de brasas | Chuva de prata | Chuva de glicínias | Granizo |
+| Neve | Neve cor de mel | Neve de fogo | Neve de pétalas | Neve lilás | Nevasca |
+| Fenômeno | Vento dourado | Cinzas vivas | Dança das pétalas | Névoa das glicínias | Aurora |
+
+Plante com uma enxada, regue todo dia e consulte o **Almanaque** (B) para saber o que cada região aceita em cada estação.
 
 ## Personagens
 
@@ -116,7 +137,9 @@ Cada um é um jar separado.
 | `akujo-map` | Mapa do Reino em pergaminho |
 | `akujo-recipes` | Compêndio de receitas |
 | `akujo-decor` | Telhas, laca, shoji, biombos, móveis e peças de época |
-| `akujo-harvest` | Colheita com clique direito, 6 culturas e 8 pratos |
+| `akujo-harvest` | Plantação por dias e estações, colheita com clique direito, 30 culturas e 13 pratos |
+| `akujo-seasons` | Estações, clima de cada região, partículas, calendário e barra de bioma |
+| `akujo-woods` | Dez madeiras com árvores e conjuntos completos |
 | `akujo-jobs` | 8 ofícios com níveis, bônus e pagamento em moedas |
 
 `core` é necessário para os demais, menos `decor`, que funciona sozinho.
@@ -138,6 +161,7 @@ Cada um é um jar separado.
 | X | Técnica da vocação |
 | Z | Esquiva |
 | J | Diário de missões e laços |
+| B | Almanaque das Estações |
 | O | Ofícios |
 | M | Mapa do Reino |
 | H | Compêndio de receitas |

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " T ",
+  "SWS",
+  " S "
+ ],
+ "key": {
+  "T": {
+   "item": "minecraft:hay_block"
+  },
+  "W": {
+   "tag": "minecraft:wool"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_harvest:scarecrow",
+  "count": 1
+ }
+}

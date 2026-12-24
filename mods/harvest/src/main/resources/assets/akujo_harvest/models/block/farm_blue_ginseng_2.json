@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "akujo_harvest:block/farm_blue_ginseng_2"
+ }
+}

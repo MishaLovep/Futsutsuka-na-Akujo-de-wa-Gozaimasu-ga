@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "akujo_woods:block/frost_pine_planks",
+  "top": "akujo_woods:block/frost_pine_planks",
+  "side": "akujo_woods:block/frost_pine_planks"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "stage=0,watered=true": {
+   "model": "akujo_harvest:block/farm_jade_melon_0"
+  },
+  "stage=0,watered=false": {
+   "model": "akujo_harvest:block/farm_jade_melon_0"
+  },
+  "stage=1,watered=true": {
+   "model": "akujo_harvest:block/farm_jade_melon_1"
+  },
+  "stage=1,watered=false": {
+   "model": "akujo_harvest:block/farm_jade_melon_1"
+  },
+  "stage=2,watered=true": {
+   "model": "akujo_harvest:block/farm_jade_melon_2"
+  },
+  "stage=2,watered=false": {
+   "model": "akujo_harvest:block/farm_jade_melon_2"
+  },
+  "stage=3,watered=true": {
+   "model": "akujo_harvest:block/farm_jade_melon_3"
+  },
+  "stage=3,watered=false": {
+   "model": "akujo_harvest:block/farm_jade_melon_3"
+  },
+  "stage=4,watered=true": {
+   "model": "akujo_harvest:block/farm_jade_melon_4"
+  },
+  "stage=4,watered=false": {
+   "model": "akujo_harvest:block/farm_jade_melon_4"
+  }
+ }
+}

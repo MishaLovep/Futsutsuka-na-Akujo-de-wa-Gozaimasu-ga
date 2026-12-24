@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_woods:block/stripped_ginkgo_wood"
+  },
+  "axis=z": {
+   "model": "akujo_woods:block/stripped_ginkgo_wood_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "akujo_woods:block/stripped_ginkgo_wood_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

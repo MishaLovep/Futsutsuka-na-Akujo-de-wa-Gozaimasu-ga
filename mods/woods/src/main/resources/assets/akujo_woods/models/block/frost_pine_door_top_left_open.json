@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/door_top_left_open",
+ "textures": {
+  "top": "akujo_woods:block/frost_pine_door_top",
+  "bottom": "akujo_woods:block/frost_pine_door_bottom"
+ }
+}

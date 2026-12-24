@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "stage=0,watered=true": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_0"
+  },
+  "stage=0,watered=false": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_0"
+  },
+  "stage=1,watered=true": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_1"
+  },
+  "stage=1,watered=false": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_1"
+  },
+  "stage=2,watered=true": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_2"
+  },
+  "stage=2,watered=false": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_2"
+  },
+  "stage=3,watered=true": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_3"
+  },
+  "stage=3,watered=false": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_3"
+  },
+  "stage=4,watered=true": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_4"
+  },
+  "stage=4,watered=false": {
+   "model": "akujo_harvest:block/farm_blue_ginseng_4"
+  }
+ }
+}

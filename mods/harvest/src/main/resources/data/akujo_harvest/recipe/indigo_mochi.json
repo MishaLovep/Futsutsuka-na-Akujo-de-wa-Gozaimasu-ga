@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:indigo_berry"
+  },
+  {
+   "item": "akujo_harvest:rice"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:indigo_mochi",
+  "count": 2
+ }
+}

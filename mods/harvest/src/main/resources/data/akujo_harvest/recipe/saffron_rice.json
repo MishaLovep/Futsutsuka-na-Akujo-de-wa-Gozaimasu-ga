@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "akujo_harvest:saffron"
+  },
+  {
+   "item": "akujo_harvest:pearl_rice"
+  },
+  {
+   "item": "akujo_harvest:pearl_rice"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:saffron_rice",
+  "count": 1
+ }
+}

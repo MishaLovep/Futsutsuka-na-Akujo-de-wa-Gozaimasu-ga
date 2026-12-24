@@ -5,5 +5,5 @@
   "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_realm/icon.png", "environment": "*",
   "entrypoints": {"main": ["br.akujo.realm.AkujoRealm"]},
   "mixins": ["akujo_realm.mixins.json"],
-  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_decor": "*"}
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_decor": "*", "akujo_woods": "*"}
 }

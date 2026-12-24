@@ -1,0 +1,12 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:ice_lodge",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "akujo_realm:site",
+  "site": "ice_lodge"
+ }
+}

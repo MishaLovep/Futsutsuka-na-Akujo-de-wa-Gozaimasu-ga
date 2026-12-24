@@ -1,5 +1,36 @@
 {
- "feature": "minecraft:trees_taiga",
+ "feature": {
+  "type": "minecraft:random_selector",
+  "config": {
+   "default": {
+    "feature": "akujo_woods:frost_pine",
+    "placement": []
+   },
+   "features": [
+    {
+     "chance": 0.1,
+     "feature": {
+      "feature": "akujo_woods:frost_pine_grand",
+      "placement": []
+     }
+    },
+    {
+     "chance": 0.25,
+     "feature": {
+      "feature": "akujo_woods:black_pine",
+      "placement": []
+     }
+    },
+    {
+     "chance": 0.15,
+     "feature": {
+      "feature": "akujo_woods:black_pine_wide",
+      "placement": []
+     }
+    }
+   ]
+  }
+ },
  "placement": [
   {
    "type": "minecraft:count",
@@ -7,11 +38,11 @@
     "type": "minecraft:weighted_list",
     "distribution": [
      {
-      "data": 10,
+      "data": 4,
       "weight": 9
      },
      {
-      "data": 11,
+      "data": 6,
       "weight": 1
      }
     ]
@@ -30,6 +61,18 @@
   {
    "type": "minecraft:heightmap",
    "heightmap": "OCEAN_FLOOR"
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:would_survive",
+    "state": {
+     "Name": "minecraft:oak_sapling",
+     "Properties": {
+      "stage": "0"
+     }
+    }
+   }
   },
   {
    "type": "minecraft:biome"

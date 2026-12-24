@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_harvest:block/scarecrow"
+  },
+  "facing=east": {
+   "model": "akujo_harvest:block/scarecrow",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_harvest:block/scarecrow",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_harvest:block/scarecrow",
+   "y": 270
+  }
+ }
+}

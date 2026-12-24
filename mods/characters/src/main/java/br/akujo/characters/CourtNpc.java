@@ -53,6 +53,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     private String given = "", spouseName = "";
     private int followTicks;
     private MerchantOffers offers;
+    private long offersDay;
 
     public CourtNpc(EntityType<? extends CourtNpc> t, Level l, Cast cast) {
         super(t, l);
@@ -234,7 +235,12 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     @Override public void setTradingPlayer(Player p) { customer = p; }
     @Override public Player getTradingPlayer() { return customer; }
     @Override public MerchantOffers getOffers() {
-        if (offers == null) offers = MerchantStock.create(random);
+        long day = level().getDayTime() / 24000;
+        if (offers == null || day != offersDay) {
+            offersDay = day;
+            offers = MerchantStock.create(random);
+            if (level() instanceof net.minecraft.server.level.ServerLevel l) br.akujo.core.AkujoEvents.MERCHANT.invoker().add(l, blockPosition(), offers);
+        }
         return offers;
     }
     @Override public void overrideOffers(MerchantOffers o) { offers = o; }

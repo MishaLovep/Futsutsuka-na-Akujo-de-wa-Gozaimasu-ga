@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:ash_root"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:ash_root_seeds",
+  "count": 1
+ }
+}

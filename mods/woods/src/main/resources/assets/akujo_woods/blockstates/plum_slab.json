@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "akujo_woods:block/plum_slab"
+  },
+  "type=top": {
+   "model": "akujo_woods:block/plum_slab_top"
+  },
+  "type=double": {
+   "model": "akujo_woods:block/plum_planks"
+  }
+ }
+}

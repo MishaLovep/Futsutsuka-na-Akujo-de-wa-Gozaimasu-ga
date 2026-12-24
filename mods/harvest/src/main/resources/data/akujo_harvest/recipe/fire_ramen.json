@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "akujo_harvest:fire_pepper"
+  },
+  {
+   "item": "akujo_harvest:blood_tomato"
+  },
+  {
+   "item": "minecraft:wheat"
+  },
+  {
+   "item": "minecraft:egg"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:fire_ramen",
+  "count": 1
+ }
+}

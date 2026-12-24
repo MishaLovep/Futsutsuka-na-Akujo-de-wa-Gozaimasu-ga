@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "akujo_woods:block/ginkgo_planks"
+ }
+}

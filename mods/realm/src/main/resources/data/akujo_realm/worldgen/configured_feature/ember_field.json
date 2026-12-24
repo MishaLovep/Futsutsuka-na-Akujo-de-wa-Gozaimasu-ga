@@ -1,0 +1,6 @@
+{
+ "type": "akujo_realm:outcrop",
+ "config": {
+  "kind": "ember_field"
+ }
+}

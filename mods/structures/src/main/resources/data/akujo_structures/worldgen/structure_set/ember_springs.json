@@ -1,0 +1,12 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:ember_springs",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "akujo_realm:site",
+  "site": "ember_springs"
+ }
+}

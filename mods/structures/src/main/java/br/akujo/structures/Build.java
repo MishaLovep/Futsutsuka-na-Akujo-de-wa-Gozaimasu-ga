@@ -97,7 +97,7 @@ final class Build {
         for (int z = -hd - 1; z <= hd + 1; z++) for (int s : new int[]{-1, 1}) c.set(cx + s * (hw + 2), 1, cz + z, d(rail));
         // Entrada
         if (wide) for (int x = -1; x <= 1; x++) for (int y = 1; y <= 3; y++) c.set(cx + x, y, cz + hd, y == 3 ? facing("noren_" + p.clan(), SOUTH) : AIR);
-        else { c.set(cx, 3, cz + hd, d(p.lattice())); c.door(cx, 1, cz + hd, p.lattice().equals("shoji_panel") ? "shoji_door" : "lacquer_door", NORTH); }
+        else { c.set(cx, 3, cz + hd, d(p.lattice())); c.door(cx, 1, cz + hd, !p.lacquer().startsWith("lacquer") ? p.lacquer() + "_door" : p.lattice().equals("shoji_panel") ? "shoji_door" : "lacquer_door", NORTH); }
         for (int s : new int[]{-1, 1}) {
             c.set(cx + 2 * s, 1, cz + hd, d(p.lacquer() + "_pillar")); c.set(cx + 2 * s, 2, cz + hd, d(p.lacquer() + "_pillar")); c.set(cx + 2 * s, 3, cz + hd, d(p.lacquer() + "_pillar"));
             c.set(cx + 2 * s, 3, cz + hd + 1, facing("banner_" + p.clan(), SOUTH));
@@ -176,7 +176,7 @@ final class Build {
 
     private static void tatami(Canvas c, int x0, int z0, int x1, int z1) { for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) c.set(x, 0, z, axis("tatami", (Math.floorDiv(x, 2) + z) % 2 == 0 ? Direction.Axis.X : Direction.Axis.Y)); }
 
-    private static void tea(Canvas c, int x, int z, Pal p) {
+    static void tea(Canvas c, int x, int z, Pal p) {
         c.set(x, 1, z, facing("tea_table", SOUTH));
         c.set(x - 1, 1, z, facing("cushion_" + p.clan(), EAST)); c.set(x + 1, 1, z, facing("cushion_" + p.clan(), WEST)); c.set(x, 1, z - 1, facing("cushion_" + p.clan(), SOUTH));
     }
@@ -214,8 +214,8 @@ final class Build {
     /** Árvore ornamental de copa em camadas. */
     static void tree(Canvas c, int x, int z, String leaves, int y0) {
         int h = 4 + c.r.nextInt(3), lean = c.r.nextInt(3) - 1;
-        BlockState l = leaves.equals("cherry") ? b(Blocks.CHERRY_LEAVES).setValue(LeavesBlock.PERSISTENT, true) : leaves.equals("pine") ? b(Blocks.SPRUCE_LEAVES).setValue(LeavesBlock.PERSISTENT, true) : d(leaves + "_leaves").setValue(LeavesBlock.PERSISTENT, true);
-        BlockState log = b(leaves.equals("cherry") ? Blocks.CHERRY_LOG : leaves.equals("ginkgo") ? Blocks.OAK_LOG : Blocks.DARK_OAK_LOG);
+        BlockState l = leaves.equals("cherry") ? b(Blocks.CHERRY_LEAVES).setValue(LeavesBlock.PERSISTENT, true) : leaves.equals("pine") ? d("black_pine_leaves").setValue(LeavesBlock.PERSISTENT, true) : d(leaves + "_leaves").setValue(LeavesBlock.PERSISTENT, true);
+        BlockState log = leaves.equals("cherry") ? b(Blocks.CHERRY_LOG) : d((leaves.equals("pine") ? "black_pine" : leaves) + "_log");
         long seed = c.r.nextLong();
         var r = net.minecraft.util.RandomSource.create(seed);
         for (int[] q : new int[][]{{lean, h, 0, 3}, {lean + 2, h - 1, 1, 2}, {lean - 2, h - 1, -1, 2}, {lean, h + 1, 0, 2}})
@@ -267,10 +267,10 @@ final class Build {
         for (int s : new int[]{-1, 1}) c.set(cx + s, y0 + 3, cz, hanging("lantern_white"));
     }
 
-    private static BlockState paving(Canvas c, int x, int z) { int n = c.noise(x, z, 14); return n == 0 ? b(Blocks.MOSSY_STONE_BRICKS) : n < 4 ? d("dark_paving") : d("paving_stone"); }
-    private static BlockState grass(Canvas c, int x, int z) { return b(c.noise(x, z, 9) == 0 ? Blocks.MOSS_BLOCK : Blocks.GRASS_BLOCK); }
+    static BlockState paving(Canvas c, int x, int z) { int n = c.noise(x, z, 14); return n == 0 ? b(Blocks.MOSSY_STONE_BRICKS) : n < 4 ? d("dark_paving") : d("paving_stone"); }
+    static BlockState grass(Canvas c, int x, int z) { return b(c.noise(x, z, 9) == 0 ? Blocks.MOSS_BLOCK : Blocks.GRASS_BLOCK); }
 
-    private static void farm(Canvas c, int cx, int cz, int hx, int hz, String... crops) {
+    static void farm(Canvas c, int cx, int cz, int hx, int hz, String... crops) {
         for (int x = -hx; x <= hx; x++) for (int z = -hz; z <= hz; z++) {
             boolean rim = Math.abs(x) == hx || Math.abs(z) == hz;
             if (rim) { c.set(cx + x, -1, cz + z, b(Blocks.COARSE_DIRT)); continue; }
@@ -308,6 +308,11 @@ final class Build {
             case "library" -> library(c);
             case "farmstead" -> farmstead(c);
             case "teahouse" -> teahouse(c);
+            case "watermill" -> Landmarks.watermill(c);
+            case "ember_springs" -> Landmarks.springs(c);
+            case "moon_pavilion" -> Landmarks.pavilion(c);
+            case "wisteria_treehouse" -> Landmarks.treehouse(c);
+            case "ice_lodge" -> Landmarks.lodge(c);
             default -> throw new IllegalStateException("Peça desconhecida: " + kind);
         }
         if (front(kind) > 0) ramp(c, front(kind), kind.equals("court_grounds") || kind.equals("residence") ? 3 : kind.endsWith("house") || kind.endsWith("hut") ? 1 : 2);
@@ -331,7 +336,7 @@ final class Build {
     }
 
     private static int front(String kind) {
-        return switch (kind) { case "court_grounds" -> 52; case "residence", "stage", "arena" -> 25; case "rest" -> 17; case "library" -> 21; case "farmstead", "cursed", "dragon" -> 23; case "wayside" -> 12; case "teahouse", "tower" -> 14; case "storehouse" -> 13; case "clan_house", "clan_market", "village_hut" -> 9; default -> 0; };
+        return switch (kind) { case "court_grounds" -> 52; case "residence", "stage", "arena" -> 25; case "rest" -> 17; case "library" -> 21; case "farmstead", "cursed", "dragon" -> 23; case "wayside" -> 12; case "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge" -> 18; case "teahouse", "tower" -> 14; case "storehouse" -> 13; case "clan_house", "clan_market", "village_hut" -> 9; default -> 0; };
     }
 
     private static void courtGrounds(Canvas c) {
@@ -573,8 +578,7 @@ final class Build {
     private static void clanHouse(Canvas c, Pal p) {
         c.ground(0, 0, 8, 8, 13, (x, z) -> Math.abs(x) <= 1 && z > 5 ? paving(c, x, z) : null);
         boolean rustic = c.r.nextInt(3) == 0;
-        Pal q = rustic ? new Pal(p.clan(), "thatch", "thatch", "lacquer_brown", p.wall(), p.wall2(), "lacquer_brown_pillar", "shoji_panel", p.leaves(), p.lantern(), "lacquer_brown_planks")
-                : new Pal(p.clan(), p.roof(), p.trim(), p.lacquer(), p.wall2(), p.wall(), "lacquer_brown_pillar", c.r.nextBoolean() ? "moon_lattice" : p.lattice(), p.leaves(), p.lantern(), "lacquer_brown_planks");
+        Pal q = p.rustic(c.r.nextInt(6), rustic, c.r.nextInt(3) == 0 ? "moon_lattice" : c.r.nextBoolean() ? "shoji_panel" : p.lattice());
         String[] rooms = {"kitchen", "tea", "study"};
         hall(c, 0, -2, 4, 3, 4, q, false, rooms[c.r.nextInt(3)]);
         c.set(0, 3, 2, facing("noren_" + p.clan(), SOUTH));
@@ -707,7 +711,7 @@ final class Build {
     private static void teahouse(Canvas c) {
         c.ground(0, 0, 13, 13, 14, (x, z) -> Math.abs(x) <= 1 && z > 2 ? paving(c, x, z) : grass(c, x, z));
         Pal base = Pal.CLANS[c.r.nextInt(5)];
-        hall(c, 0, -4, 6, 4, 4, new Pal(base.clan(), base.roof(), base.trim(), "lacquer_brown", "plaster_cream", "plaster_white", "lacquer_brown_pillar", "shoji_panel", base.leaves(), "white", "lacquer_brown_planks"), false, "tea");
+        hall(c, 0, -4, 6, 4, 4, new Pal(base.clan(), base.roof(), base.trim(), "lacquer_brown", "plaster_cream", "plaster_white", "lacquer_brown_pillar", "shoji_panel", base.leaves(), "white", "hinoki_planks"), false, "tea");
         pond(c, 8, 7, 3, 2); bed(c, -7, 7, 3, 2, base); tree(c, 11, -10, "cherry", 0); tree(c, -11, -9, base.leaves(), 0);
         for (int s : new int[]{-1, 1}) c.set(2 * s, 0, 8, facing("stone_lantern", SOUTH));
         c.npc(Cast.MERCHANT, 0, 0, 4); c.npc(Cast.COURT_LADY, 2, 1, -2);

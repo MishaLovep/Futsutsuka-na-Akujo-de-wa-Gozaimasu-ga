@@ -37,7 +37,7 @@ public class AkujoMapClient implements ClientModInitializer {
             MapPainter.fogDirty = true;
             if (s.open()) c.client().setScreen(new MapScreen());
         });
-        ClientPlayNetworking.registerGlobalReceiver(MapPackets.Notice.TYPE, (n, c) -> { if (NOTICES.isEmpty()) noticeSince = System.currentTimeMillis(); if (NOTICES.size() < 4) NOTICES.add(n); });
+        ClientPlayNetworking.registerGlobalReceiver(MapPackets.Notice.TYPE, (n, c) -> { if (n.kind().equals("region") && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("akujo_seasons")) return; if (NOTICES.isEmpty()) noticeSince = System.currentTimeMillis(); if (NOTICES.size() < 4) NOTICES.add(n); });
         ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> { realm = null; NOTICES.clear(); });
         KeyMapping key = AkujoCoreClient.key("map", GLFW.GLFW_KEY_M);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> { while (key.consumeClick()) ClientPlayNetworking.send(new MapPackets.Action("open", "")); });
@@ -74,7 +74,7 @@ public class AkujoMapClient implements ClientModInitializer {
         float a = Math.min(1, Math.min(age / 350f, (3600 - age) / 500f));
         Theme t = Theme.of(Clan.byId(n.clan()));
         Component name = Component.translatable(n.kind().equals("region") ? "biome.akujo_realm." + n.name() : "site.akujo." + n.name()), sub = Component.translatable("notice.akujo." + n.kind());
-        int w = Math.max(mc.font.width(name) * 3 / 2, mc.font.width(sub)) + 74, x = (g.guiWidth() - w) / 2, y = 22 - (int) ((1 - a) * 60);
+        int w = Math.max(mc.font.width(name) * 3 / 2, mc.font.width(sub)) + 74, x = (g.guiWidth() - w) / 2, y = 72 - (int) ((1 - a) * 120);
         Ui.scene(g, t, x + 6, y + 6, w - 12, 34, 1, .5f);
         g.fill(x + 6, y + 6, x + w - 6, y + 40, 0x90000000);
         g.renderOutline(x + 5, y + 5, w - 10, 36, 0xFF000000 | t.accent);

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_seasons", "version": "${version}",
+  "name": "Akujo: Estações e Céus",
+  "description": "Quatro estações, clima próprio em cada região, efeitos de ambiente, calendário e barra de bioma.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_seasons/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.seasons.AkujoSeasons"], "client": ["br.akujo.seasons.client.AkujoSeasonsClient"]},
+  "mixins": [{"config": "akujo_seasons.client.mixins.json", "environment": "client"}],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_realm": "*"}
+}

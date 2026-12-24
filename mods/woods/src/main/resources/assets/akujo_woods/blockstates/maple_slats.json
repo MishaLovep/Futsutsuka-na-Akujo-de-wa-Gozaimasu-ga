@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_woods:block/maple_slats"
+  },
+  "axis=z": {
+   "model": "akujo_woods:block/maple_slats_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "akujo_woods:block/maple_slats_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

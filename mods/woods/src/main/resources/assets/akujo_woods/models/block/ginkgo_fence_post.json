@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/fence_post",
+ "textures": {
+  "texture": "akujo_woods:block/ginkgo_planks"
+ }
+}

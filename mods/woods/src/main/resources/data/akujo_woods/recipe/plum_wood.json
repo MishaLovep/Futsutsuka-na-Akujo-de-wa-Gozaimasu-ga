@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LL",
+  "LL"
+ ],
+ "key": {
+  "L": {
+   "item": "akujo_woods:plum_log"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:plum_wood",
+  "count": 3
+ }
+}

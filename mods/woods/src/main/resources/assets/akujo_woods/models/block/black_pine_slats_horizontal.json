@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "side": "akujo_woods:block/black_pine_slats",
+  "end": "akujo_woods:block/black_pine_planks"
+ }
+}

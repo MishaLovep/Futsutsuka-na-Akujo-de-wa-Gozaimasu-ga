@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "akujo_woods:block/maple_slats",
+  "end": "akujo_woods:block/maple_planks"
+ }
+}

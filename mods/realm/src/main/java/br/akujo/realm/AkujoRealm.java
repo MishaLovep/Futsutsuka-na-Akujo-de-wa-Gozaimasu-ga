@@ -31,6 +31,7 @@ public class AkujoRealm implements ModInitializer {
     public static final StructurePlacementType<SitePlacement> SITE_PLACEMENT = Registry.register(BuiltInRegistries.STRUCTURE_PLACEMENT, id("site"), () -> SitePlacement.CODEC);
     public static final net.minecraft.world.level.levelgen.placement.PlacementModifierType<ClearFilter> CLEAR = Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, id("clear"), () -> ClearFilter.CODEC);
     public static final Feature<NoneFeatureConfiguration> ROAD = Registry.register(BuiltInRegistries.FEATURE, id("road"), new RoadFeature());
+    public static final Feature<OutcropFeature.Kind> OUTCROP = Registry.register(BuiltInRegistries.FEATURE, id("outcrop"), new OutcropFeature());
 
     public static String roof(Clan c) { return switch (c) { case KOU -> "yellow"; case SHU -> "red"; case KIN -> "ivory"; case RAN -> "blue"; case GEN -> "black"; }; }
 

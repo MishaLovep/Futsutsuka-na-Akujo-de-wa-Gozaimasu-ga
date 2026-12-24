@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "TST",
+  "TST",
+  "TST"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_woods:wisteria_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_woods:wisteria_slats",
+  "count": 6
+ }
+}

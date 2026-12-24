@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/template_orientable_trapdoor_bottom",
+ "textures": {
+  "texture": "akujo_woods:block/frost_pine_trapdoor"
+ }
+}

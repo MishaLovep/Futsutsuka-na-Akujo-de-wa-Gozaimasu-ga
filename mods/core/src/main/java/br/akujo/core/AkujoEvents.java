@@ -22,5 +22,10 @@ public final class AkujoEvents {
     public static final Event<Experience> RENOWN = EventFactory.createArrayBacked(Experience.class,
             ls -> (p, n) -> { for (Experience l : ls) l.gain(p, n); });
 
+    @FunctionalInterface public interface Stock { void add(net.minecraft.server.level.ServerLevel l, net.minecraft.core.BlockPos at, net.minecraft.world.item.trading.MerchantOffers offers); }
+
+    /** Ofertas extras dos mercadores, refeitas a cada dia. */
+    public static final Event<Stock> MERCHANT = EventFactory.createArrayBacked(Stock.class, ls -> (l, p, o) -> { for (Stock s : ls) s.add(l, p, o); });
+
     private AkujoEvents() {}
 }
