@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  " T ",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stone"
+  },
+  "T": {
+   "item": "minecraft:torch"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:stone_lantern",
+  "count": 2
+ }
+}

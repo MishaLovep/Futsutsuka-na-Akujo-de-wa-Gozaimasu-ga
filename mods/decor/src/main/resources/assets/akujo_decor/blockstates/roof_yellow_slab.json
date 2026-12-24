@@ -1,0 +1,37 @@
+{
+ "variants": {
+  "type=bottom": [
+   {
+    "model": "akujo_decor:block/roof_yellow_slab_0"
+   },
+   {
+    "model": "akujo_decor:block/roof_yellow_slab_1"
+   },
+   {
+    "model": "akujo_decor:block/roof_yellow_slab_2"
+   }
+  ],
+  "type=top": [
+   {
+    "model": "akujo_decor:block/roof_yellow_slab_top_0"
+   },
+   {
+    "model": "akujo_decor:block/roof_yellow_slab_top_1"
+   },
+   {
+    "model": "akujo_decor:block/roof_yellow_slab_top_2"
+   }
+  ],
+  "type=double": [
+   {
+    "model": "akujo_decor:block/roof_yellow_0"
+   },
+   {
+    "model": "akujo_decor:block/roof_yellow_1"
+   },
+   {
+    "model": "akujo_decor:block/roof_yellow_2"
+   }
+  ]
+ }
+}

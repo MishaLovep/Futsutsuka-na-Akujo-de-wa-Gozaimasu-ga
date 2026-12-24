@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "T  ",
+  "TT ",
+  "TTT"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_decor:lacquer_red_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:lacquer_red_stairs",
+  "count": 4
+ }
+}

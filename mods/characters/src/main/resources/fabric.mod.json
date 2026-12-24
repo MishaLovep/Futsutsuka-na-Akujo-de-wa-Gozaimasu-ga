@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_characters", "version": "${version}",
+  "name": "Akujo: Personagens da Corte",
+  "description": "Reirin, Keigetsu, Gyoumei, Shin-u e outros personagens da obra, com modelos arredondados próprios. Projeto de fã, não oficial.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_characters/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.characters.AkujoCharacters"], "client": ["br.akujo.characters.client.AkujoCharactersClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_bonds": "*"}
+}

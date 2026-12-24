@@ -1,0 +1,21 @@
+{
+ "values": [
+  {
+   "id": "akujo_bestiary:kodoku_queen",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:kodoku_larva",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:onryo",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:cursed_rat",
+   "required": false
+  },
+  "#minecraft:undead"
+ ]
+}

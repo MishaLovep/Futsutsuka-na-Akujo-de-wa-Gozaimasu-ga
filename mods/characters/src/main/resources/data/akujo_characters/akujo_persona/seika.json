@@ -1,0 +1,232 @@
+{
+ "name": "Kin Seika",
+ "title": "Donzela do Clã Kin",
+ "clan": "kin",
+ "gifts": {
+  "loved": [
+   "minecraft:peony",
+   "minecraft:gold_block",
+   "minecraft:music_disc_cat",
+   "akujo_core:essence_kin"
+  ],
+  "liked": [
+   "minecraft:gold_ingot",
+   "minecraft:amethyst_shard",
+   "minecraft:glow_ink_sac",
+   "minecraft:rose_bush",
+   "minecraft:white_dye"
+  ],
+  "disliked": [
+   "minecraft:dirt",
+   "minecraft:cobblestone",
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Hm. Sua capa está torta, mas o olhar é firme. Sou Kin Seika. Aprecio coisas belas, e ainda decido se você é uma delas."
+  ],
+  "stranger": [
+   "Endireite as costas. Assim. Agora podemos conversar.",
+   "Não toque nas sedas."
+  ],
+  "known": [
+   "{player}. Hoje sua entrada teve ritmo. Quase elegante.",
+   "Ensaiei a noite inteira. A beleza não perdoa preguiça."
+  ],
+  "friend": [
+   "Ah, {player}! Diga a verdade sobre esta dança. Só confio em quem não me bajula.",
+   "Venha. O sol está batendo nos dourados e dura só um instante."
+  ],
+  "close": [
+   "Beleza de verdade não se compra nem se herda. Aprendi isso com gente como você."
+  ],
+  "foe": [
+   "Que cena feia. Retire-se dela."
+  ],
+  "apology": [
+   "Um arrependimento sincero é bonito. Aceito."
+  ],
+  "rain": [
+   "A chuva borra a maquiagem, mas afina o som do alaúde."
+  ],
+  "morning": [
+   "A luz da manhã não mente. Por isso tantos a evitam."
+  ],
+  "night": [
+   "Lanternas, lua e silêncio. Enfim um cenário à altura."
+  ],
+  "cursed": [
+   "Que mancha horrenda na sua aura. Purifique isso, por favor, eu insisto."
+  ],
+  "wounded": [
+   "Ferimentos não são heroicos, são descuidados. Sente-se!"
+  ],
+  "gift_loved": [
+   "{item}! Que brilho, que forma... Você tem olhos, {player}. Isso é raríssimo."
+  ],
+  "gift_liked": [
+   "Bom gosto. Colocarei onde a luz alcança."
+  ],
+  "gift_neutral": [
+   "Simples. Mas a mão que deu não tremeu. Obrigada."
+  ],
+  "gift_disliked": [
+   "{item}?! Tire isto da minha frente antes que combine com alguma coisa."
+  ],
+  "gift_again": [
+   "O excesso estraga a composição."
+  ],
+  "memory_gift": [
+   "Seu presente ganhou um pedestal. Com iluminação própria."
+  ],
+  "memory_helped": [
+   "Você cumpriu com graça. Contei a todos, e eu não conto nada a todos."
+  ],
+  "memory_refused": [
+   "Recusar com educação também é uma arte. Você precisa treinar."
+  ],
+  "memory_abandoned": [
+   "Uma obra inacabada me tira o sono. E você deixou uma."
+  ],
+  "memory_struck": [
+   "Além de violento, foi FEIO."
+  ],
+  "struck": [
+   "Que gesto grosseiro!",
+   "Nem ritmo você tem!"
+  ],
+  "bye": [
+   "Saia pela esquerda. A luz é melhor."
+  ],
+  "bye_friend": [
+   "Até breve, {player}. Ande como se houvesse plateia."
+  ],
+  "keepsake": [
+   "Este pergaminho corta como um passo de dança. Use-o com elegância, ou não use."
+  ]
+ },
+ "topics": [
+  {
+   "id": "beauty",
+   "min": 0,
+   "label": "O que é beleza para você?",
+   "text": [
+    "Esforço que não se mostra. Uma mão calejada que segura um leque sem tremer. E para você?"
+   ],
+   "replies": [
+    {
+     "label": "Algo feito com cuidado.",
+     "affection": 5,
+     "text": "Exato! Até um muro pode ser belo assim."
+    },
+    {
+     "label": "Ouro e joias.",
+     "affection": 0,
+     "text": "Pobre criatura. Isso é só o embrulho."
+    },
+    {
+     "label": "Pessoas honestas.",
+     "affection": 4,
+     "text": "Hm. Essa eu vou roubar."
+    }
+   ]
+  },
+  {
+   "id": "dance",
+   "min": 12,
+   "label": "Você dança?",
+   "text": [
+    "Danço. E caio, e recomeço quando ninguém vê. Não conte."
+   ],
+   "replies": [
+    {
+     "label": "Seu segredo está seguro.",
+     "affection": 4,
+     "text": "Ótimo. Os espelhos já sabem demais."
+    },
+    {
+     "label": "Mostre-me um passo!",
+     "affection": 3,
+     "text": "Aqui? Agora? ...Um só. Observe os punhos."
+    }
+   ]
+  },
+  {
+   "id": "rival",
+   "min": 45,
+   "label": "Quem você admira na corte?",
+   "text": [
+    "Uma certa pessoa de roupa manchada de terra dançou melhor do que eu. Fiquei furiosa por três dias. No quarto, aplaudi."
+   ],
+   "replies": [
+    {
+     "label": "Isso é grandeza.",
+     "affection": 5,
+     "text": "É senso estético. Mas pode chamar de grandeza."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "flowers",
+   "title": "Peônias para o palco",
+   "desc": "Traga 6 peônias para Kin Seika.",
+   "type": "collect",
+   "target": "minecraft:peony",
+   "count": 6,
+   "offer": "Um palco sem peônias é um tablado. Traga-me algumas. E escolha, não arranque.",
+   "accept": "Confio no seu olho. Não me faça mudar de ideia.",
+   "refuse": "Que desperdício. Usarei leques.",
+   "progress": "O palco segue nu.",
+   "complete": "Veja como mudam o ar! Você tem talento, só falta polir.",
+   "xp": 45,
+   "affection": 12,
+   "items": [
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "gold",
+   "title": "Fios de ouro",
+   "desc": "Traga 12 barras de ouro para as vestes do festival.",
+   "type": "collect",
+   "target": "minecraft:gold_ingot",
+   "count": 12,
+   "offer": "As vestes do festival pedem fio de ouro. Muito. Pago em dobro o que a beleza vale.",
+   "accept": "Maravilhoso. Já ouço os tecidos.",
+   "refuse": "Então bordarei com prata. Uma tragédia discreta.",
+   "progress": "Falta ouro. E falta tempo.",
+   "complete": "Elas brilham sem gritar. Perfeito.",
+   "xp": 90,
+   "affection": 16,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 60
+    },
+    {
+     "item": "akujo_core:essence_kin",
+     "count": 4
+    }
+   ],
+   "min": 12,
+   "requires": "flowers"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_golden_blades",
+   "count": 1
+  }
+ ]
+}

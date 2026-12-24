@@ -1,0 +1,20 @@
+{
+ "key.akujo.journal": "Journal (quests and bonds)",
+ "screen.akujo.leave": "(End conversation)",
+ "screen.akujo.quests": "Quests",
+ "screen.akujo.relations": "Relations",
+ "screen.akujo.abandon": "Abandon",
+ "screen.akujo.no_quests": "No active quests. Talk to the people of the court.",
+ "screen.akujo.no_relations": "You have not met anyone yet.",
+ "screen.akujo.done": "Quests completed: %s",
+ "tier.akujo.foe": "Foe",
+ "tier.akujo.stranger": "Stranger",
+ "tier.akujo.known": "Acquaintance",
+ "tier.akujo.friend": "Friendship",
+ "tier.akujo.confidant": "Confidant",
+ "tier.akujo.sworn": "Sworn Bond",
+ "msg.akujo.tier": "Your bond with %s is now: %s",
+ "msg.akujo.quest_done": "Quest complete: %s",
+ "msg.akujo.quest_ready": "%s: ready to turn in",
+ "msg.akujo.quest_progress": "%s: %s/%s"
+}

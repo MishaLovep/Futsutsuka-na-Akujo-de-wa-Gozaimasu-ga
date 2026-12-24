@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "akujo_core:essence_ran"
+  },
+  {
+   "item": "minecraft:green_dye"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:healing_talisman",
+  "count": 2
+ }
+}

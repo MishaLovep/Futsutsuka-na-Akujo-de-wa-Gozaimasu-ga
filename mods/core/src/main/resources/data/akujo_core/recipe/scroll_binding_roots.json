@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "akujo_core:essence_ran"
+  },
+  {
+   "item": "akujo_core:essence_ran"
+  },
+  {
+   "item": "minecraft:vine"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:scroll_binding_roots",
+  "count": 1
+ }
+}

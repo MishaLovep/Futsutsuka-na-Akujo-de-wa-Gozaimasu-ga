@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CSC",
+  "SDS",
+  "CSC"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:white_dye"
+  },
+  "C": {
+   "item": "minecraft:clay_ball"
+  },
+  "S": {
+   "item": "minecraft:sand"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:plaster_white",
+  "count": 8
+ }
+}

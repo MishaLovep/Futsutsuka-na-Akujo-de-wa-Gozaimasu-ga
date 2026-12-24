@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_jobs", "version": "${version}",
+  "name": "Akujo: Ofícios do Reino",
+  "description": "Oito ofícios com níveis, pagamento em moedas imperiais e bônus.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_jobs/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.jobs.AkujoJobs"], "client": ["br.akujo.jobs.client.AkujoJobsClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"},
+  "mixins": ["akujo_jobs.mixins.json"]
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "akujo_decor:block/golden_beam",
+  "end": "akujo_decor:block/golden_beam_top"
+ }
+}

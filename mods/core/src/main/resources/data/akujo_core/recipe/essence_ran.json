@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "tag": "minecraft:saplings"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:essence_ran",
+  "count": 2
+ }
+}

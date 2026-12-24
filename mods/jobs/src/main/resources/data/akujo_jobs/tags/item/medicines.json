@@ -1,0 +1,18 @@
+{
+ "values": [
+  "akujo_core:medicinal_tea",
+  "akujo_core:qi_elixir",
+  "akujo_core:purifying_talisman",
+  "akujo_core:flame_talisman",
+  "akujo_core:frost_talisman",
+  "akujo_core:healing_talisman",
+  {
+   "id": "akujo_harvest:ginger_tea",
+   "required": false
+  },
+  {
+   "id": "akujo_harvest:green_tea",
+   "required": false
+  }
+ ]
+}

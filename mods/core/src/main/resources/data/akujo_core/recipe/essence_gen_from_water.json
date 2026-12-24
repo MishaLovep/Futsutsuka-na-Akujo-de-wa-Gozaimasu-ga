@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "item": "minecraft:snowball"
+  },
+  {
+   "item": "minecraft:lapis_lazuli"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:essence_gen",
+  "count": 1
+ }
+}

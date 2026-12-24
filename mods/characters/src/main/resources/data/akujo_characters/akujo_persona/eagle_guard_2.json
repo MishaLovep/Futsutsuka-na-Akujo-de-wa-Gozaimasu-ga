@@ -1,0 +1,118 @@
+{
+ "name": "Guarda Ren",
+ "title": "Olhos de Águia",
+ "clan": "gen",
+ "gifts": {
+  "loved": [
+   "minecraft:iron_sword"
+  ],
+  "liked": [
+   "minecraft:cooked_beef",
+   "minecraft:bread"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Nome e motivo? Vou escrever \"simpatia\"."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ontem. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "Prefiro a ronda da cozinha."
+  ],
+  "known": [
+   "Se vir olhos roxos no escuro, corra e grite o meu nome."
+  ],
+  "friend": [
+   "Tudo calmo, {player}. Com você por perto, mais ainda."
+  ]
+ },
+ "topics": [
+  {
+   "id": "danger",
+   "min": 0,
+   "label": "Há perigos por aqui?",
+   "text": [
+    "À noite aparecem ratos amaldiçoados e onryō. Nas ruínas, larvas de kodoku. Flecha de arco exorcista resolve quase tudo.",
+    "Dizem que há um santuário tomado por insetos. Se achar, não entre só."
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "skeletons",
+   "title": "Reforço de ronda",
+   "desc": "Derrote 8 esqueletos.",
+   "type": "kill",
+   "target": "minecraft:skeleton",
+   "count": 8,
+   "offer": "Esqueletos andam testando a pontaria no nosso portão. Dá uma força?",
+   "accept": "Fico na retaguarda. Bem na retaguarda.",
+   "refuse": "Entendo. Também peço folga às vezes.",
+   "progress": "Ainda ouço ossos.",
+   "complete": "Silêncio de ossos, que beleza! Aqui, parte do meu soldo.",
+   "xp": 55,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    },
+    {
+     "item": "minecraft:arrow",
+     "count": 16
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": []
+}

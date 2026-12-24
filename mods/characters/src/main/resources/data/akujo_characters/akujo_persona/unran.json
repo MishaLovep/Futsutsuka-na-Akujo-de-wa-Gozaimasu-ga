@@ -1,0 +1,214 @@
+{
+ "name": "Unran",
+ "title": "Líder da aldeia do sul",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "akujo_harvest:rice",
+   "minecraft:iron_axe",
+   "minecraft:bread"
+  ],
+  "liked": [
+   "akujo_harvest:onigiri",
+   "minecraft:oak_log",
+   "minecraft:iron_ingot",
+   "minecraft:cooked_porkchop",
+   "akujo_harvest:ginger"
+  ],
+  "disliked": [
+   "minecraft:gold_block",
+   "akujo_core:imperial_coin"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Roupa limpa, mãos vazias. Mais alguém da capital? Sou Unran. Aqui a gente trabalha antes de conversar."
+  ],
+  "stranger": [
+   "Se veio cobrar imposto, a colheita foi ruim. De novo.",
+   "Tá perdido? Digo, se perdeu? A estrada é pra lá."
+  ],
+  "known": [
+   "{player}. Pega uma ponta desse saco, vai.",
+   "O arrozal tá bonito. Não diz em voz alta que dá azar."
+  ],
+  "friend": [
+   "Ô, {player}! Senta, tem comida. Pouca, mas quente.",
+   "O pessoal pergunta quando você volta. Eu também. Mais ou menos."
+  ],
+  "close": [
+   "Um dia eu chamei gente como você de inimiga. Que bom que errei."
+  ],
+  "foe": [
+   "Aqui você não é bem-vindo nem bem-vinda. Rala."
+  ],
+  "apology": [
+   "Pedir desculpa não enche barriga. Mas é um começo."
+  ],
+  "rain": [
+   "CHUVA! Finalmente! Vai, abre os canais!"
+  ],
+  "morning": [
+   "Já arei metade do campo. E você?"
+  ],
+  "night": [
+   "De noite a mata fala. Melhor ficar perto do fogo."
+  ],
+  "cursed": [
+   "Isso é praga! Não encosta em ninguém! Vai se purificar!"
+  ],
+  "wounded": [
+   "Tá feio, hein. Senta. A velha da aldeia tem um unguento que arde e resolve."
+  ],
+  "gift_loved": [
+   "{item}? Isso aqui alimenta gente. Você entendeu tudo."
+  ],
+  "gift_liked": [
+   "Vai ser usado, pode crer."
+  ],
+  "gift_neutral": [
+   "Valeu. Aqui nada se perde."
+  ],
+  "gift_disliked": [
+   "Coisa de nobre. A gente não come isso, sabia?"
+  ],
+  "gift_again": [
+   "Já deu por hoje. Orgulho a gente também tem."
+  ],
+  "memory_gift": [
+   "Dividi seu presente com a aldeia. Rendeu festa."
+  ],
+  "memory_helped": [
+   "Você suou junto com a gente. Isso a aldeia não esquece."
+  ],
+  "memory_refused": [
+   "Falou não na cara. Melhor que promessa de nobre."
+  ],
+  "memory_abandoned": [
+   "Sumiu no meio do serviço. O pessoal ficou olhando a estrada."
+  ],
+  "memory_struck": [
+   "Bateu, levou... da próxima vez leva mesmo."
+  ],
+  "struck": [
+   "Quer briga?!",
+   "Já apanhei de coisa pior, e era fome."
+  ],
+  "bye": [
+   "Vai pela sombra."
+  ],
+  "bye_friend": [
+   "Volta pra colheita, {player}. Tem lugar na mesa."
+  ],
+  "keepsake": [
+   "Era do meu pai. Tá gasta, mas nunca falhou. Agora é sua."
+  ]
+ },
+ "topics": [
+  {
+   "id": "village",
+   "min": 0,
+   "label": "Como é a vida na aldeia?",
+   "text": [
+    "Um ano de seca e já dizem que somos amaldiçoados. Você acredita nisso?"
+   ],
+   "replies": [
+    {
+     "label": "Não. Falta água, não sorte.",
+     "affection": 5,
+     "text": "Isso! Repete isso lá na capital, por favor."
+    },
+    {
+     "label": "Talvez haja uma maldição.",
+     "affection": 0,
+     "text": "Tem, sim. Chama abandono."
+    }
+   ]
+  },
+  {
+   "id": "nobles",
+   "min": 12,
+   "label": "Você não gosta de nobres.",
+   "text": [
+    "Uma nobre veio aqui e pisou na lama sem reclamar. Pediu uma enxada! Estragou minha raiva toda."
+   ],
+   "replies": [
+    {
+     "label": "Sei bem quem é.",
+     "affection": 4,
+     "text": "Aquela doida. Tomara que volte."
+    },
+    {
+     "label": "Pessoas surpreendem.",
+     "affection": 4,
+     "text": "É. Às vezes pra melhor."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "rice",
+   "title": "Celeiro vazio",
+   "desc": "Traga 20 punhados de arroz para a aldeia.",
+   "type": "collect",
+   "target": "akujo_harvest:rice",
+   "count": 20,
+   "offer": "O celeiro tá no fundo. Vinte punhados de arroz seguram as crianças até a colheita. Topa?",
+   "accept": "Isso é palavra. Vou avisar as mães.",
+   "refuse": "Tá. A gente aperta o cinto mais um furo.",
+   "progress": "O celeiro ainda ecoa.",
+   "complete": "Olha a cara delas... Obrigado, {player}. De verdade.",
+   "xp": 70,
+   "affection": 18,
+   "items": [
+    {
+     "item": "akujo_harvest:rice_seeds",
+     "count": 12
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 16
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "rats",
+   "title": "Praga no arrozal",
+   "desc": "Derrote 8 ratos amaldiçoados perto dos arrozais.",
+   "type": "kill",
+   "target": "akujo_bestiary:cursed_rat",
+   "count": 8,
+   "offer": "Uns ratos de olho roxo tão roendo tudo. Armadilha comum não pega. Você pega?",
+   "accept": "Boa. Bate forte que eles são ruins.",
+   "refuse": "Deixa. Eu viro a noite de tocha na mão.",
+   "progress": "Ainda tem rato. Escutei agora mesmo.",
+   "complete": "Nenhum chiado. Hoje a aldeia dorme.",
+   "xp": 90,
+   "affection": 16,
+   "items": [
+    {
+     "item": "akujo_harvest:onigiri",
+     "count": 8
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 22
+    }
+   ],
+   "min": 12,
+   "requires": "rice"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "minecraft:diamond_axe",
+   "count": 1
+  },
+  {
+   "item": "akujo_harvest:onigiri",
+   "count": 16
+  }
+ ]
+}

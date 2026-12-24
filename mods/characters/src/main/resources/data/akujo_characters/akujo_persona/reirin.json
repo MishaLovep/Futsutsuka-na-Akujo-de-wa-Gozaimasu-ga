@@ -1,0 +1,310 @@
+{
+ "name": "Kou Reirin",
+ "title": "Donzela do Clã Kou",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "akujo_harvest:sweet_potato",
+   "akujo_harvest:chrysanthemum",
+   "minecraft:oxeye_daisy",
+   "akujo_core:medicinal_tea"
+  ],
+  "liked": [
+   "akujo_harvest:ginger",
+   "akujo_harvest:tea_leaves",
+   "#minecraft:flowers",
+   "minecraft:bone_meal",
+   "minecraft:iron_hoe"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh",
+   "minecraft:poisonous_potato"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Que alegria receber visita! Sou Kou Reirin. Perdoe as mãos sujas de terra, eu estava conversando com as batatas-doces.",
+   "Seja bem-vinda, pessoa viajante. Sou Reirin, do Clã Kou. Sente-se, por favor: você parece ter andado o dia inteiro."
+  ],
+  "stranger": [
+   "Ah, {player}! O jardim está especialmente falante hoje.",
+   "Bom vê-lo por aqui, {player}. Digo, bom ver você. Ainda me confundo com tantas etiquetas."
+  ],
+  "known": [
+   "{player}! Consegui fazer vinte agachamentos seguidos hoje. Vinte! Ainda estou emocionada.",
+   "Chegou em boa hora. Encontrei uma erva daninha com uma raiz magnífica e não tinha com quem comemorar.",
+   "Desmaiei só uma vez esta semana. Um recorde encantador, não acha?"
+  ],
+  "friend": [
+   "Eu estava pensando em você, {player}. Guardei o melhor lugar à sombra.",
+   "{player}, venha ver! Brotou justamente onde me disseram que nada cresceria.",
+   "Com você aqui, até a tosse parece ter boas maneiras."
+  ],
+  "close": [
+   "{player}! Só de ouvir seus passos eu já sabia que o dia seria bom.",
+   "Sabe o que aprendi? Que um corpo fraco pode abrigar uma vontade bem teimosa. E que amigos ajudam as duas coisas."
+  ],
+  "foe": [
+   "...Eu não guardo rancor, {player}. Mas prefiro manter certa distância hoje."
+  ],
+  "apology": [
+   "Pedir desculpas exige coragem. Obrigada. Vamos regar isso e ver o que cresce."
+  ],
+  "rain": [
+   "Chuva! As plantas estão bebendo como convidadas num banquete.",
+   "Cuidado para não se resfriar. Eu sou especialista no assunto, acredite."
+  ],
+  "morning": [
+   "Bom dia! Já reguei, podei e quase caí no poço. Uma manhã produtiva."
+  ],
+  "night": [
+   "Ainda de pé, {player}? A lua está linda, mas o sono também é um remédio."
+  ],
+  "cursed": [
+   "Espere. Há algo escuro agarrado a você. Beba um chá de crisântemo e fique perto de um arco exorcista, sim?"
+  ],
+  "wounded": [
+   "Você está ferido! Quer dizer, há sangue, e muito. Sente-se já, eu sei fazer curativos de olhos fechados."
+  ],
+  "swapped": [
+   "Hm? Eu pareço diferente? Que coisa. Digamos que hoje este corpo aguenta carregar DOIS baldes de água. É maravilhoso!",
+   "Shh. Por fora sou uma vilã temida. Por dentro, estou apenas muito feliz por conseguir correr."
+  ],
+  "gift_loved": [
+   "{item}?! Oh... oh, {player}. Vou cuidar disto como de um tesouro. Você notou do que eu gosto!"
+  ],
+  "gift_liked": [
+   "{item}! Que gentileza. Já sei exatamente onde usar."
+  ],
+  "gift_neutral": [
+   "Para mim? Obrigada, {player}. Todo presente traz um pouco de quem o deu."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Bem, talvez sirva de adubo. Fique com ele por enquanto, sim?"
+  ],
+  "gift_again": [
+   "Mais um? Assim você me deixa sem jeito. Um presente por dia já me enche o coração."
+  ],
+  "memory_gift": [
+   "Pensei no seu presente o dia todo, {player}. Mostrei até para as abelhas."
+  ],
+  "memory_helped": [
+   "Ainda estou grata pela sua ajuda. Contei a história para todos, talvez com um ou dois exageros."
+  ],
+  "memory_refused": [
+   "Não se preocupe por ontem. Dizer não também é cuidar de si."
+  ],
+  "memory_abandoned": [
+   "Soube que não deu para terminar aquele favor. Tudo bem, plantas também recomeçam depois da poda."
+  ],
+  "memory_struck": [
+   "Meu braço ainda está roxo... mas veja, a cor lembra uma berinjela. Só não repita, por favor."
+  ],
+  "struck": [
+   "Ai! Oh... então é assim que é um golpe. Prefiro não me acostumar.",
+   "Por favor, pare. Dói, e você também não parece bem."
+  ],
+  "bye": [
+   "Até logo! Beba água!"
+  ],
+  "bye_friend": [
+   "Volte logo, {player}. Vou separar um broto com o seu nome."
+  ],
+  "keepsake": [
+   "Quero que fique com este arco. Seu som já me trouxe de volta de noites muito longas. Agora ele vela por você."
+  ]
+ },
+ "topics": [
+  {
+   "id": "garden",
+   "min": 0,
+   "label": "Como vai o jardim?",
+   "text": [
+    "As batatas-doces estão crescendo mesmo no pior canto. Isso me anima mais do que qualquer flor de vaso. Você também se dá bem em solo difícil?"
+   ],
+   "replies": [
+    {
+     "label": "Sim, terreno ruim ensina muito.",
+     "affection": 4,
+     "text": "Exatamente! Raízes fundas nascem de chão duro. Sabia que nos entenderíamos."
+    },
+    {
+     "label": "Prefiro terra boa e sombra.",
+     "affection": 2,
+     "text": "Um gosto honesto. Então deixo a sombra do pessegueiro reservada para você."
+    },
+    {
+     "label": "É só um monte de mato.",
+     "affection": -3,
+     "text": "Mato é só uma planta cujo nome ainda não aprendemos. Posso lhe apresentar algumas."
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "min": 0,
+   "label": "Você está bem de saúde?",
+   "text": [
+    "Oh, febre baixa, tontura média, ânimo altíssimo. No meu caso isso é ótimo. O que você faz quando o corpo não acompanha a vontade?"
+   ],
+   "replies": [
+    {
+     "label": "Descanso e tento de novo.",
+     "affection": 4,
+     "text": "Sábio! Eu costumo esquecer a primeira parte. Vou me lembrar de você."
+    },
+    {
+     "label": "Ignoro e sigo em frente.",
+     "affection": 1,
+     "text": "Ah, eu conheço bem esse caminho. Ele termina no chão. Seja mais gentil consigo."
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "min": 12,
+   "label": "Está treinando o corpo?",
+   "text": [
+    "Meu sonho é carregar um balde cheio de um lado a outro do pátio, sem derramar. Parece pequeno?"
+   ],
+   "replies": [
+    {
+     "label": "É um sonho enorme.",
+     "affection": 5,
+     "text": "...Obrigada. Quase ninguém entende isso de primeira."
+    },
+    {
+     "label": "Posso carregar por você.",
+     "affection": 2,
+     "text": "É generoso, mas aí o sonho seria seu. Que tal caminhar ao meu lado?"
+    }
+   ]
+  },
+  {
+   "id": "keigetsu",
+   "min": 45,
+   "label": "O que você pensa de Keigetsu?",
+   "text": [
+    "Ela late como quem tem medo e escreve cartas como quem tem saudade. É minha amiga, mesmo que ela negue aos gritos."
+   ],
+   "replies": [
+    {
+     "label": "Ela tem sorte de ter você.",
+     "affection": 4,
+     "text": "E eu tenho sorte por ela ter perdido a paciência comigo. Foi o começo de tudo."
+    },
+    {
+     "label": "Eu não confiaria nela.",
+     "affection": -2,
+     "text": "Confiança é como muda de planta: alguém precisa regar primeiro."
+    }
+   ]
+  },
+  {
+   "id": "butterfly",
+   "min": 100,
+   "label": "Chamam você de borboleta do príncipe...",
+   "text": [
+    "Borboletas são admiradas de longe. Os ratos, ao menos, vão aonde querem. Se pudesse, eu escolheria um pouco dos dois."
+   ],
+   "replies": [
+    {
+     "label": "Você já é os dois.",
+     "affection": 6,
+     "text": "...Acho que essa foi a coisa mais bonita que me disseram hoje. E olhe que o príncipe discursou."
+    },
+    {
+     "label": "E o que eu sou?",
+     "affection": 5,
+     "text": "Você? Vento. Aparece de repente e tudo balança."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "potatoes",
+   "title": "Batatas no pior canto",
+   "desc": "Colha 8 batatas-doces e leve-as para Reirin. As mudas crescem até em solo pobre.",
+   "type": "collect",
+   "target": "akujo_harvest:sweet_potato",
+   "count": 8,
+   "offer": "Quero assar batatas-doces para as damas da corte, mas a minha colheita... bem, eu comi. Você poderia trazer algumas?",
+   "accept": "Maravilha! Escolha as mais tortas, são as mais doces.",
+   "refuse": "Entendo perfeitamente. As batatas têm paciência, e eu também.",
+   "progress": "Ainda faltam algumas batatas. Sem pressa: elas não sabem correr.",
+   "complete": "Que cheirinho! Veja esta, parece um pato. Muito obrigada, {player}!",
+   "xp": 40,
+   "affection": 12,
+   "items": [
+    {
+     "item": "akujo_harvest:sweet_potato_seeds",
+     "count": 6
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "herbs",
+   "title": "Crisântemos para a febre",
+   "desc": "Traga 6 crisântemos para Reirin preparar remédios.",
+   "type": "collect",
+   "target": "akujo_harvest:chrysanthemum",
+   "count": 6,
+   "offer": "Algumas criadas estão com febre. Com crisântemos eu consigo preparar um bom chá. Pode me ajudar?",
+   "accept": "Obrigada. Vou deixar a água no ponto.",
+   "refuse": "Tudo bem. Vou ver o que ainda tenho seco no armário.",
+   "progress": "Os crisântemos gostam de sol. Procure plantá-los em lugar aberto.",
+   "complete": "Perfeitos! Fique com um pouco do chá, você também merece.",
+   "xp": 60,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:medicinal_tea",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    }
+   ],
+   "requires": "potatoes",
+   "repeat": true
+  },
+  {
+   "id": "rats",
+   "title": "Os ratos amaldiçoados",
+   "desc": "Derrote 6 ratos amaldiçoados. Eles aparecem à noite, perto de lugares sombrios.",
+   "type": "kill",
+   "target": "akujo_bestiary:cursed_rat",
+   "count": 6,
+   "offer": "Tenho carinho por ratos, de verdade. Mas esses têm os olhos roxos e cheiram a maldição. Você os libertaria por mim?",
+   "accept": "Tenha cuidado. E, se puder, diga algumas palavras gentis a eles.",
+   "refuse": "Está certo. É perigoso mesmo, fico aliviada por você se resguardar.",
+   "progress": "Ainda ouço arranhões estranhos à noite.",
+   "complete": "O ar está mais leve. Eles descansaram, graças a você.",
+   "xp": 90,
+   "affection": 16,
+   "items": [
+    {
+     "item": "akujo_core:purifying_talisman",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 20
+    }
+   ],
+   "min": 12
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:exorcist_bow",
+   "count": 1
+  }
+ ]
+}

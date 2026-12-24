@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "SDS",
+  "SPS"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:gold_nugget"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:lattice_gold",
+  "count": 8
+ }
+}

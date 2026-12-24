@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WGW",
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:wheat"
+  },
+  "G": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:tatami",
+  "count": 4
+ }
+}

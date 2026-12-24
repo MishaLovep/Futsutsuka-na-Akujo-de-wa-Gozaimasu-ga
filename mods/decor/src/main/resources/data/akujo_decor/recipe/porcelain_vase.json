@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C C",
+  "CDC",
+  " C "
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:blue_dye"
+  },
+  "C": {
+   "item": "minecraft:clay_ball"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:porcelain_vase",
+  "count": 1
+ }
+}

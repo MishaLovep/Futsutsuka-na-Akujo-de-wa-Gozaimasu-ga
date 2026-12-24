@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:southern_village",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 32,
+  "separation": 11,
+  "salt": 71120399
+ }
+}

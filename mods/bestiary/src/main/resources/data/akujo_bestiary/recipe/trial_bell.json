@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bell"
+  },
+  {
+   "item": "minecraft:beef"
+  },
+  {
+   "item": "minecraft:beef"
+  },
+  {
+   "item": "minecraft:red_dye"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:trial_bell",
+  "count": 1
+ }
+}

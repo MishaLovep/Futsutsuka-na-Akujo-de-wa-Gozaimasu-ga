@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:compass"
+  },
+  {
+   "item": "akujo_core:imperial_coin"
+  },
+  {
+   "item": "minecraft:lightning_rod"
+  }
+ ],
+ "result": {
+  "id": "akujo_structures:dragon_map",
+  "count": 1
+ }
+}

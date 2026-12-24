@@ -1,0 +1,92 @@
+{
+ "values": [
+  {
+   "id": "akujo_bestiary:celestial_dragon",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:kodoku_queen",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:trial_lion",
+   "required": false
+  },
+  "minecraft:ender_dragon",
+  "minecraft:wither",
+  "minecraft:warden",
+  "minecraft:armor_stand",
+  {
+   "id": "akujo_characters:reirin",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:keigetsu",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:gyoumei",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:shinu",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:leelee",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:tousetsu",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:seika",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:houshun",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:kasui",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:kenshuu",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:gabi",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:unran",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:keikou",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:keishou",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:court_lady",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:eagle_guard",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:southern_villager",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:merchant",
+   "required": false
+  }
+ ]
+}

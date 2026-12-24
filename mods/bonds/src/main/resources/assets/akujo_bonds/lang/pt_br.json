@@ -1,0 +1,20 @@
+{
+ "key.akujo.journal": "Diário (missões e laços)",
+ "screen.akujo.leave": "(Encerrar conversa)",
+ "screen.akujo.quests": "Missões",
+ "screen.akujo.relations": "Relações",
+ "screen.akujo.abandon": "Abandonar",
+ "screen.akujo.no_quests": "Nenhuma missão em curso. Converse com as pessoas da corte.",
+ "screen.akujo.no_relations": "Você ainda não conhece ninguém.",
+ "screen.akujo.done": "Missões concluídas: %s",
+ "tier.akujo.foe": "Desafeto",
+ "tier.akujo.stranger": "Desconhecido",
+ "tier.akujo.known": "Conhecido",
+ "tier.akujo.friend": "Amizade",
+ "tier.akujo.confidant": "Confidência",
+ "tier.akujo.sworn": "Laço Jurado",
+ "msg.akujo.tier": "Seu laço com %s agora é: %s",
+ "msg.akujo.quest_done": "Missão concluída: %s",
+ "msg.akujo.quest_ready": "%s: pronto para entregar",
+ "msg.akujo.quest_progress": "%s: %s/%s"
+}

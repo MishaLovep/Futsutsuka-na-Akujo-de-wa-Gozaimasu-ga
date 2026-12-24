@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:residence_gen",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 32,
+  "separation": 12,
+  "salt": 71120396
+ }
+}

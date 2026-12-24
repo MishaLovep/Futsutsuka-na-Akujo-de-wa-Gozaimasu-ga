@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "akujo_core:essence_shu"
+  },
+  {
+   "item": "akujo_core:essence_shu"
+  },
+  {
+   "item": "minecraft:feather"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:scroll_phoenix_burst",
+  "count": 1
+ }
+}

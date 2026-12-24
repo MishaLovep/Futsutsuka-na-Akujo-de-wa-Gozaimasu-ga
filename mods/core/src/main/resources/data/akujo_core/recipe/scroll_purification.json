@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "item": "minecraft:golden_carrot"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:scroll_purification",
+  "count": 1
+ }
+}

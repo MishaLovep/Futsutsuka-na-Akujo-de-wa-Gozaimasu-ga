@@ -1,0 +1,1 @@
+{"required": true, "package": "br.akujo.core.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["PlayerAttributesMixin"], "injectors": {"defaultRequire": 1}}

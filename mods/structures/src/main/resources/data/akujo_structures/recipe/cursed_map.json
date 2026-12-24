@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:compass"
+  },
+  {
+   "item": "akujo_core:imperial_coin"
+  },
+  {
+   "item": "akujo_core:essence_curse"
+  }
+ ],
+ "result": {
+  "id": "akujo_structures:cursed_map",
+  "count": 1
+ }
+}

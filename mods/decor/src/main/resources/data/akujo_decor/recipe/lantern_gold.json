@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "PTP",
+  "PDP"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:yellow_dye"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "T": {
+   "item": "minecraft:torch"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:lantern_gold",
+  "count": 4
+ }
+}

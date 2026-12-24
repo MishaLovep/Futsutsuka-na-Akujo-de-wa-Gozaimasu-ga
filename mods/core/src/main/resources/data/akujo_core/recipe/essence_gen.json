@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "item": "minecraft:prismarine_shard"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:essence_gen",
+  "count": 2
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "akujo_bestiary:item/trial_bell"
+ }
+}

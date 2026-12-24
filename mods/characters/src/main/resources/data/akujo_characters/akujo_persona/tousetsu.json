@@ -1,0 +1,228 @@
+{
+ "name": "Kou Tousetsu",
+ "title": "Chefe das damas do Clã Kou",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "akujo_harvest:chrysanthemum",
+   "akujo_core:medicinal_tea",
+   "minecraft:iron_sword"
+  ],
+  "liked": [
+   "akujo_harvest:tea_leaves",
+   "minecraft:honey_bottle",
+   "minecraft:snowball",
+   "minecraft:paper"
+  ],
+  "disliked": [
+   "minecraft:spider_eye",
+   "minecraft:poisonous_potato"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Identifique-se. ...{player}. Sou Tousetsu, dama principal da senhora Reirin. Qualquer coisa que chegue a ela passa antes por mim."
+  ],
+  "stranger": [
+   "A senhora está descansando. Fale baixo.",
+   "Seus sapatos. Limpe-os."
+  ],
+  "known": [
+   "{player}. A senhora perguntou por você. Portanto, pode entrar.",
+   "Hoje a senhora sorriu sete vezes. Um bom dia."
+  ],
+  "friend": [
+   "Chegou. O chá está na temperatura certa há quatro segundos.",
+   "Sua presença faz bem à senhora. Logo, faz bem a mim."
+  ],
+  "close": [
+   "Eu não costumo dizer isto. Confio em você. Não me obrigue a repetir."
+  ],
+  "foe": [
+   "Mais um passo e será o último que dará com os dois joelhos."
+  ],
+  "apology": [
+   "Desculpas registradas. O perdão está em análise."
+  ],
+  "rain": [
+   "Umidade. Dobrarei as cobertas da senhora."
+  ],
+  "morning": [
+   "Já provei o desjejum da senhora. Continuo viva. Está servido."
+  ],
+  "night": [
+   "Eu não durmo. Eu vigio."
+  ],
+  "cursed": [
+   "Afaste-se da senhora. Purifique-se. Depois volte, e me conte quem fez isso."
+  ],
+  "wounded": [
+   "Ataduras. Água quente. Sente-se. Não discuta."
+  ],
+  "gift_loved": [
+   "{item}. Do tipo certo e no ponto certo. ...Impressionante."
+  ],
+  "gift_liked": [
+   "Será bem utilizado."
+  ],
+  "gift_neutral": [
+   "Agradeço. Já verifiquei, não está envenenado."
+  ],
+  "gift_disliked": [
+   "Explique {item}. Devagar."
+  ],
+  "gift_again": [
+   "Suficiente por hoje."
+  ],
+  "memory_gift": [
+   "A senhora elogiou seu presente. Eu concordei em silêncio."
+  ],
+  "memory_helped": [
+   "Seu serviço à casa Kou não foi esquecido."
+  ],
+  "memory_refused": [
+   "Você recusou. Resolvi sozinha. Como sempre."
+  ],
+  "memory_abandoned": [
+   "Tarefa abandonada. Anotei em tinta vermelha."
+  ],
+  "memory_struck": [
+   "Eu me lembro do golpe. Meus dedos também se lembram."
+  ],
+  "struck": [
+   "Péssima escolha.",
+   "Isso foi uma mosca?"
+  ],
+  "bye": [
+   "Retire-se sem ruído."
+  ],
+  "bye_friend": [
+   "Vá com cuidado, {player}. É uma instrução, não uma cortesia."
+  ],
+  "keepsake": [
+   "Aceite. São remédios que preparo para uma única pessoa. Agora, para duas."
+  ]
+ },
+ "topics": [
+  {
+   "id": "duty",
+   "min": 0,
+   "label": "Você nunca descansa?",
+   "text": [
+    "Descansei uma vez. A senhora escalou um muro. Não repetirei o erro."
+   ],
+   "replies": [
+    {
+     "label": "Ela tem sorte de ter você.",
+     "affection": 4,
+     "text": "A sorte é minha. Sempre foi."
+    },
+    {
+     "label": "Isso é exagero.",
+     "affection": -1,
+     "text": "Você não viu a altura do muro."
+    }
+   ]
+  },
+  {
+   "id": "tea",
+   "min": 0,
+   "label": "Pode me ensinar sobre chá?",
+   "text": [
+    "Água quase fervendo, folhas inteiras, mente quieta. Qual dos três lhe falta?"
+   ],
+   "replies": [
+    {
+     "label": "A mente quieta.",
+     "affection": 4,
+     "text": "Resposta honesta. Falta a quase todos."
+    },
+    {
+     "label": "As folhas.",
+     "affection": 3,
+     "text": "Isso é fácil. O chá cresce em terra úmida. Plante."
+    }
+   ]
+  },
+  {
+   "id": "cold",
+   "min": 45,
+   "label": "Dizem que você é fria como a neve.",
+   "text": [
+    "Neve protege a raiz durante o inverno. Que digam."
+   ],
+   "replies": [
+    {
+     "label": "É uma bela forma de ver.",
+     "affection": 5,
+     "text": "Foi a senhora quem me disse isso. Guardo até hoje."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "tea",
+   "title": "Folhas inteiras",
+   "desc": "Traga 10 folhas de chá para Tousetsu.",
+   "type": "collect",
+   "target": "akujo_harvest:tea_leaves",
+   "count": 10,
+   "offer": "O estoque de chá está abaixo do aceitável. Preciso de dez folhas. Inteiras. Fará isso?",
+   "accept": "Bom. Inteiras, lembre-se.",
+   "refuse": "Entendido. Não contarei com você hoje.",
+   "progress": "Contei as folhas. Não são dez.",
+   "complete": "Dez. Inteiras. Você ouviu mesmo. Obrigada.",
+   "xp": 45,
+   "affection": 12,
+   "items": [
+    {
+     "item": "akujo_core:medicinal_tea",
+     "count": 3
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 12
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "onryo",
+   "title": "Sombras no corredor",
+   "desc": "Derrote 5 onryō, espíritos vingativos que vagam à noite.",
+   "type": "kill",
+   "target": "akujo_bestiary:onryo",
+   "count": 5,
+   "offer": "Há espíritos rondando à noite. A senhora diria que são tristes. Eu digo que são um risco. Elimina-os comigo?",
+   "accept": "Partirei por outro lado. Não precisamos conversar.",
+   "refuse": "Então ficarei de vigília por dois turnos.",
+   "progress": "Ainda sinto frio no corredor.",
+   "complete": "O corredor está quieto. Dormirei. Uma hora.",
+   "xp": 110,
+   "affection": 18,
+   "items": [
+    {
+     "item": "akujo_core:purifying_talisman",
+     "count": 6
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 26
+    }
+   ],
+   "min": 12,
+   "requires": "tea"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:medicinal_tea",
+   "count": 12
+  },
+  {
+   "item": "akujo_core:qi_elixir",
+   "count": 4
+  }
+ ]
+}

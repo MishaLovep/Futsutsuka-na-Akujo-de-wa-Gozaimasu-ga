@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/tea_table"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/tea_table",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/tea_table",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/tea_table",
+   "y": 270
+  }
+ }
+}

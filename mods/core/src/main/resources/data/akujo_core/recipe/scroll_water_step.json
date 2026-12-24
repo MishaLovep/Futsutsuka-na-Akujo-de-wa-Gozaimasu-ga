@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "akujo_core:essence_gen"
+  },
+  {
+   "item": "akujo_core:essence_gen"
+  },
+  {
+   "item": "minecraft:feather"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:scroll_water_step",
+  "count": 1
+ }
+}

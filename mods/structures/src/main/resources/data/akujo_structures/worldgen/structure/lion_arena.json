@@ -1,0 +1,10 @@
+{
+ "type": "akujo_structures:court",
+ "biomes": "#akujo_structures:has_lion_arena",
+ "spawn_overrides": {},
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_box",
+ "layout": "arena",
+ "clan": "",
+ "max_slope": 14
+}

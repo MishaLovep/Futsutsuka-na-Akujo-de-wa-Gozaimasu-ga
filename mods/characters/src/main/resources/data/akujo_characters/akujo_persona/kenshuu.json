@@ -1,0 +1,185 @@
+{
+ "name": "Kou Kenshuu",
+ "title": "Imperatriz",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:golden_apple",
+   "minecraft:iron_axe",
+   "akujo_core:medicinal_tea"
+  ],
+  "liked": [
+   "minecraft:cooked_beef",
+   "minecraft:honey_bottle",
+   "akujo_harvest:mantou",
+   "minecraft:saddle"
+  ],
+  "disliked": [
+   "minecraft:poisonous_potato"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Ora, um rosto novo! Levante-se, detesto ver joelhos no chão. Sou Kenshuu, a imperatriz. Fale alto, a etiqueta fica lá fora."
+  ],
+  "stranger": [
+   "Você ainda se curva demais. Vai estragar as costas.",
+   "Diga algo que os ministros não teriam coragem de dizer."
+  ],
+  "known": [
+   "{player}! Fique. Estou fugindo de um relatório.",
+   "Na minha juventude eu carregava dois baldes por braço. Agora carrego um império. Os baldes eram mais leves."
+  ],
+  "friend": [
+   "Ah, {player}! Sente-se aqui, não aí. Aí é onde sentam os chatos.",
+   "Minha sobrinha gosta de você. Eu também, mas não espalhe."
+  ],
+  "close": [
+   "Se um dia isto tudo ruir, quero você ao meu lado e uma boa enxada na mão."
+  ],
+  "foe": [
+   "Você tem um dom: conseguiu irritar a mim."
+  ],
+  "apology": [
+   "Hm! Melhor assim. O rancor dá rugas."
+  ],
+  "rain": [
+   "Boa chuva para a terra. Os Kou sempre festejam a lama."
+  ],
+  "morning": [
+   "De pé cedo? Muito bem. A terra acorda antes dos preguiçosos."
+  ],
+  "night": [
+   "Durma, criatura. Até as imperatrizes dormem."
+  ],
+  "cursed": [
+   "Maldição? No MEU palácio? Purifique-se e me diga o nome do culpado."
+  ],
+  "wounded": [
+   "Bela cicatriz teremos aí. Curativo primeiro, bravata depois."
+  ],
+  "gift_loved": [
+   "HA! {item}! É disso que eu falo, um presente de verdade!"
+  ],
+  "gift_liked": [
+   "Muito bom! Dividimos?"
+  ],
+  "gift_neutral": [
+   "Obrigada. Presentes sem segundas intenções são raros aqui."
+  ],
+  "gift_disliked": [
+   "{item}. Vou fingir que não vi."
+  ],
+  "gift_again": [
+   "Guarde para amanhã!"
+  ],
+  "memory_gift": [
+   "Usei seu presente numa reunião. Os ministros não entenderam nada."
+  ],
+  "memory_helped": [
+   "Você honra a palavra. Gosto disso."
+  ],
+  "memory_refused": [
+   "Negou um pedido à imperatriz! Que frescor!"
+  ],
+  "memory_abandoned": [
+   "Largou a enxada no meio do sulco? Volte e termine, quando puder."
+  ],
+  "memory_struck": [
+   "Seu soco é fraco. Venha treinar comigo."
+  ],
+  "struck": [
+   "Isso era para doer?",
+   "HA! De novo, com o ombro!"
+  ],
+  "bye": [
+   "Vá, vá! O mundo não anda sozinho."
+  ],
+  "bye_friend": [
+   "Volte com histórias, {player}. E com fome."
+  ],
+  "keepsake": [
+   "Tome. A terra treme para quem finca bem os pés nela."
+  ]
+ },
+ "topics": [
+  {
+   "id": "court",
+   "min": 0,
+   "label": "Para que serve a Corte das Donzelas?",
+   "text": [
+    "Dizem que é para formar esposas. Eu digo que é para formar governantes. Só não conte aos ministros."
+   ],
+   "replies": [
+    {
+     "label": "Seu segredo me agrada.",
+     "affection": 4,
+     "text": "E você me agrada, {player}."
+    },
+    {
+     "label": "E elas querem isso?",
+     "affection": 4,
+     "text": "Excelente pergunta. Deveríamos fazê-la mais vezes."
+    }
+   ]
+  },
+  {
+   "id": "youth",
+   "min": 12,
+   "label": "Como era a senhora quando jovem?",
+   "text": [
+    "Pior do que agora! Subia em árvores, arrumava briga e tinha uma amiga que me repreendia por tudo. Sinto falta das broncas."
+   ],
+   "replies": [
+    {
+     "label": "O que houve com ela?",
+     "affection": 3,
+     "text": "A corte houve. Ela cobra pedágio de todo mundo."
+    },
+    {
+     "label": "Ainda sobe em árvores?",
+     "affection": 5,
+     "text": "Às quintas. Traga a escada."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "beef",
+   "title": "Banquete de verdade",
+   "desc": "Traga 12 bifes assados para o banquete da imperatriz.",
+   "type": "collect",
+   "target": "minecraft:cooked_beef",
+   "count": 12,
+   "offer": "Outra semana de sopinha decorativa e eu mordo um ministro. Traga carne de verdade!",
+   "accept": "Essa é a atitude!",
+   "refuse": "Então será sopa. Que os céus me deem forças.",
+   "progress": "Ainda sinto cheiro de sopa.",
+   "complete": "ISTO é um banquete! Sente-se, coma, conte mentiras boas!",
+   "xp": 55,
+   "affection": 14,
+   "items": [
+    {
+     "item": "minecraft:golden_apple",
+     "count": 2
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 20
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_seismic_pulse",
+   "count": 1
+  },
+  {
+   "item": "minecraft:golden_apple",
+   "count": 4
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "name": "Ei Gyoumei",
+ "title": "Príncipe Herdeiro",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:golden_apple",
+   "akujo_core:qi_crystal",
+   "minecraft:writable_book"
+  ],
+  "liked": [
+   "minecraft:gold_ingot",
+   "minecraft:feather",
+   "akujo_harvest:tea_leaves",
+   "minecraft:arrow"
+  ],
+  "disliked": [
+   "minecraft:stick",
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Aproxime-se sem receio. Sou Gyoumei, príncipe herdeiro. A corte observa quem chega; eu prefiro perguntar. O que o traz... o que traz você aqui?"
+  ],
+  "stranger": [
+   "Os guardas falam de você, {player}. Bem, até agora.",
+   "Seja breve. Hoje há três conselhos e nenhum deles aconselha."
+  ],
+  "known": [
+   "{player}. Um rosto que não pede favores. Descanse um instante.",
+   "Governar é ouvir cem vozes e escutar a que ninguém ouviu."
+  ],
+  "friend": [
+   "{player}, que bom. Contigo posso largar a coroa por alguns minutos.",
+   "Caminhe comigo. Os corredores têm menos ouvidos em movimento."
+  ],
+  "close": [
+   "Entre quem me cerca, poucos me dizem a verdade. Você é uma dessas pessoas."
+  ],
+  "foe": [
+   "Meça suas palavras, {player}. Minha paciência também tem limites."
+  ],
+  "apology": [
+   "Um erro admitido vale mais que mil elogios. Que não se repita."
+  ],
+  "rain": [
+   "A chuva cai igual sobre palácios e cabanas. Um bom conselho para um príncipe."
+  ],
+  "morning": [
+   "Os relatórios chegam antes do sol. Invejo os galos, que só gritam."
+  ],
+  "night": [
+   "A corte dorme. É quando ouço melhor meus próprios enganos."
+  ],
+  "cursed": [
+   "Esse sopro escuro... Chamem um médico! Não, venha, eu mesmo o levo... a pé, já."
+  ],
+  "wounded": [
+   "Quem fez isso com você? Sente-se. É uma ordem, a mais gentil de hoje."
+  ],
+  "gift_loved": [
+   "{item}? Um presente escolhido, e não calculado. Isso é raro nestes salões."
+  ],
+  "gift_liked": [
+   "Aceito com gratidão, {player}."
+  ],
+  "gift_neutral": [
+   "Obrigado. Ficará à vista de quem duvida da sua gentileza."
+  ],
+  "gift_disliked": [
+   "Aprecio a intenção. O resto... melhor levar de volta."
+  ],
+  "gift_again": [
+   "Um presente por dia. Mais que isso e os ministros abrem inquérito."
+  ],
+  "memory_gift": [
+   "Seu presente está sobre a minha mesa de trabalho. Irrita dois ministros. É perfeito."
+  ],
+  "memory_helped": [
+   "O reino lhe deve um favor. Eu também."
+  ],
+  "memory_refused": [
+   "Recusou uma missão minha. Não foi agradável, mas foi honesto."
+  ],
+  "memory_abandoned": [
+   "A tarefa ficou pela metade. Eu esperava ao menos um recado."
+  ],
+  "memory_struck": [
+   "Levantar a mão contra um príncipe... Você tem coragem, ou febre."
+  ],
+  "struck": [
+   "Basta! Os Olhos de Águia estão vendo isto."
+  ],
+  "bye": [
+   "Vá em paz."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}. O silêncio aqui é barulhento."
+  ],
+  "keepsake": [
+   "Leve este pergaminho da linhagem imperial. Confio que o usará para proteger."
+  ]
+ },
+ "topics": [
+  {
+   "id": "rule",
+   "min": 0,
+   "label": "É difícil governar?",
+   "text": [
+    "Já condenei alguém confiando nos meus olhos, e meus olhos erraram. Desde então pergunto duas vezes. O que você faria no meu lugar?"
+   ],
+   "replies": [
+    {
+     "label": "Ouviria quem não tem voz.",
+     "affection": 5,
+     "text": "Era a resposta que eu precisava ouvir, e a que menos ouço."
+    },
+    {
+     "label": "Decidiria rápido e firme.",
+     "affection": 2,
+     "text": "Firmeza eu tenho de sobra. Foi ela que me fez errar."
+    }
+   ]
+  },
+  {
+   "id": "clans",
+   "min": 0,
+   "label": "Fale-me dos cinco clãs.",
+   "text": [
+    "Kou é a terra no centro. Shu, o fogo do sul. Kin, o metal do oeste. Ran, a madeira do leste. Gen, a água do norte. Cinco dedos: separados apontam, juntos seguram."
+   ],
+   "replies": []
+  },
+  {
+   "id": "dream",
+   "min": 45,
+   "label": "O que você deseja, afinal?",
+   "text": [
+    "Um reino em que uma donzela possa sorrir por vontade, e não por dever. Ingênuo?"
+   ],
+   "replies": [
+    {
+     "label": "Um pouco. E necessário.",
+     "affection": 5,
+     "text": "Então sejamos necessários, você e eu."
+    },
+    {
+     "label": "Impossível.",
+     "affection": 0,
+     "text": "Provavelmente. Comecemos assim mesmo."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "undead",
+   "title": "Estradas seguras",
+   "desc": "Derrote 12 mortos-vivos para proteger as estradas do reino.",
+   "type": "kill",
+   "target": "#minecraft:undead",
+   "count": 12,
+   "offer": "Mercadores evitam as estradas à noite. Os mortos não descansam. Posso contar com você?",
+   "accept": "Que a luz o acompanhe... que acompanhe você e quem estiver ao seu lado.",
+   "refuse": "Compreendo. Enviarei a guarda, ainda que falte gente.",
+   "progress": "As estradas ainda não estão seguras.",
+   "complete": "As caravanas voltaram a cantar. Eu ouvi daqui.",
+   "xp": 90,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 30
+    },
+    {
+     "item": "minecraft:golden_carrot",
+     "count": 6
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "dragon",
+   "title": "O Dragão Celestial",
+   "desc": "Encontre o Templo do Dragão e derrote o Dragão Celestial.",
+   "type": "kill",
+   "target": "akujo_bestiary:celestial_dragon",
+   "count": 1,
+   "offer": "No alto das montanhas o Dragão Celestial acordou enfurecido. Só pedirei isto a quem tem a minha confiança. Você enfrentaria os céus?",
+   "accept": "Então irá com a minha bênção. Leve arco, remédio e bons amigos.",
+   "refuse": "Eu também hesitaria. Não há vergonha em respeitar uma tempestade.",
+   "progress": "O trovão ainda ronda a montanha.",
+   "complete": "O céu está limpo... Seu nome será escrito nos anais, {player}. Eu mesmo segurarei o pincel.",
+   "xp": 500,
+   "affection": 40,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 120
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 8
+    }
+   ],
+   "min": 45,
+   "requires": "undead"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_earth_guard",
+   "count": 1
+  },
+  {
+   "item": "akujo_core:imperial_coin",
+   "count": 50
+  }
+ ]
+}

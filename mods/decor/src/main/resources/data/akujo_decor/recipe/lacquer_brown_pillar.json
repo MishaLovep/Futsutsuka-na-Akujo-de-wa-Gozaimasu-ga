@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P",
+  "P"
+ ],
+ "key": {
+  "P": {
+   "item": "akujo_decor:lacquer_brown_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:lacquer_brown_pillar",
+  "count": 2
+ }
+}

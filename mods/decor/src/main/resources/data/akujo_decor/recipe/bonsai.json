@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " L ",
+  "BSB"
+ ],
+ "key": {
+  "S": {
+   "tag": "minecraft:saplings"
+  },
+  "L": {
+   "tag": "minecraft:leaves"
+  },
+  "B": {
+   "item": "minecraft:brick"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:bonsai",
+  "count": 1
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "akujo_core:essence_gen"
+  },
+  {
+   "item": "akujo_core:essence_gen"
+  },
+  {
+   "item": "minecraft:glass_pane"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:scroll_ice_mirror",
+  "count": 1
+ }
+}

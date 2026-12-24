@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_decor", "version": "${version}",
+  "name": "Akujo: Decoração da Corte",
+  "description": "Telhas em vários tons, laca, shoji, biombos, lanternas, bonsais e outros blocos de um palácio do Leste Asiático.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_decor/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.decor.AkujoDecor"], "client": ["br.akujo.decor.client.AkujoDecorClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*"}
+}

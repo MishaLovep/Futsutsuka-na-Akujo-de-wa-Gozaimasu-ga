@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_decor:block/lacquer_brown_pillar"
+  },
+  "axis=z": {
+   "model": "akujo_decor:block/lacquer_brown_pillar_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "akujo_decor:block/lacquer_brown_pillar_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

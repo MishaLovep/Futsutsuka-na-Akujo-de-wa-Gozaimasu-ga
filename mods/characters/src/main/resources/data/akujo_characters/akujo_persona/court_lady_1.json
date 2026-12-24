@@ -1,0 +1,117 @@
+{
+ "name": "Meiyin",
+ "title": "Copeira",
+ "clan": "ran",
+ "gifts": {
+  "loved": [
+   "akujo_harvest:tea_leaves"
+  ],
+  "liked": [
+   "minecraft:sugar",
+   "minecraft:honey_bottle"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Olá! Sou Meiyin, da copa. Está com cara de quem precisa de chá."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ontem. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "A água está quase no ponto."
+  ],
+  "known": [
+   "Chá de crisântemo limpa maldições, sabia? A donzela Reirin que ensinou."
+  ],
+  "friend": [
+   "{player}, guardei a última xícara da melhor folha."
+  ]
+ },
+ "topics": [
+  {
+   "id": "tea",
+   "min": 0,
+   "label": "Que chá é bom para quê?",
+   "text": [
+    "O medicinal afasta maldições. O verde, a preguiça. E o de gengibre afasta visitas, de tão forte!"
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "honey",
+   "title": "Doçura em falta",
+   "desc": "Traga 3 frascos de mel para Meiyin.",
+   "type": "collect",
+   "target": "minecraft:honey_bottle",
+   "count": 3,
+   "offer": "Acabou o mel da copa. Teria coragem de encarar umas abelhas?",
+   "accept": "Use fumaça e gentileza!",
+   "refuse": "Eu também não iria. Elas olham feio.",
+   "progress": "Ainda sem mel...",
+   "complete": "Dourado como o telhado dos Kou! Tome, chá por conta da casa.",
+   "xp": 45,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:medicinal_tea",
+     "count": 2
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 8
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": []
+}

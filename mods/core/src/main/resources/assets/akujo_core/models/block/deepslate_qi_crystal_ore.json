@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "akujo_core:block/deepslate_qi_crystal_ore"
+ }
+}

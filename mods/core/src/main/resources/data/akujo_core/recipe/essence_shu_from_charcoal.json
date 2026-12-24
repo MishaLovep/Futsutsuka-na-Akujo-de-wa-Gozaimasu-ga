@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:qi_crystal"
+  },
+  {
+   "item": "minecraft:charcoal"
+  },
+  {
+   "item": "minecraft:charcoal"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:essence_shu",
+  "count": 1
+ }
+}

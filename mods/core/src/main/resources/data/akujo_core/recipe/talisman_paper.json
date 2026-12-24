@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PQP",
+  "PPP"
+ ],
+ "key": {
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "id": "akujo_core:talisman_paper",
+  "count": 8
+ }
+}

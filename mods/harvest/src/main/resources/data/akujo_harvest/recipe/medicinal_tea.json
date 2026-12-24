@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bowl"
+  },
+  {
+   "item": "akujo_harvest:chrysanthemum"
+  },
+  {
+   "item": "akujo_harvest:tea_leaves"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:medicinal_tea",
+  "count": 2
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "akujo_decor:block/roof_jade_0"
+   },
+   {
+    "model": "akujo_decor:block/roof_jade_1"
+   },
+   {
+    "model": "akujo_decor:block/roof_jade_2"
+   }
+  ]
+ }
+}

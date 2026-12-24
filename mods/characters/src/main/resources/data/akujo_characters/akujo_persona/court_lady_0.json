@@ -1,0 +1,115 @@
+{
+ "name": "Suirei",
+ "title": "Dama da corte",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "minecraft:honeycomb"
+  ],
+  "liked": [
+   "#minecraft:flowers",
+   "minecraft:cookie"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Bem-vindas as visitas! Sou Suirei. Se vir uma vassoura fugindo, é minha."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ontem. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "Já varri este pátio três vezes. As cerejeiras me odeiam.",
+   "Ouviu? Dizem que a donzela Kou plantou algo no vaso cerimonial."
+  ],
+  "known": [
+   "{player}! Quer uma fofoca fresquinha?"
+  ],
+  "friend": [
+   "Sentei cinco minutos. Se perguntarem, estou polindo o banco."
+  ]
+ },
+ "topics": [
+  {
+   "id": "gossip",
+   "min": 0,
+   "label": "Alguma novidade na corte?",
+   "text": [
+    "Contam que, em certas noites, duas donzelas trocam de lugar. Uma ri demais, a outra xinga demais. Estranho, não?",
+    "O príncipe parou diante de um canteiro de batatas e sorriu. Um canteiro! De batatas!"
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "dye",
+   "title": "Flores para tingir",
+   "desc": "Traga 8 papoulas para Suirei tingir as fitas.",
+   "type": "collect",
+   "target": "minecraft:poppy",
+   "count": 8,
+   "offer": "As fitas do festival desbotaram! Você me arranja papoulas para tingir?",
+   "accept": "Você salvou minhas mangas!",
+   "refuse": "Ah, tudo bem. Uso beterraba.",
+   "progress": "As fitas ainda estão cor de triste.",
+   "complete": "Que vermelho lindo! Obrigada!",
+   "xp": 30,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 10
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": []
+}

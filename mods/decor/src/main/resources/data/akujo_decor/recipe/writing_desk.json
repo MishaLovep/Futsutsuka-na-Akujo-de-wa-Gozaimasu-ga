@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IPF",
+  "WWW",
+  "S S"
+ ],
+ "key": {
+  "W": {
+   "item": "akujo_decor:lacquer_black_planks"
+  },
+  "I": {
+   "item": "minecraft:ink_sac"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "F": {
+   "item": "minecraft:feather"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:writing_desk",
+  "count": 1
+ }
+}

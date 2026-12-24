@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "akujo_decor:block/roof_red_0",
+  "top": "akujo_decor:block/roof_red_0",
+  "side": "akujo_decor:block/roof_red_0"
+ }
+}

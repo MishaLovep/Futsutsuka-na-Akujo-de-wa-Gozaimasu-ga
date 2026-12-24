@@ -1,0 +1,10 @@
+{
+ "values": [
+  "akujo_harvest:rice_crop",
+  "akujo_harvest:tea_crop",
+  "akujo_harvest:chrysanthemum_crop",
+  "akujo_harvest:ginger_crop",
+  "akujo_harvest:radish_crop",
+  "akujo_harvest:sweet_potato_crop"
+ ]
+}

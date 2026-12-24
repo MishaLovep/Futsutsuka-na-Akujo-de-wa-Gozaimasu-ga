@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WW",
+  "FF"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:red_wool"
+  },
+  "F": {
+   "item": "minecraft:feather"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:cushion_shu",
+  "count": 2
+ }
+}

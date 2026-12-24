@@ -1,0 +1,176 @@
+{
+ "name": "Kou Keishou",
+ "title": "Segundo irmão de Reirin",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:spyglass",
+   "minecraft:amethyst_shard",
+   "akujo_core:talisman_paper"
+  ],
+  "liked": [
+   "akujo_harvest:tea_leaves",
+   "minecraft:paper",
+   "minecraft:ink_sac",
+   "minecraft:cookie",
+   "minecraft:feather"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh",
+   "minecraft:poisonous_potato"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Encantado, {player}. Sou Keishou. Já ouvi três versões sobre você. Gostei mais da mentirosa."
+  ],
+  "stranger": [
+   "Sorria, estão olhando. Sempre estão.",
+   "Perdão, eu lia seus pensamentos. Brincadeira. Quase."
+  ],
+  "known": [
+   "Ah, {player}. Estava justamente apostando que viria.",
+   "Meu irmão ergue pedras. Eu descubro quem as pôs no caminho."
+  ],
+  "friend": [
+   "Você é péssimo... péssima companhia para quem quer fingir trabalhar. Sente-se!",
+   "Tenho uma fofoca e meio bolo. Dividimos os dois?"
+  ],
+  "close": [
+   "Gosto de três pessoas no mundo. Lamento informar que agora são quatro."
+  ],
+  "foe": [
+   "Eu sorrio até para quem vou arruinar. Repare bem no meu sorriso."
+  ],
+  "apology": [
+   "Aceito. Por escrito seria melhor, mas aceito."
+  ],
+  "rain": [
+   "Dia perfeito para ouvir atrás de portas."
+  ],
+  "morning": [
+   "Bom dia. Ou ainda é ontem?"
+  ],
+  "night": [
+   "Os segredos gostam de lanternas baixas."
+  ],
+  "cursed": [
+   "Hm, maldição. Quem você irritou? Nomes, datas e, antes de tudo, um purificador."
+  ],
+  "wounded": [
+   "Está pingando no tapete e no meu bom humor. Sente-se."
+  ],
+  "gift_loved": [
+   "{item}. Quem lhe contou? Preciso contratar essa pessoa."
+  ],
+  "gift_liked": [
+   "Que delicadeza. Fico lhe devendo, e eu odeio dever."
+  ],
+  "gift_neutral": [
+   "Curioso. Obrigado."
+  ],
+  "gift_disliked": [
+   "{item}. É um insulto criativo, admito."
+  ],
+  "gift_again": [
+   "Dois por dia é suborno. Volte amanhã."
+  ],
+  "memory_gift": [
+   "Seu presente me rendeu duas conversas e um segredo."
+  ],
+  "memory_helped": [
+   "Você é confiável. Que inconveniente para a minha desconfiança."
+  ],
+  "memory_refused": [
+   "Recusou com firmeza. Anotei como qualidade."
+  ],
+  "memory_abandoned": [
+   "Desistiu? Tudo bem. Informação também: agora sei seu limite."
+  ],
+  "memory_struck": [
+   "Ainda não me vinguei do tapa. Estou escolhendo a data."
+  ],
+  "struck": [
+   "Ora. Isso terá juros."
+  ],
+  "bye": [
+   "Até, e cuidado com a terceira tábua do corredor."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}. Sem você só me resta ser educado."
+  ],
+  "keepsake": [
+   "Um pergaminho que carrega vozes no fogo. Assim nenhum segredo fica longe de você."
+  ]
+ },
+ "topics": [
+  {
+   "id": "secrets",
+   "min": 0,
+   "label": "Você sabe segredos da corte?",
+   "text": [
+    "Alguns. Troco um por um. Qual é o seu?"
+   ],
+   "replies": [
+    {
+     "label": "Falo com meu cavalo.",
+     "affection": 4,
+     "text": "Todos falamos. O importante é se ele responde."
+    },
+    {
+     "label": "Não tenho segredos.",
+     "affection": 1,
+     "text": "Esse é o melhor de todos. Mentiras assim custam caro."
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "min": 12,
+   "label": "E a família Kou?",
+   "text": [
+    "Meu irmão chora em público, minha irmã desmaia sorrindo e eu finjo ser o normal. Funciona."
+   ],
+   "replies": [
+    {
+     "label": "Vocês se amam muito.",
+     "affection": 5,
+     "text": "Shh. Vai estragar minha reputação."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "spy",
+   "title": "Olhos discretos",
+   "desc": "Visite a residência do Clã Shu e volte até Keishou.",
+   "type": "visit",
+   "target": "akujo_structures:residence_shu",
+   "count": 1,
+   "offer": "Preciso que alguém veja a residência Shu sem ser eu. Você tem um rosto que ninguém anota. É elogio.",
+   "accept": "Finja admirar o telhado. Todo mundo finge.",
+   "refuse": "Prudente. Vou mandar o meu irmão. Coitados.",
+   "progress": "E então, viu a casa?",
+   "complete": "Janelas fechadas de dia, luz de noite... Interessante. Muito interessante. Tome.",
+   "xp": 80,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 26
+    },
+    {
+     "item": "minecraft:ender_pearl",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_messenger_flame",
+   "count": 1
+  }
+ ]
+}

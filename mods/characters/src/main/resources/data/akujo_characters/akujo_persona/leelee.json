@@ -1,0 +1,233 @@
+{
+ "name": "Leelee",
+ "title": "Dama de companhia",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "minecraft:baked_potato",
+   "akujo_harvest:mantou",
+   "minecraft:emerald"
+  ],
+  "liked": [
+   "akujo_core:imperial_coin",
+   "minecraft:bread",
+   "minecraft:string",
+   "minecraft:cooked_chicken",
+   "akujo_harvest:onigiri"
+  ],
+  "disliked": [
+   "minecraft:poppy",
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Hã? Visita? Aqui? Bom, eu sou a Leelee. Se quebrar, limpa. Se sujar, limpa também."
+  ],
+  "stranger": [
+   "Se veio pedir trabalho, tem vassoura ali.",
+   "Olha por onde pisa, acabei de esfregar."
+  ],
+  "known": [
+   "E aí, {player}. Comeu? Não minta, dá para ver.",
+   "Minha senhora sumiu de novo. Aposto que está no telhado. Ou no poço. Ou no fogão."
+  ],
+  "friend": [
+   "{player}! Que bom, alguém normal. Me ajuda a dobrar isto e a reclamar da vida.",
+   "Guardei um pãozinho para você. Não faz cara de choro!"
+  ],
+  "close": [
+   "Família a gente não escolhe, né? Mentira. Escolhi vocês, e que trabalho dão."
+  ],
+  "foe": [
+   "Nem vem. Tenho uma vassoura e pouca paciência."
+  ],
+  "apology": [
+   "Tá. Mas vai lavar a louça como prova."
+  ],
+  "rain": [
+   "Lá se vai a roupa no varal. De novo!"
+  ],
+  "morning": [
+   "Bom dia nada, faz três horas que estou de pé."
+  ],
+  "night": [
+   "Já viu a hora? Gente de bem está roncando."
+  ],
+  "cursed": [
+   "Credo, você está ROXO por dentro! Digo, roxo de maldição! Chá, já!"
+  ],
+  "wounded": [
+   "Ai, caramba! Senta, aperta aqui, não olha!"
+  ],
+  "gift_loved": [
+   "{item}?! Pra MIM? Olha, eu... Sai daqui antes que eu chore na sopa!"
+  ],
+  "gift_liked": [
+   "Opa, {item}! Isso aqui vale ouro no quarto das criadas."
+  ],
+  "gift_neutral": [
+   "Valeu, {player}. Sério."
+  ],
+  "gift_disliked": [
+   "E eu faço o quê com {item}? Devolve pra natureza!"
+  ],
+  "gift_again": [
+   "De novo? Assim vou achar que quebrou alguma coisa."
+  ],
+  "memory_gift": [
+   "As outras criadas morreram de inveja do presente. Foi lindo."
+  ],
+  "memory_helped": [
+   "Você salvou meu dia aquela vez. Fico devendo. Pouquinho."
+  ],
+  "memory_refused": [
+   "Lembro que você correu do serviço. Eu também correria."
+  ],
+  "memory_abandoned": [
+   "Largou no meio, né? Sobrou pra quem? Pra Leelee!"
+  ],
+  "memory_struck": [
+   "Me bateu e ainda volta? Ou é coragem ou é falta de memória."
+  ],
+  "struck": [
+   "EI! Eu bato de volta, viu?!",
+   "Tá maluquice isso?!"
+  ],
+  "bye": [
+   "Fecha a porta que entra poeira!"
+  ],
+  "bye_friend": [
+   "Se cuida, {player}. E come direito!"
+  ],
+  "keepsake": [
+   "Toma, juntei por um tempo. Não é muito, mas é de coração. Não discute."
+  ]
+ },
+ "topics": [
+  {
+   "id": "work",
+   "min": 0,
+   "label": "Muito trabalho?",
+   "text": [
+    "Lavar, varrer, carregar e impedir minha senhora de plantar batata no salão. E você, já trabalhou de verdade?"
+   ],
+   "replies": [
+    {
+     "label": "Todo dia.",
+     "affection": 4,
+     "text": "Dá pra ver pelas mãos. Respeito."
+    },
+    {
+     "label": "Trabalho? O que é isso?",
+     "affection": 1,
+     "text": "Ha! Pega um pano que eu ensino."
+    }
+   ]
+  },
+  {
+   "id": "lady",
+   "min": 0,
+   "label": "Como é servir na corte?",
+   "text": [
+    "Achei que ia odiar. Aí a patroa resolveu ser gentil, e fiquei sem saber onde pôr a raiva."
+   ],
+   "replies": [
+    {
+     "label": "Gentileza assusta mesmo.",
+     "affection": 5,
+     "text": "Né?! Ainda bem que alguém entende."
+    },
+    {
+     "label": "Aproveite.",
+     "affection": 2,
+     "text": "Vou aproveitando. Desconfiada, mas vou."
+    }
+   ]
+  },
+  {
+   "id": "hair",
+   "min": 12,
+   "label": "Seu cabelo é bonito.",
+   "text": [
+    "...É a primeira vez que falam dele sem fazer careta. Tá falando sério?"
+   ],
+   "replies": [
+    {
+     "label": "Muito sério.",
+     "affection": 5,
+     "text": "Para com isso. Tô vermelha igual a ele."
+    },
+    {
+     "label": "Parece uma raposa.",
+     "affection": 3,
+     "text": "Raposa eu aceito. Raposa é esperta."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "string",
+   "title": "Costura de emergência",
+   "desc": "Traga 10 linhas para Leelee remendar as roupas.",
+   "type": "collect",
+   "target": "minecraft:string",
+   "count": 10,
+   "offer": "Rasgaram metade das roupas no varal. Me arranja linha? Não pergunta de onde vem.",
+   "accept": "Valeu! Fujam, aranhas!",
+   "refuse": "Tá bom, tá bom. Uso cipó.",
+   "progress": "E a linha? Tem manga caindo aqui.",
+   "complete": "Isso! Olha esse ponto, nem parece remendo. Leva um lanche.",
+   "xp": 35,
+   "affection": 12,
+   "items": [
+    {
+     "item": "akujo_harvest:mantou",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 10
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "storehouse",
+   "title": "O velho armazém",
+   "desc": "Visite o armazém abandonado do Clã Shu e volte até Leelee.",
+   "type": "visit",
+   "target": "akujo_structures:shu_storehouse",
+   "count": 1,
+   "offer": "Sabe o armazém caindo aos pedaços onde jogaram a gente? Deixei umas coisas lá. Dá uma olhada se ainda está de pé?",
+   "accept": "Cuidado com o piso. E com o teto. E com as paredes.",
+   "refuse": "Eu também não voltaria lá por gosto.",
+   "progress": "Foi no armazém? Ainda tem telhado?",
+   "complete": "Tem até flor nascendo no telhado? Isso é a cara dela mesmo...",
+   "xp": 60,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    },
+    {
+     "item": "akujo_harvest:chrysanthemum_seeds",
+     "count": 6
+    }
+   ],
+   "min": 12
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:imperial_coin",
+   "count": 64
+  },
+  {
+   "item": "akujo_core:healing_talisman",
+   "count": 6
+  }
+ ]
+}

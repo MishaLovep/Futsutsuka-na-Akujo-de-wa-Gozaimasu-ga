@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:qixi_tower",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 30,
+  "separation": 11,
+  "salt": 71120398
+ }
+}

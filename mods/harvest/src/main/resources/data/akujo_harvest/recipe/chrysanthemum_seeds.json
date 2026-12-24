@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:chrysanthemum"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:chrysanthemum_seeds",
+  "count": 1
+ }
+}

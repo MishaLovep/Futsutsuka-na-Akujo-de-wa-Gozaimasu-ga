@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "akujo_harvest:rice"
+ },
+ "result": {
+  "id": "akujo_harvest:cooked_rice"
+ },
+ "experience": 0.35,
+ "cookingtime": 600
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "SSS",
+  "PPP"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:paper"
+  },
+  "P": {
+   "item": "akujo_decor:lacquer_brown_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:scroll_shelf",
+  "count": 1
+ }
+}

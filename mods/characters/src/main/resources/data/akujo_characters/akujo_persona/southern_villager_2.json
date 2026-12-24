@@ -1,0 +1,123 @@
+{
+ "name": "Souta",
+ "title": "Morador do sul",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "akujo_harvest:rice",
+   "minecraft:iron_hoe"
+  ],
+  "liked": [
+   "minecraft:bread",
+   "akujo_harvest:onigiri"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Prazer, Souta. Conserto telhado, cerca e coração partido. O último, mal."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ontem. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "Meu avô viu o Dragão Celestial. Ou bebeu demais."
+  ],
+  "known": [
+   "Dragão é igual a temporal: respeita que ele passa."
+  ],
+  "friend": [
+   "Ô, {player}! A casa é sua, só não repara a goteira."
+  ]
+ },
+ "topics": [
+  {
+   "id": "field",
+   "min": 0,
+   "label": "Alguma dica de plantio?",
+   "text": [
+    "Colhe com a mão, sem arrancar: a planta volta sozinha. E arroz gosta de água por perto.",
+    "Gengibre, rabanete, chá, crisântemo... Cada um dá coisa boa. Mistura na panela pra ver."
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "seeds",
+   "title": "Mudas novas",
+   "desc": "Traga 16 farinhas de osso para adubar o campo.",
+   "type": "collect",
+   "target": "minecraft:bone_meal",
+   "count": 16,
+   "offer": "A terra tá fraca. Farinha de osso ajuda. Traz um pouco?",
+   "accept": "Isso! A terra vai agradecer.",
+   "refuse": "Beleza. Vai no esterco mesmo.",
+   "progress": "Terra ainda tá pálida.",
+   "complete": "Olha só, já tá ganhando cor! Leva umas mudas.",
+   "xp": 35,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_harvest:rice_seeds",
+     "count": 4
+    },
+    {
+     "item": "akujo_harvest:sweet_potato_seeds",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 6
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": []
+}

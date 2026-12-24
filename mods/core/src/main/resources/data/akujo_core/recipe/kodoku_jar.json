@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:essence_curse"
+  },
+  {
+   "item": "minecraft:spider_eye"
+  },
+  {
+   "item": "minecraft:flower_pot"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:kodoku_jar",
+  "count": 2
+ }
+}

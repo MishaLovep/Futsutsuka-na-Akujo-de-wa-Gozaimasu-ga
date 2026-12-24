@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/incense_burner"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/incense_burner",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/incense_burner",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/incense_burner",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PGP",
+  "P P"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "P": {
+   "item": "akujo_decor:lacquer_red_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:gong",
+  "count": 1
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "name": "Shu Gabi",
+ "title": "Nobre Consorte do Clã Shu",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "minecraft:rose_bush",
+   "minecraft:lily_of_the_valley",
+   "minecraft:candle"
+  ],
+  "liked": [
+   "minecraft:red_dye",
+   "akujo_harvest:tea_leaves",
+   "minecraft:honey_bottle",
+   "minecraft:sweet_berries"
+  ],
+  "disliked": [
+   "minecraft:spider_eye",
+   "akujo_core:kodoku_jar",
+   "akujo_core:exorcist_bow"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Que visita agradável. Sou Shu Gabi. Não repare na penumbra; meus olhos preferem assim."
+  ],
+  "stranger": [
+   "Seja bem-vinda sua presença, {player}. O incenso acabou de acender.",
+   "As pessoas sussurram tanto por aqui. Ouviu algo interessante?"
+  ],
+  "known": [
+   "{player}. Aceita chá? Prometo que é só chá.",
+   "Todos me acham bondosa. É um vestido confortável."
+  ],
+  "friend": [
+   "Você me lembra alguém que eu quis muito bem.",
+   "Fique um pouco, {player}. As noites compridas ficam mais curtas."
+  ],
+  "close": [
+   "Se eu tivesse encontrado alguém como você antes, talvez certas portas continuassem fechadas."
+  ],
+  "foe": [
+   "Que pena. Eu gostava de você."
+  ],
+  "apology": [
+   "Já me pediram perdão tarde demais. Você veio a tempo."
+  ],
+  "rain": [
+   "Chovia assim no dia em que deixei de rezar."
+  ],
+  "morning": [
+   "A luz da manhã é impiedosa, não?"
+  ],
+  "night": [
+   "À noite cada um conversa com o que perdeu."
+  ],
+  "cursed": [
+   "...Onde você pegou isso? Vá. Purifique-se. Depressa."
+  ],
+  "wounded": [
+   "Venha cá. Mãos firmes, respire. Pronto."
+  ],
+  "gift_loved": [
+   "{item}... O perfume me levou para muito longe. Obrigada."
+  ],
+  "gift_liked": [
+   "Delicado da sua parte."
+  ],
+  "gift_neutral": [
+   "Guardarei com carinho."
+  ],
+  "gift_disliked": [
+   "Tire isso daqui. ...Perdão. Por favor, tire."
+  ],
+  "gift_again": [
+   "Já fui bem mimada hoje."
+  ],
+  "memory_gift": [
+   "Seu presente me fez companhia ontem."
+  ],
+  "memory_helped": [
+   "Você ainda acredita nas pessoas. Não perca isso."
+  ],
+  "memory_refused": [
+   "Aprendi a ouvir \"não\" muito cedo."
+  ],
+  "memory_abandoned": [
+   "Promessas partidas fazem pouco barulho, já notou?"
+  ],
+  "memory_struck": [
+   "Não foi a pior dor que já senti. Nem de longe."
+  ],
+  "struck": [
+   "...É só isso que você tem?"
+  ],
+  "bye": [
+   "Vá com cuidado."
+  ],
+  "bye_friend": [
+   "Volte quando quiser, {player}. Deixo uma vela acesa."
+  ],
+  "keepsake": [
+   "Fique com esta chama. Em mim ela queimou o que não devia. Em você, talvez ilumine."
+  ]
+ },
+ "topics": [
+  {
+   "id": "incense",
+   "min": 0,
+   "label": "Que perfume é esse?",
+   "text": [
+    "Sândalo e saudade. O segundo não se compra. Você perdoa com facilidade, {player}?"
+   ],
+   "replies": [
+    {
+     "label": "Sim, faz bem a mim.",
+     "affection": 4,
+     "text": "Invejo quem consegue."
+    },
+    {
+     "label": "Não. Certas coisas não têm perdão.",
+     "affection": 2,
+     "text": "Cuidado. Isso cresce no escuro, como inseto em jarro."
+    }
+   ]
+  },
+  {
+   "id": "empress",
+   "min": 45,
+   "label": "Conhece a imperatriz há muito tempo?",
+   "text": [
+    "Já rimos na mesma varanda. Depois perdi alguém, e procurei uma culpada. Escolhi errado, e com muita competência."
+   ],
+   "replies": [
+    {
+     "label": "Ainda dá tempo de conversar.",
+     "affection": 6,
+     "text": "...Talvez. Se eu achar o caminho até a varanda."
+    },
+    {
+     "label": "Isso é triste.",
+     "affection": 3,
+     "text": "É, sim. Obrigada por não fingir que não é."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "candles",
+   "title": "Velas para os ausentes",
+   "desc": "Traga 8 velas para Shu Gabi.",
+   "type": "collect",
+   "target": "minecraft:candle",
+   "count": 8,
+   "offer": "Acendo uma vela por ano para alguém. Este ano faltam velas. Poderia me ajudar?",
+   "accept": "Você é gentil. Mais do que o lugar merece.",
+   "refuse": "Não faz mal. O escuro e eu nos entendemos.",
+   "progress": "Ainda está escuro no altar.",
+   "complete": "Veja como dançam... Obrigada. De verdade.",
+   "xp": 50,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:essence_shu",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_phoenix_burst",
+   "count": 1
+  }
+ ]
+}

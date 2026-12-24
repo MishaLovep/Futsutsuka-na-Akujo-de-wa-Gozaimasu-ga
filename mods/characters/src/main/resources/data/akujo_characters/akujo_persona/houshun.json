@@ -1,0 +1,230 @@
+{
+ "name": "Ran Houshun",
+ "title": "Donzela do Clã Ran",
+ "clan": "ran",
+ "gifts": {
+  "loved": [
+   "minecraft:book",
+   "minecraft:enchanted_book",
+   "akujo_harvest:dango",
+   "minecraft:lily_of_the_valley"
+  ],
+  "liked": [
+   "minecraft:sugar",
+   "minecraft:cookie",
+   "minecraft:paper",
+   "minecraft:ink_sac",
+   "minecraft:feather"
+  ],
+  "disliked": [
+   "minecraft:spider_eye",
+   "minecraft:bone"
+  ]
+ },
+ "lines": {
+  "first": [
+   "A-ah! Você me assustou... Sou Ran Houshun. Prometo não atrapalhar. Você promete não gritar?"
+  ],
+  "stranger": [
+   "Oi... Eu estava só lendo. Só isso. Mesmo.",
+   "V-você precisa de algo?"
+  ],
+  "known": [
+   "{player}! Descobri uma história nova. Tem uma raposa, um rei e nenhum culpado.",
+   "Eu? Observando? Não, eu só estava... respirando nesta direção."
+  ],
+  "friend": [
+   "Que bom que veio! Com você não preciso medir tanto as palavras.",
+   "{player}, me diga: se alguém sorri e ninguém pergunta por quê, a culpa é de quem?"
+  ],
+  "close": [
+   "Vou contar um segredo: eu não tenho tanto medo assim. Mas as pessoas falam mais perto de quem treme."
+  ],
+  "foe": [
+   "...Eu anoto tudo, sabia?"
+  ],
+  "apology": [
+   "Está bem. Vou riscar seu nome da página. Uma das páginas."
+  ],
+  "rain": [
+   "Dia de chuva é dia de livro. É a lei. Acabei de decretar."
+  ],
+  "morning": [
+   "Bom diaaa... Li até tarde. Não conte às damas."
+  ],
+  "night": [
+   "À noite as histórias ficam mais verdadeiras."
+  ],
+  "cursed": [
+   "Isso no seu ombro... Já li sobre isso. No livro, não terminava bem. Purifique-se!"
+  ],
+  "wounded": [
+   "S-sangue! Espere, capítulo doze: \"pressione com pano limpo\". Rápido!"
+  ],
+  "gift_loved": [
+   "{item}?! Para mim? Vou ler, reler, cheirar e reler! Quer dizer, vou cuidar bem!"
+  ],
+  "gift_liked": [
+   "Que fofura! Obrigada, {player}!"
+  ],
+  "gift_neutral": [
+   "Você pensou em mim. Vou anotar a data."
+  ],
+  "gift_disliked": [
+   "Hm... {item}. É... uma metáfora?"
+  ],
+  "gift_again": [
+   "Dois no mesmo dia? O que você está tramando? Hihi."
+  ],
+  "memory_gift": [
+   "Usei seu presente como marcador de página. O lugar mais importante que existe."
+  ],
+  "memory_helped": [
+   "Você me ajudou sem pedir nada. Procurei a armadilha e não achei."
+  ],
+  "memory_refused": [
+   "Você disse não. Eu respeito quem sabe dizer não."
+  ],
+  "memory_abandoned": [
+   "A história parou no meio... Odeio quando arrancam as páginas."
+  ],
+  "memory_struck": [
+   "Foi a página 47 do meu caderno. Seu nome está lá."
+  ],
+  "struck": [
+   "Ai! ...Vou me lembrar do seu rosto. Com detalhes."
+  ],
+  "bye": [
+   "T-tchau!"
+  ],
+  "bye_friend": [
+   "Volta amanhã? Paro a leitura bem na melhor parte, para dar vontade."
+  ],
+  "keepsake": [
+   "É o livro mais verde da minha biblioteca. Raízes parecem quietas, sabia? Até segurarem alguém."
+  ]
+ },
+ "topics": [
+  {
+   "id": "book",
+   "min": 0,
+   "label": "O que está lendo?",
+   "text": [
+    "Um livro de estratégia disfarçado de conto de fadas. Ou o contrário. Você prefere heróis ou vilões?"
+   ],
+   "replies": [
+    {
+     "label": "Vilões têm motivos melhores.",
+     "affection": 5,
+     "text": "Eu SABIA que você era uma pessoa interessante."
+    },
+    {
+     "label": "Heróis, sempre.",
+     "affection": 2,
+     "text": "Que luminoso. Alguém precisa ser."
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "min": 0,
+   "label": "Você parece tímida.",
+   "text": [
+    "Pareço, não é? Pessoas pequenas ficam bem escondidas no canto dos quadros. De lá se vê tudo."
+   ],
+   "replies": [
+    {
+     "label": "O que você vê em mim?",
+     "affection": 4,
+     "text": "Alguém que pergunta. É mais raro do que parece."
+    },
+    {
+     "label": "Não precisa se esconder.",
+     "affection": 3,
+     "text": "Você é gentil. Cuidado com isso por aqui."
+    }
+   ]
+  },
+  {
+   "id": "mask",
+   "min": 45,
+   "label": "Quem é você de verdade?",
+   "text": [
+    "Alguém que aprendeu a fazer a pergunta antes de ser perguntada. Decepcionei?"
+   ],
+   "replies": [
+    {
+     "label": "Nem um pouco.",
+     "affection": 6,
+     "text": "Então fique. Tenho dois bolinhos e nenhuma mentira hoje."
+    },
+    {
+     "label": "Um pouco.",
+     "affection": 1,
+     "text": "Justo. Pelo menos foi honesto da sua parte."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "books",
+   "title": "Biblioteca secreta",
+   "desc": "Traga 5 livros para Ran Houshun.",
+   "type": "collect",
+   "target": "minecraft:book",
+   "count": 5,
+   "offer": "Já li tudo aqui. Duas vezes. Você não teria uns livros sobrando? Até os chatos!",
+   "accept": "Oba! Quer dizer, muito obrigada.",
+   "refuse": "Tudo bem... vou reler o de impostos.",
+   "progress": "Ainda sem livros? Estou lendo rótulos de chá.",
+   "complete": "Cheiro de página nova! Você é a melhor pessoa deste capítulo.",
+   "xp": 45,
+   "affection": 12,
+   "items": [
+    {
+     "item": "minecraft:lapis_lazuli",
+     "count": 16
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 12
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "butterflies",
+   "title": "Uma volta pela floresta",
+   "desc": "Visite a residência do Clã Ran nas florestas e volte até Houshun.",
+   "type": "visit",
+   "target": "akujo_structures:residence_ran",
+   "count": 1,
+   "offer": "A residência da minha família fica entre os bosques. Você olharia se a biblioteca de lá continua de pé?",
+   "accept": "Repare no jardim. Ele também conta histórias.",
+   "refuse": "Sem problemas. Eu invento como ela está.",
+   "progress": "Encontrou a casa? Fica onde as árvores são mais altas.",
+   "complete": "Então continua lá... Que bom. Obrigada por olhar com calma.",
+   "xp": 80,
+   "affection": 16,
+   "items": [
+    {
+     "item": "akujo_core:essence_ran",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 24
+    }
+   ],
+   "min": 12,
+   "requires": "books"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_binding_roots",
+   "count": 1
+  }
+ ]
+}

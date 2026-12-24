@@ -1,0 +1,10 @@
+{
+ "type": "akujo_structures:court",
+ "biomes": "#akujo_structures:has_southern_village",
+ "spawn_overrides": {},
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_thin",
+ "layout": "southern_village",
+ "clan": "",
+ "max_slope": 16
+}

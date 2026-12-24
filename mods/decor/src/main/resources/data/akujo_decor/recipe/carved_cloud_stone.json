@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "SSS",
+  " S "
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:smooth_stone"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:carved_cloud_stone",
+  "count": 5
+ }
+}

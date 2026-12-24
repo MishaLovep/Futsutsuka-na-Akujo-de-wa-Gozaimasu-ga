@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:cooked_rice"
+  },
+  {
+   "item": "akujo_harvest:cooked_rice"
+  },
+  {
+   "item": "minecraft:dried_kelp"
+  }
+ ],
+ "result": {
+  "id": "akujo_harvest:onigiri",
+  "count": 2
+ }
+}

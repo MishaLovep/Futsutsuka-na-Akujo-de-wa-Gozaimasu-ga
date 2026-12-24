@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/door_bottom_left",
+ "textures": {
+  "top": "akujo_decor:block/lacquer_door_top",
+  "bottom": "akujo_decor:block/lacquer_door_bottom"
+ }
+}

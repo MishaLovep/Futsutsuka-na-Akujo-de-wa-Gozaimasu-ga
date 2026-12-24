@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_bonds", "version": "${version}",
+  "name": "Akujo: Laços e Diálogos",
+  "description": "Relacionamentos, conversas, presentes e missões que podem ser aceitas ou recusadas.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_bonds/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.bonds.AkujoBonds"], "client": ["br.akujo.bonds.client.AkujoBondsClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+}

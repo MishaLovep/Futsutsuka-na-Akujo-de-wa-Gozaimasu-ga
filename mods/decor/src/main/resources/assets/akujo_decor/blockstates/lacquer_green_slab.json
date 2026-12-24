@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "type=bottom": [
+   {
+    "model": "akujo_decor:block/lacquer_green_slab_0"
+   }
+  ],
+  "type=top": [
+   {
+    "model": "akujo_decor:block/lacquer_green_slab_top_0"
+   }
+  ],
+  "type=double": [
+   {
+    "model": "akujo_decor:block/lacquer_green_planks"
+   }
+  ]
+ }
+}

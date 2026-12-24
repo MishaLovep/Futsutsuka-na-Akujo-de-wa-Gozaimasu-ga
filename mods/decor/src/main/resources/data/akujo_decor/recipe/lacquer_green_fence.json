@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TST",
+  "TST"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_decor:lacquer_green_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:lacquer_green_fence",
+  "count": 3
+ }
+}

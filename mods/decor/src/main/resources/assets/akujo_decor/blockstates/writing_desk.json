@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/writing_desk"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/writing_desk",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/writing_desk",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/writing_desk",
+   "y": 270
+  }
+ }
+}

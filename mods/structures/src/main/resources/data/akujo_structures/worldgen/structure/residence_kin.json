@@ -1,0 +1,10 @@
+{
+ "type": "akujo_structures:court",
+ "biomes": "#akujo_structures:has_residence_kin",
+ "spawn_overrides": {},
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_box",
+ "layout": "residence",
+ "clan": "kin",
+ "max_slope": 14
+}

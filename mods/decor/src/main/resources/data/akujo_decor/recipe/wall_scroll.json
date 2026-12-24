@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "PIP",
+  "SSS"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:ink_sac"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:wall_scroll",
+  "count": 2
+ }
+}

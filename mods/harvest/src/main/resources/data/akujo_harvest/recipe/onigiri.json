@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " R ",
+  "RSR",
+  " K "
+ ],
+ "key": {
+  "R": {
+   "item": "akujo_harvest:cooked_rice"
+  },
+  "S": {
+   "item": "minecraft:cooked_salmon"
+  },
+  "K": {
+   "item": "minecraft:dried_kelp"
+  }
+ },
+ "result": {
+  "id": "akujo_harvest:onigiri",
+  "count": 4
+ }
+}

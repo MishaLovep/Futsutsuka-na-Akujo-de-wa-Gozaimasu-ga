@@ -1,0 +1,83 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "akujo_harvest:sweet_potato_seeds"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "akujo_harvest:sweet_potato_crop",
+     "properties": {
+      "age": "7"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "akujo_harvest:sweet_potato",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+       }
+      },
+      {
+       "function": "minecraft:apply_bonus",
+       "enchantment": "minecraft:fortune",
+       "formula": "minecraft:uniform_bonus_count",
+       "parameters": {
+        "bonusMultiplier": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "akujo_harvest:sweet_potato_crop",
+     "properties": {
+      "age": "7"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "akujo_harvest:sweet_potato_seeds",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "function": "minecraft:explosion_decay"
+  }
+ ]
+}

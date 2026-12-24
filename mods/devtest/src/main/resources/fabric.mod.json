@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"akujo_devtest","version":"${version}","name":"Akujo DevTest","environment":"*","entrypoints":{"client":["br.akujo.devtest.DevTest"]},"depends":{"akujo_core":"*"}}

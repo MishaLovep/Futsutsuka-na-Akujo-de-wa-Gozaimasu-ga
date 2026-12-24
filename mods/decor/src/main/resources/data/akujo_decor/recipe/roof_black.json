@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BDB",
+  "BBB"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:black_dye"
+  },
+  "B": {
+   "item": "minecraft:bricks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:roof_black",
+  "count": 8
+ }
+}

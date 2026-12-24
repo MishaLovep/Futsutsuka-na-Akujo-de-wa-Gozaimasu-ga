@@ -1,0 +1,14 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_decor:block/tatami"
+  },
+  "axis=z": {
+   "model": "akujo_decor:block/tatami"
+  },
+  "axis=x": {
+   "model": "akujo_decor:block/tatami",
+   "y": 90
+  }
+ }
+}

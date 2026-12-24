@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "akujo_harvest:sweet_potato"
+ },
+ "result": {
+  "id": "akujo_harvest:roasted_sweet_potato"
+ },
+ "experience": 0.35,
+ "cookingtime": 600
+}

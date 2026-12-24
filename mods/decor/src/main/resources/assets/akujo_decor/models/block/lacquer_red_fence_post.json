@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/fence_post",
+ "textures": {
+  "texture": "akujo_decor:block/lacquer_red_planks"
+ }
+}

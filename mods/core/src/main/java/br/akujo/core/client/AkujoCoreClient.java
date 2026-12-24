@@ -1,0 +1,79 @@
+package br.akujo.core.client;
+
+import br.akujo.core.AkujoCore;
+import br.akujo.core.Clan;
+import br.akujo.core.Cultivator;
+import br.akujo.core.magic.Spell;
+import br.akujo.core.magic.Spells;
+import br.akujo.core.net.CorePackets;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.List;
+
+public class AkujoCoreClient implements ClientModInitializer {
+    public static final String KEYS = "key.categories.akujo";
+    public static float qi, shownQi;
+    public static Clan clan;
+    public static List<String> spells = List.of();
+    public static String selected = "";
+    private static long lastCast;
+
+    public static KeyMapping key(String id, int code) {
+        return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.akujo." + id, InputConstants.Type.KEYSYM, code, KEYS));
+    }
+
+    @Override public void onInitializeClient() {
+        EntityRendererRegistry.register(AkujoCore.SPIRIT_BOLT, c -> new ThrownItemRenderer<>(c, 0.9f, true));
+        ClientPlayNetworking.registerGlobalReceiver(CorePackets.Sync.TYPE, (s, ctx) -> {
+            qi = s.qi(); clan = Clan.byId(s.clan()); spells = s.spells(); selected = s.selected();
+        });
+        ClientPlayNetworking.registerGlobalReceiver(CorePackets.OpenClans.TYPE, (s, ctx) -> ctx.client().setScreen(new ClanScreen()));
+        ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> { spells = List.of(); selected = ""; clan = null; });
+
+        KeyMapping cast = key("cast", GLFW.GLFW_KEY_R), next = key("next", GLFW.GLFW_KEY_G), wheel = key("wheel", GLFW.GLFW_KEY_V);
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            shownQi += (qi - shownQi) * 0.3f;
+            while (cast.consumeClick()) if (!selected.isEmpty()) {
+                ClientPlayNetworking.send(new CorePackets.Action("cast", ""));
+                lastCast = System.currentTimeMillis();
+            }
+            while (next.consumeClick()) if (!spells.isEmpty()) {
+                int d = mc.player != null && mc.player.isCrouching() ? -1 : 1;
+                ClientPlayNetworking.send(new CorePackets.Action("select", spells.get(Math.floorMod(spells.indexOf(selected) + d, spells.size()))));
+            }
+            while (wheel.consumeClick()) mc.setScreen(new SpellWheelScreen());
+        });
+        HudRenderCallback.EVENT.register((g, dt) -> hud(g));
+    }
+
+    private static void hud(GuiGraphics g) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.options.hideGui || mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen) || mc.player.isSpectator()) return;
+        int x = 8, y = g.guiHeight() - 34, accent = clan == null ? 0xC79BFF : clan.color, dark = clan == null ? 0x3A2060 : clan.dark;
+        float max = Math.max(1, Cultivator.maxQi(mc.player));
+        // Medalhão da arte selecionada
+        boolean flash = System.currentTimeMillis() - lastCast < 160;
+        g.fillGradient(x, y, x + 26, y + 26, Ui.alpha(accent, flash ? 255 : 210), Ui.alpha(dark, 230));
+        g.renderOutline(x, y, 26, 26, Ui.GOLD);
+        g.renderOutline(x + 1, y + 1, 24, 24, Ui.GOLD_DARK);
+        Spell s = Spells.get(selected);
+        if (s != null) g.blit(AkujoCore.id("textures/spell/" + s.id + ".png"), x + 3, y + 3, 20, 20, 0, 0, 32, 32, 32, 32);
+        else if (clan != null) Ui.title(g, net.minecraft.network.chat.Component.literal(clan.kanji), x + 13, y + 6, 1.7f, 0xFFFFF6DC);
+        int top = 0xFF000000 | Ui.mix(accent, 0xFFFFFF, 0.25f);
+        Ui.bar(g, x + 31, y + 15, 72, 6, shownQi / max, 0xFF000000 | dark, top);
+        if (s != null) g.drawString(mc.font, s.display(), x + 30, y + 3, 0xFFFFFFFF);
+        g.drawString(mc.font, "氣 " + (int) shownQi + "/" + (int) max, x + 108, y + 14, Ui.CREAM);
+    }
+}

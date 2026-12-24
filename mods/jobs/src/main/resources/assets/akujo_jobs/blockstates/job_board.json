@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_jobs:block/job_board",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "akujo_jobs:block/job_board",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_jobs:block/job_board",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_jobs:block/job_board",
+   "y": 270
+  }
+ }
+}

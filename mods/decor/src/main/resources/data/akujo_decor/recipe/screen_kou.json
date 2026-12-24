@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "SWS",
+  "SPS"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:yellow_wool"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:screen_kou",
+  "count": 1
+ }
+}

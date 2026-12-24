@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "akujo_decor:block/dark_paving_0"
+   },
+   {
+    "model": "akujo_decor:block/dark_paving_1"
+   },
+   {
+    "model": "akujo_decor:block/dark_paving_2"
+   },
+   {
+    "model": "akujo_decor:block/dark_paving_0",
+    "y": 90
+   },
+   {
+    "model": "akujo_decor:block/dark_paving_1",
+    "y": 90
+   },
+   {
+    "model": "akujo_decor:block/dark_paving_2",
+    "y": 90
+   }
+  ]
+ }
+}

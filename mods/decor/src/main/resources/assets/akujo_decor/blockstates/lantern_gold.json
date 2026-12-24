@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "hanging=false": {
+   "model": "akujo_decor:block/lantern_gold"
+  },
+  "hanging=true": {
+   "model": "akujo_decor:block/lantern_gold_hanging"
+  }
+ }
+}

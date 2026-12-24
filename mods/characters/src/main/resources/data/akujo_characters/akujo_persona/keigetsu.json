@@ -1,0 +1,288 @@
+{
+ "name": "Shu Keigetsu",
+ "title": "Donzela do Clã Shu",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "akujo_core:essence_shu",
+   "akujo_harvest:dango",
+   "minecraft:book",
+   "akujo_core:flame_talisman"
+  ],
+  "liked": [
+   "minecraft:blaze_powder",
+   "minecraft:candle",
+   "minecraft:red_dye",
+   "akujo_core:talisman_paper",
+   "minecraft:cake"
+  ],
+  "disliked": [
+   "minecraft:dirt",
+   "akujo_harvest:sweet_potato",
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "O que foi? Nunca viu uma dama do Clã Shu? Sou Shu Keigetsu. Decore o nome e pare de encarar.",
+   "Mais uma pessoa que veio ver a \"vilã da corte\"? A entrada é gratuita. A saída também."
+  ],
+  "stranger": [
+   "Você de novo. Não tem nada melhor para fazer?",
+   "Se veio debochar, entre na fila."
+  ],
+  "known": [
+   "Hmpf. {player}. Pelo menos você bate antes de entrar.",
+   "Eu não estava esperando ninguém. Muito menos você. O chá quente é coincidência.",
+   "Estou estudando. Pode ficar, contanto que respire baixo."
+  ],
+  "friend": [
+   "Demorou, {player}! Quer dizer... tanto faz. Sente logo.",
+   "Finalmente alguém com quem se pode conversar. Não faça essa cara, foi quase um elogio."
+  ],
+  "close": [
+   "Se contar a alguém que eu sorri, queimo suas sobrancelhas. Bem-vindo de volta. Ou bem-vinda. Você entendeu!",
+   "{player}... obrigada por continuar vindo. Pronto, falei. Assunto encerrado!"
+  ],
+  "foe": [
+   "Suma daqui antes que eu acenda alguma coisa."
+  ],
+  "apology": [
+   "...Tsc. Eu sei como é difícil pedir desculpas. Está bem. Desta vez passa."
+  ],
+  "rain": [
+   "Odeio chuva. As chamas ficam mal-humoradas. E eu também."
+  ],
+  "morning": [
+   "Manhã é uma invenção cruel. Fale baixo."
+  ],
+  "night": [
+   "À noite o fogo fala melhor. Quer escutar?"
+  ],
+  "cursed": [
+   "Pare aí! Isso é maldição, e das feias. Purifique-se antes que grude na minha roupa. E em você, claro."
+  ],
+  "wounded": [
+   "Está sangrando no meu tapete! Sente-se! Não morra, vai dar um trabalho enorme!"
+  ],
+  "swapped": [
+   "Não me abrace. Não me ofereça chá. E NÃO me chame de borboleta. Só... me ajude a sentar, este corpo cansa até de piscar.",
+   "O que está olhando? Sim, sou delicada como uma flor hoje. Uma flor que MORDE."
+  ],
+  "gift_loved": [
+   "Isto é... {item}? Como você sabia que... Não estou emocionada! É a fumaça!"
+  ],
+  "gift_liked": [
+   "{item}. Aceitável. Muito aceitável. Vou guardar."
+  ],
+  "gift_neutral": [
+   "Um presente? Para mim? ...Certo. Deixe ali. Com cuidado!"
+  ],
+  "gift_disliked": [
+   "{item}? Está de brincadeira comigo? Leve isso de volta!"
+  ],
+  "gift_again": [
+   "Outro? Hoje não! Vão pensar que eu gosto da sua companhia."
+  ],
+  "memory_gift": [
+   "Sobre aquele presente... ainda está aqui. Não que eu tenha dormido ao lado dele."
+  ],
+  "memory_helped": [
+   "Você fez mesmo o que prometeu. As pessoas não costumam fazer isso comigo."
+  ],
+  "memory_refused": [
+   "Eu me lembro de ouvir um \"não\". Guardei. Tenho uma coleção."
+  ],
+  "memory_abandoned": [
+   "Desistiu no meio, foi? Eu também já fiz isso. Dói mais em quem espera."
+  ],
+  "memory_struck": [
+   "Você me BATEU. Está na minha lista. Em primeiro lugar. Sublinhado."
+  ],
+  "struck": [
+   "Como ousa?! Vou transformar você em carvão!",
+   "Eu já apanhei da vida o bastante, muito obrigada!"
+  ],
+  "bye": [
+   "Vá logo. A porta fica ali."
+  ],
+  "bye_friend": [
+   "Já vai? Ah. Certo. Não demore a voltar. Digo, demore o quanto quiser!"
+  ],
+  "keepsake": [
+   "Tome. É o meu segredo mais perigoso. Só entrego a quem não vai usá-lo para fugir de si mesmo."
+  ]
+ },
+ "topics": [
+  {
+   "id": "magic",
+   "min": 0,
+   "label": "Você conhece magia, não é?",
+   "text": [
+    "Artes taoístas. A linhagem Shu sente o fogo como quem sente cócegas. A maioria acha vergonhoso. E você?"
+   ],
+   "replies": [
+    {
+     "label": "Acho incrível.",
+     "affection": 5,
+     "text": "...Repete. Não, não repete. Eu ouvi. Obrigada."
+    },
+    {
+     "label": "Parece perigoso.",
+     "affection": 1,
+     "text": "E é. Por isso mesmo exige estudo, e não coragem de bêbado."
+    },
+    {
+     "label": "Coisa de vilã.",
+     "affection": -4,
+     "text": "Ah, que original. Pode sair."
+    }
+   ]
+  },
+  {
+   "id": "rumors",
+   "min": 0,
+   "label": "Dizem coisas ruins de você...",
+   "text": [
+    "Metade é mentira. A outra metade eu fiz, e me arrependi. Quer saber qual é qual?"
+   ],
+   "replies": [
+    {
+     "label": "Quero ouvir a sua versão.",
+     "affection": 5,
+     "text": "Ninguém nunca pediu a minha versão. ...Volte com tempo. É longa."
+    },
+    {
+     "label": "Não me interessa o passado.",
+     "affection": 3,
+     "text": "Hmpf. Resposta conveniente. Mas não ruim."
+    }
+   ]
+  },
+  {
+   "id": "reirin",
+   "min": 12,
+   "label": "E a Reirin?",
+   "text": [
+    "Aquela mulher sorri para um desastre como quem ganha doce! É irritante. É assustador. É... não é da sua conta!"
+   ],
+   "replies": [
+    {
+     "label": "Você gosta dela.",
+     "affection": 4,
+     "text": "NÃO DIGA ISSO EM VOZ ALTA!"
+    },
+    {
+     "label": "Ela parece frágil.",
+     "affection": 1,
+     "text": "Frágil? HA! O dia em que ela cair de verdade, o céu cai junto."
+    }
+   ]
+  },
+  {
+   "id": "swap",
+   "min": 45,
+   "label": "O que é a troca borboleta-rato?",
+   "text": [
+    "Uma arte que troca o que há dentro de duas pessoas. Fiz por inveja. E acabei descobrindo como é pesado ser amada quando não se acredita merecer."
+   ],
+   "replies": [
+    {
+     "label": "Você merece, sim.",
+     "affection": 6,
+     "text": "Idiota. ...Fique mais um pouco."
+    },
+    {
+     "label": "Foi errado.",
+     "affection": 3,
+     "text": "Foi. E eu sei. Por isso estou aqui, tentando fazer algo certo."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "paper",
+   "title": "Papel para talismãs",
+   "desc": "Traga 8 papéis de talismã para Keigetsu praticar.",
+   "type": "collect",
+   "target": "akujo_core:talisman_paper",
+   "count": 8,
+   "offer": "Acabou o meu papel de talismã. Não que eu tenha queimado tudo por acidente. Consegue mais?",
+   "accept": "Ótimo. E nem uma palavra sobre o teto chamuscado.",
+   "refuse": "Tudo bem! Eu dou um jeito! Sempre dou!",
+   "progress": "Cadê o papel? O fogo não espera.",
+   "complete": "Papel liso, bom corte... Você escolheu direito. Pegue isto, eu tinha dois.",
+   "xp": 60,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:flame_talisman",
+     "count": 3
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": "message",
+   "title": "Um recado para a borboleta",
+   "desc": "Converse com Kou Reirin e volte até Keigetsu.",
+   "type": "talk",
+   "target": "reirin",
+   "count": 1,
+   "offer": "Leve um recado à Reirin. Diga que ela esqueceu de comer de novo. E que eu NÃO estou preocupada.",
+   "accept": "Repita comigo: \"não estou preocupada\". Perfeito, agora vá.",
+   "refuse": "Esquece! Eu mesma vou! Um dia!",
+   "progress": "Já falou com ela? Ela comeu?",
+   "complete": "Ela riu e disse que adora quando eu não me preocupo?! Aquela...! ...Mas comeu? Ótimo.",
+   "xp": 50,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_harvest:dango",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 10
+    }
+   ],
+   "requires": "paper"
+  },
+  {
+   "id": "kodoku",
+   "title": "Rastros do kodoku",
+   "desc": "Derrote 8 larvas de kodoku e volte até Keigetsu.",
+   "type": "kill",
+   "target": "akujo_bestiary:kodoku_larva",
+   "count": 8,
+   "offer": "Alguém anda criando kodoku. Insetos trancados até restar o mais venenoso. É a arte mais suja que existe. Ajuda-me a acabar com isso?",
+   "accept": "Bom. Leve algo que purifique. Estou falando sério.",
+   "refuse": "Não julgo. Até eu tenho medo disso.",
+   "progress": "Ainda sinto o fedor daqui.",
+   "complete": "Você conseguiu. Fique com este pergaminho. Quem limpa a sujeira dos outros merece saber se defender.",
+   "xp": 120,
+   "affection": 20,
+   "items": [
+    {
+     "item": "akujo_core:scroll_purification",
+     "count": 1
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 30
+    }
+   ],
+   "min": 12
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_butterfly_rat_swap",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:talisman_paper"
+  },
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "akujo_core:essence_kin"
+  },
+  {
+   "item": "akujo_core:essence_kin"
+  },
+  {
+   "item": "minecraft:iron_sword"
+  }
+ ],
+ "result": {
+  "id": "akujo_core:scroll_golden_blades",
+  "count": 1
+ }
+}

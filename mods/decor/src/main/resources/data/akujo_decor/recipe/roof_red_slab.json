@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TTT"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_decor:roof_red"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:roof_red_slab",
+  "count": 6
+ }
+}

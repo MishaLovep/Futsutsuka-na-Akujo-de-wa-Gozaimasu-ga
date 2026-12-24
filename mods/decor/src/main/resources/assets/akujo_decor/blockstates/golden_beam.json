@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_decor:block/golden_beam"
+  },
+  "axis=z": {
+   "model": "akujo_decor:block/golden_beam_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "akujo_decor:block/golden_beam_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

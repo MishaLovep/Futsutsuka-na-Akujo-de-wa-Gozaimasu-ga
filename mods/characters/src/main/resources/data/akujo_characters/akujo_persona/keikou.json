@@ -1,0 +1,184 @@
+{
+ "name": "Kou Keikou",
+ "title": "Irmão mais velho de Reirin",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:cooked_beef",
+   "minecraft:iron_block",
+   "minecraft:netherite_scrap"
+  ],
+  "liked": [
+   "minecraft:iron_ingot",
+   "minecraft:cooked_porkchop",
+   "minecraft:shield",
+   "akujo_harvest:sweet_potato"
+  ],
+  "disliked": [
+   "minecraft:sugar"
+  ]
+ },
+ "lines": {
+  "first": [
+   "HAHAHA! Aperta a mão! Mais forte! Sou Keikou, irmão mais velho da criatura mais preciosa do reino!"
+  ],
+  "stranger": [
+   "Você treina? Devia treinar!",
+   "Que bíceps são esses? Cadê? Ah, ali!"
+  ],
+  "known": [
+   "{player}! Cem flexões e depois conversamos! Ou durante!",
+   "Minha irmã sorriu hoje. Eu chorei. Os soldados viram. Não me importo!"
+  ],
+  "friend": [
+   "MEU GRANDE COMPANHEIRISMO EM FORMA DE GENTE! Chegou {player}!",
+   "Venha, vamos levantar uma pedra juntos. É assim que se cria laço!"
+  ],
+  "close": [
+   "Considero você da família! Isso significa abraços apertados e conselhos ruins!"
+  ],
+  "foe": [
+   "Quem fere os meus conhece a minha força. Pense nisso."
+  ],
+  "apology": [
+   "HA! Esquecido! Vamos correr até o portão!"
+  ],
+  "rain": [
+   "Chuva é só suor do céu!"
+  ],
+  "morning": [
+   "O sol nasceu? Eu já corri em volta dele!"
+  ],
+  "night": [
+   "Durma bem, músculos crescem de noite!"
+  ],
+  "cursed": [
+   "Uma maldição?! Não consigo socar isso... Que frustração! Purifique-se!"
+  ],
+  "wounded": [
+   "Isso é um arranhão! Um arranhão GRANDE! CURANDEIRO!"
+  ],
+  "gift_loved": [
+   "{item}! SENSACIONAL! Venha cá, abraço!"
+  ],
+  "gift_liked": [
+   "Isso me dá energia para mil golpes!"
+  ],
+  "gift_neutral": [
+   "O que vale é o braço que entrega!"
+  ],
+  "gift_disliked": [
+   "Hm! Pequeno e doce! Dê para o meu irmão!"
+  ],
+  "gift_again": [
+   "Amanhã! Hoje já estou emocionado demais!"
+  ],
+  "memory_gift": [
+   "Ergui seu presente acima da cabeça por uma hora! Ótimo exercício!"
+  ],
+  "memory_helped": [
+   "Contei seus feitos ao quartel! Dobrei os números!"
+  ],
+  "memory_refused": [
+   "Recusou, mas olhou nos olhos! Bom!"
+  ],
+  "memory_abandoned": [
+   "Largou no meio? Respire! Volte! Mais uma série!"
+  ],
+  "memory_struck": [
+   "Aquele golpe seu! Boa base, péssimo motivo!"
+  ],
+  "struck": [
+   "ISSO! De novo! Não, espere, por quê?!"
+  ],
+  "bye": [
+   "Marche!"
+  ],
+  "bye_friend": [
+   "Volte forte, {player}!"
+  ],
+  "keepsake": [
+   "Fique com o meu escudo reserva! Já segurou uma porta, um urso e o meu irmão!"
+  ]
+ },
+ "topics": [
+  {
+   "id": "sister",
+   "min": 0,
+   "label": "Fale da sua irmã.",
+   "text": [
+    "Reirin?! Ela levantou um regador CHEIO! Na minha frente! Você tem noção?!"
+   ],
+   "replies": [
+    {
+     "label": "Que orgulho!",
+     "affection": 5,
+     "text": "Não é?! NÃO É?! Alguém me segure!"
+    },
+    {
+     "label": "É só um regador.",
+     "affection": -2,
+     "text": "SÓ?! Sente-se. Vou explicar por três horas."
+    }
+   ]
+  },
+  {
+   "id": "train",
+   "min": 0,
+   "label": "Como fico mais forte?",
+   "text": [
+    "Coma, durma, repita! E tenha alguém para proteger. É o peso que mais cresce!"
+   ],
+   "replies": [
+    {
+     "label": "Vou seguir isso.",
+     "affection": 4,
+     "text": "Assim se fala!"
+    },
+    {
+     "label": "Prefiro pensar.",
+     "affection": 3,
+     "text": "Então pense agachado! Dois exercícios em um!"
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "zombies",
+   "title": "Treino noturno",
+   "desc": "Derrote 10 zumbis.",
+   "type": "kill",
+   "target": "minecraft:zombie",
+   "count": 10,
+   "offer": "Conheço um ótimo treino! Dez zumbis, sem pausa para o chá! Aceita?",
+   "accept": "ISSO! Joelhos firmes!",
+   "refuse": "Tudo bem! Descanso também é treino!",
+   "progress": "Faltam zumbis! Conte comigo! Digo, conte VOCÊ!",
+   "complete": "Olhe esses ombros! Já estão mais largos! ORGULHO!",
+   "xp": 70,
+   "affection": 14,
+   "items": [
+    {
+     "item": "minecraft:cooked_beef",
+     "count": 12
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "minecraft:shield",
+   "count": 1
+  },
+  {
+   "item": "minecraft:iron_block",
+   "count": 4
+  }
+ ]
+}

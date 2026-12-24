@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/crop",
+ "textures": {
+  "crop": "akujo_harvest:block/tea_stage1"
+ }
+}

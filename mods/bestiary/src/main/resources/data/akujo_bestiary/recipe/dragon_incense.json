@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GRG",
+  "NCN",
+  " N "
+ ],
+ "key": {
+  "G": {
+   "item": "akujo_core:essence_gen"
+  },
+  "R": {
+   "item": "minecraft:lightning_rod"
+  },
+  "C": {
+   "item": "minecraft:diamond"
+  },
+  "N": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "id": "akujo_bestiary:dragon_incense",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/bonsai"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/bonsai",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/bonsai",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/bonsai",
+   "y": 270
+  }
+ }
+}

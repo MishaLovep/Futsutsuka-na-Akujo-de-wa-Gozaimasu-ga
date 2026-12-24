@@ -1,0 +1,60 @@
+plugins {
+    id 'fabric-loom' version '1.11.8' apply false
+}
+
+// Dependências entre os mods do pacote (cada um gera o próprio jar).
+def modDeps = [
+    core      : [],
+    rpg       : ['core'],
+    bonds     : ['core'],
+    characters: ['core', 'bonds'],
+    decor     : [],
+    structures: ['core', 'bonds', 'characters', 'decor', 'bestiary'],
+    bestiary  : ['core'],
+    harvest   : ['core'],
+    jobs      : ['core'],
+    // Só para testes: abre o jogo, roda um roteiro e tira capturas. Não entra no pacote.
+    devtest   : ['core', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs'],
+]
+
+subprojects {
+    apply plugin: 'fabric-loom'
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+    base { archivesName = "akujo-${project.name}" }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+        modDeps[project.name].each { d ->
+            implementation project(path: ":$d", configuration: 'namedElements')
+        }
+    }
+
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching('fabric.mod.json') { expand 'version': project.version }
+    }
+    java { sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21 }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+    jar { from(rootProject.file('LICENSE')) }
+}
+
+project(':devtest') {
+    loom {
+        runs {
+            client {
+                vmArg "-Dakujo.script=${System.getenv('AKUJO_SCRIPT') ?: ''}"
+                vmArg '-Xmx3G'
+                programArgs '--width', '1280', '--height', '720', '--username', 'Dev'
+                runDir System.getenv('AKUJO_RUN') ?: 'run'
+            }
+            server { runDir 'run-server' }
+        }
+    }
+}

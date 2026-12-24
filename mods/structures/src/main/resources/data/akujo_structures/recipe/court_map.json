@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:compass"
+  },
+  {
+   "item": "akujo_core:imperial_coin"
+  },
+  {
+   "item": "akujo_core:court_invitation"
+  }
+ ],
+ "result": {
+  "id": "akujo_structures:court_map",
+  "count": 1
+ }
+}

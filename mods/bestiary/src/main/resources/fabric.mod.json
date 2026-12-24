@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_bestiary", "version": "${version}",
+  "name": "Akujo: Bestiário e Chefes",
+  "description": "Dragão Celestial, Rainha Kodoku, Leão da Provação e as criaturas nascidas das maldições.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_bestiary/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.bestiary.AkujoBestiary"], "client": ["br.akujo.bestiary.client.AkujoBestiaryClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+}

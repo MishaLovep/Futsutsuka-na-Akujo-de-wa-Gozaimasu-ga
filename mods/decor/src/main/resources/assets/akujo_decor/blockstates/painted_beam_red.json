@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "akujo_decor:block/painted_beam_red"
+  },
+  "axis=z": {
+   "model": "akujo_decor:block/painted_beam_red_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "akujo_decor:block/painted_beam_red_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

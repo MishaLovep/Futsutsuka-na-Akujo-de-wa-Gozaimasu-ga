@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "EQE",
+  " B "
+ ],
+ "key": {
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "E": {
+   "item": "akujo_core:essence_curse"
+  },
+  "B": {
+   "item": "minecraft:brick"
+  }
+ },
+ "result": {
+  "id": "akujo_rpg:forgetting_incense",
+  "count": 1
+ }
+}

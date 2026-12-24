@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/bow",
+ "textures": {
+  "layer0": "akujo_core:item/exorcist_bow_pulling_2"
+ }
+}

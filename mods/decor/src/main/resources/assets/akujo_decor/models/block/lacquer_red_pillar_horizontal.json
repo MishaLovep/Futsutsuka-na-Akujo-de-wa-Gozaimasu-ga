@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "side": "akujo_decor:block/lacquer_red_pillar",
+  "end": "akujo_decor:block/lacquer_red_pillar_top"
+ }
+}

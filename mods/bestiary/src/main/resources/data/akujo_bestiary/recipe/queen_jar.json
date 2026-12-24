@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_core:kodoku_jar"
+  },
+  {
+   "item": "akujo_core:essence_curse"
+  },
+  {
+   "item": "akujo_core:essence_curse"
+  },
+  {
+   "item": "akujo_core:essence_curse"
+  },
+  {
+   "item": "minecraft:fermented_spider_eye"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:queen_jar",
+  "count": 1
+ }
+}

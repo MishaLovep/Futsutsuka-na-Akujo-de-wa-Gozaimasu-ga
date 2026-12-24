@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "PGP",
+  "PLP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "L": {
+   "item": "minecraft:red_dye"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:painted_beam_red",
+  "count": 6
+ }
+}

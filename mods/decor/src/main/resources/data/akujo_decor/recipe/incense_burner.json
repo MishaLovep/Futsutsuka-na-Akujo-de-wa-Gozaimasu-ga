@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I I",
+  "ICI",
+  "I I"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:charcoal"
+  },
+  "I": {
+   "item": "minecraft:copper_ingot"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:incense_burner",
+  "count": 1
+ }
+}

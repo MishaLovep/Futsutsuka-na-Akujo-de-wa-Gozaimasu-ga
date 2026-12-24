@@ -1,0 +1,10 @@
+{
+ "type": "akujo_structures:court",
+ "biomes": "#akujo_structures:has_qixi_tower",
+ "spawn_overrides": {},
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_thin",
+ "layout": "tower",
+ "clan": "",
+ "max_slope": 12
+}

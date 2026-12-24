@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/wall_scroll"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/wall_scroll",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/wall_scroll",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/wall_scroll",
+   "y": 270
+  }
+ }
+}

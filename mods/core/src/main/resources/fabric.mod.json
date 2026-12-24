@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_core", "version": "${version}",
+  "name": "Akujo: Conceitos e Magia",
+  "description": "Qi, cinco clãs, artes taoístas, maldições e talismãs inspirados em Futsutsuka na Akujo de wa Gozaimasu ga. Projeto de fã, não oficial.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_core/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.core.AkujoCore"], "client": ["br.akujo.core.client.AkujoCoreClient"]},
+  "mixins": ["akujo_core.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*"}
+}

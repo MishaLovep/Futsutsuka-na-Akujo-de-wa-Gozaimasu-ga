@@ -1,0 +1,234 @@
+{
+ "name": "Gen Kasui",
+ "title": "Donzela do Clã Gen",
+ "clan": "gen",
+ "gifts": {
+  "loved": [
+   "minecraft:blue_ice",
+   "akujo_core:essence_gen",
+   "minecraft:nautilus_shell"
+  ],
+  "liked": [
+   "minecraft:prismarine_shard",
+   "minecraft:iron_ingot",
+   "minecraft:snowball",
+   "minecraft:salmon",
+   "minecraft:ink_sac"
+  ],
+  "disliked": [
+   "minecraft:cake",
+   "minecraft:sugar"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Gen Kasui. ...Não falo muito. Pode sentar."
+  ],
+  "stranger": [
+   "...Hm.",
+   "O tabuleiro está livre. Se souber jogar."
+  ],
+  "known": [
+   "{player}. Joga?",
+   "O rio não tem pressa. Eu também não."
+  ],
+  "friend": [
+   "Sentei deste lado para você ficar com a vista.",
+   "{player}. O silêncio com você é bom."
+  ],
+  "close": [
+   "Perdi alguém, um dia. Desde então conto quem fica. Você ficou."
+  ],
+  "foe": [
+   "Vá."
+  ],
+  "apology": [
+   "...Aceito."
+  ],
+  "rain": [
+   "Gosto deste som."
+  ],
+  "morning": [
+   "A água da manhã é a mais limpa."
+  ],
+  "night": [
+   "À noite se escuta o fundo do rio."
+  ],
+  "cursed": [
+   "Está escuro em volta de você. Água corrente. Sal. Purificação."
+  ],
+  "wounded": [
+   "Mostre. ...Já vi piores. Aperte aqui."
+  ],
+  "gift_loved": [
+   "{item}. ...Você lembrou."
+  ],
+  "gift_liked": [
+   "Bom. Obrigada."
+  ],
+  "gift_neutral": [
+   "Aceito."
+  ],
+  "gift_disliked": [
+   "Doce demais. Ou errado demais. Não."
+  ],
+  "gift_again": [
+   "Basta um."
+  ],
+  "memory_gift": [
+   "Está comigo. Seu presente."
+  ],
+  "memory_helped": [
+   "Você cumpriu. Eu notei."
+  ],
+  "memory_refused": [
+   "Um não claro é melhor que um sim turvo."
+  ],
+  "memory_abandoned": [
+   "Deixou a pedra no meio do tabuleiro."
+  ],
+  "memory_struck": [
+   "Da próxima vez, eu desvio. E devolvo."
+  ],
+  "struck": [
+   "Aberto demais."
+  ],
+  "bye": [
+   "...Até."
+  ],
+  "bye_friend": [
+   "Volte. O chá esfria devagar aqui."
+  ],
+  "keepsake": [
+   "Era de alguém que amei. Agora reflete você."
+  ]
+ },
+ "topics": [
+  {
+   "id": "go",
+   "min": 0,
+   "label": "Joga go?",
+   "text": [
+    "Cada pedra é uma pergunta. Prefere cercar ou atravessar?"
+   ],
+   "replies": [
+    {
+     "label": "Atravessar.",
+     "affection": 3,
+     "text": "Ousado. Perderá as bordas."
+    },
+    {
+     "label": "Cercar.",
+     "affection": 3,
+     "text": "Paciente. Perderá o centro."
+    },
+    {
+     "label": "Observar primeiro.",
+     "affection": 5,
+     "text": "Hm. Então jogaremos muito."
+    }
+   ]
+  },
+  {
+   "id": "north",
+   "min": 0,
+   "label": "Como é o norte?",
+   "text": [
+    "Neve, rios negros, gente que só fala o que pesa. Sinto falta."
+   ],
+   "replies": [
+    {
+     "label": "Quero conhecer.",
+     "affection": 4,
+     "text": "Leve capa grossa. E pouca conversa."
+    },
+    {
+     "label": "Parece solitário.",
+     "affection": 2,
+     "text": "É. Isso não é sempre ruim."
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "min": 45,
+   "label": "Você parece carregar algo.",
+   "text": [
+    "Uma irmã. ...Não quero dizer mais hoje."
+   ],
+   "replies": [
+    {
+     "label": "Não precisa dizer.",
+     "affection": 6,
+     "text": "...Obrigada."
+    },
+    {
+     "label": "Estou aqui quando quiser.",
+     "affection": 5,
+     "text": "Eu sei. Por isso falei."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "ice",
+   "title": "Gelo do norte",
+   "desc": "Traga 3 blocos de gelo compactado para Kasui.",
+   "type": "collect",
+   "target": "minecraft:packed_ice",
+   "count": 3,
+   "offer": "Preciso de gelo do norte. Compacto. Vai?",
+   "accept": "Bom. Não deixe derreter.",
+   "refuse": "Certo.",
+   "progress": "Falta gelo.",
+   "complete": "Está frio como em casa. Obrigada.",
+   "xp": 50,
+   "affection": 12,
+   "items": [
+    {
+     "item": "minecraft:prismarine_shard",
+     "count": 8
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "queen",
+   "title": "O fim do jarro",
+   "desc": "Encontre o Santuário Amaldiçoado e derrote a Rainha Kodoku.",
+   "type": "kill",
+   "target": "akujo_bestiary:kodoku_queen",
+   "count": 1,
+   "offer": "Há um santuário onde o kodoku cresceu demais. Uma rainha. Alguém precisa encerrar aquilo. Peço a você, porque confio.",
+   "accept": "Leve o arco. O som a enfraquece. Volte.",
+   "refuse": "Eu entendo o medo. Também o tenho.",
+   "progress": "Ela ainda respira.",
+   "complete": "...Acabou. Quem sofreu por isso pode dormir agora. Eu também.",
+   "xp": 400,
+   "affection": 35,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 100
+    },
+    {
+     "item": "akujo_core:qi_elixir",
+     "count": 6
+    }
+   ],
+   "min": 30,
+   "requires": "ice"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_ice_mirror",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PDP",
+  "PPP"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:green_dye"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:lacquer_green_planks",
+  "count": 8
+ }
+}

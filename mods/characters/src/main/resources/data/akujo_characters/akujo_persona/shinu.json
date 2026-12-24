@@ -1,0 +1,232 @@
+{
+ "name": "Shin-u",
+ "title": "Capitão dos Olhos de Águia",
+ "clan": "gen",
+ "gifts": {
+  "loved": [
+   "minecraft:diamond_sword",
+   "akujo_bestiary:lion_fang",
+   "minecraft:spyglass"
+  ],
+  "liked": [
+   "minecraft:arrow",
+   "minecraft:iron_ingot",
+   "minecraft:flint",
+   "minecraft:cooked_beef"
+  ],
+  "disliked": [
+   "#minecraft:flowers",
+   "minecraft:cake"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Alto. ...Sem armas em punho? Pode passar. Shin-u, capitão dos Olhos de Águia. Estarei observando."
+  ],
+  "stranger": [
+   "Você faz barulho ao andar.",
+   "Declare o motivo da visita. Brincadeira. Já sei o motivo."
+  ],
+  "known": [
+   "{player}. Sua postura melhorou.",
+   "Dia quieto. Não gosto de dias quietos."
+  ],
+  "friend": [
+   "Chegou a única pessoa que não tenta me subornar com doces.",
+   "{player}. Ronda? Eu mostro onde os telhados cedem."
+  ],
+  "close": [
+   "Se um dia precisar de uma lâmina, não chame a guarda. Chame a mim."
+  ],
+  "foe": [
+   "Um passo a mais e conversaremos na cela."
+  ],
+  "apology": [
+   "...Anotado. Riscado, aliás."
+  ],
+  "rain": [
+   "A chuva apaga pegadas. Pena para eles que eu não precise delas."
+  ],
+  "morning": [
+   "Troca de turno. Durmo quando os telhados dormirem."
+  ],
+  "night": [
+   "À noite a corte mostra a verdadeira cara."
+  ],
+  "cursed": [
+   "Maldição. Procure um arco exorcista. Agora."
+  ],
+  "wounded": [
+   "Sangue recente. Quantos eram, e para que lado foram?"
+  ],
+  "gift_loved": [
+   "{item}. Bom peso, bom fio. ...Você presta atenção."
+  ],
+  "gift_liked": [
+   "Útil. Obrigado."
+  ],
+  "gift_neutral": [
+   "Vou registrar como \"não suspeito\"."
+  ],
+  "gift_disliked": [
+   "{item}. Para mim. ...Não."
+  ],
+  "gift_again": [
+   "Um por dia. Regulamento. Acabei de escrever."
+  ],
+  "memory_gift": [
+   "Usei seu presente na ronda. Funcionou."
+  ],
+  "memory_helped": [
+   "Bom trabalho aquele dia. Não costumo dizer isso."
+  ],
+  "memory_refused": [
+   "Recusou a tarefa. Melhor recusar do que falhar."
+  ],
+  "memory_abandoned": [
+   "Abandonou o posto. Na guarda isso dá vinte voltas no pátio."
+  ],
+  "memory_struck": [
+   "Seu soco abre a guarda à esquerda. Aprenda antes de tentar de novo."
+  ],
+  "struck": [
+   "Lento.",
+   "Vou considerar isso um treino. Uma vez."
+  ],
+  "bye": [
+   "Siga pela luz."
+  ],
+  "bye_friend": [
+   "Cuide-se, {player}. Dá trabalho achar gente boa."
+  ],
+  "keepsake": [
+   "Pegue. Quem se move como a água não precisa vencer: basta não estar lá."
+  ]
+ },
+ "topics": [
+  {
+   "id": "guard",
+   "min": 0,
+   "label": "O que os Olhos de Águia fazem?",
+   "text": [
+    "Vigiam o que ninguém deveria ver. Na maior parte do tempo, são damas roubando pêssegos."
+   ],
+   "replies": [
+    {
+     "label": "E você deixa?",
+     "affection": 3,
+     "text": "Pêssegos? Que pêssegos?"
+    },
+    {
+     "label": "Regras são regras.",
+     "affection": 2,
+     "text": "São. Por isso eu olho para o outro lado com muita disciplina."
+    }
+   ]
+  },
+  {
+   "id": "interesting",
+   "min": 12,
+   "label": "Algo o diverte por aqui?",
+   "text": [
+    "Há uma donzela que cai, levanta, agradece ao chão e planta algo no lugar. Nunca vi inimigo tão invencível."
+   ],
+   "replies": [
+    {
+     "label": "Você sorriu agora.",
+     "affection": 4,
+     "text": "Reflexo da lua."
+    },
+    {
+     "label": "É preocupação?",
+     "affection": 3,
+     "text": "É vigilância. Com atenção redobrada."
+    }
+   ]
+  },
+  {
+   "id": "sword",
+   "min": 45,
+   "label": "Por que escolheu a espada?",
+   "text": [
+    "Não escolhi. Mas escolho todo dia para onde ela aponta. Isso basta?"
+   ],
+   "replies": [
+    {
+     "label": "Basta.",
+     "affection": 5,
+     "text": "Hm. Então basta."
+    },
+    {
+     "label": "E se apontar para o lado errado?",
+     "affection": 4,
+     "text": "Então espero que você esteja por perto para me dizer."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "patrol",
+   "title": "Ronda na torre",
+   "desc": "Visite a Torre do Festival Qixi e volte até Shin-u.",
+   "type": "visit",
+   "target": "akujo_structures:qixi_tower",
+   "count": 1,
+   "offer": "Preciso de olhos na Torre do Festival. Os meus são conhecidos demais. Vai?",
+   "accept": "Suba, olhe, volte. Não se debruce.",
+   "refuse": "Certo. Mando outra pessoa. Mais lenta.",
+   "progress": "E a torre?",
+   "complete": "Vento forte, corrimão solto, marcas no piso. Bom relatório. Aqui está seu pagamento.",
+   "xp": 70,
+   "affection": 12,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 20
+    },
+    {
+     "item": "minecraft:arrow",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": "lion",
+   "title": "A Provação do Leão",
+   "desc": "Encontre a Arena da Provação e derrote o Leão da Provação.",
+   "type": "kill",
+   "target": "akujo_bestiary:trial_lion",
+   "count": 1,
+   "offer": "Existe um rito antigo: réu e fera na mesma jaula. Se a fera não o devorar, é inocente. Quero aquele leão fora disso. Você entra comigo nessa?",
+   "accept": "Não corra em linha reta. Ele gosta de linhas retas.",
+   "refuse": "Decisão sensata. Eu também não gosto da jaula.",
+   "progress": "Ele ainda ruge. Ouço daqui.",
+   "complete": "Acabou. Ninguém mais será julgado por dentes. Fique com isto.",
+   "xp": 250,
+   "affection": 25,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 60
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 4
+    }
+   ],
+   "min": 12,
+   "requires": "patrol"
+  }
+ ],
+ "keepsake": [
+  {
+   "item": "akujo_core:scroll_water_step",
+   "count": 1
+  },
+  {
+   "item": "minecraft:arrow",
+   "count": 64
+  }
+ ]
+}
