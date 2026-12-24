@@ -83,7 +83,7 @@ public class DevTest implements ClientModInitializer {
         if (mc.getOverlay() != null || steps.isEmpty()) return;
         String s = steps.peek();
         String[] a = s.split(" ", 2);
-        if (!a[0].equals("world") && !a[0].equals("load") && !a[0].equals("wait") && !a[0].equals("shot") && !a[0].equals("quit") && mc.player == null) return;
+        if (!a[0].equals("world") && !a[0].equals("load") && !a[0].equals("wait") && !a[0].equals("shot") && !a[0].equals("quit") && !java.util.Set.of("join", "inworld", "until", "nobirth", "mark", "version", "says", "joinscreen").contains(a[0]) && mc.player == null) return;
         steps.poll();
         System.out.println("[devtest] " + s);
         switch (a[0]) {
@@ -233,6 +233,28 @@ public class DevTest implements ClientModInitializer {
             case "wear" -> { String[] q = a[1].split(" "); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.akujo.wardrobe.Wardrobe.Wear(new br.akujo.wardrobe.Look(q[0].equals("-") ? "" : q[0], Integer.parseInt(q[1]), q[2].equals("-") ? "" : q[2], Integer.parseInt(q[3]), q[4].equals("1")))); }
             case "worn" -> mc.getSingleplayerServer().execute(() -> System.out.println("[expect] VESTE " + br.akujo.wardrobe.Wardrobe.of(mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst())));
             case "fps" -> { int n = Integer.parseInt(a[1]); long[] q = {0, 0}; net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(c -> { if (q[0]++ == 0) q[1] = System.nanoTime(); else if (q[0] == n) System.out.println("[expect] FPS " + String.format("%.2f ms por quadro", (System.nanoTime() - q[1]) / 1e6 / (n - 1))); }); }
+            case "noauth" -> mc.getSingleplayerServer().setUsesAuthentication(false); // só no teste: aqui não há contas
+            case "port" -> { try { Files.writeString(Path.of(a[1]), "localhost:" + mc.getSingleplayerServer().getPort()); } catch (java.io.IOException e) { throw new RuntimeException(e); } }
+            case "join" -> { // join <arquivo com o endereço>: espera o outro jogo abrir e digita o código na nossa tela
+                String to; try { to = Files.exists(Path.of(a[1])) ? Files.readString(Path.of(a[1])).strip() : ""; } catch (java.io.IOException e) { to = ""; }
+                if (to.isEmpty() || !(mc.screen instanceof TitleScreen) && !(mc.screen instanceof br.akujo.gates.client.JoinScreen)) { if (tries++ > 300) mc.stop(); steps.addFirst(s); wait = 10; return; }
+                tries = 0; var j = new br.akujo.gates.client.JoinScreen(mc.screen); mc.setScreen(j); for (var w : j.children()) if (w instanceof net.minecraft.client.gui.components.EditBox b) b.setValue(to); j.keyPressed(257, 0, 0); }
+            case "inworld" -> { if (mc.player == null || mc.level == null) { if (tries++ > 160) { System.out.println("[expect] FALHOU não entrou"); mc.stop(); } steps.addFirst(s); wait = 10; return; } tries = 0; System.out.println("[expect] OK entrou"); }
+            case "until" -> { if (!Files.exists(Path.of(a[1])) && tries++ < 3000) { steps.addFirst(s); wait = 10; return; } tries = 0; }
+            case "mark" -> { try { Files.writeString(Path.of(a[1]), "x"); } catch (java.io.IOException e) { throw new RuntimeException(e); } }
+            case "gates" -> mc.setScreen(new br.akujo.gates.client.GateScreen(mc.screen));
+            case "pause" -> mc.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+            case "relay" -> mc.gui.getChat().addMessage(net.minecraft.network.chat.Component.translatable("text.e4mc_minecraft.domainAssigned", net.minecraft.network.chat.Component.literal(a[1]).withStyle(k -> k.withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.COPY_TO_CLIPBOARD, a[1])))).append(net.minecraft.network.chat.Component.literal(" (stop)")));
+            case "who" -> { mc.level.players().forEach(p -> System.out.println("[expect] VEJO " + p.getGameProfile().getName() + " " + br.akujo.wardrobe.client.Looks.of(p) + " em " + p.blockPosition().toShortString())); System.out.println("[expect] TELA " + (mc.screen == null ? "nenhuma" : mc.screen.getClass().getSimpleName()) + " mundo " + mc.level.dimension().location() + " vida " + mc.player.getHealth()); }
+            case "version" -> br.akujo.gates.Gates.VERSION = a[1];
+            case "says" -> { if (!(mc.screen instanceof net.minecraft.client.gui.screens.DisconnectedScreen d)) { if (tries++ > 120) { System.out.println("[expect] FALHOU sem despedida"); tries = 0; return; } steps.addFirst(s); wait = 10; return; } tries = 0; System.out.println("[expect] AVISO " + d.getNarrationMessage().getString()); mc.setScreen(new TitleScreen()); }
+            case "e4real" -> { try { // o próprio e4mc recebe a resposta que o servidor dele mandaria
+                String q = "link.e4mc.QuiclimeSession"; Class<?> qs = Class.forName(q), c2 = Class.forName(q + "$2"), c21 = Class.forName(q + "$2$1"), ms = Class.forName(q + "$ControlMessageCodec$DomainAssignmentCompleteMessageClientbound"), cm = Class.forName(q + "$ControlMessageCodec$ControlMessage");
+                Object ses = Class.forName("link.e4mc.E4mcClient").getField("session").get(null); var k2 = c2.getDeclaredConstructor(qs); k2.setAccessible(true); var k21 = c21.getDeclaredConstructor(c2); k21.setAccessible(true); var km = ms.getDeclaredConstructor(String.class); km.setAccessible(true);
+                var m = c21.getDeclaredMethod("channelRead0", io.netty.channel.ChannelHandlerContext.class, cm); m.setAccessible(true); m.invoke(k21.newInstance(k2.newInstance(ses)), null, km.newInstance(a[1])); System.out.println("[expect] OK e4mc aceitou " + a[1]); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); } }
+            case "link" -> System.out.println("[expect] LIGACAO " + br.akujo.gates.client.Link.state() + " [" + br.akujo.gates.client.Link.address() + "] copiado [" + mc.keyboardHandler.getClipboard() + "]");
+            case "joinscreen" -> mc.setScreen(new br.akujo.gates.client.JoinScreen(mc.screen));
+            case "chat" -> mc.player.connection.sendChat(a[1]);
             case "tap" -> { var k = java.util.Arrays.stream(mc.options.keyMappings).filter(x -> x.getName().equals(a[1])).findFirst().orElseThrow(); net.minecraft.client.KeyMapping.click(net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(k)); }
             case "hit" -> { if (mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult r) { mc.gameMode.attack(mc.player, r.getEntity()); mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND); } else System.out.println("[expect] INFO golpe no ar"); }
             case "mobs" -> mc.getSingleplayerServer().execute(() -> { var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst(); System.out.println("[expect] INFO vida " + pl.getHealth() + " perto " + pl.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, pl.getBoundingBox().inflate(40)).stream().map(b -> b.getType().toShortString() + " " + b.getHealth() + (br.akujo.duel.Duel.open(b) ? " ABERTO" : "")).toList() + " olhar " + pl.getYRot() + " " + pl.getXRot()); });

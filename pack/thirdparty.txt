@@ -19,3 +19,4 @@ modmenu
 jade
 appleskin
 mouse-tweaks
+e4mc                         # ligação entre as casas no modo online (só cliente)

@@ -22,9 +22,10 @@ def modDeps = [
     mounts    : ['core', 'realm'],
     harvest   : ['core', 'realm', 'seasons'],
     jobs      : ['core'],
+    gates     : ['core'],
     wardrobe  : ['core', 'duel', 'rpg', 'bonds', 'characters', 'decor', 'woods', 'realm', 'origins', 'bestiary'],
     // Só para testes: abre o jogo, roda um roteiro e tira capturas. Não entra no pacote.
-    devtest   : ['core', 'duel', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons', 'mounts', 'wardrobe'],
+    devtest   : ['core', 'duel', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons', 'mounts', 'wardrobe', 'gates'],
 ]
 
 subprojects {
@@ -61,7 +62,7 @@ project(':devtest') {
             client {
                 vmArg "-Dakujo.script=${System.getenv('AKUJO_SCRIPT') ?: ''}"
                 vmArg '-Xmx3G'
-                programArgs '--width', '1280', '--height', '720', '--username', 'Dev'
+                programArgs '--width', '1280', '--height', '720', '--username', System.getenv('AKUJO_USER') ?: 'Dev'
                 runDir System.getenv('AKUJO_RUN') ?: 'run'
             }
             server { runDir 'run-server' }
@@ -79,5 +80,6 @@ project(':devtest') {
         runDir = file(System.getenv('AKUJO_RUN') ?: 'run/prod')
         jvmArgs.add("-Dakujo.script=${System.getenv('AKUJO_SCRIPT') ?: ''}")
         jvmArgs.add('-Xmx4G')
+        if (System.getenv('AKUJO_USER')) programArgs.addAll('--username', System.getenv('AKUJO_USER'))
     }
 }

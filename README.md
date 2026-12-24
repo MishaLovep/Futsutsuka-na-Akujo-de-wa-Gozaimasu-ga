@@ -4,17 +4,24 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 1.0.0
+## Baixar a versão 1.1.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.0.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.0.0.zip?raw=1) | Já vem no modpack. Exige Iris |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.0.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.1.0.zip?raw=1) | Já vem no modpack. Exige Iris |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**1.1.0: Portões da Corte** (24/12/2026)
+
+![Os portões abertos, com o código para os amigos](docs/img/portoes.jpg)
+
+- Jogue com amigos no seu mundo: você abre os portões, manda um código e decide quem entra
+- Só entra quem tem o modpack, e cada visita vive a própria história
 
 **1.0.0: Luz do Reino** (24/12/2026)
 
@@ -175,6 +182,24 @@ Plante com uma enxada, regue todo dia e consulte o **Almanaque** (B) para saber 
 
 A barra verde é o **vigor**. A barra dourada sob a vida do chefe é a **postura**: quando ela enche, ele perde o equilíbrio e o próximo golpe é fatal. Quem já jogava com a esquiva no Z continua com ela no Z; mude em Opções > Controles, se quiser.
 
+## Portões da Corte: jogar com amigos
+
+| | |
+|---|---|
+| ![Duas jogadoras no mesmo mundo](docs/img/amigas.jpg) | ![A tela de entrar com código](docs/img/codigo.jpg) |
+
+**Quem recebe:** entre no seu mundo, aperte Esc e escolha **Abrir os portões**. O código aparece na tela e já vai copiado: é só colar para os amigos.
+
+**Quem visita:** no menu principal, **Entrar com código**. Quando você bate, aparece um cartão na tela de quem recebe, que abre com Enter ou recusa com Backspace.
+
+- Todos precisam do modpack na mesma versão e de uma conta oficial do Minecraft
+- O mundo fica aberto só enquanto quem recebe está jogando, e o progresso das visitas fica guardado nele
+- O código muda cada vez que os portões se abrem
+- Cada visita nasce com clã, família e laços próprios. Os guardiões ficam mais fortes conforme o grupo
+- Na mesma casa, o mundo também aparece em Multijogador, sem código
+
+A ligação é feita pelo [e4mc](https://modrinth.com/mod/e4mc), um mod livre de terceiros. Ele tenta ligar os dois computadores diretamente e, se a internet de alguém não permitir, usa os servidores públicos dele. Na ligação direta, como em qualquer jogo assim, um computador fica sabendo o endereço de internet do outro: jogue com quem você conhece.
+
 ## Luz do Reino: o shader do modpack
 
 | | |
@@ -267,6 +292,7 @@ Cada um é um jar separado.
 | `akujo-characters` | 14 personagens da obra, moradores, família e pretendentes |
 | `akujo-bestiary` | Treze chefes, seis dimensões, sete criaturas, altares, oferendas, selos e barras de vida próprias |
 | `akujo-duel` | Batalha: vigor, esquiva, guarda, golpe carregado, postura, trava de mira e a Cabaça de Orvalho |
+| `akujo-gates` | Portões da Corte: abrir o mundo com um código, receber e despedir visitas |
 | `akujo-wardrobe` | Armário com roupas dos clãs e dos guardiões, adereços e ajuste de corpo |
 | `akujo-mounts` | Seis montarias lendárias e o Apito de Jade |
 | `akujo-realm` | O reino: relevo, regiões, biomas, estradas e placas |
@@ -302,13 +328,14 @@ Cada um é um jar separado.
 | O | Ofícios |
 | M | Mapa do Reino |
 | H | Compêndio de receitas |
+| Enter / Backspace | Abrir ou recusar quando alguém bate aos portões |
 | Y / U | No inventário: receita / usos do item sob o cursor |
 
 ## Mods de terceiros
 
 O `.mrpack` baixa cada um da página oficial no Modrinth. Nenhum é redistribuído aqui.
 
-Comida: Farmer's Delight Refabricated. Interface: Jade, AppleSkin, Mouse Tweaks, Mod Menu. Desempenho: Sodium (com Extra e Reese's Options), Lithium, FerriteCore, Iris, Entity Culling, ImmediatelyFast, More Culling, ModernFix, Dynamic FPS. Shader: Complementary Reimagined, desligado por padrão. As versões exatas estão em [pack/thirdparty.json](pack/thirdparty.json).
+Comida: Farmer's Delight Refabricated. Interface: Jade, AppleSkin, Mouse Tweaks, Mod Menu, e4mc (ligação entre amigos). Desempenho: Sodium (com Extra e Reese's Options), Lithium, FerriteCore, Iris, Entity Culling, ImmediatelyFast, More Culling, ModernFix, Dynamic FPS. Shader: Complementary Reimagined, desligado por padrão. As versões exatas estão em [pack/thirdparty.json](pack/thirdparty.json).
 
 ## O que é da obra e o que é invenção
 
@@ -321,7 +348,7 @@ Comida: Farmer's Delight Refabricated. Interface: Jade, AppleSkin, Mouse Tweaks,
 
 - Os diálogos existem só em português. Itens e telas têm português e inglês.
 - Trocar de clã depois de nascer só é possível com o comando `/akujo_renascer`, para administradores.
-- Partidas longas, multiplayer e equilíbrio dos chefes ainda não foram testados.
+- O modo online foi testado com dois jogadores na mesma máquina. A ligação entre casas diferentes, partidas longas e o equilíbrio dos chefes ainda precisam de teste com jogadores de verdade.
 
 ## Compilar
 

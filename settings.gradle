@@ -6,7 +6,7 @@ pluginManagement {
     }
 }
 rootProject.name = 'akujo-modpack'
-['core', 'duel', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons', 'mounts', 'wardrobe', 'devtest'].each {
+['core', 'duel', 'rpg', 'bonds', 'characters', 'decor', 'structures', 'bestiary', 'harvest', 'jobs', 'realm', 'map', 'recipes', 'arsenal', 'origins', 'woods', 'seasons', 'mounts', 'wardrobe', 'gates', 'devtest'].each {
     include it
     project(":$it").projectDir = file("mods/$it")
 }

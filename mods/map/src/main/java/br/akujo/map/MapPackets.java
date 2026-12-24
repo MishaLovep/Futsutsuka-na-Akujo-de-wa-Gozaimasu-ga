@@ -32,7 +32,18 @@ public final class MapPackets {
         @Override public Type<Action> type() { return TYPE; }
     }
 
+    /** Onde estão os outros jogadores, para quem leva o mapa. */
+    public record Friends(List<Friend> all) implements CustomPacketPayload {
+        public static final Type<Friends> TYPE = new Type<>(AkujoMap.id("friends"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Friends> CODEC = StreamCodec.composite(Friend.CODEC.apply(ByteBufCodecs.list(64)), Friends::all, Friends::new);
+        @Override public Type<Friends> type() { return TYPE; }
+    }
+    public record Friend(java.util.UUID id, String name, int x, int z) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Friend> CODEC = StreamCodec.composite(net.minecraft.core.UUIDUtil.STREAM_CODEC, Friend::id, ByteBufCodecs.stringUtf8(32), Friend::name, ByteBufCodecs.VAR_INT, Friend::x, ByteBufCodecs.VAR_INT, Friend::z, Friend::new);
+    }
+
     static void init() {
+        PayloadTypeRegistry.playS2C().register(Friends.TYPE, Friends.CODEC);
         PayloadTypeRegistry.playS2C().register(State.TYPE, State.CODEC);
         PayloadTypeRegistry.playS2C().register(Notice.TYPE, Notice.CODEC);
         PayloadTypeRegistry.playC2S().register(Action.TYPE, Action.CODEC);

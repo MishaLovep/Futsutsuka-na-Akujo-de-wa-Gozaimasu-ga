@@ -24,6 +24,7 @@ import java.util.List;
 
 public class AkujoMapClient implements ClientModInitializer {
     static MapPackets.State state = new MapPackets.State(0, new byte[2048], List.of(), "", false);
+    static List<MapPackets.Friend> friends = List.of();
     static Realm realm;
     private static final ArrayDeque<MapPackets.Notice> NOTICES = new ArrayDeque<>();
     private static long noticeSince;
@@ -38,7 +39,8 @@ public class AkujoMapClient implements ClientModInitializer {
             if (s.open()) c.client().setScreen(new MapScreen());
         });
         ClientPlayNetworking.registerGlobalReceiver(MapPackets.Notice.TYPE, (n, c) -> { if (n.kind().equals("region") && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("akujo_seasons")) return; if (NOTICES.isEmpty()) noticeSince = System.currentTimeMillis(); if (NOTICES.size() < 4) NOTICES.add(n); });
-        ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> { realm = null; NOTICES.clear(); });
+        ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> { realm = null; friends = List.of(); NOTICES.clear(); });
+        ClientPlayNetworking.registerGlobalReceiver(MapPackets.Friends.TYPE, (f, c) -> friends = f.all());
         KeyMapping key = AkujoCoreClient.key("map", GLFW.GLFW_KEY_M);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> { while (key.consumeClick()) ClientPlayNetworking.send(new MapPackets.Action("open", "")); });
         HudRenderCallback.EVENT.register((g, dt) -> hud(g));

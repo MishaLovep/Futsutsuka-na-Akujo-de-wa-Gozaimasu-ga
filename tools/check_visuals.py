@@ -16,7 +16,7 @@ def inspect(folder):
         index = json.loads(archive.read('modrinth.index.json'))
         version = index['versionId']
         jars = [p for p in archive.namelist() if p.endswith('.jar')]
-        assert len(jars) == 19
+        assert len(jars) == 20
         for path in jars:
             data = archive.read(path)
             assert data == alternative.read(path.removeprefix('overrides/'))

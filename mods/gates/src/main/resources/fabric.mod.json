@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1, "id": "akujo_gates", "version": "${version}",
+  "name": "Akujo: Portões da Corte",
+  "description": "Abra o seu mundo com um código e receba amigos que tenham este modpack. Usa o e4mc para a ligação.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_gates/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.gates.Gates"], "client": ["br.akujo.gates.client.GatesClient"]},
+  "mixins": ["akujo_gates.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"},
+  "suggests": {"e4mc": "*"}
+}

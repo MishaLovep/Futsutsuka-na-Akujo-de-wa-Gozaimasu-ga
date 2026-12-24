@@ -2,6 +2,24 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 1.1.0: Portões da Corte (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando.
+
+### Jogar com amigos
+- Portões da Corte, um mod novo para abrir o seu mundo pela internet, sem alugar servidor nem mexer no roteador
+- Quem recebe: Esc > Abrir os portões. O jogo mostra um código e já o copia
+- Quem visita: no menu principal, Entrar com código, que ocupa o lugar do Minecraft Realms
+- Só entra quem tem este modpack na mesma versão. Para os outros, um aviso explica o que falta
+- Quando alguém bate, um cartão mostra quem é: Enter abre e Backspace recusa. Quem já entrou uma vez não precisa bater de novo
+- Você escolhe se há duelos entre jogadores e se as visitas podem usar comandos. As duas opções começam desligadas
+- Dá para despedir uma visita e fechar os portões a qualquer momento
+- Cada visita tem o próprio nascimento, clã, família, laços e armário
+- Os amigos aparecem no mapa do reino
+
+### Mod de terceiros
+- Entra o e4mc, que faz a ligação entre as casas. Ele tenta a ligação direta e, se não der, passa por servidores públicos gratuitos
+
 ## 1.0.0: Luz do Reino (24/12/2026)
 
 Mundos das versões anteriores continuam funcionando.

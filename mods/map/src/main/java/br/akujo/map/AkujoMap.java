@@ -54,6 +54,12 @@ public class AkujoMap implements ModInitializer {
         ServerPlayNetworking.send(p, new MapPackets.State(r == null ? 0 : r.key, e.cells.clone(), List.copyOf(e.sites), e.target, open));
     }
 
+    /** Quem leva o mapa vê os amigos que estão no reino; espectadores não aparecem. */
+    private static void friends(net.minecraft.server.MinecraftServer s) {
+        var all = s.getPlayerList().getPlayers(); if (Realm.active() == null) return;
+        for (ServerPlayer p : all) if (carries(p) && ServerPlayNetworking.canSend(p, MapPackets.Friends.TYPE)) ServerPlayNetworking.send(p, new MapPackets.Friends(all.stream().filter(o -> o != p && !o.isSpectator() && AkujoRealm.hasRealm(o.serverLevel())).limit(64).map(o -> new MapPackets.Friend(o.getUUID(), o.getGameProfile().getName(), o.getBlockX(), o.getBlockZ())).toList()));
+    }
+
     private static void tick(ServerPlayer p) {
         Realm r = Realm.active();
         if (r == null || !AkujoRealm.hasRealm(p.serverLevel())) return;
@@ -118,7 +124,7 @@ public class AkujoMap implements ModInitializer {
 
     @Override public void onInitialize() {
         MapPackets.init();
-        ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 0) s.getPlayerList().getPlayers().forEach(AkujoMap::tick); });
+        ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 0) s.getPlayerList().getPlayers().forEach(AkujoMap::tick); if (s.getTickCount() % 20 == 0) friends(s); });
         ServerPlayConnectionEvents.JOIN.register((h, x, s) -> {
             Explored e = Explored.of(h.player);
             if (!e.given) { e.given = true; h.player.getInventory().add(new ItemStack(MAP)); }

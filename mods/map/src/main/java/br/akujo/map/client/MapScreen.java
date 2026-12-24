@@ -123,6 +123,12 @@ public class MapScreen extends Screen {
             g.blit(ICONS, px - k, py - k, k * 2, k * 2, i % 6 * 20, i / 6 * 20, 20, 20, 120, 100);
             if (zoom > 2.6f || q == hover) { Component n = Component.translatable("site.akujo." + q.structure() + ".short"); g.drawString(font, n, px - font.width(n) / 2, py + k + 2, 0xFF3A2010, false); }
         }
+        // Amigos
+        for (MapPackets.Friend f : AkujoMapClient.friends) {
+            int px = (int) sx(f.x()), py = (int) sy(f.z()); var i = minecraft.getConnection().getPlayerInfo(f.id()); if (i == null) continue;
+            g.fill(px - 7, py - 7, px + 7, py + 7, 0xFF2A1008); g.fill(px - 6, py - 6, px + 6, py + 6, 0xFFFFE090); net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, i.getSkin(), px - 5, py - 5, 10);
+            g.drawString(font, f.name(), px - font.width(f.name()) / 2, py + 9, 0xFF3A2010, false);
+        }
         // Jogador
         g.pose().pushPose();
         g.pose().translate(sx(minecraft.player.getX()), sy(minecraft.player.getZ()), 0);

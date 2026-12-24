@@ -418,6 +418,28 @@
   }
  },
  {
+  "slug": "e4mc",
+  "title": "e4mc",
+  "version": "6.2.3-fabric",
+  "license": "MIT",
+  "dependency": false,
+  "file": {
+   "path": "mods/e4mc-fabric-6.2.3.jar",
+   "hashes": {
+    "sha1": "5420209f8560df548625f1defc24ebb94682f0fd",
+    "sha512": "de52773df77c5653500b139781173386e4e779bcfae79a91c93e4c3cd31ba412c3b1110360701efa6433733a6f6cf7738c11cbdafc88fccad786ef7412eabf1a"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/qANg5Jrr/versions/8wsUJ306/e4mc-fabric-6.2.3.jar"
+   ],
+   "fileSize": 663705
+  }
+ },
+ {
   "slug": "cloth-config",
   "title": "Cloth Config API",
   "version": "15.0.166+fabric",
