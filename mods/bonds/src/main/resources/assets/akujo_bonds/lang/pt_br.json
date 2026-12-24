@@ -16,5 +16,8 @@
  "msg.akujo.tier": "Seu laço com %s agora é: %s",
  "msg.akujo.quest_done": "Missão concluída: %s",
  "msg.akujo.quest_ready": "%s: pronto para entregar",
- "msg.akujo.quest_progress": "%s: %s/%s"
+ "msg.akujo.quest_progress": "%s: %s/%s",
+ "item.akujo_bonds.love_letter": "Carta de Amor",
+ "item.akujo_bonds.red_thread": "Fio Vermelho do Destino",
+ "msg.akujo.wedding": "%s e %s se casaram! Que o fio vermelho nunca se rompa."
 }

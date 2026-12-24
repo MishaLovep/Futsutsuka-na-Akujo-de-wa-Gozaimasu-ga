@@ -223,6 +223,9 @@
    "requires": "flowers"
   }
  ],
+ "mood": "proud",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_golden_blades",

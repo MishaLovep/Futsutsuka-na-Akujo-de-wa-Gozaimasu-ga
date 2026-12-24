@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "akujo_arsenal:item/gen_apprentice_axe"
+ }
+}

@@ -23,7 +23,8 @@ public class Cultivator {
             Codec.STRING.optionalFieldOf("clan", "").forGetter(c -> c.clan),
             Codec.STRING.listOf().optionalFieldOf("spells", List.of()).forGetter(c -> c.spells),
             Codec.STRING.optionalFieldOf("selected", "").forGetter(c -> c.selected),
-            Codec.BOOL.optionalFieldOf("welcomed", false).forGetter(c -> c.welcomed)
+            Codec.BOOL.optionalFieldOf("welcomed", false).forGetter(c -> c.welcomed),
+            Codec.STRING.optionalFieldOf("rank", "").forGetter(c -> c.rank)
     ).apply(i, Cultivator::new));
 
     public static final AttachmentType<Cultivator> TYPE = AttachmentRegistry.<Cultivator>builder()
@@ -34,13 +35,16 @@ public class Cultivator {
     public final List<String> spells;
     public String selected = "";
     public boolean welcomed;
+    /** Posição de nascimento: common, court, noble ou heir; vazio antes do renascimento. */
+    public String rank = "";
     /** Recargas, em tempo de jogo; não são salvas. */
     public final Map<String, Long> cooldowns = new HashMap<>();
     private float lastSynced = -1;
 
     public Cultivator() { spells = new ArrayList<>(); }
 
-    private Cultivator(float qi, String clan, List<String> spells, String selected, boolean welcomed) {
+    private Cultivator(float qi, String clan, List<String> spells, String selected, boolean welcomed, String rank) {
+        this.rank = rank;
         this.qi = qi; this.clan = clan; this.spells = new ArrayList<>(spells); this.selected = selected; this.welcomed = welcomed;
     }
 

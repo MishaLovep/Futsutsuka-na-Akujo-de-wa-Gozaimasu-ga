@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "EDE",
+  "QTQ",
+  "EDE"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_arsenal:kou_apprentice_pickaxe"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "E": {
+   "item": "akujo_core:essence_kou"
+  }
+ },
+ "result": {
+  "id": "akujo_arsenal:kou_master_pickaxe",
+  "count": 1
+ }
+}

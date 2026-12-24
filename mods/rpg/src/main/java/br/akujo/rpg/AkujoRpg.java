@@ -43,8 +43,10 @@ public class AkujoRpg implements ModInitializer {
 
     @Override public void onInitialize() {
         RpgPackets.init();
+        Technique.init();
         AkujoEvents.EXPERIENCE.register((p, n) -> RpgData.of(p).addXp(p, n));
         ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((l, k, dead) -> {
+            if (k instanceof ServerPlayer p && dead instanceof Enemy) AkujoEvents.RENOWN.invoker().gain(p, dead.getMaxHealth() >= 150 ? 40 : dead.getMaxHealth() >= 60 ? 3 : p.getRandom().nextInt(6) == 0 ? 1 : 0);
             if (k instanceof ServerPlayer p) RpgData.of(p).addXp(p, Math.max(1, Math.round(dead.getMaxHealth() * (dead instanceof Enemy ? 0.3f : 0.08f))));
         });
         ServerPlayConnectionEvents.JOIN.register((h, s, server) -> { RpgData.of(h.player).apply(h.player); RpgData.of(h.player).sync(h.player); });

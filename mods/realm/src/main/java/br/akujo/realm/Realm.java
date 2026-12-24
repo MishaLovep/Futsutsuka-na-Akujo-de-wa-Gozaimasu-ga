@@ -107,7 +107,7 @@ public final class Realm {
     private double regionAngle(int i) { return turn + i * Math.PI * 2 / 5; }
     private double[] polar(double a, double d) { return new double[]{cx + Math.cos(a) * d, cz + Math.sin(a) * d}; }
 
-    static double[] at(double x, double z, Rotation r, double lx, double lz) {
+    public static double[] at(double x, double z, Rotation r, double lx, double lz) {
         return switch (r) {
             case CLOCKWISE_90 -> new double[]{x - lz, z + lx};
             case CLOCKWISE_180 -> new double[]{x - lx, z - lz};

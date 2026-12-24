@@ -50,6 +50,20 @@ for i, (k, r, sash, mt) in enumerate(CLANS):
     CAST[f'clan_man_{i}'] = C((('#1c1614', '#4a3a30'), ('#241414', '#5a3030'), ('#3a2818', '#7a5630'), ('#1a1c28', '#424a66'), ('#121418', '#3a404c'))[i], '#5a4028', r, sash, (light(r[0], .3), r[1]), dark(r[2], .1), mt, (light(r[0], .3), r[2]), male=True, brow='firm', skin=('#efcaa6', '#e6b490', '#f4d8bc', '#ecc8a8', '#f2d6c4')[i])
     CAST[f'clan_woman_{i}'] = C((('#201814', '#54402e'), ('#2a1416', '#6a2e2c'), ('#5a3c1e', '#b08848'), ('#262440', '#6a68a0'), ('#14161c', '#3c4452'))[i], ('#8a5a20', '#a04a2a', '#a07a2a', '#5a6ac0', '#5a7a94')[i], (light(r[0], .3), light(r[1], .15), r[2]), sash, (light(r[0], .6), r[0]), r[2], mt, ('#ffffff', r[2]), brow='soft', skin=('#ffe6d0', '#fcdcc4', '#fff0e4', '#ffeadc', '#fff2ec')[i])
 
+SUIT_M = [(('#3a2414', '#8a5a2c'), '#c08a2a', ('#fff0b8', '#e8a83a', '#8a4a12'), '#5a7a3a', 'coin', '#f2cca8'), (('#1c0e12', '#7a1e22'), '#e05a2a', ('#5a2028', '#8a1a22', '#2a0a12'), '#e8a040', 'flame', '#eebc98'),
+          (('#8a6a3a', '#f0dca0'), '#a87a2a', ('#ffffff', '#efe0b4', '#c09440'), '#8a2a3a', 'peony', '#ffe8d8'), (('#1e2a4a', '#5a7ac0'), '#3a8a6a', ('#c8dcfa', '#3a62b0', '#1a2c60'), '#7a5ab0', 'bamboo', '#ffe4d2'), (('#c8d4e4', '#ffffff'), '#5aa0d0', ('#5a6a86', '#2a3448', '#10141f'), '#a8c4e0', 'wave', '#f6e0d4')]
+SUIT_F = [(('#4a2a16', '#b8783a'), '#8a6a1a', ('#fff4c8', '#f0b84a', '#b86a1e'), '#7a3a1e', 'flower', '#f4d0ac'), (('#5a1418', '#e05a34'), '#d87a2a', ('#ffd0a0', '#e0482e', '#7a1020'), '#2a1a2a', 'flame', '#ffe0cc'),
+          (('#6a4a2a', '#f2d68a'), '#b8862a', ('#fffdf4', '#f4dca0', '#d09a3a'), '#c04a5a', 'peony', '#fff0e6'), (('#2a2450', '#8a7ad0'), '#6a5ad0', ('#dfe8ff', '#6a8ae0', '#3a3a8a'), '#4a8a6a', 'butterfly', '#ffeadc'), (('#a8b8d0', '#f4faff'), '#4a90c0', ('#e8f4ff', '#7a94bc', '#2a3a58'), '#c8e0f4', 'wave', '#fff4f0')]
+for i, (k, r, sash, mt) in enumerate(CLANS):
+    H = (('#2a1c14', '#6a4a30'), ('#241012', '#6a2624'), ('#4a3418', '#a88040'), ('#1c2038', '#4a5a90'), ('#1a1e28', '#4a566a'))[i]; sk = ('#f0caa6', '#eab894', '#f8dcc2', '#f0ceb0', '#f4dcce')[i]; E_ = ('#7a5a20', '#9a4a2a', '#9a7428', '#4a5ab0', '#4a7a9a')[i]
+    CAST[f'father_{i}'] = C((mix(H[0], '#6a6a6a', .25), mix(H[1], '#9a9a9a', .35)), E_, (r[1], dark(r[1], .2), dark(r[2], .2)), sash, (light(r[0], .3), r[1]), dark(r[2], .1), mt, (light(r[0], .2), r[2]), male=True, brow='firm', skin=dark(sk, .06))
+    CAST[f'mother_{i}'] = C(H, E_, (light(r[0], .2), r[1], r[2]), dark(r[2], .1), (light(r[0], .5), r[0]), r[2], 'flower', ('#ffffff', light(r[0], .3)), brow='soft', skin=light(sk, .3))
+    CAST[f'brother_{i}'] = C(H, E_, (r[0], mix(r[0], r[2], .4), r[2]), sash, (light(r[0], .3), r[1]), dark(r[2], .2), mt, (light(r[0], .5), r[2]), male=True, brow='sharp', skin=sk)
+    CAST[f'sister_{i}'] = C(H, E_, (light(r[0], .5), light(r[1], .25), r[1]), r[2], (light(r[0], .6), r[1]), r[1], 'butterfly', ('#ffffff', r[2]), brow='soft', skin=light(sk, .4))
+    CAST[f'grandmother_{i}'] = C(('#8a8a90', '#e0e0e4'), E_, (mix(r[0], '#b0a8a8', .4), mix(r[1], '#8a8088', .45), mix(r[2], '#4a4450', .4)), dark(r[2], .2), (r[0], r[1]), dark(r[1], .3), mt, (light(r[0], .2), r[2]), brow='soft', skin=mix(sk, '#d8b8a0', .4))
+    a, e, q, sa, mm, z = SUIT_M[i]; CAST[f'suitor_man_{i}'] = C(a, e, q, sa, (light(q[0], .3), sa), light(q[1], .4), mm, (light(q[0], .5), q[2]), male=True, brow='firm', skin=z, gem=e)
+    a, e, q, sa, mm, z = SUIT_F[i]; CAST[f'suitor_woman_{i}'] = C(a, e, q, sa, (light(q[0], .5), q[1]), dark(q[1], .1), mm, ('#ffffff', q[2]), brow='soft', skin=z, gem=e, petal=(light(q[0], .3), q[1]))
+
 import colorsys
 Z = 2  # pixels por unidade
 def shade(c, k):

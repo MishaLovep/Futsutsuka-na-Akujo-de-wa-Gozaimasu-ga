@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Claro. O tempo passa melhor com companhia.",
+  "Sente-se. Eu tenho ouvidos e um pouco de chá."
+ ],
+ "back": [
+  "Sobre o que quer falar?",
+  "Diga, estou ouvindo."
+ ],
+ "day": [
+  "Uma criança me trouxe um passarinho caído. Passei a manhã inteira tentando convencê-lo a comer.",
+  "Acordei antes do sol e fiquei escutando a casa respirar. Foi um bom dia, sem nada de grandioso.",
+  "Plantei três mudas. Uma já murchou. Pedi desculpas a ela."
+ ],
+ "advice": [
+  "Quando não souber o que fazer, cuide de algo pequeno. A resposta costuma aparecer enquanto as mãos trabalham.",
+  "Não responda com raiva antes de comer. Metade das brigas é fome."
+ ],
+ "worry": [
+  "Tenho medo de não perceber quando alguém precisa de mim. As pessoas escondem tão bem...",
+  "Às vezes ajudo tanto os outros que esqueço de perguntar o que eu quero."
+ ],
+ "private": [
+  "Ah... é bobagem. Quando nos conhecermos melhor, eu conto."
+ ],
+ "good_empathy": [
+  "Obrigada por dizer isso. Eu precisava ouvir, e nem sabia."
+ ],
+ "good_curious": [
+  "Que pergunta boa. Ninguém tinha se interessado pelo começo da história."
+ ],
+ "ok": [
+  "É verdade. Vou pensar nisso com carinho."
+ ],
+ "bad": [
+  "Ah... sim. Talvez eu tenha falado demais."
+ ],
+ "gossip": [
+  "Não é bem fofoca, é uma gentileza: {other} fica de olhos brilhando quando ganha {item}.",
+  "Se quiser alegrar {other}, leve {item}. Funciona sempre."
+ ],
+ "rank_common": [
+  "Mãos que trabalham são mãos bonitas. Seja bem-vinda a sua visita."
+ ],
+ "rank_court": [
+  "Você serve à Corte, não é? Então merece sentar um pouco."
+ ],
+ "rank_noble": [
+  "Não precisava vir até aqui em pessoa... Fico contente que tenha vindo."
+ ],
+ "rank_heir": [
+  "Dizem que você vai decidir muitas coisas um dia. Lembre-se dos pequenos."
+ ],
+ "likes": [
+  "empathy",
+  "curious"
+ ],
+ "hates": [
+  "direct"
+ ]
+}

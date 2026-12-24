@@ -1,0 +1,253 @@
+{
+ "name": "Souma",
+ "title": "Músico do palco de Kin, 25 anos",
+ "clan": "kin",
+ "gifts": {
+  "loved": [
+   "minecraft:music_disc_cat",
+   "minecraft:amethyst_shard"
+  ],
+  "liked": [
+   "minecraft:gold_ingot",
+   "minecraft:peony",
+   "minecraft:note_block"
+  ],
+  "disliked": [
+   "minecraft:goat_horn"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigado por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigado, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigado."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Silêncio, por favor. ...Pronto, a nota acabou. Souma. Toco para o palco das peônias. Você pisou no compasso."
+  ],
+  "stranger": [
+   "Seus passos estão em três tempos. Curioso."
+  ],
+  "known": [
+   "{player}. Cheguei a reconhecer sua sombra. Não se envaideça."
+  ],
+  "friend": [
+   "Compus algo. É sobre ninguém em particular. Por que está sorrindo?"
+  ],
+  "close": [
+   "Afino o instrumento quando sei que você vem. E quando não sei também."
+  ],
+  "heart_open": [
+   "Há uma pausa na música em que tudo pode acontecer. Ultimamente vivo nela, esperando você falar."
+  ],
+  "flirt_good": [
+   "...Perdi o tom. Eu nunca perco o tom. O que você fez?"
+  ],
+  "love_yes": [
+   "Sim. E saiba que recusei duas orquestras e uma condessa. ...Está bem, uma orquestra."
+  ],
+  "lover": [
+   "Errei uma nota pensando em você. O público aplaudiu de pé.",
+   "Endireite a gola. Assim. Perfeito. Você, digo. A gola também."
+  ],
+  "date": [
+   "Caminhe comigo. Sem falar. Quero ouvir como o mundo soa ao seu lado."
+  ],
+  "wed_yes": [
+   "Passei a vida em busca do acorde final. Era você. Sim. Que toquem alguma coisa! Não, eu mesmo toco!"
+  ],
+  "spouse": [
+   "Bom dia, minha melhor plateia.",
+   "Escrevi três compassos enquanto você dormia. Você ronca em lá menor."
+  ],
+  "spouse_gift": [
+   "Um admirador me deu isto. Prefiro que fique com quem eu admiro."
+  ],
+  "hug": [
+   "Cuidado com o instrumento. ...Dane-se o instrumento."
+  ],
+  "breakup": [
+   "Toda música termina. Eu só achava que a nossa tinha mais um movimento."
+  ]
+ },
+ "topics": [
+  {
+   "id": "music",
+   "min": 0,
+   "label": "Você toca há muito tempo?",
+   "text": [
+    "Desde os quatro anos. Meu mestre dizia que talento é educação dos dedos. Os meus são muito bem-educados."
+   ],
+   "replies": [
+    {
+     "label": "Dá para ouvir a dedicação.",
+     "affection": 5,
+     "text": "Hm. Você ouve, então. A maioria só escuta.",
+     "next": "music2"
+    },
+    {
+     "label": "Toque alguma coisa.",
+     "affection": 4,
+     "text": "Direto. Muito bem. ...Notou o que mudou no fim?",
+     "next": "music2"
+    }
+   ]
+  },
+  {
+   "id": "music2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Já toquei para mil pessoas sem tremer. Tremi uma vez, tocando para minha mãe, quando ela já não ouvia."
+   ],
+   "replies": [
+    {
+     "label": "Ela sentiu.",
+     "affection": 6,
+     "text": "...É o que eu escolho acreditar."
+    },
+    {
+     "label": "Sinto muito.",
+     "affection": 4,
+     "text": "Obrigado. Guarde isso com você."
+    }
+   ]
+  },
+  {
+   "id": "perfect",
+   "min": 45,
+   "label": "Precisa ser sempre perfeito?",
+   "text": [
+    "Precisava. Você tem o péssimo hábito de aplaudir meus erros."
+   ],
+   "replies": [
+    {
+     "label": "São as minhas partes favoritas.",
+     "affection": 6,
+     "text": "Insuportável. Continue."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "shard",
+   "title": "Cristais para o carrilhão",
+   "desc": "Traga 8 fragmentos de ametista para Souma.",
+   "type": "collect",
+   "target": "minecraft:amethyst_shard",
+   "count": 8,
+   "offer": "Meu carrilhão perdeu a voz. Só ametista tem o timbre certo. Oito peças, sem lascas.",
+   "accept": "Embrulhe em seda. Ou no que tiver.",
+   "refuse": "Que pena. Tocarei com o que resta.",
+   "progress": "O silêncio está desafinado.",
+   "complete": "Ouça... Sim. Este é o som. Obrigado.",
+   "xp": 80,
+   "affection": 15,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 32
+    },
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 3
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "proud",
+ "status": "Solteiro",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:gold_ingot",
+   "count": 2
+  },
+  {
+   "item": "minecraft:cake",
+   "count": 1
+  },
+  {
+   "item": "akujo_core:imperial_coin",
+   "count": 10
+  }
+ ]
+}

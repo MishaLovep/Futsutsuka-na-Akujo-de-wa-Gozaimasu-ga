@@ -14,13 +14,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class CharacterRenderer extends EntityRenderer<CourtNpc> {
-    private final CharacterModel m;
+    private final CharacterModel[] models;
+    private CharacterModel m;
     private final Cast cast;
 
     public CharacterRenderer(EntityRendererProvider.Context c, Cast cast) {
         super(c);
         this.cast = cast;
-        m = new CharacterModel(cast);
+        models = new CharacterModel[cast.suitor() ? 5 : 1];
+        for (int i = 0; i < models.length; i++) models[i] = new CharacterModel(cast, i);
+        m = models[0];
         shadowRadius = 0.42f;
     }
 
@@ -34,6 +37,7 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
     }
 
     @Override public void render(CourtNpc e, float yaw, float dt, PoseStack ps, MultiBufferSource buf, int light) {
+        m = models[Math.floorMod(e.variant(), models.length)];
         float body = Mth.rotLerp(dt, e.yBodyRotO, e.yBodyRot), headYaw = Mth.wrapDegrees(Mth.rotLerp(dt, e.yHeadRotO, e.yHeadRot) - body);
         pose(e, e.tickCount + dt + e.getId() * 17, e.walkAnimation.position(dt), Math.min(1, e.walkAnimation.speed(dt)),
                 Mth.clamp(headYaw, -65, 65) * Mth.DEG_TO_RAD, Mth.lerp(dt, e.xRotO, e.getXRot()) * Mth.DEG_TO_RAD, e.getAttackAnim(dt));

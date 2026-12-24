@@ -8,12 +8,60 @@ for l in '''key.akujo.tree|Árvore de habilidades|Skill tree
 screen.akujo.level|Nível %s|Level %s
 screen.akujo.points|Pontos: %s|Points: %s
 screen.akujo.tree_help|Arraste para mover, use a roda para aproximar, clique para aprender|Drag to move, scroll to zoom, click to learn
+key.akujo.sheet|Ficha do personagem|Character sheet
+key.akujo.technique|Técnica da vocação|Vocation technique
+key.akujo.dodge|Esquiva|Dodge
+screen.akujo.sheet|Ficha|Sheet
+screen.akujo.to_tree|Árvore|Tree
+screen.akujo.stats|Atributos|Attributes
+screen.akujo.free|%s livres|%s free
+screen.akujo.sums|Bônus|Bonuses
+screen.akujo.renown|Renome: %s|Renown: %s
+screen.akujo.vocation_wait|No nível %s você escolherá uma vocação|At level %s you will choose a vocation
+screen.akujo.vocation_pick|Escolha sua vocação|Choose your vocation
+msg.akujo.vocation|Você agora segue o caminho: %s. Use a técnica com a tecla X.|You now follow the path of the %s. Use your technique with X.
+msg.akujo.wait|Técnica pronta em %s s|Technique ready in %s s
+stat.akujo.vigor|Vigor|Vigor
+stat.akujo.vigor.desc|Resistência do corpo: mais vida e mais firmeza contra empurrões.|Body endurance: more health and steadiness.
+stat.akujo.vigor.0|vida|health
+stat.akujo.vigor.1|firmeza|steady
+stat.akujo.strength|Força|Strength
+stat.akujo.strength.desc|Golpes mais fortes e mineração mais rápida.|Harder blows and faster mining.
+stat.akujo.strength.0|dano|damage
+stat.akujo.strength.1|minerar|mining
+stat.akujo.agility|Agilidade|Agility
+stat.akujo.agility.desc|Pés leves: corre mais e ataca mais rápido.|Light feet: run and strike faster.
+stat.akujo.agility.0|andar|speed
+stat.akujo.agility.1|atacar|attack
+stat.akujo.spirit|Espírito|Spirit
+stat.akujo.spirit.desc|Mais qi e artes mais fortes.|More qi and stronger arts.
+stat.akujo.spirit.0|qi|qi
+stat.akujo.spirit.1|artes|arts
+stat.akujo.grace|Graça|Grace
+stat.akujo.grace.desc|O qi volta depressa e a sorte sorri mais.|Qi returns quickly and luck smiles more.
+stat.akujo.grace.0|qi/s|qi/s
+stat.akujo.grace.1|sorte|luck
+vocation.akujo.blade|Lâmina|Blade
+vocation.akujo.blade.art|Corte Relâmpago|Lightning Cut
+vocation.akujo.blade.desc|Avança num golpe que fere tudo no caminho. Sempre: 10% mais dano.|Dashes through, cutting all in the way. Always: 10% more damage.
+vocation.akujo.onmyoji|Onmyōji|Onmyōji
+vocation.akujo.onmyoji.art|Círculo de Talismãs|Talisman Circle
+vocation.akujo.onmyoji.desc|Fere e prende os inimigos em volta, sobretudo os amaldiçoados. Sempre: artes 20% mais fortes.|Hurts and binds foes around you, cursed ones most. Always: 20% stronger arts.
+vocation.akujo.shadow|Sombra|Shadow
+vocation.akujo.shadow.art|Passo de Fumaça|Smoke Step
+vocation.akujo.shadow.desc|Some da vista por 5 segundos, veloz e letal. Sempre: 8% mais velocidade.|Vanish for 5 seconds, swift and deadly. Always: 8% more speed.
+vocation.akujo.healer|Curandeiro|Healer
+vocation.akujo.healer.art|Jardim Interior|Inner Garden
+vocation.akujo.healer.desc|Cura você e quem estiver por perto e desfaz o kodoku. Sempre: qi volta mais rápido.|Heals you and those nearby and undoes kodoku. Always: faster qi.
+vocation.akujo.guardian|Guardião|Guardian
+vocation.akujo.guardian.art|Muralha de Jade|Jade Wall
+vocation.akujo.guardian.desc|Empurra os inimigos, chama a atenção deles e endurece por 8 segundos. Sempre: 4 de armadura.|Pushes foes, draws them in and hardens you for 8 seconds. Always: 4 armor.
 screen.akujo.unlocked|Dominado|Mastered
 screen.akujo.node_cost|Custo: %s ponto(s)|Cost: %s point(s)
 screen.akujo.node_level|Requer nível %s|Requires level %s
 screen.akujo.node_parent|Aprenda antes uma habilidade ligada a esta|Learn a connected skill first
-msg.akujo.level_up|Seu cultivo avançou! Nível %s (+1 ponto, tecla K)|Your cultivation advanced! Level %s (+1 point, K key)
-msg.akujo.reset|Os caminhos se desfazem: pontos de atributo devolvidos.|The paths dissolve: attribute points refunded.
+msg.akujo.level_up|Seu cultivo avançou! Nível %s (+1 ponto de árvore e +2 de atributo, teclas K e N)|Your cultivation advanced! Level %s (+1 tree point and +2 stat points, K and N keys)
+msg.akujo.reset|Os caminhos se desfazem: pontos, atributos e vocação devolvidos.|The paths dissolve: points, attributes and vocation refunded.
 node.akujo.awakening|Despertar do Qi|Qi Awakening
 node.akujo.kou_health|Corpo de Argila|Body of Clay
 node.akujo.kou_armor|Muralha Interior|Inner Wall

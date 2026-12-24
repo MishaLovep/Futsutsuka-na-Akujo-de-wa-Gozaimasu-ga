@@ -172,6 +172,9 @@
    "repeat": true
   }
  ],
+ "mood": "proud",
+ "status": "Casada",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_seismic_pulse",

@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "akujo_arsenal:ran_master_axe"
+     }
+    ]
+   }
+  },
+  "recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "akujo_arsenal:ran_legend_axe"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has",
+   "recipe"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "akujo_arsenal:ran_legend_axe"
+  ]
+ }
+}

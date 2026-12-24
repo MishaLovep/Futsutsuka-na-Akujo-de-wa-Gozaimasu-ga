@@ -1,0 +1,254 @@
+{
+ "name": "Itsuki",
+ "title": "Médico e botânico de Ran, 27 anos",
+ "clan": "ran",
+ "gifts": {
+  "loved": [
+   "minecraft:blue_orchid",
+   "akujo_core:medicinal_tea"
+  ],
+  "liked": [
+   "minecraft:bamboo",
+   "akujo_harvest:ginger",
+   "akujo_harvest:tea_leaves",
+   "#minecraft:flowers"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigado por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigado, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigado."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Ah! Não se mexa, há uma lagarta raríssima no seu ombro. ...Pronto. Itsuki, médico. Você está bem? A lagarta está ótima."
+  ],
+  "stranger": [
+   "Coma folhas verdes. É meu conselho para quase tudo."
+  ],
+  "known": [
+   "{player}, suas olheiras melhoraram. Fico contente. Reparei como médico. Principalmente."
+  ],
+  "friend": [
+   "Batizei uma orquídea. Leva o seu nome. É teimosa e floresce fora de época."
+  ],
+  "close": [
+   "Sei o nome de quatro mil plantas e nenhuma palavra para isto que sinto."
+  ],
+  "heart_open": [
+   "Meu pulso acelera quando você chega. Medi três vezes. O diagnóstico é constrangedor."
+  ],
+  "flirt_good": [
+   "Preciso... me sentar. Os sintomas pioraram. No melhor sentido."
+  ],
+  "love_yes": [
+   "Sim. Receita: você, todos os dias, por tempo indeterminado."
+  ],
+  "lover": [
+   "Trouxe chá. E um casaco. E outro casaco, caso perca o primeiro.",
+   "Hoje a orquídea abriu mais uma flor. Contei a ela sobre nós."
+  ],
+  "date": [
+   "Há uma clareira onde as glicínias tocam o chão. Só levo quem anda devagar."
+  ],
+  "wed_yes": [
+   "O fio vermelho... há lendas, tratados, uma bibliografia inteira. E eu só consigo dizer sim."
+  ],
+  "spouse": [
+   "Bebeu água hoje? Pergunto como marido e como médico. Um deles está preocupado.",
+   "Plantei um canteiro com tudo de que você gosta. Vai florir em qualquer estação."
+  ],
+  "spouse_gift": [
+   "Preparei isto para você. Faz bem e, por milagre, tem gosto bom."
+  ],
+  "hug": [
+   "Um abraço por dia reduz a dor em um terço. Dado científico. Mais um?"
+  ],
+  "breakup": [
+   "Há feridas em que não se deve mexer. Vou deixar esta respirar. Cuide-se, por favor."
+  ]
+ },
+ "topics": [
+  {
+   "id": "plants",
+   "min": 0,
+   "label": "Você prefere plantas ou pessoas?",
+   "text": [
+    "Plantas avisam onde dói. Pessoas dizem \"não é nada\" sangrando. Onde dói em você?"
+   ],
+   "replies": [
+    {
+     "label": "Na saudade.",
+     "affection": 5,
+     "text": "Ah. Para isso não há folha. Só companhia.",
+     "next": "plants2"
+    },
+    {
+     "label": "Não é nada.",
+     "affection": 3,
+     "text": "...Viu só? Vou ficar de olho em você.",
+     "next": "plants2"
+    }
+   ]
+  },
+  {
+   "id": "plants2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Perdi um paciente no primeiro ano. Desde então planto uma muda para cada pessoa que salvo. Quero que o bosque ganhe da lembrança."
+   ],
+   "replies": [
+    {
+     "label": "O bosque está enorme.",
+     "affection": 6,
+     "text": "...Está, não está? Obrigado por reparar."
+    },
+    {
+     "label": "Posso plantar uma?",
+     "affection": 6,
+     "text": "Escolha o lugar. Eu trago a água."
+    }
+   ]
+  },
+  {
+   "id": "fear",
+   "min": 45,
+   "label": "Você tem medo de alguma coisa?",
+   "text": [
+    "De chegar tarde. E de borboletas grandes, mas isso fica entre nós."
+   ],
+   "replies": [
+    {
+     "label": "Seu segredo está seguro.",
+     "affection": 5,
+     "text": "Obrigado. Elas ouvem tudo."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "ginger",
+   "title": "Remédio para o inverno",
+   "desc": "Traga 8 gengibres para Itsuki.",
+   "type": "collect",
+   "target": "akujo_harvest:ginger",
+   "count": 8,
+   "offer": "A tosse chegou à vila. Com gengibre eu faço xarope para todos. Pode me ajudar?",
+   "accept": "Escolha as raízes mais feias, são as mais fortes.",
+   "refuse": "Está tudo bem, vou procurar no bosque.",
+   "progress": "Ainda ouço tosse lá fora.",
+   "complete": "Você acabou de curar umas vinte pessoas. Como se sente?",
+   "xp": 80,
+   "affection": 15,
+   "items": [
+    {
+     "item": "akujo_core:medicinal_tea",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "gentle",
+ "status": "Solteiro",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "akujo_core:medicinal_tea",
+   "count": 2
+  },
+  {
+   "item": "minecraft:golden_apple",
+   "count": 1
+  },
+  {
+   "item": "akujo_harvest:ginger",
+   "count": 4
+  }
+ ]
+}

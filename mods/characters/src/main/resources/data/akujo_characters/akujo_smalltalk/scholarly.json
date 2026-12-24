@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Conversar é ler uma pessoa em voz alta. Comece.",
+  "Deixe-me só marcar a página. Pronto."
+ ],
+ "back": [
+  "Há outro capítulo?",
+  "Onde estávamos?"
+ ],
+ "day": [
+  "Encontrei uma nota de rodapé que contradiz o livro inteiro. Não durmo há dois dias.",
+  "Copiei doze páginas. Na nona, percebi que o autor havia se apaixonado. A letra muda.",
+  "Passei a tarde discutindo com um morto por escrito. Ele tinha razão."
+ ],
+ "advice": [
+  "Anote o que sente antes de decidir. Metade evapora no papel, e a que fica é a verdadeira.",
+  "Pergunte duas vezes. A primeira resposta é educação."
+ ],
+ "worry": [
+  "Conheço mil histórias e quase nenhuma aconteceu comigo.",
+  "E se eu passar a vida preparando a pergunta certa e ninguém estiver lá para ouvir?"
+ ],
+ "private": [
+  "Esse volume ainda não está aberto ao público."
+ ],
+ "good_curious": [
+  "Ah! Era exatamente aí que eu queria chegar. Você lê nas entrelinhas."
+ ],
+ "good_praise": [
+  "Vindo de você, vou transcrever isso para não esquecer."
+ ],
+ "ok": [
+  "Interessante. Vou anotar."
+ ],
+ "bad": [
+  "Não entendi a piada. Há uma versão comentada?"
+ ],
+ "gossip": [
+  "Consta em meus registros que {other} aprecia {item} acima do razoável.",
+  "Fonte confiável: {other}, comovido, segurando {item}."
+ ],
+ "rank_common": [
+  "Os melhores versos que li foram escritos por lavradores. Fique à vontade."
+ ],
+ "rank_court": [
+  "Você ouve muito, trabalhando na Corte. Já pensou em escrever memórias?"
+ ],
+ "rank_noble": [
+  "Sua família aparece em três volumes. Um deles é até elogioso."
+ ],
+ "rank_heir": [
+  "Um dia escreverão sobre você. Tente render um bom capítulo."
+ ],
+ "likes": [
+  "curious",
+  "praise"
+ ],
+ "hates": [
+  "humor"
+ ]
+}

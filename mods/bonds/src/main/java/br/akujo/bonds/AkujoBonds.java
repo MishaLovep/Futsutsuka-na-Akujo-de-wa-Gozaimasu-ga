@@ -19,6 +19,9 @@ public class AkujoBonds implements ModInitializer {
 
     @Override public void onInitialize() {
         ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new Personas());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new Smalltalk());
+        for (String n : new String[]{"love_letter", "red_thread"}) net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ITEM, id(n), new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));
+        net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("akujo_core", "main"))).register(e -> { e.accept(Romance.item("love_letter")); e.accept(Romance.item("red_thread")); });
         BondPackets.init();
         ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((l, killer, dead) -> { if (killer instanceof ServerPlayer p) Quests.onKill(p, dead); });
         ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 40 == 0) s.getPlayerList().getPlayers().forEach(Quests::checkPlaces); });
@@ -32,6 +35,7 @@ public class AkujoBonds implements ModInitializer {
                             var b = Bonds.of(c.getSource().getPlayerOrException()).with(w);
                             b.met = true;
                             b.affection = IntegerArgumentType.getInteger(c, "afeto");
+                            b.love = Math.max(b.love, b.affection / 2);
                             return 1;
                         })))));
     }

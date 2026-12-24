@@ -171,6 +171,9 @@
    "repeat": true
   }
  ],
+ "mood": "cheerful",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "minecraft:shield",

@@ -1,0 +1,253 @@
+{
+ "name": "Renji",
+ "title": "Mestre espadeiro de Shu, 28 anos",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "minecraft:netherite_scrap",
+   "akujo_core:essence_shu"
+  ],
+  "liked": [
+   "minecraft:coal",
+   "minecraft:iron_ingot",
+   "minecraft:cooked_beef"
+  ],
+  "disliked": [
+   "minecraft:snowball"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigado por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigado, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigado."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Não toque na lâmina, ainda está vermelha. Renji. Faço espadas. Falo pouco."
+  ],
+  "stranger": [
+   "O aço conta tudo se você souber bater."
+  ],
+  "known": [
+   "{player}. Puxe o fole, já que está aí."
+  ],
+  "friend": [
+   "Forjei três lâminas esta semana. Pensei em você em duas. Na terceira queimei o dedo."
+  ],
+  "close": [
+   "Dizem que sou frio, no meio de tanto fogo. Você nunca disse isso."
+  ],
+  "heart_open": [
+   "Aço bom se faz dobrando sobre si mesmo. Eu vivia assim, dobrado. Aí você apareceu e abriu a porta da forja."
+  ],
+  "flirt_good": [
+   "...O fogo está alto hoje. É isso. É o fogo."
+  ],
+  "love_yes": [
+   "Não sei fazer discurso. Sei fazer isto: *segura sua mão com cuidado, como quem segura algo recém-forjado* Sim."
+  ],
+  "lover": [
+   "Gravei uma marca nova nas espadas. É a sua inicial. Ninguém percebeu.",
+   "Fique perto do fogo. Está frio lá fora."
+  ],
+  "date": [
+   "Tem um morro de onde se vê a vila inteira acesa. Venha. Eu levo a lanterna."
+  ],
+  "wed_yes": [
+   "Passei a vida unindo metais diferentes. Nenhum me deixou nervoso assim. Sim, {player}. Para sempre, se o aço quiser. E ele quer."
+  ],
+  "spouse": [
+   "A casa cheira a carvão. Você nunca reclamou. Casei bem.",
+   "Afiei suas ferramentas. Todas. Até a colher."
+  ],
+  "spouse_gift": [
+   "Fiz isto na última brasa do dia. É sempre a melhor."
+  ],
+  "hug": [
+   "Tenho fuligem na roupa. ...Você também, agora."
+  ],
+  "breakup": [
+   "Toda lâmina tem um ponto de quebra. Eu devia ter visto o nosso."
+  ]
+ },
+ "topics": [
+  {
+   "id": "sword",
+   "min": 0,
+   "label": "O que faz uma boa espada?",
+   "text": [
+    "Saber para que serve. Já me recusei a forjar para gente que queria apenas ferir. E você, para que ergueria uma?"
+   ],
+   "replies": [
+    {
+     "label": "Para proteger alguém.",
+     "affection": 5,
+     "text": "Então ela não vai quebrar. As que quebram são as outras.",
+     "next": "sword2"
+    },
+    {
+     "label": "Para sobreviver.",
+     "affection": 4,
+     "text": "Resposta limpa. Sem ferrugem.",
+     "next": "sword2"
+    }
+   ]
+  },
+  {
+   "id": "sword2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "A primeira que fiz sozinho entortou. Está pendurada ali. Não deixo ninguém tirar."
+   ],
+   "replies": [
+    {
+     "label": "Por que a guarda?",
+     "affection": 5,
+     "text": "Para lembrar que eu também entortei, e continuo aqui."
+    },
+    {
+     "label": "Eu ficaria com ela.",
+     "affection": 5,
+     "text": "...Um dia, quem sabe."
+    }
+   ]
+  },
+  {
+   "id": "keigetsu",
+   "min": 45,
+   "label": "Você defende a senhora Keigetsu?",
+   "text": [
+    "Ela acendeu a forja da vila em pleno inverno, de graça, e mandou não contar. Estou contando."
+   ],
+   "replies": [
+    {
+     "label": "Ela não é o que dizem.",
+     "affection": 5,
+     "text": "Não. Quase ninguém é."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "iron",
+   "title": "Ferro para a forja",
+   "desc": "Traga 12 lingotes de ferro para Renji.",
+   "type": "collect",
+   "target": "minecraft:iron_ingot",
+   "count": 12,
+   "offer": "A mina atrasou. Doze lingotes. Pago justo.",
+   "accept": "Bom.",
+   "refuse": "Certo.",
+   "progress": "A forja está esfriando.",
+   "complete": "Metal limpo. Você escolhe bem. Leve isto.",
+   "xp": 80,
+   "affection": 15,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 30
+    },
+    {
+     "item": "akujo_core:essence_shu",
+     "count": 3
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "stern",
+ "status": "Solteiro",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 4
+  },
+  {
+   "item": "minecraft:cooked_beef",
+   "count": 4
+  },
+  {
+   "item": "akujo_core:essence_shu",
+   "count": 1
+  }
+ ]
+}

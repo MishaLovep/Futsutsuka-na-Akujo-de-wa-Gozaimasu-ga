@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Bora. Só não repara a bagunça.",
+  "Senta aí. Tá limpo. Mais ou menos."
+ ],
+ "back": [
+  "Que mais?",
+  "Diga lá."
+ ],
+ "day": [
+  "A cerca caiu, eu levantei. Caiu de novo, eu xinguei. Aí ela ficou.",
+  "Choveu bem na hora de secar o arroz. O céu tem um senso de humor danado.",
+  "Trabalhei, comi, trabalhei. E vi um pôr do sol que valeu os três."
+ ],
+ "advice": [
+  "Terra não tem pressa e dá tudo na hora certa. Faz igual.",
+  "Desconfia de quem promete colheita sem sujar a mão."
+ ],
+ "worry": [
+  "O corpo já não aguenta como antes. E quem vai cuidar disto aqui depois?",
+  "Tem inverno que a comida fica curta. A gente ri, mas conta os grãos."
+ ],
+ "private": [
+  "Ih, deixa quieto. Coisa minha."
+ ],
+ "good_humor": [
+  "Hahaha! Essa foi boa. Leva um rabanete."
+ ],
+ "good_empathy": [
+  "Pois é... Bom falar com quem entende."
+ ],
+ "ok": [
+  "É, por aí."
+ ],
+ "bad": [
+  "Ih, elogio demais. Tá querendo o quê?"
+ ],
+ "gossip": [
+  "Escuta essa: {other} derrete com {item}. Vi com estes olhos.",
+  "Se quer agradar {other}, arruma {item}. Certeza."
+ ],
+ "rank_common": [
+  "Dá pra ver pela mão: você é dos nossos."
+ ],
+ "rank_court": [
+  "Da Corte? E veio até aqui a pé? Respeito."
+ ],
+ "rank_noble": [
+  "Cuidado com a barra da roupa, a lama aqui não conhece sobrenome."
+ ],
+ "rank_heir": [
+  "Se o senhorio perguntar, a gente paga em dia, viu?"
+ ],
+ "likes": [
+  "humor",
+  "empathy"
+ ],
+ "hates": [
+  "praise"
+ ]
+}

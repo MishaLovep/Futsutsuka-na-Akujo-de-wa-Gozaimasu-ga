@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Pode falar. Continuo atento ao redor.",
+  "Tenho um momento."
+ ],
+ "back": [
+  "Mais alguma coisa?",
+  "Prossiga."
+ ],
+ "day": [
+  "Três rondas, nenhum incidente. É assim que um bom dia deve ser: sem história para contar.",
+  "Afiei as lâminas. Revi as saídas. Dormi pouco.",
+  "Encontrei pegadas onde não deveria haver. Já resolvi."
+ ],
+ "advice": [
+  "Olhe para as mãos de quem fala com você. A boca mente antes.",
+  "Quem corre primeiro cansa primeiro. Espere o outro errar."
+ ],
+ "worry": [
+  "Um dia vou chegar tarde. Todo guarda pensa nisso.",
+  "Não sei fazer outra coisa além de vigiar. Às vezes isso me incomoda."
+ ],
+ "private": [
+  "Assunto meu."
+ ],
+ "good_direct": [
+  "Certo. Palavras contadas. Assim eu gosto."
+ ],
+ "good_empathy": [
+  "...Obrigado. Não estou acostumado a que perguntem."
+ ],
+ "ok": [
+  "Entendo."
+ ],
+ "bad": [
+  "Elogios não protegem ninguém."
+ ],
+ "gossip": [
+  "Observei que {other} sempre procura por {item}. Informação sua agora.",
+  "{other}. Leve {item}. Não diga que fui eu."
+ ],
+ "rank_common": [
+  "Venho de baixo também. Mantenha as costas retas."
+ ],
+ "rank_court": [
+  "Conheço seu posto. Faça-o bem e não teremos problemas."
+ ],
+ "rank_noble": [
+  "Com sua licença. Ande sempre com escolta."
+ ],
+ "rank_heir": [
+  "Dobrei a guarda por sua causa. Não discuta."
+ ],
+ "likes": [
+  "direct",
+  "empathy"
+ ],
+ "hates": [
+  "praise"
+ ]
+}

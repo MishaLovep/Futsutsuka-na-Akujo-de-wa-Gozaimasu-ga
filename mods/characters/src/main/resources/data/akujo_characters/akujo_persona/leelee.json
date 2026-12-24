@@ -220,6 +220,9 @@
    "min": 12
   }
  ],
+ "mood": "rustic",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:imperial_coin",

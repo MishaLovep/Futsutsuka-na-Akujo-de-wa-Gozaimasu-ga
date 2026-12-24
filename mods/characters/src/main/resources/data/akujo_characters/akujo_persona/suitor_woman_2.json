@@ -1,0 +1,253 @@
+{
+ "name": "Ayame",
+ "title": "Primeira atriz de Kin, 27 anos",
+ "clan": "kin",
+ "gifts": {
+  "loved": [
+   "minecraft:diamond",
+   "minecraft:peony"
+  ],
+  "liked": [
+   "minecraft:gold_ingot",
+   "akujo_harvest:tea_leaves",
+   "minecraft:honey_bottle"
+  ],
+  "disliked": [
+   "minecraft:cobweb"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigada por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigada, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigada."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Autógrafos depois do espetáculo. Ah, não me conhece? Que alívio. Ayame. Sente-se antes que eu mude de ideia."
+  ],
+  "stranger": [
+   "No palco já morri quarenta vezes. Fora dele, ainda estou aprendendo a viver."
+  ],
+  "known": [
+   "{player}. Hoje sou eu mesma. Aproveite, é uma apresentação rara."
+  ],
+  "friend": [
+   "Guardei para você o lugar da frente. E o de trás do palco, que é onde a verdade mora."
+  ],
+  "close": [
+   "Conheço todas as falas de amor já escritas. Com você, esqueço o texto."
+  ],
+  "heart_open": [
+   "Já declarei amor a cem atores. Nunca com as mãos frias deste jeito."
+  ],
+  "flirt_good": [
+   "Isso não está no roteiro... Continue improvisando."
+  ],
+  "love_yes": [
+   "Sim. Sem cortina, sem maquiagem, sem ensaio. Só sim."
+  ],
+  "lover": [
+   "Hoje tropecei na deixa. O motivo está bem na minha frente.",
+   "Tire esse fio de palha do cabelo. Pronto. Agora sim, protagonista."
+  ],
+  "date": [
+   "Vamos sair pela porta dos fundos. Quero ser ninguém, com você, por uma tarde."
+  ],
+  "wed_yes": [
+   "Quarenta finais trágicos no palco. Quero um feliz fora dele. Sim, {player}. Sim!"
+  ],
+  "spouse": [
+   "Bom dia. Esta é a cena de que mais gosto: nada acontece, e você está nela.",
+   "Recusei uma turnê. Diga que fiz bem. ...Eu sei que fiz."
+  ],
+  "spouse_gift": [
+   "Jogaram isto no palco para mim. Achei que combinava mais com você."
+  ],
+  "hug": [
+   "Assim. Mais três segundos. O público que espere."
+  ],
+  "breakup": [
+   "Então esta é a última fala. Deixe-me sair de cena com elegância."
+  ]
+ },
+ "topics": [
+  {
+   "id": "stage",
+   "min": 0,
+   "label": "Como é viver no palco?",
+   "text": [
+    "Todos olham e ninguém vê. É um esconderijo muito bem iluminado. Você se esconde onde?"
+   ],
+   "replies": [
+    {
+     "label": "Atrás de trabalho.",
+     "affection": 4,
+     "text": "Clássico. Já interpretei esse papel.",
+     "next": "stage2"
+    },
+    {
+     "label": "Não me escondo.",
+     "affection": 5,
+     "text": "Mentira bonita. Gosto da entrega.",
+     "next": "stage2"
+    }
+   ]
+  },
+  {
+   "id": "stage2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Comecei varrendo o chão deste teatro. Decorei as peças de tanto ouvir. Um dia a atriz faltou."
+   ],
+   "replies": [
+    {
+     "label": "E o reino ganhou você.",
+     "affection": 6,
+     "text": "...Isso foi muito bem dito. Vou roubar."
+    },
+    {
+     "label": "Sorte ou preparo?",
+     "affection": 5,
+     "text": "As duas se vestem iguais. Só uma dura."
+    }
+   ]
+  },
+  {
+   "id": "mask",
+   "min": 45,
+   "label": "Quem é você sem a máscara?",
+   "text": [
+    "Alguém que gosta de pão amanhecido e dorme com as janelas abertas. Decepcionante?"
+   ],
+   "replies": [
+    {
+     "label": "É a sua melhor versão.",
+     "affection": 6,
+     "text": "Pare. Vou borrar a pintura."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "peony",
+   "title": "Peônias para a estreia",
+   "desc": "Traga 8 peônias para Ayame.",
+   "type": "collect",
+   "target": "minecraft:peony",
+   "count": 8,
+   "offer": "A estreia é hoje e o cenário parece um depósito. Oito peônias. Salve a arte.",
+   "accept": "Meu nome estará em dívida com o seu.",
+   "refuse": "Tudo bem. Farei o público imaginar flores.",
+   "progress": "A cortina sobe em breve.",
+   "complete": "Magnífico. Esta cena é sua também.",
+   "xp": 70,
+   "affection": 15,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 30
+    },
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 2
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "proud",
+ "status": "Solteira",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:cake",
+   "count": 1
+  },
+  {
+   "item": "minecraft:gold_ingot",
+   "count": 2
+  },
+  {
+   "item": "minecraft:honey_bottle",
+   "count": 2
+  }
+ ]
+}

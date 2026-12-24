@@ -54,8 +54,11 @@ public class AkujoCore implements ModInitializer {
             Cultivator c = Cultivator.of(p);
             if (!c.welcomed) {
                 c.welcomed = true;
-                p.getInventory().add(new ItemStack(ModItems.INVITATION));
-                p.sendSystemMessage(Component.translatable("msg.akujo.welcome").withColor(0xE8B23A));
+                // Com o mod Renascer, o clã vem do nascimento e não de uma escolha
+                if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("akujo_origins")) {
+                    p.getInventory().add(new ItemStack(ModItems.INVITATION));
+                    p.sendSystemMessage(Component.translatable("msg.akujo.welcome").withColor(0xE8B23A));
+                }
             }
             c.sync(p);
         });

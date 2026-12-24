@@ -1,0 +1,210 @@
+{
+ "name": "Pai",
+ "title": "Seu pai",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:iron_axe",
+   "minecraft:honey_bottle"
+  ],
+  "liked": [
+   "minecraft:cooked_beef",
+   "minecraft:oak_log",
+   "akujo_harvest:dango"
+  ],
+  "disliked": [
+   "minecraft:poppy"
+  ]
+ },
+ "lines": {
+  "family": [
+   "sim"
+  ],
+  "known": [
+   "Hm. Acordou."
+  ],
+  "friend": [
+   "{player}. Suas mãos lembram de você melhor do que a sua cabeça. Trabalhe um pouco que passa.",
+   "Sua mãe se preocupa. Eu não. ...Está bem, um pouco.",
+   "Vi você olhando as próprias mãos como se fossem novas. Elas são boas mãos. Use bem."
+  ],
+  "close": [
+   "Não sou bom de falar. Fique mais um pouco. Assim, sem falar."
+  ],
+  "foe": [
+   "Vá esfriar a cabeça."
+  ],
+  "apology": [
+   "Hm. Está esquecido."
+  ],
+  "rain": [
+   "Telhado aguenta. Fui eu que fiz."
+  ],
+  "night": [
+   "Tranque a porta quando entrar."
+  ],
+  "wounded": [
+   "Mostre o ferimento. ...Já tive piores. Mas sente."
+  ],
+  "gift_loved": [
+   "{item}?! ...Tem fumaça no meu olho."
+  ],
+  "gift_liked": [
+   "Coisa boa. Obrigado."
+  ],
+  "gift_neutral": [
+   "Hm. Obrigado."
+  ],
+  "gift_disliked": [
+   "O que eu faço com isso?"
+  ],
+  "gift_again": [
+   "Guarde seu dinheiro."
+  ],
+  "memory_helped": [
+   "Contei ao vizinho o que você fez. Ele não perguntou. Contei mesmo assim."
+  ],
+  "memory_gift": [
+   "Estou usando o que você me deu."
+  ],
+  "struck": [
+   "Levante essa guarda. Se é para bater, bata direito."
+  ],
+  "bye": [
+   "Cuidado na estrada."
+  ],
+  "bye_friend": [
+   "Volte inteiro. Ou inteira. Volte."
+  ],
+  "keepsake": [
+   "Era do seu avô. Ele diria que você demorou."
+  ],
+  "blessing": [
+   "Alguém especial, hein? Traga para eu conhecer. ...Têm minha bênção. Se fizer você chorar, eu tenho um machado."
+  ]
+ },
+ "topics": [
+  {
+   "id": "work",
+   "min": 0,
+   "label": "Quer ajuda com o trabalho?",
+   "text": [
+    "Quero companhia. Ajuda eu contrato."
+   ],
+   "replies": [
+    {
+     "label": "Então vou ficar aqui.",
+     "affection": 5,
+     "text": "Hm. Bom."
+    },
+    {
+     "label": "E pagam bem?",
+     "affection": 3,
+     "text": "Pagam em sopa."
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "min": 0,
+   "label": "O que há além da nossa casa?",
+   "text": [
+    "A Corte no meio, cinco clãs em volta, rios no lugar de muros. Lá no norte de Gen dorme o Dragão Celestial. Quando ele acordar de vez, muita coisa se decide."
+   ],
+   "replies": [
+    {
+     "label": "Um dia vou enfrentá-lo.",
+     "affection": 4,
+     "text": "Então coma mais. E aprenda a cair antes de aprender a bater."
+    },
+    {
+     "label": "Que ele continue dormindo.",
+     "affection": 3,
+     "text": "É o que todos pedem. Mas o céu anda inquieto."
+    }
+   ]
+  },
+  {
+   "id": "blade",
+   "min": 30,
+   "label": "Me ensina a lutar?",
+   "text": [
+    "Pés, depois quadril, depois braço. A lâmina é só o fim da frase. O que você quer proteger?"
+   ],
+   "replies": [
+    {
+     "label": "Esta família.",
+     "affection": 6,
+     "text": "...Então vai ser bom nisso."
+    },
+    {
+     "label": "A mim.",
+     "affection": 3,
+     "text": "Honesto. É por aí que se começa."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "wood",
+   "title": "Lenha para a semana",
+   "desc": "Leve 16 troncos de carvalho para o seu pai.",
+   "type": "collect",
+   "target": "minecraft:oak_log",
+   "count": 16,
+   "offer": "A lenha acabou. Dezesseis troncos. Consegue?",
+   "accept": "Dobre os joelhos ao carregar.",
+   "refuse": "Eu mesmo vou.",
+   "progress": "Ainda está frio aqui dentro.",
+   "complete": "Bom corte. Fique com isto.",
+   "xp": 45,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 12
+    },
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "rats",
+   "title": "Olhos roxos no quintal",
+   "desc": "Derrote 5 ratos amaldiçoados à noite.",
+   "type": "kill",
+   "target": "akujo_bestiary:cursed_rat",
+   "count": 5,
+   "offer": "Tem rato de olho roxo rondando a casa. Não quero sua mãe assustada. Cuida disso?",
+   "accept": "Leve luz. Volte com os dez dedos.",
+   "refuse": "Certo. Fico eu de vigia.",
+   "progress": "Ainda ouço arranhões.",
+   "complete": "Hm. Fez bem feito. Fez melhor do que eu faria.",
+   "xp": 90,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 24
+    },
+    {
+     "item": "akujo_core:qi_elixir",
+     "count": 1
+    }
+   ],
+   "requires": "wood"
+  }
+ ],
+ "mood": "stern",
+ "status": "Casado",
+ "romance": false,
+ "keepsake": [
+  {
+   "item": "minecraft:diamond",
+   "count": 3
+  }
+ ]
+}

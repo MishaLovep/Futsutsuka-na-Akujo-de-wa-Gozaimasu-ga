@@ -1,0 +1,47 @@
+{
+ "empathy": [
+  "Deve ter sido difícil. Quer descansar um pouco?",
+  "Estou aqui para ouvir, sem pressa.",
+  "Isso também me tocaria."
+ ],
+ "humor": [
+  "Pelo menos ninguém caiu no poço hoje.",
+  "Se serve de consolo, meu cabelo está pior.",
+  "Posso cobrar entrada por essa história?"
+ ],
+ "praise": [
+  "Pouca gente faria isso tão bem quanto você.",
+  "Admiro a sua dedicação.",
+  "Dá gosto ver alguém como você trabalhar."
+ ],
+ "direct": [
+  "Então resolva logo e siga em frente.",
+  "O que falta para isso terminar?",
+  "Fale sem rodeios. Eu aguento."
+ ],
+ "curious": [
+  "E por que você acha que é assim?",
+  "Conte mais. Como isso começou?",
+  "O que você aprendeu com isso?"
+ ],
+ "love_empathy": [
+  "Quando você fala, o resto do dia fica mais leve.",
+  "Eu notei que você cuida de todos. Quem cuida de você?"
+ ],
+ "love_humor": [
+  "Treinei uma frase bonita, mas esqueci ao ver você.",
+  "Se tropeçar hoje, a culpa é do seu sorriso."
+ ],
+ "love_praise": [
+  "Você é a melhor parte desta região inteira.",
+  "Nem os jardins da Corte me prendem o olhar assim."
+ ],
+ "love_direct": [
+  "Gosto de você. Achei melhor dizer.",
+  "Vim até aqui só para ver você."
+ ],
+ "love_curious": [
+  "Com o que você sonha quando ninguém está olhando?",
+  "Quero saber tudo de que você gosta. Comece por qualquer parte."
+ ]
+}

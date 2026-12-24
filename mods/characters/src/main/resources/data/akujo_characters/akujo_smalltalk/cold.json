@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Se for breve.",
+  "...Está bem."
+ ],
+ "back": [
+  "Continue.",
+  "E?"
+ ],
+ "day": [
+  "Nevou. Parou. Nevou de novo.",
+  "Fiquei em silêncio no lago por quatro horas. Foi a melhor parte da semana.",
+  "Um lobo me observou de longe. Ninguém correu. Nos entendemos."
+ ],
+ "advice": [
+  "O gelo avisa antes de quebrar. As pessoas também. Escute.",
+  "Não lute contra o frio. Respire com ele."
+ ],
+ "worry": [
+  "Dizem que não sinto nada. É mais fácil deixar que pensem assim.",
+  "Quando a neve derrete, sempre aparece alguma coisa que eu tinha enterrado."
+ ],
+ "private": [
+  "Não."
+ ],
+ "good_direct": [
+  "Bom. Sem enfeites."
+ ],
+ "good_curious": [
+  "...Você quer mesmo saber. Isso é raro."
+ ],
+ "ok": [
+  "Talvez."
+ ],
+ "bad": [
+  "Não achei graça."
+ ],
+ "gossip": [
+  "{other}. {item}. É tudo o que direi.",
+  "Vi {other} sorrir uma vez. Havia {item} envolvido."
+ ],
+ "rank_common": [
+  "O frio trata todos igual. Eu também."
+ ],
+ "rank_court": [
+  "A Corte fala demais. Você, nem tanto. Fique."
+ ],
+ "rank_noble": [
+  "Seu sobrenome não aquece ninguém aqui."
+ ],
+ "rank_heir": [
+  "Muitos olhos seguem você. Cuidado com o gelo fino."
+ ],
+ "likes": [
+  "direct",
+  "curious"
+ ],
+ "hates": [
+  "humor"
+ ]
+}

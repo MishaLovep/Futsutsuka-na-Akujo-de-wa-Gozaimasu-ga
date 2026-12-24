@@ -201,6 +201,9 @@
    "requires": "rice"
   }
  ],
+ "mood": "rustic",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "minecraft:diamond_axe",

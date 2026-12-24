@@ -73,6 +73,7 @@ public final class Quests {
         Conversation.addAffection(p, q.giver(), q.affection());
         give(p, q.items());
         AkujoEvents.EXPERIENCE.invoker().gain(p, q.xp());
+        AkujoEvents.RENOWN.invoker().gain(p, Math.max(1, q.xp() / 12));
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.5f, 1.3f);
         p.sendSystemMessage(Component.translatable("msg.akujo.quest_done", q.title()).withColor(0xE8B23A));
     }
@@ -131,17 +132,19 @@ public final class Quests {
         }
     }
 
+    private static String name(Bonds b, String k) { String a = b.with(k).alias; return a.isEmpty() ? Personas.ALL.get(k).name : a.split("\\|")[0]; }
+
     static void sendJournal(ServerPlayer p) {
         Bonds b = Bonds.of(p);
         List<BondPackets.Entry> qs = new ArrayList<>();
         for (String id : b.active.keySet()) {
             Persona.Quest q = Personas.QUESTS.get(id);
-            if (q != null) qs.add(new BondPackets.Entry(id, Personas.ALL.get(q.giver()).name, q.title(), q.desc(), progress(p, q), q.count()));
+            if (q != null) qs.add(new BondPackets.Entry(id, name(b, q.giver()), q.title(), q.desc(), progress(p, q), q.count()));
         }
         List<BondPackets.Relation> rs = new ArrayList<>();
-        b.bonds.forEach((k, v) -> {
+        java.util.Map.copyOf(b.bonds).forEach((k, v) -> {
             Persona who = Personas.ALL.get(k);
-            if (who != null && v.met) rs.add(new BondPackets.Relation(who.name, who.title, who.clan, v.affection));
+            if (who != null && v.met) rs.add(new BondPackets.Relation(name(b, k), v.stage.equals("married") ? "§d♥ Casamento§r · " + who.title : v.stage.equals("dating") ? "§d♥ Namoro§r · " + who.title : who.title, v.alias.contains("|") ? v.alias.split("\\|")[1] : who.clan, v.affection));
         });
         rs.sort((x, y) -> y.affection() - x.affection());
         ServerPlayNetworking.send(p, new BondPackets.Journal(qs, rs, b.done.size()));

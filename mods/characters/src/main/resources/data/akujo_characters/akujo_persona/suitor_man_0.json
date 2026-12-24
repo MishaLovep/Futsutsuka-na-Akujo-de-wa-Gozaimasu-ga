@@ -1,0 +1,258 @@
+{
+ "name": "Haruto",
+ "title": "Mestre dos canais de Kou, 26 anos",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:clay_ball",
+   "akujo_harvest:onigiri"
+  ],
+  "liked": [
+   "minecraft:water_bucket",
+   "akujo_harvest:rice",
+   "minecraft:bread"
+  ],
+  "disliked": [
+   "minecraft:dead_bush"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigado por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigado, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigado."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Cuidado com a vala! Ah, tarde demais. Sou Haruto. Eu cavo as valas. Desculpe pela vala."
+  ],
+  "stranger": [
+   "A água sempre acha o caminho. Já eu me perco dentro da vila."
+  ],
+  "known": [
+   "{player}! Quer ver um dique? Ninguém nunca quer ver um dique."
+  ],
+  "friend": [
+   "Você veio ver o dique! Quer dizer, me ver. Quer dizer, os dois."
+  ],
+  "close": [
+   "Desviei um riacho inteiro para passar na frente da sua casa. Era para ser surpresa."
+  ],
+  "heart_open": [
+   "Sabe quando a comporta abre e a água vem toda de uma vez? É mais ou menos o que acontece quando você chega."
+  ],
+  "flirt_good": [
+   "Eu... tropecei parado. Você viu isso? Repete o que disse?"
+  ],
+  "love_yes": [
+   "Sim! SIM! Espera, preciso contar para o rio. RIO! A GENTE ESTÁ NAMORANDO!"
+  ],
+  "lover": [
+   "Trouxe flores. Têm um pouco de lama. Eu também.",
+   "Fiz um barquinho com o seu nome. Já deu a volta em três arrozais."
+  ],
+  "date": [
+   "Vamos! Conheço um lugar onde a água fica parada feito espelho. Eu mostro o caminho. Provavelmente."
+  ],
+  "wed_yes": [
+   "O fio vermelho... Minhas mãos estão tremendo e olha que já segurei uma barragem. Sim. Mil vezes sim!"
+  ],
+  "spouse": [
+   "Bom dia, meu lar com pernas.",
+   "Consertei o telhado. E a cerca. E quebrei a cadeira. Saldo positivo!"
+  ],
+  "spouse_gift": [
+   "Colhi isto pensando em você. Está torto, mas é de coração."
+  ],
+  "hug": [
+   "Cuidado, estou molhado. ...Ah, você não ligou."
+  ],
+  "breakup": [
+   "Entendi. A água também muda de curso. Só dói na curva."
+  ]
+ },
+ "topics": [
+  {
+   "id": "water",
+   "min": 0,
+   "label": "Você constrói canais?",
+   "text": [
+    "Três gerações de canais! Meu avô dizia que quem doma a água tem de saber perder para ela. O que você faz quando perde?"
+   ],
+   "replies": [
+    {
+     "label": "Rio e tento de novo.",
+     "affection": 5,
+     "text": "Isso! Eu rio tanto que acham que ganhei.",
+     "next": "water2"
+    },
+    {
+     "label": "Procuro onde errei.",
+     "affection": 4,
+     "text": "Também! É sempre na emenda. Sempre.",
+     "next": "water2"
+    }
+   ]
+  },
+  {
+   "id": "water2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Meu sonho é um canal que ligue os cinco clãs. Dizem que é impossível."
+   ],
+   "replies": [
+    {
+     "label": "Eu ajudo a cavar.",
+     "affection": 6,
+     "text": "Você... falou sério? Vou buscar outra pá!"
+    },
+    {
+     "label": "Vão ter que discutir a pintura das pontes.",
+     "affection": 4,
+     "text": "Hahaha! Kin vai querer tudo dourado!"
+    }
+   ]
+  },
+  {
+   "id": "fear",
+   "min": 45,
+   "label": "Do que você tem medo?",
+   "text": [
+    "De seca. E de falar tanto que ninguém perceba quando estou falando a verdade."
+   ],
+   "replies": [
+    {
+     "label": "Eu percebo.",
+     "affection": 6,
+     "text": "...É. Você percebe mesmo."
+    },
+    {
+     "label": "Então fale menos.",
+     "affection": 0,
+     "text": "Hã. Justo. ...Está difícil."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "clay",
+   "title": "Barro para o dique",
+   "desc": "Traga 20 bolas de argila para Haruto.",
+   "type": "collect",
+   "target": "minecraft:clay_ball",
+   "count": 20,
+   "offer": "O dique está chorando. Preciso de argila. Ajuda um cavador de valas?",
+   "accept": "Você salvou o arrozal! Bom, quase. Vá!",
+   "refuse": "Sem problema, eu tapo com o pé.",
+   "progress": "Meu pé já está enrugado.",
+   "complete": "Perfeito! Este dique agora tem o seu nome.",
+   "xp": 60,
+   "affection": 14,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    },
+    {
+     "item": "akujo_harvest:rice_seeds",
+     "count": 6
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "cheerful",
+ "status": "Solteiro",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "akujo_harvest:onigiri",
+   "count": 3
+  },
+  {
+   "item": "akujo_harvest:rice",
+   "count": 6
+  },
+  {
+   "item": "minecraft:cod",
+   "count": 3
+  }
+ ]
+}

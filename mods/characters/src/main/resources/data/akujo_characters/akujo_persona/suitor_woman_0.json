@@ -1,0 +1,258 @@
+{
+ "name": "Minori",
+ "title": "Guardiã dos celeiros de Kou, 25 anos",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:golden_carrot",
+   "minecraft:shield"
+  ],
+  "liked": [
+   "akujo_harvest:mantou",
+   "minecraft:wheat",
+   "minecraft:cooked_chicken"
+  ],
+  "disliked": [
+   "minecraft:poisonous_potato"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigada por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigada, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigada."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Pare aí. Nome e motivo. ...Visita? Certo. Sou Minori, guardo os celeiros. Ninguém passa fome no meu turno."
+  ],
+  "stranger": [
+   "Conte os sacos se quiser. São quatrocentos e doze."
+  ],
+  "known": [
+   "{player}. Pode passar. Você não tem cara de rato."
+  ],
+  "friend": [
+   "Guardei um pão para você. Ainda está quente. Não comente."
+  ],
+  "close": [
+   "Durmo melhor nos dias em que você aparece. Isso é um relatório, não um elogio. ...É um elogio."
+  ],
+  "heart_open": [
+   "Eu guardo coisas. É o que sei fazer. E ando com vontade de guardar você."
+  ],
+  "flirt_good": [
+   "...Repita. Mais baixo. Tem gente olhando."
+  ],
+  "love_yes": [
+   "Aceito. Vou anotar no livro do celeiro: entrada, um coração. Saída, nenhuma."
+  ],
+  "lover": [
+   "Revistei a estrada antes de você chegar. Precaução.",
+   "Sua mão está fria. Dê aqui."
+  ],
+  "date": [
+   "Uma ronda juntos. Chame de passeio, se preferir. Eu levo a lança."
+  ],
+  "wed_yes": [
+   "Um fio não é uma corrente. Gosto disso. Sim, {player}. No meu turno e fora dele."
+  ],
+  "spouse": [
+   "Portas trancadas, fogo baixo, você em casa. Tudo em ordem.",
+   "Descobri que rio dormindo. A culpa é sua."
+  ],
+  "spouse_gift": [
+   "Separei a melhor parte da despensa. Ordem da chefia, que sou eu."
+  ],
+  "hug": [
+   "...Mais um pouco. Ainda não terminei de conferir."
+  ],
+  "breakup": [
+   "Entendido. Pode ir. Eu fico de guarda mais um pouco. É só o vento nos olhos."
+  ]
+ },
+ "topics": [
+  {
+   "id": "hunger",
+   "min": 0,
+   "label": "Por que guardar celeiros?",
+   "text": [
+    "Quando eu tinha nove anos, faltou comida em um inverno. Decorei o som de um celeiro vazio. Prometi não ouvir de novo."
+   ],
+   "replies": [
+    {
+     "label": "Sinto muito por aquele inverno.",
+     "affection": 5,
+     "text": "Já passou. Mas obrigada. Pouca gente fica em silêncio na hora certa.",
+     "next": "hunger2"
+    },
+    {
+     "label": "E conseguiu?",
+     "affection": 5,
+     "text": "Dezesseis invernos sem faltar. Vou manter assim.",
+     "next": "hunger2"
+    }
+   ]
+  },
+  {
+   "id": "hunger2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Se um dia precisar, bata três vezes na porta dos fundos. Não pergunto nada."
+   ],
+   "replies": [
+    {
+     "label": "Digo o mesmo da minha porta.",
+     "affection": 6,
+     "text": "...Vou me lembrar."
+    },
+    {
+     "label": "Obrigado por confiar em mim.",
+     "affection": 3,
+     "text": "Não me faça arrepender."
+    }
+   ]
+  },
+  {
+   "id": "rest",
+   "min": 45,
+   "label": "Você descansa alguma vez?",
+   "text": [
+    "Descansar é deixar a porta sozinha."
+   ],
+   "replies": [
+    {
+     "label": "Eu fico na porta. Durma.",
+     "affection": 6,
+     "text": "Uma hora. Só uma. ...Obrigada."
+    },
+    {
+     "label": "Você é incrível.",
+     "affection": 1,
+     "text": "Sou responsável. É diferente."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "rats",
+   "title": "Dentes no celeiro",
+   "desc": "Derrote 6 ratos amaldiçoados.",
+   "type": "kill",
+   "target": "akujo_bestiary:cursed_rat",
+   "count": 6,
+   "offer": "Ratos amaldiçoados roeram três sacos. Três. Ajude-me a fechar essa conta.",
+   "accept": "Bom. Mire nos olhos.",
+   "refuse": "Compreendo. Dobro a ronda.",
+   "progress": "Ainda faltam dentes na conta.",
+   "complete": "Conta fechada. Você luta com cabeça. Gosto disso.",
+   "xp": 90,
+   "affection": 15,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 24
+    },
+    {
+     "item": "minecraft:golden_carrot",
+     "count": 4
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "stern",
+ "status": "Solteira",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:bread",
+   "count": 4
+  },
+  {
+   "item": "akujo_harvest:mantou",
+   "count": 4
+  },
+  {
+   "item": "minecraft:golden_carrot",
+   "count": 2
+  }
+ ]
+}

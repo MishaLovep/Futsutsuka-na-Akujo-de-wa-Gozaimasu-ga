@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:pink_petals"
+  },
+  {
+   "item": "minecraft:ink_sac"
+  },
+  {
+   "item": "akujo_core:qi_crystal"
+  }
+ ],
+ "result": {
+  "id": "akujo_bonds:love_letter",
+  "count": 1
+ }
+}

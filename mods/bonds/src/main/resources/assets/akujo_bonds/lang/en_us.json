@@ -16,5 +16,8 @@
  "msg.akujo.tier": "Your bond with %s is now: %s",
  "msg.akujo.quest_done": "Quest complete: %s",
  "msg.akujo.quest_ready": "%s: ready to turn in",
- "msg.akujo.quest_progress": "%s: %s/%s"
+ "msg.akujo.quest_progress": "%s: %s/%s",
+ "item.akujo_bonds.love_letter": "Love Letter",
+ "item.akujo_bonds.red_thread": "Red Thread of Fate",
+ "msg.akujo.wedding": "%s and %s are married! May the red thread never break."
 }

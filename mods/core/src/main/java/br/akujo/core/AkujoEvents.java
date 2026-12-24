@@ -18,5 +18,9 @@ public final class AkujoEvents {
     public static final Event<Harvest> HARVEST = EventFactory.createArrayBacked(Harvest.class,
             ls -> (p, s) -> { for (Harvest l : ls) l.harvest(p, s); });
 
+    /** Renome: a fama do jogador no reino. O mod Renascer escuta este evento. */
+    public static final Event<Experience> RENOWN = EventFactory.createArrayBacked(Experience.class,
+            ls -> (p, n) -> { for (Experience l : ls) l.gain(p, n); });
+
     private AkujoEvents() {}
 }

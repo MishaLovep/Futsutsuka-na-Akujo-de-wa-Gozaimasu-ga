@@ -22,7 +22,12 @@ public class Bonds {
                 Codec.INT.optionalFieldOf("chats", 0).forGetter(b -> b.chats),
                 Codec.STRING.listOf().optionalFieldOf("heard", List.of()).forGetter(b -> b.heard),
                 Codec.STRING.optionalFieldOf("memory", "").forGetter(b -> b.memory),
-                Codec.BOOL.optionalFieldOf("keepsake", false).forGetter(b -> b.keepsake)
+                Codec.BOOL.optionalFieldOf("keepsake", false).forGetter(b -> b.keepsake),
+                Codec.INT.optionalFieldOf("love", 0).forGetter(b -> b.love),
+                Codec.STRING.optionalFieldOf("stage", "").forGetter(b -> b.stage),
+                Codec.LONG.optionalFieldOf("since", -1L).forGetter(b -> b.since),
+                Codec.LONG.optionalFieldOf("love_day", -1L).forGetter(b -> b.loveDay),
+                Codec.STRING.optionalFieldOf("alias", "").forGetter(b -> b.alias)
         ).apply(i, Bond::new));
 
         public int affection;
@@ -34,8 +39,16 @@ public class Bonds {
         public String memory = "";
         public boolean keepsake;
 
+        /** Amor, à parte da amizade; stage é "", "dating" ou "married". */
+        public int love;
+        public String stage = "";
+        public long since = -1, loveDay = -1;
+        /** Nome e clã de quem não os tem na persona, como os parentes: "Nome|clã". */
+        public String alias = "";
+
         public Bond() { heard = new ArrayList<>(); }
-        private Bond(int a, boolean m, long g, long c, int n, List<String> h, String mem, boolean k) {
+        private Bond(int a, boolean m, long g, long c, int n, List<String> h, String mem, boolean k, int lv, String st, long si, long ld, String al) {
+            love = lv; stage = st; since = si; loveDay = ld; alias = al;
             affection = a; met = m; giftDay = g; chatDay = c; chats = n; heard = new ArrayList<>(h); memory = mem; keepsake = k;
         }
 
@@ -54,7 +67,8 @@ public class Bonds {
             Codec.unboundedMap(Codec.STRING, Bond.CODEC).optionalFieldOf("bonds", Map.of()).forGetter(b -> b.bonds),
             Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("active", Map.of()).forGetter(b -> b.active),
             Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("done", Map.of()).forGetter(b -> b.done),
-            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("refused", Map.of()).forGetter(b -> b.refused)
+            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("refused", Map.of()).forGetter(b -> b.refused),
+            Codec.BOOL.optionalFieldOf("blessed", false).forGetter(b -> b.blessed)
     ).apply(i, Bonds::new));
 
     public static final AttachmentType<Bonds> TYPE = AttachmentRegistry.<Bonds>builder()
@@ -66,8 +80,12 @@ public class Bonds {
     /** Dia em que cada missão foi concluída ou recusada. */
     public final Map<String, Long> done, refused;
 
-    public Bonds() { this(Map.of(), Map.of(), Map.of(), Map.of()); }
-    private Bonds(Map<String, Bond> b, Map<String, Integer> a, Map<String, Long> d, Map<String, Long> r) {
+    /** Bênção da família para o casamento. */
+    public boolean blessed;
+
+    public Bonds() { this(Map.of(), Map.of(), Map.of(), Map.of(), false); }
+    private Bonds(Map<String, Bond> b, Map<String, Integer> a, Map<String, Long> d, Map<String, Long> r, boolean bl) {
+        blessed = bl;
         bonds = new HashMap<>(b); active = new HashMap<>(a); done = new HashMap<>(d); refused = new HashMap<>(r);
     }
 

@@ -1,0 +1,159 @@
+{
+ "name": "Irmã",
+ "title": "Sua irmã caçula",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:cookie",
+   "akujo_harvest:dango"
+  ],
+  "liked": [
+   "#minecraft:flowers",
+   "minecraft:sweet_berries",
+   "minecraft:feather"
+  ],
+  "disliked": [
+   "minecraft:spider_eye"
+  ]
+ },
+ "lines": {
+  "family": [
+   "sim"
+  ],
+  "known": [
+   "Você acordou! Você acordou! Eu pulei na sua cama e nada!"
+  ],
+  "friend": [
+   "{player}! Eu vi uma borboleta do tamanho da minha cara!",
+   "Conta de novo a história da caixa que mostra gente pequena dentro!",
+   "Quando eu crescer vou ser donzela. Ou dragão. Ainda não decidi."
+  ],
+  "close": [
+   "Você é meu melhor adulto."
+  ],
+  "foe": [
+   "Hmpf! Não falo com você! ...Você está triste?"
+  ],
+  "apology": [
+   "Tá bom. Dedinho?"
+  ],
+  "rain": [
+   "Posso pular na poça? Só essa? E essa?"
+  ],
+  "night": [
+   "Não estou com sono. *boceja*"
+  ],
+  "gift_loved": [
+   "{item}!!! É todo meu? TODO?"
+  ],
+  "gift_liked": [
+   "Uau, que lindo!"
+  ],
+  "gift_neutral": [
+   "Obrigada! O que é isso?"
+  ],
+  "gift_disliked": [
+   "Eca! Eca! Eca!"
+  ],
+  "gift_again": [
+   "Mais?! A mãe disse que só um por dia."
+  ],
+  "memory_gift": [
+   "Dormi com o seu presente debaixo do travesseiro!"
+  ],
+  "struck": [
+   "...Vou contar para a mamãe!"
+  ],
+  "bye": [
+   "Tchau! Tchau! Tchau!"
+  ],
+  "bye_friend": [
+   "Volta logo? Promete? De dedinho?"
+  ],
+  "keepsake": [
+   "É o meu tesouro número um. Pode ficar. Eu tenho o número dois."
+  ],
+  "blessing": [
+   "Vai casar?! EU JOGO AS PÉTALAS! EU! Já está decidido!"
+  ]
+ },
+ "topics": [
+  {
+   "id": "story",
+   "min": 0,
+   "label": "Quer uma história?",
+   "text": [
+    "Quero a do lugar sem magia, onde as pessoas voam sentadas!"
+   ],
+   "replies": [
+    {
+     "label": "Era uma vez um pássaro de ferro...",
+     "affection": 5,
+     "text": "E ele tinha fome? O que pássaro de ferro come?!"
+    },
+    {
+     "label": "Hoje a história é sua.",
+     "affection": 5,
+     "text": "Era uma vez EU. Fim. Gostou?"
+    }
+   ]
+  },
+  {
+   "id": "brave",
+   "min": 0,
+   "label": "Você tem medo de alguma coisa?",
+   "text": [
+    "De rato de olho roxo. E de você ir embora de novo dormindo."
+   ],
+   "replies": [
+    {
+     "label": "Eu não vou a lugar nenhum.",
+     "affection": 6,
+     "text": "Dedinho? ...Dedinho."
+    },
+    {
+     "label": "Eu protejo você.",
+     "affection": 5,
+     "text": "E eu protejo você! Sou pequena, mas mordo."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "sweets",
+   "title": "Operação bolinho",
+   "desc": "Traga 4 dangos sem a mãe perceber.",
+   "type": "collect",
+   "target": "akujo_harvest:dango",
+   "count": 4,
+   "offer": "Psiu! Missão secreta! Quatro dangos. A mamãe não pode saber!",
+   "accept": "Fale baixo! Ela tem ouvido de coruja!",
+   "refuse": "Covarde! Brincadeira, eu te amo.",
+   "progress": "Cadê os dangos?",
+   "complete": "MISSÃO CUMPRIDA! Digo... missão cumprida. Shhh.",
+   "xp": 50,
+   "affection": 14,
+   "items": [
+    {
+     "item": "minecraft:sweet_berries",
+     "count": 6
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 6
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "cheerful",
+ "status": "",
+ "romance": false,
+ "keepsake": [
+  {
+   "item": "minecraft:emerald",
+   "count": 5
+  }
+ ]
+}

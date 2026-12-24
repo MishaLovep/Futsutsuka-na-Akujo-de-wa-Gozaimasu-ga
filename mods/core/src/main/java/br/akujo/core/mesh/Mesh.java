@@ -48,7 +48,9 @@ public final class Mesh {
     Mesh lift(float k) {
         if (k == 0) return this;
         for (int i = 0; i < d.length; i += 8) {
-            float x = d[i + 5], y = d[i + 6] + k, z = d[i + 7], l = Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z));
+            float x = d[i + 5], y = d[i + 6] + k, z = d[i + 7];
+            if (y < .1f) y = .5f; // faces de baixo ficariam pretas
+            float l = Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z));
             d[i + 5] = x / l; d[i + 6] = y / l; d[i + 7] = z / l;
         }
         return this;

@@ -1,0 +1,159 @@
+{
+ "name": "Irmão",
+ "title": "Seu irmão mais velho",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:iron_sword",
+   "akujo_harvest:onigiri"
+  ],
+  "liked": [
+   "minecraft:cooked_beef",
+   "minecraft:arrow",
+   "minecraft:bow"
+  ],
+  "disliked": [
+   "minecraft:poppy"
+  ]
+ },
+ "lines": {
+  "family": [
+   "sim"
+  ],
+  "known": [
+   "E aí, dorminhoco. Digo, dorminhoca. Digo... você."
+  ],
+  "friend": [
+   "{player}! Aposto uma corrida até a ponte. Quem perder lava a louça.",
+   "Você acordou estranho hoje. Mais esperto. Não gostei, quero de volta quem perdia para mim.",
+   "Se alguém mexer com você, me fala. Eu também não faço nada, mas a gente faz junto."
+  ],
+  "close": [
+   "Eu reclamo, mas você sabe. Certo? Certo."
+  ],
+  "foe": [
+   "Não estou falando com você. Isto não conta."
+  ],
+  "apology": [
+   "Tá, tá. Mas a louça é sua por uma semana."
+  ],
+  "rain": [
+   "Luta na lama?"
+  ],
+  "wounded": [
+   "Você está sangrando! A mãe vai ME matar!"
+  ],
+  "gift_loved": [
+   "SÉRIO?! {item}?! Retiro tudo o que falei hoje!"
+  ],
+  "gift_liked": [
+   "Opa! Valeu!"
+  ],
+  "gift_neutral": [
+   "Hm, legal."
+  ],
+  "gift_disliked": [
+   "Isso é troco daquela vez do sapo, né?"
+  ],
+  "gift_again": [
+   "De novo? O que você quebrou?"
+  ],
+  "memory_helped": [
+   "Contei para todo mundo que fui eu que ensinei."
+  ],
+  "struck": [
+   "Ah, é assim?! A mãe está vendo?"
+  ],
+  "bye": [
+   "Vai lá!"
+  ],
+  "bye_friend": [
+   "Traz alguma coisa!"
+  ],
+  "keepsake": [
+   "Toma. Treinei a vida toda com isto. Você vai usar melhor."
+  ],
+  "blessing": [
+   "VOCÊ está namorando? Quem é? É cego? Brincadeira! Estou feliz por você. De verdade."
+  ]
+ },
+ "topics": [
+  {
+   "id": "dream",
+   "min": 0,
+   "label": "O que você quer ser?",
+   "text": [
+    "Guarda dos Olhos de Águia! Ou cozinheiro. Os dois têm facas."
+   ],
+   "replies": [
+    {
+     "label": "Seja os dois.",
+     "affection": 5,
+     "text": "Guarda-cozinheiro! Ninguém nunca pensou nisso!"
+    },
+    {
+     "label": "Você dorme em serviço.",
+     "affection": 3,
+     "text": "Ei! Uma vez! Está bem, três."
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "min": 0,
+   "label": "Lembra de quando éramos crianças?",
+   "text": [
+    "Você me salvou do ganso. Jurei nunca contar a ninguém. Então: nunca aconteceu."
+   ],
+   "replies": [
+    {
+     "label": "Que ganso?",
+     "affection": 5,
+     "text": "Exato. É por isso que você é meu parente favorito."
+    },
+    {
+     "label": "O ganso ainda vive.",
+     "affection": 5,
+     "text": "NÃO DIGA ISSO."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "spar",
+   "title": "Treino de verdade",
+   "desc": "Derrote 10 zumbis.",
+   "type": "kill",
+   "target": "minecraft:zombie",
+   "count": 10,
+   "offer": "Quero ver se você serve para a guarda. Dez mortos-vivos. Topa?",
+   "accept": "Vou contar, hein!",
+   "refuse": "Medo? Eu também teria.",
+   "progress": "Só isso até agora?",
+   "complete": "Dez! Está bem, você é mais forte que eu. Não conta para ninguém.",
+   "xp": 80,
+   "affection": 12,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    },
+    {
+     "item": "minecraft:arrow",
+     "count": 32
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "cheerful",
+ "status": "Solteiro",
+ "romance": false,
+ "keepsake": [
+  {
+   "item": "minecraft:diamond_sword",
+   "count": 1
+  }
+ ]
+}

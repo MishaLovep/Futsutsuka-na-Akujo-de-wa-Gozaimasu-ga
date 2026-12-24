@@ -29,7 +29,8 @@ public class TreeScreen extends Screen {
     public TreeScreen() { super(Component.translatable("key.akujo.tree")); }
 
     /** Enquadra a árvore inteira ao abrir. */
-    @Override protected void init() { zoom = Math.clamp(Math.min(width, (height - 56) * 1.1f) / 520f, 0.45f, 1.2f); }
+    @Override protected void init() {
+        addRenderableWidget(new Ui.Btn(width / 2 + 142, 10, 60, 18, Component.translatable("screen.akujo.sheet"), theme, () -> minecraft.setScreen(new StatusScreen()))); zoom = Math.clamp(Math.min(width, (height - 56) * 1.1f) / 520f, 0.45f, 1.2f); }
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public boolean mouseDragged(double x, double y, int b, double dx, double dy) { panX += dx; panY += dy; return true; }
@@ -50,7 +51,7 @@ public class TreeScreen extends Screen {
 
     @Override public boolean mouseClicked(double x, double y, int b) {
         Tree.Node n = at(x, y);
-        if (n != null && can(n)) { ClientPlayNetworking.send(new RpgPackets.Unlock(n.id())); return true; }
+        if (n != null && can(n)) { ClientPlayNetworking.send(new RpgPackets.Act("node", n.id())); return true; }
         return super.mouseClicked(x, y, b);
     }
 
@@ -112,10 +113,13 @@ public class TreeScreen extends Screen {
         g.drawString(font, pts, width / 2 + 116 - font.width(pts), 16, theme.light ? 0xFF2E7A3A : 0xFF9AF0A0, !theme.light);
         Ui.bar(g, width / 2 - 116, 31, 232, 4, s.xp() / (float) RpgData.needed(s.level()), 0xFF7A5A22, 0xFFFFE28A, theme);
         g.drawCenteredString(font, Component.translatable("screen.akujo.tree_help"), width / 2, height - 14, 0xFFD8C8B0);
+        renderables(g, mx, my, dt);
         Tree.Node n = at(mx, my);
         if (n != null) g.renderComponentTooltip(font, tooltip(n), mx, my);
         g.pose().popPose();
     }
+
+    private void renderables(GuiGraphics g, int mx, int my, float dt) { for (var c : children()) if (c instanceof net.minecraft.client.gui.components.Renderable r) r.render(g, mx, my, dt); }
 
     private List<Component> tooltip(Tree.Node n) {
         List<Component> t = new ArrayList<>();

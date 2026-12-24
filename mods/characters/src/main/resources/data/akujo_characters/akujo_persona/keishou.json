@@ -167,6 +167,9 @@
    ]
   }
  ],
+ "mood": "gentle",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_messenger_flame",

@@ -2,6 +2,36 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.3.0: Renascer (24/12/2026)
+
+Mundos da 0.2 continuam funcionando: quem já escolheu um clã fica com ele e ganha uma família. As pessoas com quem se pode casar moram nas sedes dos clãs e só aparecem em áreas ainda não exploradas ou em mundos novos.
+
+### A história
+- Você morre no seu mundo e renasce no reino, numa abertura contada em cenas
+- O clã é sorteado: terra, fogo, metal, madeira ou água. O convite para escolher clã saiu
+- A posição também: gente do povo (50%), gente da Corte (28%), nobreza do clã (16%) ou casa principal (6%), cada uma com casa, vantagem e herança próprias
+- Família completa: pai, mãe, avó e irmãos com nome, conversas e missões
+- História principal em cinco capítulos, contada pela avó, até o Dragão Celestial
+- Renome: missões e batalhas fazem seu nome crescer e sua posição subir
+
+### Relacionamentos
+- Dez pessoas adultas, uma dupla por clã, com quem se pode namorar e casar
+- Paquera, passeios, Carta de Amor, bênção da família e pedido com o Fio Vermelho do Destino
+- Quem se casa com você acompanha suas viagens, muda de casa e dá presentes
+- Conversa do dia a dia com todos: dia, conselhos, preocupações e fofocas que revelam presentes preferidos
+- Sete temperamentos: o mesmo jeito de responder agrada a uns e irrita outros
+- Estado civil à vista nas conversas
+
+### RPG
+- Ficha do personagem (N) com cinco atributos; dois pontos por nível
+- Cinco vocações a partir do nível 8, cada uma com um dom e uma técnica (X)
+- Esquiva com um instante de invulnerabilidade (Z)
+
+### Arsenal dos Clãs
+- 90 armas e ferramentas: duas armas e quatro ferramentas por clã, em três graus
+- Aprendiz equivale ao ferro, Mestre ao diamante e Lendário à netherita
+- Efeitos próprios: Shu queima e funde minérios, Kou cava em área, Ran derruba árvores inteiras, Kin rende moedas, Gen congela
+
 ## 0.2.0: O Reino dos Cinco Clãs (24/12/2026)
 
 **Crie um mundo novo para esta versão.** O reino é gerado junto com o mundo, e mundos da 0.1 usavam o Terralith, que saiu do pacote.

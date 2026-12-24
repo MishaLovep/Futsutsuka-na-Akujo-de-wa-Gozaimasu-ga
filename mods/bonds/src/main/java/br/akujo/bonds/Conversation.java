@@ -23,10 +23,13 @@ import java.util.UUID;
 /** Conversa em andamento. O servidor decide tudo; o cliente só mostra a fala e devolve o índice escolhido. */
 public final class Conversation {
     private static final Map<UUID, Conversation> OPEN = new HashMap<>();
+    /** Itens que ninguém dá de presente sem querer. */
+    private static final List<String> KEEP = List.of("akujo_map:realm_map", "akujo_recipes:compendium", "akujo_core:court_invitation", "akujo_bonds:love_letter", "akujo_bonds:red_thread");
     private static final int CHATS_PER_DAY = 3;
 
     private final ServerPlayer p;
     private final Entity entity;
+    private final Speaker sp;
     private final Persona body, who;
     private final Bonds.Bond bond;
     private final RandomSource r;
@@ -34,14 +37,15 @@ public final class Conversation {
     private final List<String> labels = new ArrayList<>();
 
     private Conversation(ServerPlayer p, Entity e, Persona body, Persona who) {
-        this.p = p; this.entity = e; this.body = body; this.who = who; this.r = p.getRandom();
+        this.p = p; this.entity = e; this.sp = (Speaker) e; this.body = body; this.who = who; this.r = p.getRandom();
         this.bond = Bonds.of(p).with(who.id);
     }
 
     public static boolean open(ServerPlayer p, Entity e, Speaker s) {
-        Persona body = Personas.ALL.get(s.personaId()), who = Personas.ALL.getOrDefault(s.soulId(), body);
+        Persona body = Personas.ALL.get(s.personaFor(p)), who = s.personaFor(p).equals(s.personaId()) ? Personas.ALL.getOrDefault(s.soulId(), body) : body;
         if (body == null) return false;
         Conversation c = new Conversation(p, e, body, who);
+        if (!s.givenName().isEmpty() && body.id.equals(s.personaId())) c.bond.alias = s.givenName() + "|" + s.clanId();
         OPEN.put(p.getUUID(), c);
         s.startTalking(p);
         Quests.onTalk(p, who.id);
@@ -79,6 +83,10 @@ public final class Conversation {
     }
 
     private String pickGreeting() {
+        if (bond.stage.equals("married") && r.nextInt(3) > 0 && who.lines.containsKey("spouse")) return who.line(r, "spouse");
+        if (bond.stage.equals("dating") && r.nextInt(2) > 0 && who.lines.containsKey("lover")) return who.line(r, "lover");
+        String rank = Cultivator.of(p).rank;
+        if (!rank.isEmpty() && bond.affection < 45 && bond.affection > -20 && r.nextInt(5) == 0 && Smalltalk.of(who).has("rank_" + rank) && !who.lines.containsKey("family")) return Smalltalk.of(who).line(r, "rank_" + rank);
         if (swapped() && r.nextInt(3) > 0) return who.line(r, "swapped");
         if (ModEffects.isCursed(p) && who.lines.containsKey("cursed")) return who.line(r, "cursed");
         if (p.getHealth() < p.getMaxHealth() * 0.45f && who.lines.containsKey("wounded")) return who.line(r, "wounded");
@@ -102,7 +110,15 @@ public final class Conversation {
         Clan c = Cultivator.of(p).clan();
         text = text.replace("{player}", p.getGameProfile().getName())
                 .replace("{clan}", c == null ? "nenhum" : Character.toUpperCase(c.id.charAt(0)) + c.id.substring(1));
-        ServerPlayNetworking.send(p, new BondPackets.Talk(entity.getId(), body.name + "|" + body.title + "|" + body.clan, bond.affection, text, List.copyOf(labels)));
+        ServerPlayNetworking.send(p, new BondPackets.Talk(entity.getId(), name() + "|" + body.title + status() + "|" + (sp.clanId().isEmpty() ? body.clan : sp.clanId()), bond.affection, text, List.copyOf(labels)));
+    }
+
+    private String name() { return sp.givenName().isEmpty() ? body.name : sp.givenName(); }
+
+    private String status() {
+        if (sp.spouse() != null) return " · Casamento com " + sp.spouseName();
+        if (bond.stage.equals("dating")) return " · Namorando você";
+        return switch (body.status) { case "" -> ""; default -> " · " + body.status; };
     }
 
     private void begin() { labels.clear(); actions.clear(); }
@@ -123,18 +139,25 @@ public final class Conversation {
             List<Persona.Topic> ts = new ArrayList<>(who.topics.stream().filter(t -> bond.affection >= t.min()).toList());
             java.util.Collections.shuffle(ts, new java.util.Random(Quests.day(p) * 31 + who.id.hashCode()));
             ts.sort(java.util.Comparator.comparing(t -> bond.heard.contains(t.id())));
+            ts.removeIf(t -> t.min() >= 999); // continuação de outro assunto
             ts.stream().limit(3).forEach(t -> option(t.label(), () -> topic(t)));
+            option("Conversar um pouco...", this::chat);
+            if (Romance.open(who, sp, p) && bond.affection >= Bonds.Tier.FRIEND.min) option("§d♥§r " + (bond.stage.isEmpty() ? "Falar do coração" : "Nós dois"), this::heart);
+            if (who.lines.containsKey("blessing") && !Romance.partner(p).isEmpty() && !Romance.married(p) && !Bonds.of(p).blessed)
+                option("§d♥§r Encontrei alguém especial.", () -> { Bonds.of(p).blessed = true; menu(who.line(r, "blessing")); });
         } else option("Quero me desculpar.", () -> {
             addAffection(p, who.id, 6);
             menu(who.line(r, "apology", "stranger"));
         });
         ItemStack held = p.getMainHandItem();
-        if (!held.isEmpty()) option("§d[Presentear]§r " + held.getHoverName().getString(), this::gift);
+        if (!held.isEmpty() && !KEEP.contains(BuiltInRegistries.ITEM.getKey(held.getItem()).toString())) option("§d[Presentear]§r " + held.getHoverName().getString(), this::gift);
         option("Até logo.", () -> { begin(); send(who.line(r, bond.affection >= 45 ? "bye_friend" : "bye", "bye")); close(); });
         send(text);
     }
 
-    private void topic(Persona.Topic t) {
+    private void topic(Persona.Topic t) { topic(t, ""); }
+
+    private void topic(Persona.Topic t, String before) {
         begin();
         if (!bond.heard.contains(t.id())) bond.heard.add(t.id());
         long day = Quests.day(p);
@@ -142,10 +165,162 @@ public final class Conversation {
         boolean counts = bond.chats < CHATS_PER_DAY;
         for (Persona.Reply rep : t.replies()) option(rep.label(), () -> {
             if (counts) { bond.chats++; addAffection(p, who.id, rep.affection()); }
+            if (!rep.next().isEmpty()) for (Persona.Topic n : who.topics) if (n.id().equals(rep.next())) { topic(n, rep.text() + "\n"); return; }
             keepsakeOr(rep.text());
         });
-        String text = t.text().get(r.nextInt(t.text().size()));
+        String text = before + t.text().get(r.nextInt(t.text().size()));
         if (t.replies().isEmpty()) menu(text); else send(text);
+    }
+
+    // ---------- Conversa do dia a dia
+
+    private void chat() {
+        begin();
+        Smalltalk.Mood m = Smalltalk.of(who);
+        option("Como foi o seu dia?", () -> respond(m.line(r, "day"), 3));
+        option("Queria um conselho.", () -> respond(m.line(r, "advice"), 2));
+        option("O que está preocupando você?", () -> respond(bond.affection >= 12 ? m.line(r, "worry") : m.line(r, "private"), bond.affection >= 12 ? 4 : 0));
+        option("Alguma novidade por aí?", this::gossip);
+        option("Voltar a outros assuntos.", () -> menu(m.line(r, "back")));
+        send(m.line(r, "chat"));
+    }
+
+    /** O personagem fala e o jogador escolhe um jeito de responder; o temperamento decide se cai bem. */
+    private void respond(String text, int worth) {
+        begin();
+        if (worth == 0) { chatBack(text); return; }
+        long day = Quests.day(p);
+        if (bond.chatDay != day) { bond.chatDay = day; bond.chats = 0; }
+        boolean counts = bond.chats < CHATS_PER_DAY;
+        Smalltalk.Mood m = Smalltalk.of(who);
+        List<String> ways = new ArrayList<>(List.of(Smalltalk.WAYS));
+        java.util.Collections.shuffle(ways, new java.util.Random(r.nextLong()));
+        String sure = m.likes().get(r.nextInt(m.likes().size()));
+        ways.remove(sure);
+        ways = new ArrayList<>(ways.subList(0, 2));
+        ways.add(r.nextInt(3), sure);
+        for (String w : ways) option(Smalltalk.label(r, w), () -> {
+            boolean good = m.likes().contains(w), bad = m.hates().contains(w);
+            if (counts) { bond.chats++; addAffection(p, who.id, good ? worth : bad ? -2 : 1); }
+            chatBack(m.line(r, good ? "good_" + w : bad ? "bad" : "ok"));
+        });
+        send(text);
+    }
+
+    private void chatBack(String text) {
+        begin();
+        option("Vamos falar de outra coisa.", this::chat);
+        option("Voltar.", () -> menu(Smalltalk.of(who).line(r, "back")));
+        send(text);
+    }
+
+    /** Fofoca útil: revela um presente que outra pessoa adora. */
+    private void gossip() {
+        List<Persona> l = Personas.ALL.values().stream().filter(q -> q != who && q != body && !q.loved.isEmpty() && !q.loved.getFirst().startsWith("#") && !q.lines.containsKey("family")).toList();
+        if (l.isEmpty()) { chatBack(Smalltalk.of(who).line(r, "back")); return; }
+        Persona o = l.get(r.nextInt(l.size()));
+        String it = o.loved.get(r.nextInt(o.loved.size()));
+        if (it.startsWith("#")) it = o.loved.getFirst();
+        chatBack(Smalltalk.of(who).line(r, "gossip").replace("{other}", o.name).replace("{item}", new ItemStack(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(it))).getHoverName().getString()));
+    }
+
+    // ---------- Coração
+
+    private boolean loveToday() { return bond.loveDay == Quests.day(p); }
+
+    private void heartBack(String text) {
+        begin();
+        option("Continuar.", this::heart);
+        option("Voltar.", () -> menu(who.line(r, "bye_friend", "friend")));
+        send(text);
+    }
+
+    private void heart() {
+        begin();
+        long day = Quests.day(p);
+        switch (bond.stage) {
+            case "" -> {
+                if (!loveToday()) option("Dizer o que admiro em você.", this::flirt);
+                option("Quer namorar comigo?" + (has("love_letter") ? "" : " §7(leve uma Carta de Amor)"), () -> {
+                    if (!has("love_letter")) { heartBack(who.line(r, "love_wait")); return; }
+                    if (bond.love < Romance.LOVE_DATE || bond.affection < Romance.AFF_DATE) { heartBack(who.line(r, "love_early")); return; }
+                    Romance.take(p, Romance.item("love_letter"));
+                    bond.stage = "dating"; bond.since = day;
+                    addAffection(p, who.id, 10);
+                    heartBack(who.line(r, "love_yes"));
+                });
+                option("Voltar.", () -> menu(who.line(r, "friend")));
+                send(who.line(r, bond.love < Romance.LOVE_DATE ? "heart_shy" : "heart_open", "friend"));
+            }
+            case "dating" -> {
+                if (!loveToday()) option("Vamos dar um passeio?", () -> {
+                    bond.loveDay = day; Romance.addLove(bond, 12); addAffection(p, who.id, 5);
+                    sp.follow(p, 20 * 180);
+                    begin(); send(who.line(r, "date")); close();
+                });
+                option("Quero me casar com você." + (has("red_thread") ? "" : " §7(leve um Fio Vermelho)"), this::propose);
+                option("É melhor terminarmos.", () -> sure("Terminar o namoro?", () -> { bond.stage = ""; bond.love = 0; addAffection(p, who.id, -25); menu(who.line(r, "breakup")); }));
+                option("Voltar.", () -> menu(who.line(r, "lover")));
+                send(who.line(r, "lover"));
+            }
+            default -> {
+                if (!loveToday()) {
+                    option("Como foi o seu dia, meu bem?", () -> {
+                        bond.loveDay = day; Romance.addLove(bond, 5); addAffection(p, who.id, 3);
+                        if (!who.keepsake.isEmpty()) Quests.give(p, List.of(who.keepsake.get(r.nextInt(who.keepsake.size()))));
+                        heartBack(who.line(r, "spouse_gift"));
+                    });
+                }
+                option("Dar um abraço.", () -> { p.heal(4); p.serverLevel().sendParticles(ParticleTypes.HEART, entity.getX(), entity.getY() + 2, entity.getZ(), 5, .4, .2, .4, 0); heartBack(who.line(r, "hug")); });
+                if (sp.following()) { option("Espere por aqui.", () -> { sp.follow(p, 0); menu(who.line(r, "stay")); }); option("Que tal morarmos aqui?", () -> { sp.follow(p, 0); sp.settle(); menu(who.line(r, "settle")); }); }
+                else option("Venha comigo.", () -> { sp.follow(p, -1); begin(); send(who.line(r, "come")); close(); });
+                option("Precisamos nos separar.", () -> sure("Encerrar o casamento?", () -> { bond.stage = ""; bond.love = 0; Bonds.of(p).blessed = false; sp.setSpouse(null); sp.follow(p, 0); addAffection(p, who.id, -60); menu(who.line(r, "breakup")); }));
+                option("Voltar.", () -> menu(who.line(r, "spouse")));
+                send(who.line(r, "spouse"));
+            }
+        }
+    }
+
+    private boolean has(String item) { return p.getInventory().hasAnyMatching(s -> s.is(Romance.item(item))); }
+
+    private void flirt() {
+        begin();
+        Smalltalk.Mood m = Smalltalk.of(who);
+        List<String> ways = new ArrayList<>(List.of(Smalltalk.WAYS));
+        java.util.Collections.shuffle(ways, new java.util.Random(r.nextLong()));
+        String sure = m.likes().get(r.nextInt(m.likes().size()));
+        ways.remove(sure); ways = new ArrayList<>(ways.subList(0, 2)); ways.add(r.nextInt(3), sure);
+        for (String w : ways) option(Smalltalk.label(r, "love_" + w), () -> {
+            boolean good = m.likes().contains(w), bad = m.hates().contains(w);
+            bond.loveDay = Quests.day(p);
+            Romance.addLove(bond, good ? 14 : bad ? 0 : 6);
+            addAffection(p, who.id, good ? 4 : bad ? -2 : 1);
+            heartBack(who.line(r, good ? "flirt_good" : bad ? "flirt_bad" : "flirt_ok"));
+        });
+        send(who.line(r, "flirt_ask"));
+    }
+
+    private void propose() {
+        long day = Quests.day(p);
+        boolean family = Personas.ALL.containsKey("mother") && Bonds.of(p).with("mother").met;
+        if (!has("red_thread")) { heartBack(who.line(r, "love_wait")); return; }
+        if (bond.love < Romance.LOVE_WED || day - bond.since < Romance.DAYS_WED) { heartBack(who.line(r, "wed_early")); return; }
+        if (family && !Bonds.of(p).blessed) { heartBack(who.line(r, "wed_family")); return; }
+        Romance.take(p, Romance.item("red_thread"));
+        bond.stage = "married"; bond.since = day; bond.loveDay = day;
+        sp.setSpouse(p);
+        Romance.ceremony(p, entity, name());
+        addAffection(p, who.id, 30);
+        br.akujo.core.AkujoEvents.EXPERIENCE.invoker().gain(p, 200);
+        br.akujo.core.AkujoEvents.RENOWN.invoker().gain(p, 25);
+        heartBack(who.line(r, "wed_yes"));
+    }
+
+    private void sure(String q, Runnable yes) {
+        begin();
+        option("Sim, já decidi.", yes);
+        option("Não. Esqueça o que eu disse.", this::heart);
+        send("(" + q + " Esta decisão pesa sobre o laço de vocês.)");
     }
 
     private void offer(Persona.Quest q) {

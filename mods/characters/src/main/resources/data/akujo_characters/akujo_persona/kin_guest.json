@@ -1,0 +1,31 @@
+{
+ "name": "Parente",
+ "title": "Gente da casa",
+ "clan": "kou",
+ "gifts": {
+  "loved": [],
+  "liked": [],
+  "disliked": []
+ },
+ "lines": {
+  "first": [
+   "Boa tarde. Procura alguém da casa?"
+  ],
+  "stranger": [
+   "Boa tarde. Esteja à vontade no quintal.",
+   "Está tudo bem por aqui, obrigado por perguntar."
+  ],
+  "known": [
+   "De volta? Aceita um chá?"
+  ],
+  "bye": [
+   "Vá em paz."
+  ]
+ },
+ "topics": [],
+ "quests": [],
+ "mood": "rustic",
+ "status": "",
+ "romance": false,
+ "keepsake": []
+}

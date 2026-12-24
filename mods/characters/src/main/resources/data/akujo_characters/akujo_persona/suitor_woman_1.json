@@ -1,0 +1,258 @@
+{
+ "name": "Kaede",
+ "title": "Mestra dos fogos de Shu, 24 anos",
+ "clan": "shu",
+ "gifts": {
+  "loved": [
+   "minecraft:firework_rocket",
+   "minecraft:gunpowder"
+  ],
+  "liked": [
+   "minecraft:blaze_powder",
+   "minecraft:red_dye",
+   "akujo_harvest:dango"
+  ],
+  "disliked": [
+   "minecraft:wet_sponge"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigada por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigada, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigada."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "Três, dois... ABAIXE-SE! ...Hm. Falhou. Oi! Sou Kaede, faço fogos de artifício. E buracos no telhado."
+  ],
+  "stranger": [
+   "Minhas sobrancelhas? Estão crescendo. Obrigada por perguntar."
+  ],
+  "known": [
+   "{player}! Chegou na hora da parte perigosa!"
+  ],
+  "friend": [
+   "Fiz um foguete com a cor da sua roupa. Explodiu lindamente. Isso é bom!"
+  ],
+  "close": [
+   "Quando está tudo escuro, antes de o foguete abrir, sabe em quem eu penso? Adivinhou."
+  ],
+  "heart_open": [
+   "É assim: tem um pavio aqui dentro e você vive chegando perto com um fósforo."
+  ],
+  "flirt_good": [
+   "BUM! Ouviu? Foi aqui dentro. Não tem conserto, não."
+  ],
+  "love_yes": [
+   "SIM! Todo mundo para trás, vou soltar TODOS de uma vez!"
+  ],
+  "lover": [
+   "Você ainda tem as duas sobrancelhas. Que sorte namorar você.",
+   "Inventei uma cor nova. Chamei de {player}. É barulhenta e bonita."
+  ],
+  "date": [
+   "Vamos para um lugar bem escuro! ...Para ver os fogos! Os fogos!"
+  ],
+  "wed_yes": [
+   "Um fio vermelho! Parece um pavio! Acende comigo? Sim, sim, SIM!"
+  ],
+  "spouse": [
+   "Bom dia! Só explodiu uma coisa hoje!",
+   "Nossa casa é a única do reino com saída de emergência em todos os cômodos."
+  ],
+  "spouse_gift": [
+   "Fiz para você! Não aponte para o rosto. Nem para o meu."
+  ],
+  "hug": [
+   "Cuidado com o bolso esquerdo. É sério."
+  ],
+  "breakup": [
+   "Ah. Então apagou... Está tudo bem. Fogo de artifício é assim, né? Bonito e depois escuro."
+  ]
+ },
+ "topics": [
+  {
+   "id": "spark",
+   "min": 0,
+   "label": "Como você começou com fogos?",
+   "text": [
+    "Meu pai fazia pólvora para guerra. Eu quis saber se dava para usar a mesma coisa para fazer gente sorrir. Dá!"
+   ],
+   "replies": [
+    {
+     "label": "Isso é lindo.",
+     "affection": 4,
+     "text": "Né?! E barulhento!",
+     "next": "spark2"
+    },
+    {
+     "label": "Quantos dedos você tem?",
+     "affection": 5,
+     "text": "Dez! Hoje! Hahaha!",
+     "next": "spark2"
+    }
+   ]
+  },
+  {
+   "id": "spark2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Na Festa Qixi quero abrir uma flor que cubra o reino inteiro, para as cinco regiões verem ao mesmo tempo."
+   ],
+   "replies": [
+    {
+     "label": "Quero estar ao seu lado nesse dia.",
+     "affection": 6,
+     "text": "...Vou guardar o melhor lugar. O segundo melhor é o meu."
+    },
+    {
+     "label": "E se chover?",
+     "affection": 3,
+     "text": "Aí eu invento fogos que gostam de água. Boa ideia! Anota!"
+    }
+   ]
+  },
+  {
+   "id": "quiet",
+   "min": 45,
+   "label": "Você fica quieta alguma vez?",
+   "text": [
+    "Depois do último estouro. Tem um silêncio de um segundo em que ninguém respira. Eu faço tudo isso por aquele segundo."
+   ],
+   "replies": [
+    {
+     "label": "Eu também amo esse segundo.",
+     "affection": 6,
+     "text": "Então vamos dividir. Meio segundo para cada."
+    },
+    {
+     "label": "Quem diria.",
+     "affection": 3,
+     "text": "Shhh. Segredo."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "powder",
+   "title": "Pólvora colorida",
+   "desc": "Traga 10 pólvoras para Kaede.",
+   "type": "collect",
+   "target": "minecraft:gunpowder",
+   "count": 10,
+   "offer": "Acabou a pólvora! Tem uns bichos verdes que andam por aí cheios dela. Consegue dez?",
+   "accept": "Não deixe eles abraçarem você!",
+   "refuse": "Sábio. Muito sábio.",
+   "progress": "Já ouvi estouros. Foi você?",
+   "complete": "Você está sem chamuscar! Impressionante! Toma!",
+   "xp": 80,
+   "affection": 15,
+   "items": [
+    {
+     "item": "minecraft:firework_rocket",
+     "count": 16
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 20
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "cheerful",
+ "status": "Solteira",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:firework_rocket",
+   "count": 8
+  },
+  {
+   "item": "akujo_harvest:dango",
+   "count": 3
+  },
+  {
+   "item": "akujo_core:flame_talisman",
+   "count": 2
+  }
+ ]
+}

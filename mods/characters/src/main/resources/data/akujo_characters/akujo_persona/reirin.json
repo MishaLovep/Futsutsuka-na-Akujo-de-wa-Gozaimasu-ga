@@ -301,6 +301,9 @@
    "min": 12
   }
  ],
+ "mood": "gentle",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:exorcist_bow",

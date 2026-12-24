@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Oba, conversa! Puxe um banco. Ou uma pedra. A pedra é mais firme.",
+  "Eu estava justamente procurando uma desculpa para parar de trabalhar!"
+ ],
+ "back": [
+  "Vamos, vamos, o que mais?",
+  "Ainda tenho fôlego. Pergunte!"
+ ],
+ "day": [
+  "O galo cantou, eu respondi, ele ficou ofendido. Desde então não nos falamos.",
+  "Vendi um balde furado como regador. Os dois lados saíram felizes!",
+  "Perdi o chapéu, achei o chapéu, era de outra pessoa. Um dia cheio."
+ ],
+ "advice": [
+  "Leve sempre comida a mais. Você nunca sabe se vai encontrar um amigo ou um dia ruim.",
+  "Se a estrada tiver lanternas, siga. Se tiver olhos roxos, corra."
+ ],
+ "worry": [
+  "Rio alto porque o silêncio me assusta um pouco. Pronto, falei. Não espalhe!",
+  "Acha que as pessoas se lembram de mim depois que eu viro a esquina?"
+ ],
+ "private": [
+  "Segredo! Pague com amizade e eu vendo barato."
+ ],
+ "good_humor": [
+  "Ha! Essa eu vou roubar e contar como se fosse minha!"
+ ],
+ "good_curious": [
+  "Ah, você QUER mesmo saber? Então preste atenção, porque melhora!"
+ ],
+ "ok": [
+  "Pois é, pois é!"
+ ],
+ "bad": [
+  "Eita. Quanta seriedade. Alguém pisou no seu pé?"
+ ],
+ "gossip": [
+  "Você não ouviu de mim, mas {other} ficou louco de alegria com {item}. LOUCO!",
+  "Quer moleza com {other}? {item}. Pronto. De nada!"
+ ],
+ "rank_common": [
+  "Gente como a gente! Venha cá, tem lugar no banco!"
+ ],
+ "rank_court": [
+  "Olha só, alguém da Corte! Conte tudo, o que servem lá no almoço?"
+ ],
+ "rank_noble": [
+  "Nossa, que roupa! Posso encostar? Brincadeira. Ou não."
+ ],
+ "rank_heir": [
+  "Preciso me curvar? Minhas costas estão péssimas, vale um aceno?"
+ ],
+ "likes": [
+  "humor",
+  "curious"
+ ],
+ "hates": [
+  "direct"
+ ]
+}

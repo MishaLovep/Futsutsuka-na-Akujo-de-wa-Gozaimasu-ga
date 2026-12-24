@@ -396,6 +396,7 @@ final class Build {
             default -> { c.npc(Cast.CLAN_MAN, p.index(), 2, 1, -9); c.npc(Cast.CLAN_WOMAN, p.index(), -2, 1, -8); }
         }
         c.npc(Cast.COURT_LADY, 0, 0, 6); c.npc(Cast.COURT_LADY, -5, 0, 2);
+        c.npc(Cast.SUITOR_MAN, p.index(), -8, 0, 4); c.npc(Cast.SUITOR_WOMAN, p.index(), 8, 0, 4);
         if (c.r.nextBoolean()) c.npc(Cast.MERCHANT, 5, 0, 16);
     }
 

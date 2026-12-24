@@ -16,11 +16,12 @@ public class CharacterModel {
     public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, legR, legL, skirt, hair, shawl, cloak, held;
     public final boolean female, clasped;
     private final Cast cast;
+    private final int variant;
 
-    public CharacterModel(Cast c) {
-        cast = c;
-        female = switch (c) { case GYOUMEI, SHINU, UNRAN, KEIKOU, KEISHOU, EAGLE_GUARD, SOUTHERN_VILLAGER, MERCHANT, TRAVELER, CLAN_MAN -> false; default -> true; };
-        clasped = female && c != Cast.TOUSETSU && c != Cast.LEELEE && c != Cast.INNKEEPER;
+    public CharacterModel(Cast c, int v) {
+        cast = c; variant = v;
+        female = switch (c) { case GYOUMEI, SHINU, UNRAN, KEIKOU, KEISHOU, EAGLE_GUARD, SOUTHERN_VILLAGER, MERCHANT, TRAVELER, CLAN_MAN, FATHER, BROTHER, SUITOR_MAN -> false; default -> true; };
+        clasped = female && c != Cast.TOUSETSU && c != Cast.LEELEE && c != Cast.INNKEEPER && c != Cast.SISTER && c != Cast.SUITOR_WOMAN;
         root.lift = 0.25f;
         legR = root.child(-1.95, 12, 0); legL = root.child(1.95, 12, 0);
         for (Part l : new Part[]{legR, legL}) l.add(Mesh.box(-2, -12, -2, 4, 12, 4, 0, 16, T, -0.02));
@@ -34,6 +35,7 @@ public class CharacterModel {
         arm(armR, aw, -1); arm(armL, aw, 1);
         held = armR.child(0, -10, 1.6);
         head = torso.child(0, 12, 0);
+        head.lift = .9f; skirt.lift = .8f; // o queixo e a barra vistos de baixo não ficam pretos
         head.add(Mesh.box(-4, 0, -4, 8, 8, 8, 0, 0, T, 0)).add(Mesh.box(-4, 0, -4, 8, 8, 8, 32, 0, T, 0.45));
         lids = head.child(0, 0, 0);
         for (int s : new int[]{-1, 1}) lids.add(p(s < 0 ? -2.5 : 1, 2.5, 4, 1.5, 2, .06, SKIN)).add(p(s < 0 ? -2.75 : 1, 2.6, 4.05, 1.75, .4, .05, DARK));
@@ -47,7 +49,7 @@ public class CharacterModel {
     private static Mesh p(double x, double y, double z, double w, double h, double d, double[] patch) { return Mesh.patch(x, y, z, w, h, d, patch[0], patch[1], T); }
 
     private void robe() {
-        boolean shortTunic = cast == Cast.UNRAN || cast == Cast.SOUTHERN_VILLAGER || cast == Cast.TRAVELER;
+        boolean shortTunic = cast == Cast.UNRAN || cast == Cast.SOUTHERN_VILLAGER || cast == Cast.TRAVELER || cast == Cast.BROTHER;
         if (female) skirt.add(Mesh.box(-4.5, -4, -2.5, 9, 4, 5, 64, 0, T, 0)).add(Mesh.box(-5, -8, -3.5, 10, 4, 7, 64, 10, T, 0)).add(Mesh.box(-6, -11.6, -4.5, 12, 4, 9, 64, 22, T, 0));
         else {
             skirt.add(Mesh.box(-4.5, -6, -2.5, 9, 6, 5, 64, 0, T, 0));
@@ -61,7 +63,7 @@ public class CharacterModel {
 
     private void arm(Part a, double w, int s) {
         a.add(Mesh.box(-w / 2, -10.5, -2, w, 12, 4, 40, 16, T, 0)).add(Mesh.box(-w / 2, -10.5, -2, w, 12, 4, 40, 32, T, 0.27));
-        boolean tight = switch (cast) { case SHINU, KEIKOU, UNRAN, EAGLE_GUARD, TOUSETSU, SOUTHERN_VILLAGER, LEELEE, INNKEEPER, TRAVELER -> true; default -> false; };
+        boolean tight = switch (cast) { case SHINU, KEIKOU, UNRAN, EAGLE_GUARD, TOUSETSU, SOUTHERN_VILLAGER, LEELEE, INNKEEPER, TRAVELER, BROTHER, SISTER -> true; case SUITOR_MAN -> variant == 1 || variant == 4; case SUITOR_WOMAN -> variant == 4 || variant == 0; default -> false; };
         if (!tight) a.add(Mesh.box(-2.5, -9.6, -4.4, 5, 5, 7, 64, 36, T, female ? -0.1 : 0));
         if (cast == Cast.SHINU || cast == Cast.EAGLE_GUARD || cast == Cast.KEIKOU) {
             a.add(Mesh.box(-2.5 + .3 * s, -2, -2.5, 5, 4, 5, 80, 62, T, .15));
@@ -131,6 +133,13 @@ public class CharacterModel {
             case EAGLE_GUARD, MERCHANT -> guardHat();
             case SOUTHERN_VILLAGER, TRAVELER -> strawHat();
             case CLAN_MAN -> topknot(false);
+            case FATHER -> { topknot(false); sides(5); head.add(p(-2.2, -1.6, 3.4, 4.4, 2.6, 1.2, HAIR)).add(p(-1.2, -3, 3.4, 2.4, 1.6, 1, HAIR)); }
+            case BROTHER -> { pony(9); sides(5); }
+            case MOTHER -> { back(7); sides(7); bun(0, 6.4, -4.4); pin(8); }
+            case SISTER -> { back(5); sides(6); smallBun(-3.4, 7.2, -1); smallBun(3.4, 7.2, -1); flower(1); }
+            case GRANDMOTHER -> { bun(0, 5.4, -5); sides(5); pin(7); }
+            case SUITOR_MAN -> { switch (variant) { case 0 -> { pony(12); sides(7); } case 1 -> { back(6); sides(8); pony(16); } case 2 -> { back(19); sides(10); topknot(false); } case 3 -> { back(14); sides(9); } default -> { topknot(false); pony(20); sides(6); } } }
+            case SUITOR_WOMAN -> { switch (variant) { case 0 -> { pony(18); sides(9); flower(1); } case 1 -> { back(10); sides(10); smallBun(-3.6, 7.4, -1); smallBun(3.6, 7.4, -1); pin(8); } case 2 -> { back(21); sides(10); loops(3); flower(1); flower(-1); } case 3 -> { back(12); sides(8); bun(0, 6.6, -4); pin(8.4); } default -> { pony(22); sides(10); smallBun(0, 8, -2); } } }
         }
     }
 
@@ -158,6 +167,8 @@ public class CharacterModel {
         switch (cast) {
             case SEIKA, GABI, KENSHUU, HOUSHUN -> held.add(p(-.3, -1, 0, .6, .6, 3.4, GOLD)).add(p(-2.4, -1.05, 3, 4.8, .5, 4.8, PETAL)).add(p(-2.8, -.95, 2.7, 5.6, .3, 5.4, GOLD));
             case MERCHANT, TRAVELER -> torso.add(p(-3.6, 1, -6.4, 7.2, 9.6, 4, TRIM)).add(p(-3.9, 9.4, -6.7, 7.8, 1.2, 4.6, DARK)).add(p(-3.9, 3.4, -6.6, 7.8, .9, 4.4, GOLD));
+            case GRANDMOTHER -> held.add(p(-.5, -9, .2, 1, 16, 1, DARK)).add(p(-1, 6.6, -.3, 2, 1.4, 2, GOLD));
+            case FATHER -> cloak.add(Mesh.box(-5, -18, -1, 10, 18, 1, 0, 84, T, 0.1));
             case INNKEEPER -> skirt.add(p(-3.4, -9, 4.55, 6.8, 9, .3, SKIN));
             default -> { }
         }

@@ -4,16 +4,22 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.2.0
+## Baixar a versão 0.3.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.2.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.2.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.3.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.3.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.3.0: Renascer** (24/12/2026)
+- História isekai: você renasce num clã sorteado, com posição e família
+- Namoro e casamento com personagens adultos, e conversas muito maiores
+- Atributos, vocações, técnicas e esquiva
+- 90 armas e ferramentas de clã
 
 **0.2.0: O Reino dos Cinco Clãs** (24/12/2026)
 - Reino circular com uma região para cada clã, estradas, pontes, placas e pousadas
@@ -28,6 +34,33 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 - Primeira versão
 
 Lista completa: [CHANGELOG.md](CHANGELOG.md)
+
+## A história
+
+Você voltava para casa numa noite de chuva. Não chegou. Um fio vermelho puxou sua alma até outro mundo, e lá você nasceu de novo, num dos cinco clãs. Aos vinte anos, você se lembra de tudo.
+
+| | |
+|---|---|
+| ![Cinco portas](docs/img/renascer.jpg) | ![Casamento](docs/img/casamento.jpg) |
+
+| Posição de nascimento | Chance | Vantagem |
+|---|---|---|
+| Gente do Povo | 50% | 2 corações a mais e 20% mais experiência |
+| Gente da Corte | 28% | O qi volta mais depressa |
+| Nobreza do Clã | 16% | Mais qi, moedas e uma arma do clã |
+| Casa Principal | 6% | Muito qi, artes mais fortes e uma arma de mestre |
+
+O renome conquistado em missões e batalhas faz a posição subir.
+
+**Namoro e casamento** existem só com dez personagens adultos criados para o pacote, um homem e uma mulher por clã, que moram nas sedes. As donzelas da obra são adolescentes: com elas, o laço é de amizade.
+
+## Arsenal dos clãs
+
+![Armas e ferramentas de cada clã](docs/img/arsenal.png)
+
+Uma linha por clã (Kou, Shu, Kin, Ran e Gen), três graus por peça.
+
+![Ficha do personagem](docs/img/ficha.jpg)
 
 ## O reino
 
@@ -72,9 +105,11 @@ Cada um é um jar separado.
 | Mod | Conteúdo |
 |---|---|
 | `akujo-core` | Qi, cinco clãs, 13 artes, maldições, talismãs, Arco Exorcista e a interface |
-| `akujo-rpg` | 60 níveis e árvore com cinco ramos elementais |
-| `akujo-bonds` | Relacionamentos, diálogos, presentes, missões que podem ser recusadas, diário |
-| `akujo-characters` | 14 personagens da obra e 8 tipos de morador |
+| `akujo-origins` | O renascimento: clã, posição, família, história principal e renome |
+| `akujo-arsenal` | 90 armas e ferramentas de clã, com efeitos próprios |
+| `akujo-rpg` | 60 níveis, atributos, vocações, técnicas, esquiva e árvore com cinco ramos |
+| `akujo-bonds` | Relacionamentos, diálogos, presentes, namoro, casamento, missões que podem ser recusadas, diário |
+| `akujo-characters` | 14 personagens da obra, moradores, família e pretendentes |
 | `akujo-bestiary` | Dragão Celestial, Rainha Kodoku, Leão da Provação e mais 4 criaturas |
 | `akujo-realm` | O reino: relevo, regiões, biomas, estradas e placas |
 | `akujo-structures` | Corte, sedes, vilas, pousadas e marcos de cada região |
@@ -88,7 +123,7 @@ Cada um é um jar separado.
 
 ## Primeiros passos
 
-1. Use o **Convite da Corte** para escolher seu clã. A escolha é única.
+1. Assista ao seu renascimento e converse com a **mãe** e a **avó**: ela conta a história principal.
 2. Leve o **Mapa do Reino** com você: ele se desenha conforme você anda.
 3. Siga as estradas. A cor das lanternas diz de quem é a terra, e as placas dizem o rumo.
 4. Converse, presenteie (um presente por dia para cada pessoa) e aceite missões.
@@ -99,6 +134,9 @@ Cada um é um jar separado.
 | G | Próxima arte (agachado: anterior) |
 | V | Roda de artes |
 | K | Árvore de habilidades |
+| N | Ficha: atributos e vocação |
+| X | Técnica da vocação |
+| Z | Esquiva |
 | J | Diário de missões e laços |
 | O | Ofícios |
 | M | Mapa do Reino |
@@ -114,14 +152,14 @@ Comida: Farmer's Delight Refabricated. Interface: Jade, AppleSkin, Mouse Tweaks,
 ## O que é da obra e o que é invenção
 
 - **Da obra:** os personagens nomeados, os cinco clãs, a troca de corpos, o kodoku, o Arco Exorcista, o rito do leão, a torre do festival, o armazém e a aldeia do sul.
-- **Criado para o jogo:** o desenho do reino e das regiões, os chefes Dragão Celestial e Rainha Kodoku, o onryō, os níveis, a maior parte das artes, os moradores sem nome na obra e todas as falas.
+- **Criado para o jogo:** o desenho do reino e das regiões, os chefes Dragão Celestial e Rainha Kodoku, o onryō, os níveis, a maior parte das artes, a história do renascimento, a família, os pretendentes, os moradores sem nome na obra e todas as falas.
 - **Interpretação:** as roupas e parte das cores de cabelo, feitas sem usar arte oficial.
 - A obra se passa numa corte de inspiração chinesa. Torii, shoji e tatame foram somados a pedido, para lembrar o Japão.
 
 ## Limitações
 
 - Os diálogos existem só em português. Itens e telas têm português e inglês.
-- Os laços são de amizade e confiança; não há romance.
+- Trocar de clã depois de nascer só é possível com o comando `/akujo_renascer`, para administradores.
 - Partidas longas, multiplayer e equilíbrio dos chefes ainda não foram testados.
 
 ## Compilar

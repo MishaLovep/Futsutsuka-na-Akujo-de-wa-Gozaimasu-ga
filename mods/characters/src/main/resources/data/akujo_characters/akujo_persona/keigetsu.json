@@ -279,6 +279,9 @@
    "min": 12
   }
  ],
+ "mood": "proud",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_butterfly_rat_swap",

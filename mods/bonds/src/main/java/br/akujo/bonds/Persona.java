@@ -13,14 +13,16 @@ import java.util.Map;
 
 /** Personalidade carregada de data/&lt;mod&gt;/akujo_persona/&lt;id&gt;.json. */
 public class Persona {
-    public record Reply(String label, int affection, String text) {}
+    public record Reply(String label, int affection, String text, String next) {}
     public record Topic(String id, int min, String label, List<String> text, List<Reply> replies) {}
     public record ItemReward(String item, int count) {}
     public record Quest(String id, String giver, String title, String desc, String type, String target, int count, int min,
                         String requires, boolean repeat, String offer, String accept, String refuse, String progress, String complete,
                         int xp, int affection, List<ItemReward> items) {}
 
-    public final String id, name, title, clan;
+    public final String id, name, title, clan, mood, status;
+    /** Pode namorar e casar. Só para adultos criados para o modpack. */
+    public final boolean romance;
     public final Map<String, List<String>> lines = new HashMap<>();
     public final List<String> loved, liked, disliked;
     public final List<Topic> topics = new ArrayList<>();
@@ -32,6 +34,9 @@ public class Persona {
         name = GsonHelper.getAsString(o, "name");
         title = GsonHelper.getAsString(o, "title", "");
         clan = GsonHelper.getAsString(o, "clan", "kou");
+        mood = GsonHelper.getAsString(o, "mood", "cheerful");
+        status = GsonHelper.getAsString(o, "status", "");
+        romance = GsonHelper.getAsBoolean(o, "romance", false);
         JsonObject gifts = GsonHelper.getAsJsonObject(o, "gifts", new JsonObject());
         loved = strings(gifts, "loved"); liked = strings(gifts, "liked"); disliked = strings(gifts, "disliked");
         JsonObject l = GsonHelper.getAsJsonObject(o, "lines", new JsonObject());
@@ -41,7 +46,7 @@ public class Persona {
             List<Reply> rs = new ArrayList<>();
             for (JsonElement r : GsonHelper.getAsJsonArray(t, "replies", new JsonArray())) {
                 JsonObject q = r.getAsJsonObject();
-                rs.add(new Reply(GsonHelper.getAsString(q, "label"), GsonHelper.getAsInt(q, "affection", 0), GsonHelper.getAsString(q, "text")));
+                rs.add(new Reply(GsonHelper.getAsString(q, "label"), GsonHelper.getAsInt(q, "affection", 0), GsonHelper.getAsString(q, "text"), GsonHelper.getAsString(q, "next", "")));
             }
             topics.add(new Topic(GsonHelper.getAsString(t, "id"), GsonHelper.getAsInt(t, "min", 0), GsonHelper.getAsString(t, "label"), strings(t, "text"), rs));
         }

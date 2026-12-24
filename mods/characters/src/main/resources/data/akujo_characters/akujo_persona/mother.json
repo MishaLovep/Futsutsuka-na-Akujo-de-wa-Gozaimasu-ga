@@ -1,0 +1,249 @@
+{
+ "name": "Mãe",
+ "title": "Sua mãe",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "minecraft:peony",
+   "akujo_harvest:chrysanthemum"
+  ],
+  "liked": [
+   "minecraft:bread",
+   "akujo_harvest:rice",
+   "#minecraft:flowers"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "family": [
+   "sim"
+  ],
+  "stranger": [
+   "Está calado hoje... digo, mais quieto do que de costume. Dormiu mal?"
+  ],
+  "known": [
+   "{player}! Já comeu? Não minta, eu conheço essa cara."
+  ],
+  "friend": [
+   "{player}, meu tesouro! Você acordou falando de carros sem cavalos e luzes sem fogo. Foi um sonho?",
+   "Sua avó disse para não estranhar se você parecer outra pessoa. Para mim, continua sendo quem eu carreguei no colo.",
+   "Penteou o cabelo? Claro que não. Venha cá."
+  ],
+  "close": [
+   "Não importa onde sua alma já esteve. O seu lugar à mesa é este."
+  ],
+  "foe": [
+   "Estou magoada. Mas ainda há um prato para você."
+  ],
+  "apology": [
+   "Mãe não guarda essas coisas. Só não me assuste mais."
+  ],
+  "rain": [
+   "Entre, entre! Vai se molhar!"
+  ],
+  "morning": [
+   "Bom dia, dorminhoco coração. O arroz já está no fogo."
+  ],
+  "night": [
+   "É tarde. A noite tem ratos de olho roxo. Durma em casa hoje."
+  ],
+  "wounded": [
+   "Quem fez isso?! Sente-se já. SENTE."
+  ],
+  "cursed": [
+   "Você está pálido... Tem algo ruim agarrado aí. Procure crisântemo para o chá, depressa!"
+  ],
+  "gift_loved": [
+   "{item}... Seu pai me deu um igual quando éramos jovens. Não me faça chorar."
+  ],
+  "gift_liked": [
+   "Para mim? Que lindeza."
+  ],
+  "gift_neutral": [
+   "Tudo que vem de você eu guardo."
+  ],
+  "gift_disliked": [
+   "Hm... Vou deixar lá fora, está bem?"
+  ],
+  "gift_again": [
+   "Outro? Economize suas moedas!"
+  ],
+  "memory_gift": [
+   "Mostrei seu presente para a vila inteira. Duas vezes."
+  ],
+  "memory_helped": [
+   "Você é um orgulho nesta casa."
+  ],
+  "memory_refused": [
+   "Eu dei um jeito sozinha, não se preocupe."
+  ],
+  "struck": [
+   "{player}! Eu sou sua mãe!"
+  ],
+  "bye": [
+   "Leve um casaco!"
+  ],
+  "bye_friend": [
+   "Volte para o jantar. Ou para o próximo. Mas volte."
+  ],
+  "keepsake": [
+   "Isto era da minha mãe. Agora é seu."
+  ],
+  "blessing": [
+   "Alguém especial? Eu sabia! Mãe sempre sabe. Têm a nossa bênção, meu amor. Só me deixem cuidar da comida da festa!"
+  ]
+ },
+ "topics": [
+  {
+   "id": "birth",
+   "min": 0,
+   "label": "Como foi o dia em que nasci?",
+   "text": [
+    "Nevava, ventava e fazia sol, tudo na mesma tarde. A parteira disse que era sinal de alma viajante. Eu disse que era só o tempo."
+   ],
+   "replies": [
+    {
+     "label": "E se eu for mesmo uma alma viajante?",
+     "affection": 5,
+     "text": "Então que sorte a minha, ela ter escolhido a minha porta."
+    },
+    {
+     "label": "O tempo daqui é estranho.",
+     "affection": 2,
+     "text": "Aqui cada região faz o que quer com o céu. Você se acostuma."
+    }
+   ]
+  },
+  {
+   "id": "dream",
+   "min": 0,
+   "label": "Mãe, eu me lembro de outra vida.",
+   "text": [
+    "...Você falava dormindo quando era criança. Palavras que ninguém conhecia. Quer me contar como era?"
+   ],
+   "replies": [
+    {
+     "label": "Era barulhenta, e eu me sentia só.",
+     "affection": 5,
+     "text": "Aqui também há barulho. Mas só, você não fica mais.",
+     "next": "dream2"
+    },
+    {
+     "label": "Eu tinha outra família lá.",
+     "affection": 5,
+     "text": "Então vamos acender um incenso por eles hoje, e agradecer por terem cuidado de você.",
+     "next": "dream2"
+    }
+   ]
+  },
+  {
+   "id": "dream2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Vai querer procurar um jeito de voltar?"
+   ],
+   "replies": [
+    {
+     "label": "Meu lar é aqui.",
+     "affection": 6,
+     "text": "Venha cá me dar um abraço. Agora!"
+    },
+    {
+     "label": "Ainda não sei.",
+     "affection": 3,
+     "text": "Não precisa saber hoje. A porta fica aberta dos dois lados."
+    }
+   ]
+  },
+  {
+   "id": "father",
+   "min": 0,
+   "label": "Como você conheceu o pai?",
+   "text": [
+    "Ele caiu no rio tentando me impressionar. Tive de pescá-lo. Até hoje diz que foi de propósito."
+   ],
+   "replies": [
+    {
+     "label": "Foi amor à primeira queda.",
+     "affection": 4,
+     "text": "Hahaha! Vou contar essa para ele!"
+    },
+    {
+     "label": "Vocês são felizes?",
+     "affection": 3,
+     "text": "Nos dias bons, muito. Nos ruins, estamos juntos. É quase a mesma coisa."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "first_meal",
+   "title": "A primeira refeição",
+   "desc": "Traga 3 pães para o almoço da família.",
+   "type": "collect",
+   "target": "minecraft:bread",
+   "count": 3,
+   "offer": "Você acordou de um sono tão estranho... Ajude em casa hoje, vai clarear a cabeça. Traz uns pães para o almoço?",
+   "accept": "Isso. Nada como um passo pequeno.",
+   "refuse": "Está bem. Descanse, então.",
+   "progress": "Falta pouco para a mesa ficar cheia.",
+   "complete": "Todos à mesa! {player} trouxe o pão!",
+   "xp": 40,
+   "affection": 8,
+   "items": [
+    {
+     "item": "akujo_harvest:mantou",
+     "count": 4
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "flowers",
+   "title": "Flores para o altar",
+   "desc": "Traga 5 crisântemos para o altar da família.",
+   "type": "collect",
+   "target": "akujo_harvest:chrysanthemum",
+   "count": 5,
+   "offer": "O altar dos antepassados está sem flores. Traria uns crisântemos?",
+   "accept": "Eles vão gostar.",
+   "refuse": "Outro dia, então.",
+   "progress": "O altar ainda está vazio.",
+   "complete": "Ficou lindo. Acendi um incenso para a sua outra família também.",
+   "xp": 60,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 16
+    },
+    {
+     "item": "akujo_core:medicinal_tea",
+     "count": 2
+    }
+   ],
+   "requires": "first_meal",
+   "repeat": true
+  }
+ ],
+ "mood": "gentle",
+ "status": "Casada",
+ "romance": false,
+ "keepsake": [
+  {
+   "item": "minecraft:golden_apple",
+   "count": 2
+  },
+  {
+   "item": "akujo_core:purifying_talisman",
+   "count": 4
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "name": "Fubuki",
+ "title": "Caçadora do gelo de Gen, 23 anos",
+ "clan": "gen",
+ "gifts": {
+  "loved": [
+   "minecraft:spectral_arrow",
+   "minecraft:rabbit_foot"
+  ],
+  "liked": [
+   "minecraft:cooked_mutton",
+   "minecraft:bone",
+   "minecraft:snowball"
+  ],
+  "disliked": [
+   "minecraft:campfire"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigada por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigada, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigada."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "*uma flecha passa ao seu lado* Havia um lobo atrás de você. De nada. Fubuki."
+  ],
+  "stranger": [
+   "Você cheira a estrada. Não é ruim."
+  ],
+  "known": [
+   "{player}. Segui seu rastro por meia hora. Você anda em zigue-zague."
+  ],
+  "friend": [
+   "Assei carne demais. Sente."
+  ],
+  "close": [
+   "Lobos escolhem uma vez só. Pensei nisso hoje, sem motivo."
+  ],
+  "heart_open": [
+   "Caço desde criança. Sei esperar dias por um rastro. Com você, não consigo esperar uma tarde."
+  ],
+  "flirt_good": [
+   "...Errei o alvo. Eu não erro. Não conte."
+  ],
+  "love_yes": [
+   "Aceito. *ela encosta a testa na sua, como fazem os lobos*"
+  ],
+  "lover": [
+   "Você demorou. Contei as nuvens. Quarenta e uma.",
+   "Durma. Eu fico com o arco."
+  ],
+  "date": [
+   "Venha. Sem barulho. Quero que veja os filhotes da toca do norte."
+  ],
+  "wed_yes": [
+   "Os lobos não precisam de fio. Nós também não. Mas é bonito. Sim, {player}. Uma vez só. Você."
+  ],
+  "spouse": [
+   "Rastro na porta. É seu. Bom.",
+   "A cama é macia demais. Estou me acostumando. Você ajuda."
+  ],
+  "spouse_gift": [
+   "Cacei. Limpei. É a melhor parte."
+  ],
+  "hug": [
+   "Quente. Fique."
+  ],
+  "breakup": [
+   "Vou subir a montanha por uns dias. Não siga o rastro."
+  ]
+ },
+ "topics": [
+  {
+   "id": "wolf",
+   "min": 0,
+   "label": "Você vive com lobos?",
+   "text": [
+    "Uma loba me achou na neve quando eu era pequena. Ficou até o amanhecer. Devo a eles um inverno."
+   ],
+   "replies": [
+    {
+     "label": "Foi ela que ensinou você?",
+     "affection": 5,
+     "text": "Ensinou a escutar. O resto foi fome.",
+     "next": "wolf2"
+    },
+    {
+     "label": "Você teve medo?",
+     "affection": 4,
+     "text": "Dela, não. Do silêncio depois.",
+     "next": "wolf2"
+    }
+   ]
+  },
+  {
+   "id": "wolf2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "As pessoas da vila deixam comida na minha porta e correm. Acham que eu mordo."
+   ],
+   "replies": [
+    {
+     "label": "E morde?",
+     "affection": 5,
+     "text": "...Hah. Só quem corre."
+    },
+    {
+     "label": "Eu não vou correr.",
+     "affection": 6,
+     "text": "Percebi. É irritante. E bom."
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "min": 45,
+   "label": "O que quer dizer Fubuki?",
+   "text": [
+    "Nevasca. Foi o que me trouxe e o que quase me levou."
+   ],
+   "replies": [
+    {
+     "label": "Combina com você.",
+     "affection": 5,
+     "text": "Todos dizem isso com medo. Você disse diferente."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "wolf",
+   "title": "Ossos para a matilha",
+   "desc": "Traga 12 ossos para Fubuki.",
+   "type": "collect",
+   "target": "minecraft:bone",
+   "count": 12,
+   "offer": "Inverno duro. A matilha está magra. Doze ossos.",
+   "accept": "Eles vão lembrar do seu cheiro.",
+   "refuse": "Certo. Divido a minha caça.",
+   "progress": "Eles uivaram ontem.",
+   "complete": "Comeram. A mais velha olhou na direção da sua casa.",
+   "xp": 80,
+   "affection": 15,
+   "items": [
+    {
+     "item": "minecraft:spectral_arrow",
+     "count": 12
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "cold",
+ "status": "Solteira",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:cooked_mutton",
+   "count": 4
+  },
+  {
+   "item": "minecraft:rabbit_hide",
+   "count": 3
+  },
+  {
+   "item": "minecraft:spectral_arrow",
+   "count": 6
+  }
+ ]
+}

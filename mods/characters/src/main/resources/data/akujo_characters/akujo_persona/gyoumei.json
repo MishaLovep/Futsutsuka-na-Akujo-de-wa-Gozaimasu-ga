@@ -208,6 +208,9 @@
    "requires": "undead"
   }
  ],
+ "mood": "stern",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_earth_guard",

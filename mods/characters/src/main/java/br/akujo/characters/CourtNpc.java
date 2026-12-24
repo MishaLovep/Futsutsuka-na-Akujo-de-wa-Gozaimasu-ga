@@ -48,6 +48,10 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     private BlockPos home;
     private Player partner, customer;
     private int talkTicks;
+    /** Dono da família, nome próprio, cônjuge e quem está sendo acompanhado. */
+    private java.util.UUID owner, spouse, leader;
+    private String given = "", spouseName = "";
+    private int followTicks;
     private MerchantOffers offers;
 
     public CourtNpc(EntityType<? extends CourtNpc> t, Level l, Cast cast) {
@@ -79,6 +83,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new TalkGoal());
+        goalSelector.addGoal(2, new FollowGoal());
         goalSelector.addGoal(3, new OpenDoorGoal(this, true));
         goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.62, 0.004f));
@@ -105,7 +110,8 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
         if (talkTicks > 0 && (--talkTicks == 0 || partner == null || partner.isRemoved() || distanceToSqr(partner) > 100)) stopTalking();
         if (tickCount % 100 == 0 && getHealth() < getMaxHealth()) heal(2);
         // Longe demais de casa (empurrões, portais, água): volta para o posto.
-        if (tickCount % 200 == 0 && getTarget() == null && !isLeashed() && home.distSqr(blockPosition()) > 64 * 64 && level().isLoaded(home))
+        if (followTicks > 0 && --followTicks == 0) leader = null;
+        if (leader == null && tickCount % 200 == 0 && getTarget() == null && !isLeashed() && home.distSqr(blockPosition()) > 64 * 64 && level().isLoaded(home))
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
     }
 
@@ -113,10 +119,47 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
 
     @Override public boolean removeWhenFarAway(double d) { return false; }
 
+    // Família e casamento
+
+    public java.util.UUID owner() { return owner; }
+    public void setFamily(java.util.UUID o, String name) { owner = o; given = name; setCustomName(Component.literal(name)); }
+
+    @Override public String givenName() { return given; }
+    @Override public String clanId() { return cast.family() ? br.akujo.core.Clan.values()[Math.floorMod(variant(), 5)].id : ""; }
+    @Override public java.util.UUID spouse() { return spouse; }
+    @Override public String spouseName() { return spouseName; }
+    @Override public void setSpouse(ServerPlayer p) { spouse = p == null ? null : p.getUUID(); spouseName = p == null ? "" : p.getGameProfile().getName(); }
+    @Override public void follow(ServerPlayer p, int ticks) {
+        leader = ticks == 0 ? null : p.getUUID(); followTicks = Math.max(0, ticks);
+        if (leader == null) setHome(home == null || home.distSqr(blockPosition()) > 32 * 32 ? blockPosition() : home); else clearRestriction();
+    }
+    @Override public boolean following() { return leader != null; }
+    @Override public void settle() { setHome(blockPosition()); }
+
+    @Override public String personaFor(ServerPlayer p) { return cast.family() && !p.getUUID().equals(owner) ? "kin_guest" : personaId(); }
+
+    private class FollowGoal extends Goal {
+        private int recalc;
+        FollowGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        private Player who() { return leader == null ? null : level().getPlayerByUUID(leader); }
+        @Override public boolean canUse() { Player p = who(); return p != null && !p.isSpectator() && distanceToSqr(p) > 12; }
+        @Override public boolean canContinueToUse() { Player p = who(); return p != null && distanceToSqr(p) > 6; }
+        @Override public void stop() { getNavigation().stop(); }
+        @Override public void tick() {
+            Player p = who();
+            if (p == null) return;
+            getLookControl().setLookAt(p, 20, 30);
+            if (--recalc > 0) return;
+            recalc = 8;
+            if (distanceToSqr(p) > 22 * 22 && p.onGround()) { teleportTo(p.getX(), p.getY(), p.getZ()); getNavigation().stop(); }
+            else getNavigation().moveTo(p, distanceToSqr(p) > 64 ? 1.35 : 1.0);
+        }
+    }
+
     // Conversa
 
     @Override public String personaId() {
-        if (cast.named()) return cast.id();
+        if (cast.named() || cast.family()) return cast.id();
         return cast.id() + "_" + variant();
     }
 
@@ -206,12 +249,20 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     @Override public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
         t.putInt("Variant", variant());
+        if (owner != null) t.putUUID("Owner", owner);
+        if (spouse != null) { t.putUUID("Spouse", spouse); t.putString("SpouseName", spouseName); }
+        if (leader != null && followTicks == 0) t.putUUID("Leader", leader);
+        t.putString("Given", given);
         if (home != null) t.put("Home", NbtUtils.writeBlockPos(home));
     }
 
     @Override public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
         if (t.contains("Variant")) entityData.set(VARIANT, t.getInt("Variant"));
+        given = t.getString("Given");
+        if (t.hasUUID("Owner")) owner = t.getUUID("Owner");
+        if (t.hasUUID("Spouse")) { spouse = t.getUUID("Spouse"); spouseName = t.getString("SpouseName"); }
         NbtUtils.readBlockPos(t, "Home").ifPresent(this::setHome);
+        if (t.hasUUID("Leader")) { leader = t.getUUID("Leader"); clearRestriction(); }
     }
 }

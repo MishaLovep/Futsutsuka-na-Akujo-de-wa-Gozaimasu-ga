@@ -23,6 +23,7 @@ import java.util.List;
 /** Roteiro: "world flat|normal seed", "cmd ...", "wait n", "shot nome", "talk entidade", "click x y", "use", "key id", "close", "quit". */
 public class DevTest implements ClientModInitializer {
     private final ArrayDeque<String> steps = new ArrayDeque<>();
+    private int tries;
     private int wait;
 
     @Override public void onInitializeClient() {
@@ -58,6 +59,9 @@ public class DevTest implements ClientModInitializer {
                 case "mapsite" -> { got = br.akujo.map.Explored.of(p).sites.toString(); ok = got.contains(q[1]); }
                 case "near" -> { var st = br.akujo.realm.Realm.active().sites.stream().filter(k -> k.id().equals(q[1])).findFirst().orElseThrow(); double v = Math.hypot(p.getX() - st.x(), p.getZ() - st.z()); got = "" + (int) v; ok = v < 60; }
                 case "grid" -> { got = ""; for (int k = 1; k < 10 && p.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu cm; k++) got += cm.getSlot(k).getItem().isEmpty() ? "." : "#"; ok = got.equals(q[1]); }
+                case "origin" -> { var o = br.akujo.origins.Origin.of(p); long n = p.serverLevel().getEntitiesOfClass(br.akujo.characters.CourtNpc.class, p.getBoundingBox().inflate(40), e -> p.getUUID().equals(e.owner())).size(); got = o.clan + "/" + br.akujo.core.Cultivator.of(p).rank + " familia " + n + "/" + o.kin.size() + " " + o.kin + " renome " + o.renown; ok = n == o.kin.size() && (q.length < 2 || got.startsWith(q[1])); }
+                case "stage" -> { var b = br.akujo.bonds.Bonds.of(p).with(q[1]); got = b.stage + " amor " + b.love + " afeto " + b.affection; ok = b.stage.equals(q.length > 2 ? q[2] : ""); }
+                case "sheet" -> { var d = br.akujo.rpg.RpgData.of(p); got = d.level + " " + d.stats + " " + d.vocation + " livres " + d.free(); ok = got.contains(q[1]); }
                 case "count" -> { long n = p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(90), e -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals(q[1])).size(); got = "" + n; ok = n >= Integer.parseInt(q[2]) && (q.length < 4 || n <= Integer.parseInt(q[3])); }
                 default -> { got = "?"; ok = false; }
             }
@@ -179,6 +183,17 @@ public class DevTest implements ClientModInitializer {
             case "show" -> { var cs = new br.akujo.recipes.client.CompendiumScreen(mc.screen); cs.show(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[1]))), false); mc.setScreen(cs); }
             case "reveal" -> mc.getSingleplayerServer().execute(() -> { var e = br.akujo.map.Explored.of(mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst()); for (int i = 0; i < e.cells.length; i++) if (i / 11.5 < 60 || a.length > 1) e.cells[i] = -1; e.sites.clear(); br.akujo.realm.Realm.active().sites.forEach(k -> e.sites.add(k.id())); });
             case "scroll" -> { for (int i = 0; i < Math.abs(Integer.parseInt(a[1])); i++) mc.screen.mouseScrolled(320, 180, 0, Integer.parseInt(a[1])); }
+            case "rpg" -> { String[] q = a[1].split(" "); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.akujo.rpg.RpgPackets.Act(q[0], q.length > 1 ? q[1] : "", 0, 1)); }
+            case "choose" -> { // espera a fala terminar e escolhe a primeira opção que contém o texto
+                if (mc.screen == null) { System.out.println("[devtest] ? sem conversa: " + a[1]); break; }
+                var b = mc.screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.AbstractButton x && x.getMessage().getString().contains(a[1])).findFirst();
+                if (b.isPresent()) { tries = 0; ((net.minecraft.client.gui.components.AbstractButton) b.get()).onPress(); wait = 4; }
+                else if (tries++ < 12) { mc.screen.mouseClicked(1, 1, 0); steps.addFirst(a[0] + " " + a[1]); wait = 4; }
+                else { tries = 0; System.out.println("[devtest] ? sem opção: " + a[1]); mc.screen.children().forEach(c -> { if (c instanceof net.minecraft.client.gui.components.AbstractButton x) System.out.println("[devtest] ?   " + x.getMessage().getString()); }); }
+            }
+            case "mine" -> { String[] q = a[1].split(" "); mc.getSingleplayerServer().execute(() -> {
+                var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst(); var b = new net.minecraft.core.BlockPos(Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]));
+                pl.teleportTo(pl.serverLevel(), b.getX() + .5, b.getY() - 1, b.getZ() - 2.5, 0, 0); pl.getInventory().selected = Integer.parseInt(q[0]); pl.gameMode.destroyBlock(b); }); wait = 4; }
             case "mouse" -> { String[] q = a[1].split(" "); org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getWindow(), Double.parseDouble(q[0]), Double.parseDouble(q[1])); }
             case "quit" -> mc.stop();
             default -> System.out.println("[devtest] ? " + s);

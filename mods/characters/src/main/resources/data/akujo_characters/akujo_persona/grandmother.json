@@ -1,0 +1,290 @@
+{
+ "name": "Avó",
+ "title": "Sua avó",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "akujo_core:qi_crystal",
+   "akujo_harvest:tea_leaves"
+  ],
+  "liked": [
+   "akujo_core:medicinal_tea",
+   "minecraft:honey_bottle",
+   "akujo_harvest:dango"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "family": [
+   "sim"
+  ],
+  "known": [
+   "Ah, a alma viajante acordou de vez."
+  ],
+  "friend": [
+   "Eu soube no dia em que você nasceu. Chorou como quem já tinha chorado antes.",
+   "Chegue mais perto, {player}. Os olhos falham, mas o resto enxerga.",
+   "O fio vermelho não une só amantes. Une mundos também."
+  ],
+  "close": [
+   "Vou lhe contar um segredo: eu também sonhava com luzes sem fogo quando era jovem."
+  ],
+  "foe": [
+   "Teimosia. Veio de mim, então perdoo."
+  ],
+  "apology": [
+   "Já passou, já passou."
+  ],
+  "night": [
+   "É à noite que os dois mundos ficam mais finos."
+  ],
+  "rain": [
+   "Meus joelhos avisaram desta chuva ontem."
+  ],
+  "cursed": [
+   "Isso é kodoku! Fique longe do poço e beba chá, criatura!"
+  ],
+  "gift_loved": [
+   "{item}! Ora, ora. Alguém andou prestando atenção."
+  ],
+  "gift_liked": [
+   "Que mimo. Sente e tome chá comigo."
+  ],
+  "gift_neutral": [
+   "Obrigada, minha luz."
+  ],
+  "gift_disliked": [
+   "Eu sou velha, não sou lixeira."
+  ],
+  "gift_again": [
+   "Assim eu fico mal-acostumada."
+  ],
+  "memory_helped": [
+   "Você deu mais um passo. O fio puxou de leve. Sentiu?"
+  ],
+  "struck": [
+   "Ai! Na minha idade!"
+  ],
+  "bye": [
+   "Vá, vá. O caminho não anda sozinho."
+  ],
+  "bye_friend": [
+   "Vá com os deuses. E com um lanche."
+  ],
+  "keepsake": [
+   "Guardei isto por quarenta anos, para a pessoa certa. Demorou, hein?"
+  ],
+  "blessing": [
+   "O fio puxou, foi? Eu já estava bordando o presente. Vão com a minha bênção."
+  ]
+ },
+ "topics": [
+  {
+   "id": "soul",
+   "min": 0,
+   "label": "A senhora sabe de onde eu vim?",
+   "text": [
+    "Sei que veio de longe, com pressa e sem despedida. Uma alma assim não cai aqui por acaso. O céu deste reino está rachando, e alguém teceu um fio até você."
+   ],
+   "replies": [
+    {
+     "label": "Quem teceu?",
+     "affection": 5,
+     "text": "Isso nem eu sei. Mas o Dragão Celestial sabe. Quando for forte, pergunte a ele.",
+     "next": "soul2"
+    },
+    {
+     "label": "Eu não pedi por isso.",
+     "affection": 3,
+     "text": "Ninguém pede para nascer, meu bem. Nem da primeira, nem da segunda vez.",
+     "next": "soul2"
+    }
+   ]
+  },
+  {
+   "id": "soul2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "Vá devagar. Faça amigos, aprenda sua arte, conheça os cinco clãs. O dragão não respeita quem chega sem história."
+   ],
+   "replies": [
+    {
+     "label": "Vou me preparar.",
+     "affection": 5,
+     "text": "Essa é a minha criança."
+    },
+    {
+     "label": "E se eu só quiser viver em paz?",
+     "affection": 5,
+     "text": "Então viva! Também é uma resposta. Talvez a melhor."
+    }
+   ]
+  },
+  {
+   "id": "clans",
+   "min": 0,
+   "label": "Fale dos cinco clãs.",
+   "text": [
+    "Kou alimenta, Shu aquece, Kin enfeita, Ran lembra e Gen resiste. Tire um e os outros quatro tropeçam."
+   ],
+   "replies": [
+    {
+     "label": "E o nosso?",
+     "affection": 3,
+     "text": "O nosso é o melhor, claro. Só não repita isso na Corte."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "c1",
+   "title": "Capítulo 1: A Corte",
+   "desc": "Vá à Corte das Donzelas e converse com Kou Reirin.",
+   "type": "talk",
+   "target": "reirin",
+   "count": 1,
+   "offer": "Seu destino começa no meio do reino. Há uma donzela na Corte que também sabe o que é viver num corpo que não é seu. Vá conhecê-la. Chama-se Reirin.",
+   "accept": "Siga as lanternas e não aceite carona de rato.",
+   "refuse": "O fio espera. Eu também.",
+   "progress": "Já foi ver a donzela Reirin?",
+   "complete": "E então? Ela falou de batatas, não foi? Boa menina. Alma forte em corpo fraco.",
+   "xp": 80,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 20
+    },
+    {
+     "item": "akujo_core:qi_elixir",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Capítulo 2: Sombra sob o assoalho",
+   "desc": "Derrote 6 ratos amaldiçoados.",
+   "type": "kill",
+   "target": "akujo_bestiary:cursed_rat",
+   "count": 6,
+   "offer": "Sinto cheiro de maldição nas estradas. Comece pelo pequeno: limpe os ratos de olho roxo.",
+   "accept": "O pequeno mal alimenta o grande. Vá.",
+   "refuse": "Descanse antes, então.",
+   "progress": "Ainda há sombra sob o assoalho.",
+   "complete": "O ar ficou mais leve. Mas ratos não se amaldiçoam sozinhos...",
+   "xp": 110,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:purifying_talisman",
+     "count": 6
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 24
+    }
+   ],
+   "requires": "c1"
+  },
+  {
+   "id": "c3",
+   "title": "Capítulo 3: O pote de insetos",
+   "desc": "Derrote 8 larvas de kodoku.",
+   "type": "kill",
+   "target": "akujo_bestiary:kodoku_larva",
+   "count": 8,
+   "offer": "Alguém trancou insetos num pote até sobrar o pior. Kodoku. As larvas já andam soltas. Queime-as.",
+   "accept": "Leve o arco exorcista, se tiver.",
+   "refuse": "Medo é sabedoria. Volte quando ele diminuir.",
+   "progress": "O pote ainda zumbe.",
+   "complete": "Bom. Mas se há larvas, há uma rainha.",
+   "xp": 160,
+   "affection": 12,
+   "items": [
+    {
+     "item": "akujo_core:qi_crystal",
+     "count": 6
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 40
+    }
+   ],
+   "requires": "c2"
+  },
+  {
+   "id": "c4",
+   "title": "Capítulo 4: A Rainha Kodoku",
+   "desc": "Derrote a Rainha Kodoku no Santuário Amaldiçoado, em Gen.",
+   "type": "kill",
+   "target": "akujo_bestiary:kodoku_queen",
+   "count": 1,
+   "offer": "No santuário que ninguém varre, em Gen, ela fez ninho. A Rainha Kodoku. Enquanto viver, o céu continua rachando.",
+   "accept": "Leve amigos, chá e coragem. Nessa ordem.",
+   "refuse": "Prepare-se melhor. Ela não tem pressa.",
+   "progress": "A rainha ainda vive.",
+   "complete": "Você conseguiu mesmo... Escute: agora só resta quem vigia a rachadura lá de cima.",
+   "xp": 400,
+   "affection": 20,
+   "items": [
+    {
+     "item": "akujo_core:qi_crystal",
+     "count": 12
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 120
+    },
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 1
+    }
+   ],
+   "requires": "c3"
+  },
+  {
+   "id": "c5",
+   "title": "Capítulo final: O Dragão Celestial",
+   "desc": "Vença o Dragão Celestial em seu templo, no norte de Gen.",
+   "type": "kill",
+   "target": "akujo_bestiary:celestial_dragon",
+   "count": 1,
+   "offer": "Chegou a hora. O Dragão Celestial guarda a passagem entre os mundos. Ele não é mau. Mas só responde a quem consegue ficar de pé diante dele.",
+   "accept": "Vá, minha alma viajante. Haja o que houver, você tem casa.",
+   "refuse": "Ele espera há mil anos. Espera mais um pouco.",
+   "progress": "O céu ainda troveja no norte.",
+   "complete": "O céu fechou... e você voltou para casa. Voltou. Escolheu a gente. Venha, sua mãe fez comida para vinte.",
+   "xp": 1000,
+   "affection": 40,
+   "items": [
+    {
+     "item": "akujo_core:qi_crystal",
+     "count": 24
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 300
+    },
+    {
+     "item": "minecraft:nether_star",
+     "count": 1
+    }
+   ],
+   "requires": "c4"
+  }
+ ],
+ "mood": "gentle",
+ "status": "Viúva",
+ "romance": false,
+ "keepsake": [
+  {
+   "item": "akujo_core:qi_crystal",
+   "count": 8
+  }
+ ]
+}

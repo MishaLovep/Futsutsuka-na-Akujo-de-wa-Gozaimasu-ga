@@ -221,6 +221,9 @@
    "requires": "books"
   }
  ],
+ "mood": "gentle",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_binding_roots",

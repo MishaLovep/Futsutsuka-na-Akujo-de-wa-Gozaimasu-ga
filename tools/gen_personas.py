@@ -1,12 +1,18 @@
 """Falas, presentes e missões dos personagens. Texto original, escrito para o modpack."""
+import math
 from pack import *
 m = Mod('characters')
 H, B, S, K = 'akujo_harvest:', 'akujo_bestiary:', 'akujo_structures:', 'akujo_core:'
-def T(id, min, label, text, *replies): return dict(id=id, min=min, label=label, text=text if isinstance(text, list) else [text], replies=[dict(label=a, affection=b, text=c) for a, b, c in replies])
+def T(id, min, label, text, *replies): return dict(id=id, min=min, label=label, text=text if isinstance(text, list) else [text], replies=[dict(label=r[0], affection=r[1], text=r[2], **({'next': r[3]} if len(r) > 3 else {})) for r in replies])
 def Q(id, title, desc, type, target, count, offer, accept, refuse, progress, complete, xp=50, aff=12, items=(), **k): return dict(id=id, title=title, desc=desc, type=type, target=target, count=count, offer=offer, accept=accept, refuse=refuse, progress=progress, complete=complete, xp=xp, affection=aff, items=[dict(item=a, count=b) for a, b in items], **k)
-def P(id, name, title, clan, loved, liked, disliked, lines, topics, quests, keepsake=()):
-    m.data('akujo_persona/' + id, dict(name=name, title=title, clan=clan, gifts=dict(loved=loved, liked=liked, disliked=disliked), lines=lines, topics=topics, quests=quests, keepsake=[dict(item=a, count=b) for a, b in keepsake]))
+def P(id, name, title, clan, loved, liked, disliked, lines, topics, quests, keepsake=(), mood=None, status='', romance=False):
+    mood = mood or MOODS.get(id.rsplit('_', 1)[0] if id not in MOODS else id, 'cheerful'); status = dict(single='Solteir_', married='Casad_', widowed='Viúv_').get(status or STATUS.get(id, ''), '').replace('_', 'a' if id.startswith(('innkeeper', 'clan_woman', 'mother', 'grandmother', 'sister', 'suitor_woman', 'kenshuu')) else 'o')
+    m.data('akujo_persona/' + id, dict(name=name, title=title, clan=clan, gifts=dict(loved=loved, liked=liked, disliked=disliked), lines=lines, topics=topics, quests=quests, mood=mood, status=status, romance=romance, keepsake=[dict(item=a, count=b) for a, b in keepsake]))
 COIN = K + 'imperial_coin'
+MOODS = dict(reirin='gentle', keigetsu='proud', gyoumei='stern', shinu='stern', leelee='rustic', tousetsu='stern', seika='proud', houshun='gentle', kasui='cold', kenshuu='proud', gabi='proud', unran='rustic', keikou='cheerful', keishou='gentle',
+             court_lady='gentle', eagle_guard='stern', southern_villager='rustic', innkeeper='rustic', traveler='cheerful', clan_man='rustic', clan_woman='gentle', clan_man_3='scholarly', clan_woman_3='scholarly', clan_man_4='cold', clan_woman_2='proud')
+STATUS = dict(innkeeper_0='widowed', innkeeper_1='married', innkeeper_2='married', clan_man_0='married', clan_woman_0='married', clan_man_1='married', clan_woman_1='widowed', clan_man_2='married', clan_woman_2='married', clan_man_3='widowed', clan_woman_3='married', clan_man_4='married', clan_woman_4='married',
+              southern_villager_0='married', southern_villager_1='married', southern_villager_2='widowed', traveler_0='married', merchant_0='married', kenshuu='married')
 
 P('reirin', 'Kou Reirin', 'Donzela do Clã Kou', 'kou',
   [H+'sweet_potato', H+'chrysanthemum', 'minecraft:oxeye_daisy', K+'medicinal_tea'], [H+'ginger', H+'tea_leaves', '#minecraft:flowers', 'minecraft:bone_meal', 'minecraft:iron_hoe'], ['minecraft:rotten_flesh', 'minecraft:poisonous_potato'],
@@ -207,8 +213,10 @@ for i, (cl, *pp) in enumerate(FOLK):
           [Q('need', f'Ajuda à vila de {cl.capitalize()}', f'Traga {q_} {nm} para {n}.', 'collect', it, q_, f'A vila está precisando de {nm}. Teria {q_} para nos ceder?', 'Ficamos no aguardo. Obrigado desde já.', 'Tudo bem. A gente se arranja.', f'Ainda faltam {nm}.', 'Veio em boa hora! Aceite isto em troca.', 45, 10, [(COIN, 14), (K+'essence_'+cl, 1)], repeat=True)], GIFT[cl][:1], GIFT[cl][1:] + ['minecraft:bread'])
 for i in range(3): P(f'merchant_{i}', 'Mercador', 'Comerciante', 'kin', [], [], [], dict(first=['Boas compras!']), [], [])
 
+import gen_people
+gen_people.build(m, P, T, Q)
 NAMES = dict(reirin='Kou Reirin', keigetsu='Shu Keigetsu', gyoumei='Ei Gyoumei', shinu='Shin-u', leelee='Leelee', tousetsu='Kou Tousetsu', seika='Kin Seika', houshun='Ran Houshun', kasui='Gen Kasui', kenshuu='Kou Kenshuu', gabi='Shu Gabi', unran='Unran', keikou='Kou Keikou', keishou='Kou Keishou')
-EX = dict(court_lady=('Dama da Corte', 'Court Lady'), eagle_guard=('Guarda dos Olhos de Águia', 'Eagle Eyes Guard'), southern_villager=('Morador do Sul', 'Southern Villager'), merchant=('Mercador da Corte', 'Court Merchant'), innkeeper=('Dona da Pousada', 'Innkeeper'), traveler=('Viajante', 'Traveler'), clan_man=('Morador do Clã', 'Clansman'), clan_woman=('Moradora do Clã', 'Clanswoman'))
+EX = dict(court_lady=('Dama da Corte', 'Court Lady'), eagle_guard=('Guarda dos Olhos de Águia', 'Eagle Eyes Guard'), southern_villager=('Morador do Sul', 'Southern Villager'), merchant=('Mercador da Corte', 'Court Merchant'), innkeeper=('Dona da Pousada', 'Innkeeper'), traveler=('Viajante', 'Traveler'), clan_man=('Morador do Clã', 'Clansman'), clan_woman=('Moradora do Clã', 'Clanswoman'), father=('Pai', 'Father'), mother=('Mãe', 'Mother'), brother=('Irmão', 'Brother'), sister=('Irmã', 'Sister'), grandmother=('Avó', 'Grandmother'), suitor_man=('Pretendente', 'Suitor'), suitor_woman=('Pretendente', 'Suitor'))
 for k, (a, b) in {**{k: (v, v) for k, v in NAMES.items()}, **EX}.items():
     m.tr('entity.akujo_characters.' + k, a, b); m.tr(f'item.akujo_characters.{k}_spawn_egg', 'Convocar: ' + a, 'Spawn: ' + b); m.asset(f'models/item/{k}_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'})
 m.tr('itemGroup.akujo_characters', 'Akujo: Personagens', 'Akujo: Characters'); m.tr('msg.akujo.busy', 'Esta pessoa já está conversando.', 'They are already talking to someone.')
@@ -233,4 +241,9 @@ msg.akujo.tier|Seu laço com %s agora é: %s|Your bond with %s is now: %s
 msg.akujo.quest_done|Missão concluída: %s|Quest complete: %s
 msg.akujo.quest_ready|%s: pronto para entregar|%s: ready to turn in
 msg.akujo.quest_progress|%s: %s/%s|%s: %s/%s'''.splitlines(): b.tr(*l.split('|'))
+i = Icon(); i.poly([(4, 8), (28, 6), (29, 24), (5, 26)], [(0, '#fff4ea'), (1, '#f0c8c0')]); i.poly([(4, 8), (28, 6), (17, 18)], [(0, '#ffe0dc'), (1, '#e8a0a8')]); i.motif('flower', 17, 16, 4.6, '#e04a6a', '#ffd870')
+b.item('love_letter', 'Carta de Amor', 'Love Letter', i.out('#7a2a3a')); b.shapeless('love_letter', ['paper', 'pink_petals', 'ink_sac', 'akujo_core:qi_crystal'], 'akujo_bonds:love_letter')
+i = Icon(); [i.line([(6 + math.cos(t) * r + 10, 16 + math.sin(t) * r * .8) for t in [k * .25 for k in range(27)]], c, 1.5) for r, c in ((9, '#a8142a'), (7, '#e03048'), (5, '#a8142a'))]; i.line([(8, 20), (4, 26), (9, 29)], '#e03048', 1.6); i.line([(24, 20), (28, 26), (23, 29)], '#e03048', 1.6); i.oval(12.5, 12.5, 19.5, 19.5, [(0, '#ffe898'), (1, '#c08a20')])
+b.item('red_thread', 'Fio Vermelho do Destino', 'Red Thread of Fate', i.out('#5a0818')); b.shaped('red_thread', ['SRS', 'RGR', 'SRS'], {'S': 'string', 'R': 'red_dye', 'G': 'gold_ingot'}, 'akujo_bonds:red_thread')
+b.tr('msg.akujo.wedding', '%s e %s se casaram! Que o fio vermelho nunca se rompa.', '%s and %s are married! May the red thread never break.')
 b.done(('#d8607a', '#5a1a3a', 'flower', '#fff0f4', '#f0c050'))

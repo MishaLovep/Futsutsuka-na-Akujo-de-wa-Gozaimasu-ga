@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_arsenal", "version": "${version}",
+  "name": "Akujo: Arsenal dos Clãs",
+  "description": "Armas e ferramentas de cada clã, em três graus, cada uma com efeito próprio.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_arsenal/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.arsenal.AkujoArsenal"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+}

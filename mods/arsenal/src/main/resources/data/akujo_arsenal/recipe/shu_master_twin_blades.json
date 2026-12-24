@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "EDE",
+  "QTQ",
+  "EDE"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_arsenal:shu_apprentice_twin_blades"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "E": {
+   "item": "akujo_core:essence_shu"
+  }
+ },
+ "result": {
+  "id": "akujo_arsenal:shu_master_twin_blades",
+  "count": 1
+ }
+}

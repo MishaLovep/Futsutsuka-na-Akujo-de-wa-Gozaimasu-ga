@@ -1,0 +1,61 @@
+{
+ "chat": [
+  "Você tem alguns minutos do meu tempo. Use-os bem.",
+  "Conversar? Muito bem. Que seja interessante."
+ ],
+ "back": [
+  "E então? Prossiga.",
+  "Ainda estou aqui. Fale."
+ ],
+ "day": [
+  "Corrigi o trabalho de quatro pessoas e refiz o de uma quinta. Um dia como os outros.",
+  "Alguém ousou dizer que estava \"bom o suficiente\". Não existe tal coisa.",
+  "Treinei até acertar. Depois treinei até não conseguir errar."
+ ],
+ "advice": [
+  "Se vai fazer, faça de modo que ninguém precise fazer de novo.",
+  "Postura. O mundo ouve primeiro as costas, depois a boca."
+ ],
+ "worry": [
+  "Todos esperam que eu acerte. Ninguém pergunta quanto custa.",
+  "E se um dia o meu melhor não bastar? ...Esqueça que ouviu isso."
+ ],
+ "private": [
+  "Não costumo discutir isso com quem mal conheço."
+ ],
+ "good_praise": [
+  "Naturalmente. ...Mas é agradável ouvir de alguém que entende."
+ ],
+ "good_direct": [
+  "Finalmente alguém que não enrola. Gosto disso."
+ ],
+ "ok": [
+  "Hm. Aceitável."
+ ],
+ "bad": [
+  "Isso era para ser engraçado?"
+ ],
+ "gossip": [
+  "Não sou de comentários, mas {other} perde toda a pose diante de {item}. Faça o que quiser com isso.",
+  "{other} fingiria desinteresse, porém guarda {item} como tesouro."
+ ],
+ "rank_common": [
+  "Origem humilde não é defeito. Trabalho malfeito, sim. Mostre-me qual dos dois você é."
+ ],
+ "rank_court": [
+  "Gente da Corte. Então sabe dobrar uma manga direito. Já é um começo."
+ ],
+ "rank_noble": [
+  "Sangue nobre. Espero que os modos acompanhem."
+ ],
+ "rank_heir": [
+  "Uma linhagem dessas pesa. Carregue sem reclamar, como eu."
+ ],
+ "likes": [
+  "praise",
+  "direct"
+ ],
+ "hates": [
+  "humor"
+ ]
+}

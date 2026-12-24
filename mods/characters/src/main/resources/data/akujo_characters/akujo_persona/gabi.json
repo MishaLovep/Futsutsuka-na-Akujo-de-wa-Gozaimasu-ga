@@ -173,6 +173,9 @@
    "repeat": true
   }
  ],
+ "mood": "proud",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:scroll_phoenix_burst",

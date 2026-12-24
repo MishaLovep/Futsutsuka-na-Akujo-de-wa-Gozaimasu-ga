@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "QEQ",
+  "NTN",
+  "QEQ"
+ ],
+ "key": {
+  "T": {
+   "item": "akujo_arsenal:shu_master_hoe"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "Q": {
+   "item": "akujo_core:qi_crystal"
+  },
+  "E": {
+   "item": "akujo_core:essence_shu"
+  }
+ },
+ "result": {
+  "id": "akujo_arsenal:shu_legend_hoe",
+  "count": 1
+ }
+}

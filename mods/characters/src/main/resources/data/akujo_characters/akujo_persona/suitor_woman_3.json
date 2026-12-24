@@ -1,0 +1,254 @@
+{
+ "name": "Shiori",
+ "title": "Bibliotecária-mor de Ran, 26 anos",
+ "clan": "ran",
+ "gifts": {
+  "loved": [
+   "minecraft:writable_book",
+   "minecraft:enchanted_book"
+  ],
+  "liked": [
+   "minecraft:book",
+   "minecraft:feather",
+   "minecraft:ink_sac",
+   "akujo_harvest:tea_leaves"
+  ],
+  "disliked": [
+   "minecraft:flint_and_steel"
+  ]
+ },
+ "lines": {
+  "foe": [
+   "Hoje não. Preciso de distância de você."
+  ],
+  "apology": [
+   "Aceito. Mas palavras são sementes: mostre o que cresce delas."
+  ],
+  "heart_shy": [
+   "Do coração? Você... me pegou sem jeito. Fale."
+  ],
+  "love_wait": [
+   "Uma promessa assim pede um gesto à altura. Dizem que uma carta escrita à mão abre portas, e que o fio vermelho as une."
+  ],
+  "love_early": [
+   "Gosto de estar com você, mas ainda estamos na primeira página. Vamos com calma?"
+  ],
+  "flirt_ask": [
+   "O que você vê em mim, afinal?"
+  ],
+  "flirt_ok": [
+   "É gentil. Obrigada por dizer."
+  ],
+  "flirt_bad": [
+   "Não sei se isso combina com a gente."
+  ],
+  "wed_early": [
+   "Casar é para a vida toda. Vamos caminhar mais um pouco juntos antes disso."
+  ],
+  "wed_family": [
+   "Antes, conte à sua família. Quero entrar pela porta da frente, com a bênção deles."
+  ],
+  "come": [
+   "Vou com você."
+  ],
+  "stay": [
+   "Espero aqui. Não demore."
+  ],
+  "settle": [
+   "Então este é o nosso lar. Vou fazer dele um bom lugar."
+  ],
+  "gift_loved": [
+   "{item}! Como você sabia? Obrigada, {player}, de coração."
+  ],
+  "gift_liked": [
+   "{item}. Que escolha boa. Vou usar."
+  ],
+  "gift_neutral": [
+   "Um presente é sempre uma lembrança. Obrigada."
+  ],
+  "gift_disliked": [
+   "Ah... {item}. Agradeço a intenção."
+  ],
+  "gift_again": [
+   "Outro hoje? Guarde para amanhã, assim tenho mais um dia para esperar."
+  ],
+  "memory_gift": [
+   "Ainda penso no que você me deu."
+  ],
+  "memory_helped": [
+   "Você cumpriu o que prometeu. Isso vale muito para mim."
+  ],
+  "memory_refused": [
+   "Tudo bem não ter podido ajudar. Sério."
+  ],
+  "memory_abandoned": [
+   "Esperei por você naquele favor. Da próxima vez, avise."
+  ],
+  "memory_struck": [
+   "Você me feriu. Não só na pele."
+  ],
+  "struck": [
+   "Ei! O que foi isso?"
+  ],
+  "bye": [
+   "Até mais."
+  ],
+  "bye_friend": [
+   "Volte logo, {player}."
+  ],
+  "keepsake": [
+   "Quero que fique com isto. É uma parte de mim."
+  ],
+  "first": [
+   "O livro que procura está na terceira estante. ...Como sei? Todos procuram o mesmo na primeira visita. Shiori, muito prazer."
+  ],
+  "stranger": [
+   "Devoluções à esquerda. Confissões à direita."
+  ],
+  "known": [
+   "{player}. Separei um volume para você. Não me pergunte por que pensei em você ao lê-lo."
+  ],
+  "friend": [
+   "Hoje reorganizei uma ala inteira só para passar o tempo até você chegar."
+  ],
+  "close": [
+   "Você é a única pessoa que eu deixo dobrar o canto da página. Pense na gravidade disso."
+  ],
+  "heart_open": [
+   "Li todos os romances desta biblioteca. Nenhum avisou que as mãos suam tanto."
+  ],
+  "flirt_good": [
+   "Um momento. Vou anotar a data. ...E a hora. ...E a luz que fazia."
+  ],
+  "love_yes": [
+   "A carta tem dois erros de ortografia. É a coisa mais bonita que já li. Sim."
+  ],
+  "lover": [
+   "Escrevi seu nome na margem de um livro proibido. Agora somos dois segredos.",
+   "Leia para mim hoje. Qualquer coisa. Até a lista de compras."
+  ],
+  "date": [
+   "Vamos ver se o mundo confere com os livros. Eu levo o mapa, você leva a coragem."
+  ],
+  "wed_yes": [
+   "\"E viveram...\" Não, detesto finais. Vamos chamar de prólogo. Sim, {player}."
+  ],
+  "spouse": [
+   "Nossa casa tem sete livros na cozinha. É um começo.",
+   "Sonhei com um capítulo em que nada dava errado. Acordei e você estava aqui."
+  ],
+  "spouse_gift": [
+   "Encontrei isto entre duas páginas. Os livros também dão presentes."
+  ],
+  "hug": [
+   "*fecha o livro sem marcar a página* Isto é mais importante."
+  ],
+  "breakup": [
+   "Alguns livros a gente devolve antes do fim. Vou sentir falta das páginas que não li."
+  ]
+ },
+ "topics": [
+  {
+   "id": "secret",
+   "min": 0,
+   "label": "Há livros proibidos aqui?",
+   "text": [
+    "Onze. Nove são chatos, um é perigoso, e o último fala de almas que chegam de outros mundos. Por que ficou sem cor?"
+   ],
+   "replies": [
+    {
+     "label": "Fale mais do último.",
+     "affection": 5,
+     "text": "Diz que elas acordam aos vinte anos, sentindo falta de um lugar que ninguém conhece.",
+     "next": "secret2"
+    },
+    {
+     "label": "Impressão sua.",
+     "affection": 2,
+     "text": "Hm. Vou deixar o livro sobre esta mesa e olhar para outro lado.",
+     "next": "secret2"
+    }
+   ]
+  },
+  {
+   "id": "secret2",
+   "min": 999,
+   "label": "",
+   "text": [
+    "O autor termina assim: \"Se encontrar uma, não pergunte de onde veio. Pergunte se quer ficar.\" Você quer?"
+   ],
+   "replies": [
+    {
+     "label": "Quero.",
+     "affection": 6,
+     "text": "Então está em casa. E o livro está atrasado, devolva quando quiser."
+    },
+    {
+     "label": "Estou descobrindo.",
+     "affection": 5,
+     "text": "Bons leitores não pulam páginas."
+    }
+   ]
+  },
+  {
+   "id": "write",
+   "min": 45,
+   "label": "Você também escreve?",
+   "text": [
+    "Um só livro, há seis anos. Falta o personagem principal. Ou faltava."
+   ],
+   "replies": [
+    {
+     "label": "Posso ler?",
+     "affection": 5,
+     "text": "Quando você parar de aparecer em todos os capítulos."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "ink",
+   "title": "Tinta que não apaga",
+   "desc": "Traga 8 bolsas de tinta para Shiori.",
+   "type": "collect",
+   "target": "minecraft:ink_sac",
+   "count": 8,
+   "offer": "Três crônicas estão desbotando. Preciso de tinta fresca antes que o passado suma.",
+   "accept": "A história agradece. Literalmente.",
+   "refuse": "Então vou escrever mais fininho.",
+   "progress": "O século passado já perdeu duas linhas.",
+   "complete": "Salvamos um século, você e eu. Tome, com meus cumprimentos.",
+   "xp": 80,
+   "affection": 15,
+   "items": [
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 6
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 18
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "mood": "scholarly",
+ "status": "Solteira",
+ "romance": true,
+ "keepsake": [
+  {
+   "item": "minecraft:book",
+   "count": 3
+  },
+  {
+   "item": "minecraft:experience_bottle",
+   "count": 3
+  },
+  {
+   "item": "akujo_core:talisman_paper",
+   "count": 3
+  }
+ ]
+}

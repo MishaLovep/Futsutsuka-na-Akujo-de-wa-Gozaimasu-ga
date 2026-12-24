@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_origins", "version": "${version}",
+  "name": "Akujo: Renascer",
+  "description": "A história isekai: você renasce num dos cinco clãs, com posição e família sorteadas, e faz seu nome crescer.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_origins/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.origins.AkujoOrigins"], "client": ["br.akujo.origins.client.AkujoOriginsClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_bonds": "*", "akujo_characters": "*", "akujo_realm": "*", "akujo_rpg": "*"}
+}

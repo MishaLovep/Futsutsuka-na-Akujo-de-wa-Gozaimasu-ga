@@ -215,6 +215,9 @@
    "requires": "tea"
   }
  ],
+ "mood": "stern",
+ "status": "",
+ "romance": false,
  "keepsake": [
   {
    "item": "akujo_core:medicinal_tea",
