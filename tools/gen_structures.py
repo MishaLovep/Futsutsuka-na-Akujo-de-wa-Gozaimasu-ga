@@ -5,16 +5,17 @@ def st(n, layout, biomes, spacing, sep, salt, pt, clan='', slope=12, adapt='bear
     m.data(f'worldgen/structure/{n}', {'type': 'akujo_structures:court', 'biomes': f'#akujo_structures:has_{n}', 'spawn_overrides': {}, 'step': 'top_layer_modification', 'terrain_adaptation': adapt, 'layout': layout, 'clan': clan, 'max_slope': slope})
     m.data(f'worldgen/structure_set/{n}', {'structures': [{'structure': f'akujo_structures:{n}', 'weight': 1}], 'placement': {'type': 'minecraft:random_spread', 'spacing': spacing, 'separation': sep, 'salt': salt, **({} if n == 'maiden_court' else {'exclusion_zone': {'other_set': 'akujo_structures:maiden_court', 'chunk_count': 8 if layout in ('residence', 'arena', 'cursed', 'southern_village') else 6}})}})
     m.data(f'tags/worldgen/biome/has_{n}', {'values': ['minecraft:' + b if not b.startswith('#') else b for b in biomes.split()]}); m.tr(f'structure.akujo_structures.{n}', pt, pt); S[n] = pt
-PL = 'plains sunflower_plains meadow'; FO = 'forest flower_forest birch_forest old_growth_birch_forest dark_forest cherry_grove'; HOT = 'desert savanna savanna_plateau badlands wooded_badlands'; COLD = 'snowy_plains taiga snowy_taiga old_growth_pine_taiga old_growth_spruce_taiga grove'
-MT = 'jagged_peaks frozen_peaks stony_peaks snowy_slopes windswept_hills windswept_forest windswept_gravelly_hills grove meadow'
-st('maiden_court', 'maiden_court', PL + ' savanna forest birch_forest flower_forest cherry_grove snowy_plains', 34, 12, 71120391, 'Corte das Donzelas', slope=26, adapt='beard_box')
-st('residence_kou', 'residence', PL + ' forest birch_forest', 36, 14, 71120392, 'Residência do Clã Kou', 'kou', 14, 'beard_box'); st('residence_shu', 'residence', HOT + ' sparse_jungle jungle', 32, 12, 71120393, 'Residência do Clã Shu', 'shu', 14, 'beard_box')
-st('residence_kin', 'residence', 'savanna savanna_plateau birch_forest old_growth_birch_forest sunflower_plains wooded_badlands stony_shore', 36, 14, 71120394, 'Residência do Clã Kin', 'kin', 14, 'beard_box')
+# Etiquetas c: reúnem os biomas do jogo e os de mods como o Terralith
+PL = '#c:is_plains meadow'; FO = '#c:is_forest cherry_grove'; HOT = '#c:is_desert #c:is_savanna #c:is_badlands'; COLD = '#c:is_taiga snowy_plains grove #c:is_snowy'
+MT = '#c:is_mountain jagged_peaks frozen_peaks stony_peaks snowy_slopes windswept_hills windswept_forest windswept_gravelly_hills grove meadow'
+st('maiden_court', 'maiden_court', PL + ' ' + FO + ' #c:is_savanna #c:is_taiga snowy_plains', 34, 12, 71120391, 'Corte das Donzelas', slope=32, adapt='beard_box')
+st('residence_kou', 'residence', PL + ' #c:is_birch_forest forest', 36, 14, 71120392, 'Residência do Clã Kou', 'kou', 14, 'beard_box'); st('residence_shu', 'residence', HOT + ' #c:is_jungle', 32, 12, 71120393, 'Residência do Clã Shu', 'shu', 14, 'beard_box')
+st('residence_kin', 'residence', '#c:is_savanna #c:is_birch_forest sunflower_plains #c:is_badlands stony_shore', 36, 14, 71120394, 'Residência do Clã Kin', 'kin', 14, 'beard_box')
 st('residence_ran', 'residence', FO, 32, 12, 71120395, 'Residência do Clã Ran', 'ran', 14, 'beard_box'); st('residence_gen', 'residence', COLD, 32, 12, 71120396, 'Residência do Clã Gen', 'gen', 14, 'beard_box')
-ANY = ' '.join(dict.fromkeys((PL + ' ' + FO + ' ' + HOT + ' ' + COLD + ' swamp').split()))
-st('shu_storehouse', 'storehouse', ANY, 26, 9, 71120397, 'Armazém Abandonado'); st('qixi_tower', 'tower', PL + ' ' + FO + ' savanna taiga snowy_plains', 30, 11, 71120398, 'Torre do Festival Qixi')
-st('southern_village', 'southern_village', 'plains sunflower_plains savanna desert sparse_jungle jungle swamp forest', 32, 11, 71120399, 'Aldeia do Sul', slope=16); st('lion_arena', 'arena', 'plains savanna desert badlands forest birch_forest savanna_plateau', 40, 15, 71120400, 'Arena da Provação', slope=14, adapt='beard_box')
-st('cursed_shrine', 'cursed', 'dark_forest swamp mangrove_swamp taiga old_growth_pine_taiga old_growth_spruce_taiga snowy_taiga forest', 38, 14, 71120401, 'Santuário Amaldiçoado', slope=14, adapt='beard_box'); st('dragon_temple', 'dragon', MT, 34, 12, 71120402, 'Templo do Dragão Celestial', slope=60, adapt='none')
+ANY = ' '.join(dict.fromkeys((PL + ' ' + FO + ' ' + HOT + ' ' + COLD + ' #c:is_swamp').split()))
+st('shu_storehouse', 'storehouse', ANY, 26, 9, 71120397, 'Armazém Abandonado'); st('qixi_tower', 'tower', PL + ' ' + FO + ' #c:is_savanna #c:is_taiga snowy_plains', 30, 11, 71120398, 'Torre do Festival Qixi')
+st('southern_village', 'southern_village', '#c:is_plains #c:is_savanna #c:is_desert #c:is_jungle #c:is_swamp forest', 32, 11, 71120399, 'Aldeia do Sul', slope=16); st('lion_arena', 'arena', '#c:is_plains #c:is_savanna #c:is_desert #c:is_badlands forest birch_forest', 40, 15, 71120400, 'Arena da Provação', slope=14, adapt='beard_box')
+st('cursed_shrine', 'cursed', 'dark_forest #c:is_swamp #c:is_taiga forest', 38, 14, 71120401, 'Santuário Amaldiçoado', slope=14, adapt='beard_box'); st('dragon_temple', 'dragon', MT, 34, 12, 71120402, 'Templo do Dragão Celestial', slope=60, adapt='none')
 st('wayside_shrine', 'wayside', ANY, 16, 6, 71120403, 'Santuário do Caminho'); st('tea_house', 'teahouse', ANY, 22, 8, 71120404, 'Casa de Chá')
 # Baús
 C, H, D, B = 'akujo_core:', 'akujo_harvest:', 'akujo_decor:', 'akujo_bestiary:'

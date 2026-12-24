@@ -74,6 +74,6 @@ public class AkujoCoreClient implements ClientModInitializer {
         int top = 0xFF000000 | Ui.mix(accent, 0xFFFFFF, 0.25f);
         Ui.bar(g, x + 31, y + 15, 72, 6, shownQi / max, 0xFF000000 | dark, top);
         if (s != null) g.drawString(mc.font, s.display(), x + 30, y + 3, 0xFFFFFFFF);
-        g.drawString(mc.font, "氣 " + (int) shownQi + "/" + (int) max, x + 108, y + 14, Ui.CREAM);
+        g.drawString(mc.font, "氣 " + (int) shownQi + "/" + (int) max, x + 44, y - 9, Ui.CREAM);
     }
 }

@@ -38,8 +38,8 @@ public final class Tree {
                 stat("gen_speed", "feather", Attributes.MOVEMENT_SPEED, .06, MUL), stat("gen_fall", "slime_ball", Attributes.SAFE_FALL_DISTANCE, 4, ADD),
                 stat("gen_qi", "prismarine_crystals", ModAttributes.MAX_QI, 35, ADD), stat("gen_mastery", "heart_of_the_sea", Attributes.MOVEMENT_SPEED, .1, MUL));
         // Artes livres, entre os ramos
-        put(new Node("purification", null, 62, 86, List.of("awakening"), 2, 4, "", "purification", null, 0, null));
-        put(new Node("butterfly_rat_swap", null, 105, 145, List.of("purification"), 4, 15, "", "butterfly_rat_swap", null, 0, null));
+        put(new Node("purification", null, 0, 92, List.of("awakening"), 2, 4, "", "purification", null, 0, null));
+        put(new Node("butterfly_rat_swap", null, 0, 172, List.of("purification"), 4, 15, "", "butterfly_rat_swap", null, 0, null));
     }
 
     private record Stat(String id, String icon, Holder<Attribute> attr, double amount, Operation op) {}

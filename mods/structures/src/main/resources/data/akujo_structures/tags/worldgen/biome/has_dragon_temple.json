@@ -1,5 +1,6 @@
 {
  "values": [
+  "#c:is_mountain",
   "minecraft:jagged_peaks",
   "minecraft:frozen_peaks",
   "minecraft:stony_peaks",

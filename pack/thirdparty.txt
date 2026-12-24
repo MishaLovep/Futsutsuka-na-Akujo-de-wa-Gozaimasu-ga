@@ -18,3 +18,4 @@ appleskin
 mouse-tweaks
 terralith                    # biomas para as construções
 waystones                    # viagem rápida
+handcrafted                  # móveis

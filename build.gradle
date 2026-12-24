@@ -26,7 +26,7 @@ subprojects {
     dependencies {
         minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
         mappings loom.officialMojangMappings()
-        modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+        modImplementation "net.fabricmc:fabric-loader:${project.name == 'devtest' ? rootProject.pack_loader_version : rootProject.loader_version}"
         modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
         modDeps[project.name].each { d ->
             implementation project(path: ":$d", configuration: 'namedElements')
@@ -56,5 +56,18 @@ project(':devtest') {
             }
             server { runDir 'run-server' }
         }
+    }
+}
+
+// Cliente de produção com os jars finais e os mods de terceiros baixados em AKUJO_THIRD.
+project(':devtest') {
+    tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        useXVFB = true
+        mods.from(tasks.named('remapJar'))
+        rootProject.subprojects.findAll { it.name != 'devtest' }.each { p -> mods.from(p.tasks.named('remapJar')) }
+        if (System.getenv('AKUJO_THIRD')) mods.from(fileTree(System.getenv('AKUJO_THIRD')) { include '*.jar' })
+        runDir = file(System.getenv('AKUJO_RUN') ?: 'run/prod')
+        jvmArgs.add("-Dakujo.script=${System.getenv('AKUJO_SCRIPT') ?: ''}")
+        jvmArgs.add('-Xmx4G')
     }
 }

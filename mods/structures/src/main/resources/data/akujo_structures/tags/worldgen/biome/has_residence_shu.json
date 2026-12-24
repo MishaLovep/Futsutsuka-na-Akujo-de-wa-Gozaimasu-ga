@@ -1,11 +1,8 @@
 {
  "values": [
-  "minecraft:desert",
-  "minecraft:savanna",
-  "minecraft:savanna_plateau",
-  "minecraft:badlands",
-  "minecraft:wooded_badlands",
-  "minecraft:sparse_jungle",
-  "minecraft:jungle"
+  "#c:is_desert",
+  "#c:is_savanna",
+  "#c:is_badlands",
+  "#c:is_jungle"
  ]
 }

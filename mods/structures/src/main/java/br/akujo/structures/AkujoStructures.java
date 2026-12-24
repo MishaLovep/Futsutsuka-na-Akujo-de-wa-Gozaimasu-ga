@@ -47,7 +47,7 @@ public class AkujoStructures implements ModInitializer {
             if (l instanceof ServerLevel sl) {
                 var reg = sl.registryAccess().registryOrThrow(Registries.STRUCTURE);
                 var holder = reg.getHolder(ResourceKey.create(Registries.STRUCTURE, id(target)));
-                var hit = holder.isEmpty() ? null : sl.getChunkSource().getGenerator().findNearestMapStructure(sl, HolderSet.direct(holder.get()), p.blockPosition(), 100, false);
+                var hit = holder.isEmpty() ? null : sl.getChunkSource().getGenerator().findNearestMapStructure(sl, HolderSet.direct(holder.get()), p.blockPosition(), 64, false);
                 if (hit == null) { p.displayClientMessage(Component.translatable("msg.akujo.no_place"), true); return InteractionResultHolder.fail(s); }
                 BlockPos t = hit.getFirst();
                 ItemStack map = MapItem.create(sl, t.getX(), t.getZ(), (byte) 2, true, true);

@@ -1,6 +1,6 @@
 # Instalação
 
-Requisitos: Minecraft Java **1.21.1**, **Fabric Loader 0.17.3** ou mais novo e **Java 21**.
+Requisitos: Minecraft Java **1.21.1**, **Fabric Loader 0.20.1** ou mais novo e **Java 21**.
 
 ## Jeito recomendado: arquivo `.mrpack`
 
