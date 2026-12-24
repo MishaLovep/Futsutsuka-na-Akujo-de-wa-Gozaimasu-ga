@@ -1,0 +1,127 @@
+{
+ "name": "Goro",
+ "title": "Viajante",
+ "clan": "kin",
+ "gifts": {
+  "loved": [
+   "minecraft:leather_boots"
+  ],
+  "liked": [
+   "minecraft:bread",
+   "akujo_harvest:onigiri",
+   "minecraft:apple"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Eia! Mais alguém de pé sujo. Sou Goro, carregador. Levo de tudo, menos desaforo."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ter recusado. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "De uma sede à outra são uns setecentos passos. Conte, se duvida."
+  ],
+  "known": [
+   "Pegue a direita das lanternas à noite. Rato de olho roxo não gosta de luz."
+  ],
+  "friend": [
+   "{player}! O mundo é redondo mesmo, sempre reencontro você."
+  ]
+ },
+ "topics": [
+  {
+   "id": "sights",
+   "min": 0,
+   "label": "O que vale a pena ver?",
+   "text": [
+    "A torre Qixi e os celeiros ficam em Kou. A arena e a Aldeia do Sul, em Shu. Kin tem um palco de peônias que faz pedra chorar.",
+    "Ran guarda uma biblioteca maior que a minha curiosidade. Já em Gen há um templo de dragão e um santuário do qual prefiro não falar."
+   ],
+   "replies": []
+  },
+  {
+   "id": "danger",
+   "min": 0,
+   "label": "Algum perigo na estrada?",
+   "text": [
+    "De dia, só poeira. De noite, onryō e ratos amaldiçoados. Durma nas pousadas, é para isso que elas existem."
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "letter",
+   "title": "Recado na estrada",
+   "desc": "Converse com Shin-u, na Corte, e volte até o viajante.",
+   "type": "talk",
+   "target": "shinu",
+   "count": 1,
+   "offer": "Vi pegadas estranhas perto do rio. Pode avisar o capitão Shin-u, na Corte?",
+   "accept": "Boa alma! Fico por aqui, com os pés de molho.",
+   "refuse": "Entendo. Grito daqui mesmo.",
+   "progress": "O capitão já sabe?",
+   "complete": "Então durmo melhor. Tome, achei isto no caminho.",
+   "xp": 60,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 16
+    },
+    {
+     "item": "minecraft:lead",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "keepsake": []
+}

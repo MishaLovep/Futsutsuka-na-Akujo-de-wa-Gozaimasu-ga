@@ -6,13 +6,7 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 16,
-  "separation": 6,
-  "salt": 71120403,
-  "exclusion_zone": {
-   "other_set": "akujo_structures:maiden_court",
-   "chunk_count": 6
-  }
+  "type": "akujo_realm:site",
+  "site": "wayside_shrine"
  }
 }

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  " G ",
+  " P "
+ ],
+ "key": {
+  "P": {
+   "item": "akujo_decor:lacquer_red_planks"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:dougong_red",
+  "count": 4
+ }
+}

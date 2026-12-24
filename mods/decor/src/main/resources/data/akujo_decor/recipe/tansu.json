@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "GBG",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "akujo_decor:lacquer_brown_planks"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "B": {
+   "item": "minecraft:barrel"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:tansu",
+  "count": 1
+ }
+}

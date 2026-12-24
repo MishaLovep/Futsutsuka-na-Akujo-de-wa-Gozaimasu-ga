@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_recipes", "version": "${version}",
+  "name": "Akujo: Compêndio da Corte",
+  "description": "Livro de receitas de todos os itens, com busca, categorias e a aparência do seu clã.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_recipes/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.recipes.AkujoRecipes"], "client": ["br.akujo.recipes.client.AkujoRecipesClient"]},
+  "mixins": ["akujo_recipes.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*"}
+}

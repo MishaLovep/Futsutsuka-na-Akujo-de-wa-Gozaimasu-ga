@@ -1,0 +1,1 @@
+{"required": true, "package": "br.akujo.realm.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["WorldDimensionsMixin"], "injectors": {"defaultRequire": 1}}

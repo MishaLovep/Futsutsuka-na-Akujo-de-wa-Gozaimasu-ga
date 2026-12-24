@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "PPP"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:clay_ball"
+  },
+  "P": {
+   "item": "akujo_decor:lacquer_brown_slab"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:tea_set",
+  "count": 1
+ }
+}

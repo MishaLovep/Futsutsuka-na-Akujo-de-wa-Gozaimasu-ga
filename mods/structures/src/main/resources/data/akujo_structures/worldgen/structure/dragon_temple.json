@@ -1,10 +1,11 @@
 {
  "type": "akujo_structures:court",
- "biomes": "#akujo_structures:has_dragon_temple",
+ "biomes": "#akujo_realm:realm",
  "spawn_overrides": {},
  "step": "top_layer_modification",
  "terrain_adaptation": "none",
  "layout": "dragon",
  "clan": "",
- "max_slope": 60
+ "max_slope": 90,
+ "site": "dragon_temple"
 }

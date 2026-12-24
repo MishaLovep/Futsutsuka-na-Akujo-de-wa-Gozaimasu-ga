@@ -6,13 +6,7 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 30,
-  "separation": 11,
-  "salt": 71120398,
-  "exclusion_zone": {
-   "other_set": "akujo_structures:maiden_court",
-   "chunk_count": 6
-  }
+  "type": "akujo_realm:site",
+  "site": "qixi_tower"
  }
 }

@@ -102,7 +102,7 @@ for k, pt, en, a, b, kind in (('kodoku', 'Kodoku', 'Kodoku', '#b05ad0', '#2a0a38
     i = Icon(18, 12); i.oval(1, 1, 17, 17, [(0, a), (1, b)]); i.motif(kind, 9, 9.3, 5.2, light(a, .6), dark(b, .2)); m.tex('mob_effect/' + k, i.out(None)); m.tr('effect.akujo_core.' + k, pt, en)
 # Etiquetas
 opt = lambda i: {'id': i, 'required': False}
-NPC = 'reirin keigetsu gyoumei shinu leelee tousetsu seika houshun kasui kenshuu gabi unran keikou keishou court_lady eagle_guard southern_villager merchant'.split()
+NPC = 'reirin keigetsu gyoumei shinu leelee tousetsu seika houshun kasui kenshuu gabi unran keikou keishou court_lady eagle_guard southern_villager merchant innkeeper traveler clan_man clan_woman'.split()
 m.tag('entity_type', 'court', [opt('akujo_characters:' + n) for n in NPC], 'akujo_core')
 m.tag('entity_type', 'cursed', [opt('akujo_bestiary:' + n) for n in ('kodoku_queen', 'kodoku_larva', 'onryo', 'cursed_rat')] + ['#minecraft:undead'], 'akujo_core')
 m.tag('entity_type', 'swap_immune', [opt('akujo_bestiary:' + n) for n in ('celestial_dragon', 'kodoku_queen', 'trial_lion')] + ['minecraft:ender_dragon', 'minecraft:wither', 'minecraft:warden', 'minecraft:armor_stand'] + [opt('akujo_characters:' + n) for n in NPC], 'akujo_core')
@@ -128,8 +128,21 @@ key.akujo.cast|Lançar arte|Cast art
 key.akujo.next|Próxima arte (agachado: anterior)|Next art (sneak: previous)
 key.akujo.wheel|Roda de artes|Art wheel
 screen.akujo.clan|A Corte das Donzelas convida você|The Maiden Court invites you
-screen.akujo.clan.sub|Qual clã apadrinha você? A escolha define sua primeira arte e o custo das artes desse elemento.|Which clan sponsors you? This sets your first art and lowers the cost of arts of that element.
-screen.akujo.choose|Escolher|Choose
+screen.akujo.clan.sub|A escolha é única: define sua primeira arte e barateia as artes do elemento.|You choose once: it sets your first art and lowers the cost of that element.
+screen.akujo.swear|Entrar no %s|Join the %s
+screen.akujo.element|Elemento: %s|Element: %s
+screen.akujo.first_art|Primeira arte|First art
+screen.akujo.clan.hint|Cinco clãs sustentam o reino. Toque num brasão à esquerda para conhecer sua terra, sua gente e sua arte.|Five clans uphold the realm. Pick a crest on the left to see its land, people and art.
+clan.akujo.kou.land|Planícies douradas do reino|Golden plains of the realm
+clan.akujo.shu.land|Colinas de bordos vermelhos|Hills of red maples
+clan.akujo.kin.land|Vales de ameixeiras em flor|Vales of blooming plums
+clan.akujo.ran.land|Bosques de glicínia e bambu|Woods of wisteria and bamboo
+clan.akujo.gen.land|Neve, montanhas e rios escuros|Snow, mountains and dark rivers
+clan.akujo.kou.motto|"Raiz funda não teme vento."|"Deep roots fear no wind."
+clan.akujo.shu.motto|"A chama não pede licença."|"A flame asks no leave."
+clan.akujo.kin.motto|"Beleza é disciplina."|"Beauty is discipline."
+clan.akujo.ran.motto|"Quem lê, vê duas vezes."|"Who reads sees twice."
+clan.akujo.gen.motto|"Água calma guarda o fundo."|"Still water, deep bed."
 screen.akujo.no_spells|Você ainda não conhece nenhuma arte.|You do not know any arts yet.
 msg.akujo.welcome|Um mensageiro deixou um Convite da Corte com você. Use-o para escolher seu clã.|A messenger left you a Court Invitation. Use it to choose your clan.
 msg.akujo.joined|Você agora tem o apadrinhamento do %s. Primeira arte: %s (tecla R).|You are now sponsored by the %s. First art: %s (R key).

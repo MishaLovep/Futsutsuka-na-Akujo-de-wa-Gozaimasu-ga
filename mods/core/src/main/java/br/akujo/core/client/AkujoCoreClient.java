@@ -61,19 +61,17 @@ public class AkujoCoreClient implements ClientModInitializer {
     private static void hud(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen) || mc.player.isSpectator()) return;
-        int x = 8, y = g.guiHeight() - 34, accent = clan == null ? 0xC79BFF : clan.color, dark = clan == null ? 0x3A2060 : clan.dark;
+        Theme t = Theme.mine();
+        int x = 6, y = g.guiHeight() - 38, accent = clan == null ? 0xC79BFF : clan == Clan.GEN ? 0x7E9AD0 : clan.color, dark = clan == null ? 0x3A2060 : clan.dark;
         float max = Math.max(1, Cultivator.maxQi(mc.player));
-        // Medalhão da arte selecionada
+        // Brasão do clã com a arte selecionada
         boolean flash = System.currentTimeMillis() - lastCast < 160;
-        g.fillGradient(x, y, x + 26, y + 26, Ui.alpha(accent, flash ? 255 : 210), Ui.alpha(dark, 230));
-        g.renderOutline(x, y, 26, 26, Ui.GOLD);
-        g.renderOutline(x + 1, y + 1, 24, 24, Ui.GOLD_DARK);
+        Ui.crest(g, x, y, 32, t);
+        if (flash) g.fill(x + 6, y + 6, x + 26, y + 26, 0x60FFFFFF);
         Spell s = Spells.get(selected);
-        if (s != null) g.blit(AkujoCore.id("textures/spell/" + s.id + ".png"), x + 3, y + 3, 20, 20, 0, 0, 32, 32, 32, 32);
-        else if (clan != null) Ui.title(g, net.minecraft.network.chat.Component.literal(clan.kanji), x + 13, y + 6, 1.7f, 0xFFFFF6DC);
-        int top = 0xFF000000 | Ui.mix(accent, 0xFFFFFF, 0.25f);
-        Ui.bar(g, x + 31, y + 15, 72, 6, shownQi / max, 0xFF000000 | dark, top);
-        if (s != null) g.drawString(mc.font, s.display(), x + 30, y + 3, 0xFFFFFFFF);
-        g.drawString(mc.font, "氣 " + (int) shownQi + "/" + (int) max, x + 44, y - 9, Ui.CREAM);
+        if (s != null) { Ui.slot(g, x + 7, y + 7, t); g.blit(AkujoCore.id("textures/spell/" + s.id + ".png"), x + 8, y + 8, 16, 16, 0, 0, 32, 32, 32, 32); }
+        Ui.bar(g, x + 36, y + 16, 72, 6, shownQi / max, 0xFF000000 | dark, 0xFF000000 | Ui.mix(accent, 0xFFFFFF, 0.25f), t);
+        if (s != null) g.drawString(mc.font, s.display(), x + 34, y + 4, 0xFFFFFFFF);
+        g.drawString(mc.font, "氣 " + (int) shownQi + "/" + (int) max, x + 34, y - 7, 0xFFFFF0D0);
     }
 }

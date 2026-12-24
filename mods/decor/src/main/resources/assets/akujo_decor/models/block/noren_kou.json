@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "akujo_decor:block/noren_kou",
+  "w": "akujo_decor:block/lacquer_brown_planks",
+  "particle": "akujo_decor:block/noren_kou"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4,
+    7.7
+   ],
+   "to": [
+    16,
+    15,
+    8.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      0,
+      1,
+      16,
+      12
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      0,
+      1,
+      16,
+      12
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "uv": [
+      7.7,
+      1,
+      8.3,
+      12
+     ]
+    },
+    "east": {
+     "texture": "#c",
+     "uv": [
+      7.7,
+      1,
+      8.3,
+      12
+     ]
+    },
+    "up": {
+     "texture": "#c",
+     "uv": [
+      0,
+      7.7,
+      16,
+      8.3
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "uv": [
+      0,
+      7.7,
+      16,
+      8.3
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14.6,
+    7.2
+   ],
+   "to": [
+    16,
+    15.8,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0.2,
+      16,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#w",
+     "uv": [
+      0,
+      0.2,
+      16,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#w",
+     "uv": [
+      7.2,
+      0.2,
+      8.8,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#w",
+     "uv": [
+      7.2,
+      0.2,
+      8.8,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#w",
+     "uv": [
+      0,
+      7.2,
+      16,
+      8.8
+     ]
+    },
+    "down": {
+     "texture": "#w",
+     "uv": [
+      0,
+      7.2,
+      16,
+      8.8
+     ]
+    }
+   }
+  }
+ ]
+}

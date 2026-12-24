@@ -54,6 +54,36 @@ public final class Mesh {
         return this;
     }
 
+    private static Mesh quad(float[] a, float[] b, float[] c, float[] d, float u0, float v0, float u1, float v1) {
+        // a b em cima, c d embaixo, da esquerda para a direita de quem olha de fora
+        return grid(new float[][][]{{{a[0], a[1], a[2], u0, v0}, {b[0], b[1], b[2], u1, v0}}, {{c[0], c[1], c[2], u0, v1}, {d[0], d[1], d[2], u1, v1}}}, false);
+    }
+
+    private static Mesh faces(double x, double y, double z, double w, double h, double d, double g, float[][] uv) {
+        float x0 = (float) (x - g), y0 = (float) (y - g), z0 = (float) (z - g), x1 = (float) (x + w + g), y1 = (float) (y + h + g), z1 = (float) (z + d + g);
+        return merge(List.of(
+                quad(new float[]{x0, y1, z1}, new float[]{x1, y1, z1}, new float[]{x0, y0, z1}, new float[]{x1, y0, z1}, uv[0][0], uv[0][1], uv[0][2], uv[0][3]),
+                quad(new float[]{x0, y1, z0}, new float[]{x0, y1, z1}, new float[]{x0, y0, z0}, new float[]{x0, y0, z1}, uv[1][0], uv[1][1], uv[1][2], uv[1][3]),
+                quad(new float[]{x1, y1, z1}, new float[]{x1, y1, z0}, new float[]{x1, y0, z1}, new float[]{x1, y0, z0}, uv[2][0], uv[2][1], uv[2][2], uv[2][3]),
+                quad(new float[]{x1, y1, z0}, new float[]{x0, y1, z0}, new float[]{x1, y0, z0}, new float[]{x0, y0, z0}, uv[3][0], uv[3][1], uv[3][2], uv[3][3]),
+                quad(new float[]{x0, y1, z0}, new float[]{x1, y1, z0}, new float[]{x0, y1, z1}, new float[]{x1, y1, z1}, uv[4][0], uv[4][1], uv[4][2], uv[4][3]),
+                quad(new float[]{x0, y0, z1}, new float[]{x1, y0, z1}, new float[]{x0, y0, z0}, new float[]{x1, y0, z0}, uv[5][0], uv[5][1], uv[5][2], uv[5][3])));
+    }
+
+    /** Caixa com o desdobramento de textura padrão do jogo. (x, y, z) é o canto menor; grow infla sem mudar a textura. */
+    public static Mesh box(double x, double y, double z, double w, double h, double d, double u, double v, double tex, double grow) {
+        float t = (float) tex, a = (float) u / t, b = (float) v / t, W = (float) w / t, H = (float) h / t, D = (float) d / t;
+        return faces(x, y, z, w, h, d, grow, new float[][]{{a + D, b + D, a + D + W, b + D + H}, {a, b + D, a + D, b + D + H}, {a + D + W, b + D, a + 2 * D + W, b + D + H},
+                {a + 2 * D + W, b + D, a + 2 * D + 2 * W, b + D + H}, {a + D, b, a + D + W, b + D}, {a + D + W, b, a + D + 2 * W, b + D}});
+    }
+
+    /** Caixa pequena que usa o mesmo retalho de textura em todas as faces. */
+    public static Mesh patch(double x, double y, double z, double w, double h, double d, double u, double v, double tex) {
+        float t = (float) tex, a = (float) u / t, b = (float) v / t;
+        float[] f = {a, b, a + (float) w / t, b + (float) h / t}, s = {a, b, a + (float) d / t, b + (float) h / t}, c = {a, b, a + (float) w / t, b + (float) d / t};
+        return faces(x, y, z, w, h, d, 0, new float[][]{f, s, s, f, c, c});
+    }
+
     public static Mesh merge(List<Mesh> ms) {
         float[] o = new float[ms.stream().mapToInt(m -> m.d.length).sum()];
         int i = 0;

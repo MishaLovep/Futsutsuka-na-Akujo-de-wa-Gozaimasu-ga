@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GRG",
+  "GWG",
+  "LLL"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "R": {
+   "item": "minecraft:red_wool"
+  },
+  "W": {
+   "item": "minecraft:yellow_wool"
+  },
+  "L": {
+   "item": "akujo_decor:lacquer_red_planks"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:dragon_throne",
+  "count": 1
+ }
+}

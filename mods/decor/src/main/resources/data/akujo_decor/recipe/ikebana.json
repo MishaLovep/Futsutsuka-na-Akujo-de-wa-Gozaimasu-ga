@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FLF",
+  " B "
+ ],
+ "key": {
+  "F": {
+   "tag": "minecraft:flowers"
+  },
+  "L": {
+   "tag": "minecraft:leaves"
+  },
+  "B": {
+   "item": "minecraft:bowl"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:ikebana",
+  "count": 1
+ }
+}

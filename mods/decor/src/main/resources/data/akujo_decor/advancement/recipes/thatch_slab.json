@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "akujo_decor:thatch"
+     }
+    ]
+   }
+  },
+  "recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "akujo_decor:thatch_slab"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has",
+   "recipe"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "akujo_decor:thatch_slab"
+  ]
+ }
+}

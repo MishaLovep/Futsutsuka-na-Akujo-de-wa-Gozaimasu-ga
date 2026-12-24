@@ -1,0 +1,12 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:peony_stage",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "akujo_realm:site",
+  "site": "peony_stage"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/sudare"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/sudare",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/sudare",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/sudare",
+   "y": 270
+  }
+ }
+}

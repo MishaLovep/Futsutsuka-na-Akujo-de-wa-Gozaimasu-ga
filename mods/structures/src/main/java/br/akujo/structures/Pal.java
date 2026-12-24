@@ -11,5 +11,8 @@ record Pal(String clan, String roof, String trim, String lacquer, String wall, S
     static final Pal IMPERIAL = new Pal("kou", "roof_yellow", "roof_red", "lacquer_red", "plaster_white", "plaster_cream", "golden_beam", "lattice_red", "ginkgo", "red", "lacquer_brown_planks");
     static final Pal[] CLANS = {KOU, SHU, KIN, RAN, GEN};
 
+    int index() { return java.util.List.of("kou", "shu", "kin", "ran", "gen").indexOf(clan); }
+    String dougong() { return lacquer.contains("green") || lacquer.contains("black") ? "dougong_green" : "dougong_red"; }
+
     static Pal of(String c) { for (Pal p : CLANS) if (p.clan.equals(c)) return p; return IMPERIAL; }
 }

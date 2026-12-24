@@ -1,0 +1,18 @@
+{
+ "item.akujo_map.realm_map": "Map of the Realm",
+ "key.akujo.map": "Open the Map of the Realm",
+ "tooltip.akujo.realm_map": "Carry it with you: it draws itself as you explore",
+ "msg.akujo.no_realm": "This world has no realm. Create a new world to explore it.",
+ "msg.akujo.no_map": "You are not carrying the Map of the Realm.",
+ "msg.akujo.arrived": "You reached the marked place.",
+ "msg.akujo.no_fare": "The cart costs %s coins.",
+ "msg.akujo.travelled": "You travelled by cart (%s coins).",
+ "notice.akujo.region": "You entered this region",
+ "notice.akujo.site": "Place discovered",
+ "hud.akujo.target": "%s: %s paces",
+ "screen.akujo.mark": "Mark destination",
+ "screen.akujo.unmark": "Unmark",
+ "screen.akujo.travel": "Cart: %s coins",
+ "screen.akujo.travel_no": "No cart here",
+ "screen.akujo.explored": "Realm explored: %s%%   Places: %s of %s"
+}

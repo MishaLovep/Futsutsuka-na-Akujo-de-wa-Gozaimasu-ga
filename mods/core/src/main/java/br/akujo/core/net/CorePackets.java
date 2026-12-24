@@ -37,6 +37,11 @@ public final class CorePackets {
         @Override public Type<Action> type() { return TYPE; }
     }
 
+    /** Arte ensinada a quem entra no clã. */
+    public static String firstArt(Clan c) {
+        return switch (c) { case KOU -> "earth_guard"; case SHU -> "crimson_flame"; case KIN -> "golden_blades"; case RAN -> "spring_breeze"; case GEN -> "water_step"; };
+    }
+
     public static void init() {
         PayloadTypeRegistry.playS2C().register(Sync.TYPE, Sync.CODEC);
         PayloadTypeRegistry.playS2C().register(OpenClans.TYPE, OpenClans.CODEC);
@@ -51,10 +56,7 @@ public final class CorePackets {
                     Clan clan = Clan.byId(a.value());
                     if (clan == null || !c.clan.isEmpty()) return; // a escolha é única
                     c.clan = clan.id;
-                    String first = switch (clan) {
-                        case KOU -> "earth_guard"; case SHU -> "crimson_flame"; case KIN -> "golden_blades";
-                        case RAN -> "spring_breeze"; case GEN -> "water_step";
-                    };
+                    String first = firstArt(clan);
                     Cultivator.learn(p, first);
                     c.sync(p);
                     p.sendSystemMessage(Component.translatable("msg.akujo.joined", clan.display(), Spells.get(first).display()));

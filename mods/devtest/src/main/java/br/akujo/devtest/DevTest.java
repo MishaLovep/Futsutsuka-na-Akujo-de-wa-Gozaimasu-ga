@@ -55,6 +55,9 @@ public class DevTest implements ClientModInitializer {
                 case "job" -> { var d = br.akujo.jobs.JobData.of(p); got = d.active + " " + d.xp + " " + d.levels + " c" + d.cents; ok = d.active.contains(q[1]) && d.xp.getOrDefault(q[1], 0) >= Integer.parseInt(q[2]); }
                 case "block" -> { got = p.level().getBlockState(new net.minecraft.core.BlockPos(Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]))).toString(); ok = got.contains(q[4]); }
                 case "effect" -> { got = p.getActiveEffects().toString(); ok = got.contains(q[1]) == Boolean.parseBoolean(q[2]); }
+                case "mapsite" -> { got = br.akujo.map.Explored.of(p).sites.toString(); ok = got.contains(q[1]); }
+                case "near" -> { var st = br.akujo.realm.Realm.active().sites.stream().filter(k -> k.id().equals(q[1])).findFirst().orElseThrow(); double v = Math.hypot(p.getX() - st.x(), p.getZ() - st.z()); got = "" + (int) v; ok = v < 60; }
+                case "grid" -> { got = ""; for (int k = 1; k < 10 && p.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu cm; k++) got += cm.getSlot(k).getItem().isEmpty() ? "." : "#"; ok = got.equals(q[1]); }
                 case "count" -> { long n = p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(90), e -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals(q[1])).size(); got = "" + n; ok = n >= Integer.parseInt(q[2]) && (q.length < 4 || n <= Integer.parseInt(q[3])); }
                 default -> { got = "?"; ok = false; }
             }
@@ -126,6 +129,25 @@ public class DevTest implements ClientModInitializer {
                     if (r != null) last = r.getFirst();
                 }
             });
+            case "survey" -> mc.getSingleplayerServer().execute(() -> { // desenha relevo e biomas sem gerar chunks
+                try {
+                    var l = mc.getSingleplayerServer().overworld(); var g = l.getChunkSource().getGenerator(); var rs = l.getChunkSource().randomState();
+                    int n = 336, st = 8; var img = new java.awt.image.BufferedImage(n * 2, n, java.awt.image.BufferedImage.TYPE_INT_RGB); var re = br.akujo.realm.Realm.active(); long t = System.currentTimeMillis();
+                    int[][] hc = new int[n][n]; java.util.TreeMap<String, Integer> count = new java.util.TreeMap<>();
+                    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+                        int x = re.cx + (i - n / 2) * st, z = re.cz + (j - n / 2) * st;
+                        if (i % 4 == 0 && j % 4 == 0) hc[i / 4][j / 4] = g.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, l, rs);
+                        int h = hc[i / 4][j / 4], v = Math.clamp((h - 40) * 2, 0, 255); img.setRGB(i, j, h <= 63 ? 40 << 16 | 90 << 8 | Math.max(120, 255 - (63 - h) * 8) : v << 16 | Math.min(255, v + 40) << 8 | v);
+                        if (re.road(x, z) < 5) img.setRGB(i, j, 0xFFE040);
+                        var b = g.getBiomeSource().getNoiseBiome(x >> 2, 20, z >> 2, rs.sampler()); String id = b.unwrapKey().get().location().getPath(); count.merge(id, 1, Integer::sum);
+                        img.setRGB(n + i, j, b.value().getFoliageColor() ^ (id.hashCode() * 31 & 0x303030));
+                    }
+                    for (var s1 : re.sites) for (int a1 = -2; a1 <= 2; a1++) for (int b1 = -2; b1 <= 2; b1++) { int px = (s1.x() - re.cx) / st + n / 2 + a1, py = (s1.z() - re.cz) / st + n / 2 + b1; if (px >= 0 && px < n && py >= 0 && py < n) img.setRGB(px, py, 0xFF2020); }
+                    for (var s1 : re.sites) { int mn = 999, mx = 0; for (int a1 = -1; a1 <= 1; a1++) for (int b1 = -1; b1 <= 1; b1++) { int h = g.getBaseHeight(s1.x() + a1 * s1.hx(), s1.z() + b1 * s1.hz(), net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, l, rs); mn = Math.min(mn, h); mx = Math.max(mx, h); } System.out.println("[survey] " + s1.id() + " " + s1.x() + " " + s1.z() + " alturas " + mn + "-" + mx); }
+                    System.out.println("[survey] ordem " + java.util.Arrays.toString(re.order) + " biomas " + count + " " + (System.currentTimeMillis() - t) + " ms");
+                    new java.io.File("screenshots").mkdirs(); javax.imageio.ImageIO.write(img, "png", new java.io.File("screenshots/" + a[1] + ".png"));
+                } catch (Exception e) { e.printStackTrace(); }
+            });
             case "goto" -> mc.getSingleplayerServer().execute(() -> { // vai à última construção localizada
                 String[] o = a[1].split(" ");
                 var l = mc.getSingleplayerServer().overworld();
@@ -134,6 +156,30 @@ public class DevTest implements ClientModInitializer {
                 int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, last.getX() + 8, last.getZ() + 8) + Integer.parseInt(o[1]);
                 mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst().teleportTo(l, x, y, z, Float.parseFloat(o[3]), Float.parseFloat(o[4]));
             });
+            case "shotsite" -> { // enquadra a frente de um lugar do reino e fotografa
+                String[] q = a[1].split(" ");
+                mc.getSingleplayerServer().execute(() -> {
+                    var st = br.akujo.realm.Realm.active().sites.stream().filter(k -> k.id().equals(q[0])).findFirst().orElseThrow(); var l = mc.getSingleplayerServer().overworld(); var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst();
+                    double[] f = st.local(st.hx() * .9, st.hz() + 20); double y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) f[0], (int) f[1]) + 17, dx = st.x() - f[0], dz = st.z() - f[1];
+                    pl.teleportTo(l, f[0], y, f[1], (float) Math.toDegrees(Math.atan2(dz, dx)) - 90, 24);
+                });
+                steps.addFirst("shot " + q[1]); wait = 70;
+            }
+            case "look" -> { // look lugar xLocal alturaSobreOChao zLocal alvoX alvoZ inclinacao foto
+                String[] q = a[1].split(" ");
+                mc.getSingleplayerServer().execute(() -> {
+                    var st = br.akujo.realm.Realm.active().sites.stream().filter(k -> k.id().equals(q[0])).findFirst().orElseThrow(); var l = mc.getSingleplayerServer().overworld(); var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst();
+                    double[] f = st.local(Double.parseDouble(q[1]), Double.parseDouble(q[3])), t = st.local(Double.parseDouble(q[4]), Double.parseDouble(q[5]));
+                    double y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) f[0], (int) f[1]) + Double.parseDouble(q[2]);
+                    pl.teleportTo(l, f[0], y, f[1], (float) Math.toDegrees(Math.atan2(t[1] - f[1], t[0] - f[0])) - 90, Float.parseFloat(q[6]));
+                });
+                steps.addFirst("shot " + q[7]); wait = 60;
+            }
+            case "mapact" -> { String[] q = a[1].split(" "); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.akujo.map.MapPackets.Action(q[0], q[1])); }
+            case "show" -> { var cs = new br.akujo.recipes.client.CompendiumScreen(mc.screen); cs.show(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(a[1]))), false); mc.setScreen(cs); }
+            case "reveal" -> mc.getSingleplayerServer().execute(() -> { var e = br.akujo.map.Explored.of(mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst()); for (int i = 0; i < e.cells.length; i++) if (i / 11.5 < 60 || a.length > 1) e.cells[i] = -1; e.sites.clear(); br.akujo.realm.Realm.active().sites.forEach(k -> e.sites.add(k.id())); });
+            case "scroll" -> { for (int i = 0; i < Math.abs(Integer.parseInt(a[1])); i++) mc.screen.mouseScrolled(320, 180, 0, Integer.parseInt(a[1])); }
+            case "mouse" -> { String[] q = a[1].split(" "); org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getWindow(), Double.parseDouble(q[0]), Double.parseDouble(q[1])); }
             case "quit" -> mc.stop();
             default -> System.out.println("[devtest] ? " + s);
         }

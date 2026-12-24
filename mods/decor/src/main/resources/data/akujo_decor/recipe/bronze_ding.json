@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C C",
+  "CCC",
+  "C C"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:copper_ingot"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:bronze_ding",
+  "count": 1
+ }
+}

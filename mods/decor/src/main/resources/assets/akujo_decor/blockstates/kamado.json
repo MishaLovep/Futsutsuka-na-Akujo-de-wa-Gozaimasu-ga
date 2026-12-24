@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/kamado"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/kamado",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/kamado",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/kamado",
+   "y": 270
+  }
+ }
+}

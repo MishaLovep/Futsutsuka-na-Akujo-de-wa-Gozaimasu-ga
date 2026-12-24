@@ -116,13 +116,16 @@ final class Canvas {
         RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(p.asLong()), p, ResourceKey.create(Registries.LOOT_TABLE, AkujoStructures.id("chests/" + loot)));
     }
 
-    void npc(Cast c, int x, int y, int z) {
+    void npc(Cast c, int x, int y, int z) { npc(c, -1, x, y, z); }
+
+    void npc(Cast c, int variant, int x, int y, int z) {
         BlockPos p = world(x, y, z);
         if (!clip.isInside(p)) return;
         CourtNpc e = AkujoCharacters.TYPES.get(c).create(level.getLevel());
         if (e == null) return;
         e.moveTo(p.getX() + .5, p.getY(), p.getZ() + .5, noise(x, z, 360), 0);
         e.setHome(p);
+        if (variant >= 0) e.setVariant(variant);
         level.addFreshEntityWithPassengers(e);
     }
 

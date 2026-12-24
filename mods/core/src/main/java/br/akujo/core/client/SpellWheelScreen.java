@@ -36,22 +36,25 @@ public class SpellWheelScreen extends Screen {
         super.render(g, mx, my, dt);
         List<String> s = AkujoCoreClient.spells;
         int cx = width / 2, cy = height / 2, h = hovered(mx, my);
-        if (s.isEmpty()) { g.drawCenteredString(font, Component.translatable("screen.akujo.no_spells"), cx, cy, Ui.CREAM); return; }
+        if (s.isEmpty()) { g.drawCenteredString(font, Component.translatable("screen.akujo.no_spells"), cx, cy, 0xFFF8E8C4); return; }
         int r = Math.min(100, 46 + s.size() * 5);
         for (int i = 0; i < s.size(); i++) {
             Spell sp = Spells.get(s.get(i));
             if (sp == null) continue;
             double a = Math.PI * 2 * i / s.size() - Math.PI / 2;
             int x = cx + (int) (Math.cos(a) * r), y = cy + (int) (Math.sin(a) * r), k = i == h ? 19 : 16;
-            g.fillGradient(x - k, y - k, x + k, y + k, Ui.mix(0xFF1A1016, sp.color() | 0xFF000000, i == h ? .7f : .35f), 0xFF150C12);
-            g.renderOutline(x - k, y - k, k * 2, k * 2, sp.id.equals(AkujoCoreClient.selected) ? 0xFFFFFFFF : i == h ? Ui.GOLD : Ui.GOLD_DARK);
+            if (sp.id.equals(AkujoCoreClient.selected)) g.fill(x - k - 2, y - k - 2, x + k + 2, y + k + 2, 0xB0FFFFFF);
+            Ui.crest(g, x - k - 2, y - k - 2, k * 2 + 4, Theme.of(sp.clan));
             g.blit(AkujoCore.id("textures/spell/" + sp.id + ".png"), x - 12, y - 12, 24, 24, 0, 0, 32, 32, 32, 32);
         }
         if (h >= 0) {
             Spell sp = Spells.get(s.get(h));
+            Theme t = Theme.of(sp.clan);
+            int dw = font.width(sp.description()) + 40;
+            Ui.panel(g, cx - dw / 2, cy + r + 18, dw, 34, t);
             g.drawCenteredString(font, sp.display(), cx, cy - 12, 0xFFFFFFFF);
             g.drawCenteredString(font, Component.translatable("tooltip.akujo.cost", sp.cost), cx, cy + 2, 0xFF7FC8E8);
-            g.drawCenteredString(font, sp.description(), cx, cy + r + 30, Ui.CREAM);
+            g.drawString(font, sp.description(), cx - font.width(sp.description()) / 2, cy + r + 31, t.text, false);
         }
     }
 }

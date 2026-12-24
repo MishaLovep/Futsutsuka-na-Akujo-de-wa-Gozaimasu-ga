@@ -71,6 +71,22 @@
   {
    "id": "akujo_characters:merchant",
    "required": false
+  },
+  {
+   "id": "akujo_characters:innkeeper",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:traveler",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:clan_man",
+   "required": false
+  },
+  {
+   "id": "akujo_characters:clan_woman",
+   "required": false
   }
  ]
 }

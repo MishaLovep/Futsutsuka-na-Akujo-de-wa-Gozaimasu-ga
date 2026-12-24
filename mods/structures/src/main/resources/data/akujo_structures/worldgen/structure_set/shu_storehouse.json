@@ -6,13 +6,7 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 26,
-  "separation": 9,
-  "salt": 71120397,
-  "exclusion_zone": {
-   "other_set": "akujo_structures:maiden_court",
-   "chunk_count": 6
-  }
+  "type": "akujo_realm:site",
+  "site": "shu_storehouse"
  }
 }

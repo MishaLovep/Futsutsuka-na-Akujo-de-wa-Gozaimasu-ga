@@ -35,6 +35,14 @@
  "item.akujo_characters.southern_villager_spawn_egg": "Convocar: Morador do Sul",
  "entity.akujo_characters.merchant": "Mercador da Corte",
  "item.akujo_characters.merchant_spawn_egg": "Convocar: Mercador da Corte",
+ "entity.akujo_characters.innkeeper": "Dona da Pousada",
+ "item.akujo_characters.innkeeper_spawn_egg": "Convocar: Dona da Pousada",
+ "entity.akujo_characters.traveler": "Viajante",
+ "item.akujo_characters.traveler_spawn_egg": "Convocar: Viajante",
+ "entity.akujo_characters.clan_man": "Morador do Clã",
+ "item.akujo_characters.clan_man_spawn_egg": "Convocar: Morador do Clã",
+ "entity.akujo_characters.clan_woman": "Moradora do Clã",
+ "item.akujo_characters.clan_woman_spawn_egg": "Convocar: Moradora do Clã",
  "itemGroup.akujo_characters": "Akujo: Personagens",
  "msg.akujo.busy": "Esta pessoa já está conversando."
 }

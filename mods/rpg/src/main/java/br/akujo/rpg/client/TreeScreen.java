@@ -2,6 +2,7 @@ package br.akujo.rpg.client;
 
 import br.akujo.core.AkujoCore;
 import br.akujo.core.Clan;
+import br.akujo.core.client.Theme;
 import br.akujo.core.client.Ui;
 import br.akujo.core.magic.Spells;
 import br.akujo.rpg.RpgData;
@@ -21,6 +22,7 @@ import java.util.List;
 
 /** Árvore de habilidades navegável: arraste para mover, roda do mouse para aproximar. */
 public class TreeScreen extends Screen {
+    private final Theme theme = Theme.mine();
     private double panX, panY;
     private float zoom = 0.85f;
 
@@ -35,7 +37,7 @@ public class TreeScreen extends Screen {
 
     private int sx(int x) { return (int) (width / 2.0 + panX + x * zoom); }
     private int sy(int y) { return (int) (height / 2.0 + 14 + panY + y * zoom); }
-    private int half() { return Math.max(9, Math.round(13 * zoom)); }
+    private int half() { return Math.max(11, Math.round(14 * zoom)); }
 
     private Tree.Node at(double mx, double my) {
         for (Tree.Node n : Tree.NODES.values()) if (Math.abs(mx - sx(n.x())) <= half() && Math.abs(my - sy(n.y())) <= half()) return n;
@@ -63,7 +65,9 @@ public class TreeScreen extends Screen {
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float dt) {
-        g.fillGradient(0, 0, width, height, 0xF0180E1E, 0xF0080610);
+        Ui.scene(g, theme, 0, 0, width, height, 1, .5f);
+        g.fillGradient(0, 0, width, height, 0xD0100814, 0xE8080610);
+        Ui.petals(g, theme, width, height, 24, .35f);
         // Céu estrelado e leques de cor de cada clã
         java.util.Random r = new java.util.Random(7);
         for (int i = 0; i < 160; i++) {
@@ -85,27 +89,29 @@ public class TreeScreen extends Screen {
             int x = sx(n.x()), y = sy(n.y()), col = color(n);
             boolean got = has(n.id()), can = can(n);
             if (can) { int a = 70 + (int) (50 * Math.sin(System.currentTimeMillis() / 220.0)); g.fill(x - h - 3, y - h - 3, x + h + 3, y + h + 3, Ui.alpha(col, a)); }
-            g.fillGradient(x - h, y - h, x + h, y + h, got ? Ui.alpha(Ui.mix(col, 0xFFFFFF, .25f), 255) : Ui.alpha(Ui.mix(col, 0x140C18, .72f), 255), got ? Ui.alpha(Ui.mix(col, 0, .45f), 255) : 0xFF120A14);
-            g.renderOutline(x - h, y - h, h * 2, h * 2, got ? 0xFFFFF0B8 : can ? Ui.GOLD : Ui.GOLD_DARK);
-            float s = h * 1.7f / 16f;
+            Theme nt = Theme.of(n.branch());
+            if (got) g.fill(x - h - 2, y - h - 2, x + h + 2, y + h + 2, 0xFFFFF0B8);
+            Ui.crest(g, x - h - 3, y - h - 3, h * 2 + 6, nt);
+            Ui.slot(g, x - 9, y - 9, nt);
+            float s = 1;
             g.pose().pushPose();
             g.pose().translate(x - 8 * s, y - 8 * s, 0);
             g.pose().scale(s, s, 1);
             if (n.spell() != null) g.blit(AkujoCore.id("textures/spell/" + n.spell() + ".png"), 0, 0, 16, 16, 0, 0, 32, 32, 32, 32);
             else g.renderFakeItem(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(n.icon()))), 0, 0);
             g.pose().popPose();
-            if (!got && !can) { g.pose().pushPose(); g.pose().translate(0, 0, 200); g.fill(x - h + 1, y - h + 1, x + h - 1, y + h - 1, 0x80100818); g.pose().popPose(); }
+            if (!got && !can) { g.pose().pushPose(); g.pose().translate(0, 0, 200); g.fill(x - 8, y - 8, x + 8, y + 8, 0x90100818); g.pose().popPose(); }
         }
         // Cabeçalho
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         var s = AkujoRpgClient.state;
-        Ui.panel(g, width / 2 - 130, 6, 260, 36, 0xC79BFF);
-        g.drawString(font, Component.translatable("screen.akujo.level", s.level()), width / 2 - 116, 14, 0xFFFFE9B8);
+        Ui.panel(g, width / 2 - 136, 4, 272, 44, theme);
+        g.drawString(font, Component.translatable("screen.akujo.level", s.level()), width / 2 - 116, 16, theme.title, !theme.light);
         Component pts = Component.translatable("screen.akujo.points", s.points());
-        g.drawString(font, pts, width / 2 + 116 - font.width(pts), 14, 0xFF9AF0A0);
-        Ui.bar(g, width / 2 - 116, 28, 232, 4, s.xp() / (float) RpgData.needed(s.level()), 0xFF7A5A22, 0xFFFFE28A);
-        g.drawCenteredString(font, Component.translatable("screen.akujo.tree_help"), width / 2, height - 14, Ui.MUTED);
+        g.drawString(font, pts, width / 2 + 116 - font.width(pts), 16, theme.light ? 0xFF2E7A3A : 0xFF9AF0A0, !theme.light);
+        Ui.bar(g, width / 2 - 116, 31, 232, 4, s.xp() / (float) RpgData.needed(s.level()), 0xFF7A5A22, 0xFFFFE28A, theme);
+        g.drawCenteredString(font, Component.translatable("screen.akujo.tree_help"), width / 2, height - 14, 0xFFD8C8B0);
         Tree.Node n = at(mx, my);
         if (n != null) g.renderComponentTooltip(font, tooltip(n), mx, my);
         g.pose().popPose();

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/bronze_crane"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/bronze_crane",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/bronze_crane",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/bronze_crane",
+   "y": 270
+  }
+ }
+}

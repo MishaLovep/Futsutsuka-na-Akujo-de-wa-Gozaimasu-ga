@@ -1,0 +1,118 @@
+{
+ "name": "Reiji",
+ "title": "Ourives de Kin",
+ "clan": "kin",
+ "gifts": {
+  "loved": [
+   "minecraft:gold_nugget"
+  ],
+  "liked": [
+   "minecraft:peony",
+   "minecraft:bread"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Bom dia. Sou Reiji. Não olhe o ouro. Olhe a emenda. É nela que mora o ofício."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ter recusado. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "Não olhe o ouro. Olhe a emenda. É nela que mora o ofício."
+  ],
+  "known": [
+   "O palco das peônias foi pintado três vezes até a senhora Seika sorrir."
+  ],
+  "friend": [
+   "{player}! Venha, sente. A vila gosta de você."
+  ]
+ },
+ "topics": [
+  {
+   "id": "land",
+   "min": 0,
+   "label": "Como é viver aqui?",
+   "text": [
+    "Estes são os Vales de Kin. Siga o atalho e ouvirá a música do palco.",
+    "O palco das peônias foi pintado três vezes até a senhora Seika sorrir."
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "need",
+   "title": "Ajuda à vila de Kin",
+   "desc": "Traga 12 pepitas de ouro para Reiji.",
+   "type": "collect",
+   "target": "minecraft:gold_nugget",
+   "count": 12,
+   "offer": "A vila está precisando de pepitas de ouro. Teria 12 para nos ceder?",
+   "accept": "Ficamos no aguardo. Obrigado desde já.",
+   "refuse": "Tudo bem. A gente se arranja.",
+   "progress": "Ainda faltam pepitas de ouro.",
+   "complete": "Veio em boa hora! Aceite isto em troca.",
+   "xp": 45,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    },
+    {
+     "item": "akujo_core:essence_kin",
+     "count": 1
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": []
+}

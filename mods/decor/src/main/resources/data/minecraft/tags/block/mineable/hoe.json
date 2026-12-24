@@ -16,6 +16,19 @@
   "akujo_decor:ginkgo_leaves",
   "akujo_decor:maple_leaves",
   "akujo_decor:plum_leaves",
-  "akujo_decor:wisteria_leaves"
+  "akujo_decor:wisteria_leaves",
+  "akujo_decor:noren_kou",
+  "akujo_decor:noren_shu",
+  "akujo_decor:noren_kin",
+  "akujo_decor:noren_ran",
+  "akujo_decor:noren_gen",
+  "akujo_decor:sudare",
+  "akujo_decor:ikebana",
+  "akujo_decor:rice_sack",
+  "akujo_decor:paper_umbrella",
+  "akujo_decor:tea_set",
+  "akujo_decor:thatch",
+  "akujo_decor:thatch_stairs",
+  "akujo_decor:thatch_slab"
  ]
 }

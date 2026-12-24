@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:wild_tea_house",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 28,
+  "separation": 10,
+  "salt": 71120404
+ }
+}

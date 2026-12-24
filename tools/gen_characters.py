@@ -1,4 +1,4 @@
-"""Gera as texturas 512x512 dos personagens (rosto, cabelo, vestes)."""
+"""Pinta, pixel a pixel, as texturas 256x256 dos personagens (atlas 128x128 em densidade 2, como os blocos do pacote)."""
 import math, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -39,134 +39,186 @@ for i, r in enumerate((('#c8a878', '#9c7a52', '#6a4e32'), ('#a8b088', '#77865a',
 for i, r in enumerate((('#8ec0a4', '#5e8a72', '#365a48'), ('#c8a0c0', '#8a5f84', '#573a55'), ('#e0b070', '#b07a38', '#70481c'))):
     CAST[f'merchant_{i}'] = C(('#2a2020', '#5a4a44'), '#6a4a2a', r, '#7a3a20', ('#ffe6b0', '#d09a40'), '#d9a53a', 'coin', ('#f0d070', '#fff0c0'), male=True, brow='soft', skin='#f0cdb0', hat=(dark(r[2], .3), r[1]))
 
-def img(w, h, stops): return gradient(w * SS, h * SS, stops)
 
-def face(c, mode):
-    """mode: 0 normal, 1 piscando, 2 falando"""
-    W, H = 256, 96; s = SS
-    im = img(W, H, [(0, light(c['skin'], .1)), (.6, c['skin']), (1, dark(c['skin'], .10))])
-    # sombra sob a franja e nas laterais
-    a = np.asarray(im).astype(float); x = np.abs(np.linspace(-1, 1, W * s))[None, :, None]; y = np.linspace(0, 1, H * s)[:, None, None]
-    k = .16 * np.clip((x - .26) / .2, 0, 1) + .10 * np.clip((.5 - y) / .2, 0, 1); a *= 1 - k * np.array([.45, 1, 1.05])
-    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8'), 'RGB')
-    # rubor
-    bl = Image.new('L', im.size, 0); d = ImageDraw.Draw(bl)
-    for k in (-1, 1): d.ellipse([(128 + k * 22 - 8) * s, 66 * s, (128 + k * 22 + 8) * s, 76 * s], fill=90 if c['male'] else 150)
-    im.paste(Image.new('RGB', im.size, (244, 130, 120)), (0, 0), bl.filter(ImageFilter.GaussianBlur(4 * s)))
-    d = ImageDraw.Draw(im); P = lambda *p: [(px * s, py * s) for px, py in p]
-    line = dark(c['hair'][0], .3); iris = rgb(c['eye'])
-    if c.get('freckles'):
-        rnd = random.Random(4)
-        for k in (-1, 1):
-            for _ in range(8):
-                fx, fy = 128 + k * (14 + rnd.random() * 15), 68 + rnd.random() * 7
-                d.ellipse([(fx - .8) * s, (fy - .8) * s, (fx + .8) * s, (fy + .8) * s], fill=mix(c['skin'], '#b0603a', .6))
-    for k in (-1, 1):
-        ex, ey = 128 + k * 15.5, 56
-        w, h = (7.6, 6.4) if c['male'] else (8.6, 9.2)
-        if c['brow'] == 'sharp': tilt = 2.4
-        elif c['brow'] == 'firm': tilt = 1.2
-        else: tilt = -.4
-        # sobrancelha
-        by = ey - h - (5.5 if c['male'] else 6)
-        d.line(P((ex - k * 7, by + tilt), (ex, by - .6), (ex + k * 8, by + .6 - tilt * .5)), fill=mix(c['hair'][0], c['skin'], .18), width=int((2.3 if c['male'] else 1.5) * s), joint='curve')
-        if mode == 1:
-            d.arc([(ex - w) * s, (ey - 5) * s, (ex + w) * s, (ey + 5) * s], 15, 165, fill=line, width=int(2 * s))
-            for q in (0, 1): d.line(P((ex + k * (w - 1 - q * 2), ey + 2 + q), (ex + k * (w + 1.5 - q * 2), ey + 5 + q)), fill=line, width=int(1.1 * s))
-            continue
-        # branco do olho
-        d.ellipse([(ex - w) * s, (ey - h) * s, (ex + w) * s, (ey + h * .92) * s], fill=(255, 252, 250))
-        d.pieslice([(ex - w) * s, (ey - h) * s, (ex + w) * s, (ey + h * .92) * s], 185, 355, fill=(226, 220, 232))
-        # íris em degradê
-        iw, ih = w * .74, h * .95; box = [int((ex - iw) * s), int((ey - ih) * s), int((ex + iw) * s), int((ey + ih) * s)]
-        g = gradient(box[2] - box[0], box[3] - box[1], [(0, dark(iris, .7)), (.45, iris), (1, light(iris, .55))])
-        mk = Image.new('L', g.size, 0); ImageDraw.Draw(mk).ellipse([0, 0, g.width - 1, g.height - 1], fill=255)
-        im.paste(g, box[:2], mk); d = ImageDraw.Draw(im)
-        d.ellipse(box, outline=dark(iris, .75), width=int(.9 * s))
-        d.ellipse([(ex - iw * .42) * s, (ey - ih * .35) * s, (ex + iw * .42) * s, (ey + ih * .5) * s], fill=dark(iris, .85))
-        d.ellipse([(ex - iw * .75) * s, (ey - ih * .75) * s, (ex - iw * .02) * s, (ey - ih * .08) * s], fill=(255, 255, 255))
-        d.ellipse([(ex + iw * .2) * s, (ey + ih * .35) * s, (ex + iw * .6) * s, (ey + ih * .72) * s], fill=(255, 255, 255))
-        # cílios
-        lift = 2.2 if c['brow'] == 'sharp' else 1
-        d.line(P((ex - k * w * 1.02, ey - h * .25), (ex - k * w * .6, ey - h * .85), (ex, ey - h * 1.06), (ex + k * w * .65, ey - h * .86), (ex + k * (w + 2.2), ey - h * .2 - lift)), fill=line, width=int((2.0 if c['male'] else 2.7) * s), joint='curve')
-        if not c['male']:
-            d.line(P((ex + k * w * .9, ey - h * .4), (ex + k * (w + 3.2), ey - h * .75)), fill=line, width=int(1.3 * s))
-            d.line(P((ex + k * (w - 1), ey - h * .75), (ex + k * (w + 1.6), ey - h * 1.15)), fill=line, width=int(1.1 * s))
-            d.arc([(ex - w) * s, (ey - h) * s, (ex + w) * s, (ey + h) * s], 50, 130, fill=mix(c['skin'], '#a0504a', .6), width=s)
-    # nariz e boca
-    d.line(P((127.2, 69), (128.6, 70.6), (127, 71.2)), fill=mix(c['skin'], '#a0503c', .45), width=int(1.1 * s), joint='curve')
-    lip = '#c0605a' if c['male'] else '#d8404f'
-    if mode == 2:
-        d.ellipse([123 * s, 77 * s, 133 * s, 86 * s], fill=dark(lip, .35)); d.ellipse([124.5 * s, 82 * s, 131.5 * s, 86 * s], fill=rgb('#f0888a'))
-    else:
-        d.arc([(121) * s, 73 * s, 135 * s, 83 * s], 30, 150, fill=dark(lip, .1), width=int(1.5 * s))
-        if not c['male']: d.ellipse([125.4 * s, 80.6 * s, 130.6 * s, 84 * s], fill=rgb(lip))
-    if not c['male']:  # huadian, pintura na testa
-        motif(d, 'flower', 128 * s, 33 * s, 3.6 * s, rgb(c['gem']), rgb('#f0c050'))
-    return im
+# Gente das estradas e das vilas
+for i, (r, h) in enumerate(((('#f0d8a8', '#b8743a', '#6e3a1e'), ('#2a1a14', '#5a3a28')), (('#dce8d0', '#7a9a6a', '#3e5a3a'), ('#1e1814', '#4a3628')), (('#e8d0dc', '#a86a86', '#5e3048'), ('#241420', '#543848')))):
+    CAST[f'innkeeper_{i}'] = C(h, '#6a4a2a', r, '#8a2a1e', ('#fff0d8', '#e0b080'), '#7a3a20', 'flower', (light(r[0], .4), r[2]), brow='soft', skin='#fbe0c8')
+for i, r in enumerate((('#a8b0b8', '#6e7a88', '#3a434e'), ('#c0a888', '#86694c', '#4e3a28'), ('#98a890', '#5e7058', '#333f32'))):
+    CAST[f'traveler_{i}'] = C(('#1e1a1a', '#4a4040'), '#5a4a3a', r, dark(r[2], .2), (light(r[0], .4), r[1]), '#8a5a34', 'cloud', (light(r[0], .3), r[2]), male=True, brow='firm', skin='#e8c09c', inner='#e8dcc4', hat=('#9a7a3c', '#e0c480'), straw=True)
+CLANS = [('kou', ('#ffe9a8', '#dca43a', '#8a5a18'), '#8a3a1e', 'coin'), ('shu', ('#f08a70', '#b8303a', '#5e1220'), '#2a1a22', 'flame'), ('kin', ('#fffaea', '#e0cc98', '#a88440'), '#9a6a24', 'peony'), ('ran', ('#a8c4f0', '#4a70b8', '#22386e'), '#6a4a9a', 'bamboo'), ('gen', ('#9aa8c0', '#4a566e', '#1e2432'), '#8a9ab4', 'wave')]
+for i, (k, r, sash, mt) in enumerate(CLANS):
+    CAST[f'clan_man_{i}'] = C((('#1c1614', '#4a3a30'), ('#241414', '#5a3030'), ('#3a2818', '#7a5630'), ('#1a1c28', '#424a66'), ('#121418', '#3a404c'))[i], '#5a4028', r, sash, (light(r[0], .3), r[1]), dark(r[2], .1), mt, (light(r[0], .3), r[2]), male=True, brow='firm', skin=('#efcaa6', '#e6b490', '#f4d8bc', '#ecc8a8', '#f2d6c4')[i])
+    CAST[f'clan_woman_{i}'] = C((('#201814', '#54402e'), ('#2a1416', '#6a2e2c'), ('#5a3c1e', '#b08848'), ('#262440', '#6a68a0'), ('#14161c', '#3c4452'))[i], ('#8a5a20', '#a04a2a', '#a07a2a', '#5a6ac0', '#5a7a94')[i], (light(r[0], .3), light(r[1], .15), r[2]), sash, (light(r[0], .6), r[0]), r[2], mt, ('#ffffff', r[2]), brow='soft', skin=('#ffe6d0', '#fcdcc4', '#fff0e4', '#ffeadc', '#fff2ec')[i])
 
-def strands(w, h, a, b, seed, shine=None):
-    """Fios: listras verticais finas, com brilho em faixa."""
-    im = img(w, h, [(0, a), (.55, mix(a, b, .45)), (1, b)])
-    arr = np.asarray(im).astype(float); r = np.random.default_rng(seed); W = arr.shape[1]
-    n = sum(np.interp(np.arange(W), np.linspace(0, W, k), np.append(v := r.normal(0, 1, k - 1), v[0])) * q for k, q in ((w // 6 + 2, .10), (w // 2 + 2, .07)))
-    arr *= (1 + n)[None, :, None]
-    if shine is not None:
-        y = np.linspace(0, 1, arr.shape[0])[:, None]; wob = np.interp(np.arange(W), np.linspace(0, W, 24), r.normal(0, .018, 24))[None, :]
-        k = np.exp(-((y - shine - wob) / .045) ** 2)[..., None] * .38
-        arr = arr + (np.array(light(b, .55)) - arr) * k
-    return Image.fromarray(np.clip(arr, 0, 255).astype('uint8'), 'RGB')
+import colorsys
+Z = 2  # pixels por unidade
+def shade(c, k):
+    """k < 0 escurece puxando para o violeta, k > 0 clareia puxando para o amarelo."""
+    r, g, b = (v / 255 for v in rgb(c)); h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    if k < 0: v *= 1 + k * .15; s = min(1, s * (1 - k * .06)); t = .74
+    else: v = min(1, v * (1 + k * .10) + k * .012); s *= 1 - k * .10; t = .13
+    d = ((t - h + .5) % 1) - .5; h = (h + d * min(.05 * abs(k), abs(d) and .05 * abs(k))) % 1 if s > .05 else h
+    return tuple(int(round(x * 255)) for x in colorsys.hsv_to_rgb(h, s, v))
+BAYER = ((0, 2), (3, 1))
+BIT = {'flower': ('.#.#.', '##o##', '.ooo.', '##o##', '.#.#.'), 'peony': ('.###.', '#o#o#', '##o##', '#o#o#', '.###.'), 'butterfly': ('#...#', '##o##', '.#o#.', '##o##', '.....'), 'flame': ('..#..', '.##..', '.#o#.', '#oo#.', '.##..'), 'cloud': ('.##..', '#..#.', '##.##', '#####', '.....'), 'wave': ('.###.', '#...#', '#.#.#', '#.#.#', '.....'), 'coin': ('.###.', '#o.o#', '#...#', '#o.o#', '.###.'), 'bamboo': ('#...#', '.#.#.', '#.#.#', '.###.', '..#..'), 'dragon': ('.##.#', '#..##', '#.o..', '.##..', '...##')}
 
-def cloth(w, h, stops, c, nm, r, count, seed, fold=10, band=0, top=.05, bottom=.95):
-    if c['mot'] == 'dragon': nm, r = nm // 2, r * 1.5
-    im = img(w, h, stops); scatter(im, c['mot'], nm, r * SS, c['motc'][0], c['motc'][1], seed, (0, top, 1, bottom))
-    if band:
-        d = ImageDraw.Draw(im); W, H = im.size; y = H - band * SS
-        im.paste(gradient(W, band * SS, [(0, dark(c['trim'], .25)), (.5, c['trim']), (1, dark(c['trim'], .4))]), (0, y))
-        d.line([0, y, W, y], fill=light(c['trim'], .5), width=SS)
-        meander(d, 0, y + 3 * SS, W, (band - 6) * SS, light(c['trim'], .45), max(2, SS))
-    return folds(im, fold, .17, True, seed)
+class Skin:
+    def __init__(self, seed): self.im = Image.new('RGBA', (256, 256), (0, 0, 0, 0)); self.px = self.im.load(); self.r = random.Random(seed)
+    def set(self, x, y, c, a=255): self.px[x, y] = tuple(c[:3]) + (a,)
+    def faces(self, u, v, w, h, d):
+        """Retângulos (x, y, largura, altura) de cada face no desdobramento padrão."""
+        q = lambda a, b, c, e: (int(a * Z), int(b * Z), int(c * Z), int(e * Z))
+        return dict(front=q(u + d, v + d, w, h), right=q(u, v + d, d, h), left=q(u + d + w, v + d, d, h), back=q(u + 2 * d + w, v + d, w, h), top=q(u + d, v, w, d), bottom=q(u + d + w, v, w, d))
+    def tone(self, rect, col, level, dither=True):
+        """col(x, y) devolve a cor base; level(x, y) o tom. O meio-tom é resolvido em xadrez, como em pixel art."""
+        X, Y, W, H = rect
+        for y in range(H):
+            for x in range(W):
+                k = level(x, y); f = math.floor(k); k = f + (1 if (k - f) * 4 > BAYER[y % 2][x % 2] + .5 else 0) if dither else round(k); self.set(X + x, Y + y, shade(col(x, y), k))
+    def stamp(self, rect, kind, x, y, a, b):
+        X, Y, W, H = rect
+        for j, row in enumerate(BIT[kind]):
+            for i, ch in enumerate(row):
+                if ch != '.' and 0 <= x + i < W and 0 <= y + j < H: self.set(X + x + i, Y + y + j, rgb(a) if ch == '#' else rgb(b))
+SIDE = dict(front=0, right=-.7, left=-.7, back=-.4, top=1, bottom=-2.5)
+
+def ramp(stops, t):
+    t = min(1, max(0, t)) * (len(stops) - 1); i = min(len(stops) - 2, int(t)); return mix(stops[i], stops[i + 1], t - i)
+
+def cloth(k, box, c, t0, t1, seed, motifs=0, hem=0, folds_=True, stops=None):
+    """Tecido em degradê com dobras, bordado e barra."""
+    f = k.faces(*box); stops = stops or c['robe']; r = random.Random(seed)
+    for side, rect in f.items():
+        W, H = rect[2:]
+        if not W or not H: continue
+        fold = [0] * W
+        if folds_:
+            x = r.randint(0, 2)
+            while x < W: fold[x] = -1.1; fold[min(W - 1, x + 1)] = .8; x += r.randint(4, 6)
+        flat = side in ('top', 'bottom')
+        k.tone(rect, lambda x, y: ramp(stops, t0 if side == 'top' else t1 if side == 'bottom' else t0 + (t1 - t0) * y / max(1, H - 1)), lambda x, y: SIDE[side] + (0 if flat else fold[x] * (.4 + .6 * y / H)) - (.8 if x in (0, W - 1) and not flat else 0))
+        if not flat:
+            for _ in range(motifs * W // 10):
+                k.stamp(rect, c['mot'], r.randint(0, max(0, W - 5)), r.randint(1, max(1, H - 6 - hem)), *c['motc'])
+            for y in range(H - hem, H):
+                for x in range(W): k.set(rect[0] + x, rect[1] + y, shade(c['trim'], 2 if y == H - hem else (-1 if (x // 2 + y) % 2 else .5)))
+
+def hairy(k, rect, c, seed, side=0, tip=False, shine=True, tips=0):
+    X, Y, W, H = rect; r = random.Random(seed); col = [r.choice((-1.3, -.5, 0, 0, .6)) for _ in range(W)]
+    k.tone(rect, lambda x, y: mix(c['hair'][0], c['hair'][1], .15 + .7 * y / max(1, H - 1) if tip else .3), lambda x, y: side + col[x] + (2.2 if shine and abs(y - H * .28 - (x % 3) * .6) < 1.1 else 0))
+    for x in range(W):  # pontas irregulares
+        for y in range(H - r.randint(0, tips) if tips else H, H): k.px[X + x, Y + y] = (0, 0, 0, 0)
+
+BANGS = {'parted': (3, 9, 7, 6, 5, 4, 3, 3, 3, 3, 4, 5, 6, 7, 9, 3), 'full': (8, 6, 7, 5, 6, 6, 5, 6, 5, 6, 6, 5, 6, 7, 6, 8), 'swept': (9, 7, 6, 6, 5, 5, 4, 5, 4, 4, 3, 4, 5, 6, 7, 8), 'short': (6, 5, 5, 4, 5, 4, 4, 5, 4, 4, 5, 4, 4, 5, 5, 6)}
+STYLE = dict(reirin='parted', keigetsu='full', gyoumei='parted', shinu='swept', leelee='swept', tousetsu='parted', seika='full', houshun='full', kasui='parted', kenshuu='parted', gabi='parted', unran='swept', keikou='short', keishou='parted')
+
+def head(k, c, name, seed):
+    f = k.faces(0, 0, 8, 8, 8); skin = c['skin']; fem = not c['male']
+    for side in ('front', 'right', 'left', 'back', 'bottom', 'top'): k.tone(f[side], lambda x, y: skin, lambda x, y: SIDE[side] * .5 + (-.9 if y > 14 and side != 'top' else 0), False)
+    for side in ('back', 'top'): hairy(k, f[side], c, seed + len(side), SIDE[side] * .4, shine=side != 'top')
+    X, Y = f['front'][:2]; P = lambda x, y, col: k.set(X + x, Y + y, rgb(col))
+    for side in ('right', 'left'):  # costeleta e orelha
+        x0, y0 = f[side][:2]
+        for y in range(16):
+            for x in range(16):
+                near = x if side == 'left' else 15 - x
+                if y < 5 or near > 7 or (near > 5 and y < 9): k.set(x0 + x, y0 + y, shade(c['hair'][0], -.5 if (x + y) % 3 else .4))
+        for y in (8, 9, 10): ex = 5 if side == 'left' else 10; k.set(x0 + ex, y0 + y, shade(skin, -1.5 if y != 9 else -.4))
+    for x in range(16):  # raiz do cabelo e sombra da franja
+        for y in range(3): P(x, y, shade(c['hair'][0], 0))
+        P(x, 5, shade(skin, -1)) if 1 < x < 14 else None
+    iris = c['eye']; lash = shade(c['hair'][0], -2); white = (252, 250, 252); brow = mix(c['hair'][0], skin, .15)
+    for s_ in (0, 1):
+        m_ = (lambda x: x) if s_ == 0 else (lambda x: 15 - x)
+        if fem:
+            for x in (2, 3, 4, 5): P(m_(x), 7, lash)
+            P(m_(2), 8, lash); 
+            for y in (8, 9, 10): P(m_(3), y, white); P(m_(4), y, shade(iris, (-3, -1, 1)[y - 8])); P(m_(5), y, shade(iris, (-2, 0, 2)[y - 8]))
+            P(m_(4) if s_ == 0 else m_(5), 8, white); P(m_(3), 10, shade(skin, -.8)); [P(m_(x), 11, shade(skin, -1.2)) for x in (4, 5)]
+            for x in ((3, 4, 5) if c['brow'] != 'soft' else (3, 4)): P(m_(x), 5 if c['brow'] == 'soft' else (4 if x == 3 else 5), brow)
+            for x in (2, 3): P(m_(x), 12, mix(skin, '#f07a78', .45))
+            P(m_(1), 12, mix(skin, '#f07a78', .25))
+        else:
+            for x in (3, 4, 5): P(m_(x), 7, lash)
+            for y in (8, 9): P(m_(3), y, white); P(m_(4), y, shade(iris, (-2, .5)[y - 8])); P(m_(5), y, shade(iris, (-1, 1.5)[y - 8]))
+            P(m_(4) if s_ == 0 else m_(5), 8, shade(iris, 4))
+            for x in (2, 3, 4, 5): P(m_(x), 5 if (x > 2 or c['brow'] == 'soft') else 4, brow)
+    P(7, 11, shade(skin, -1.4)); P(8, 11, shade(skin, -.7))
+    lip = '#c85a58' if c['male'] else '#d83a50'
+    if fem: P(7, 13, lip); P(8, 13, lip); P(6, 13, shade(skin, -1.2)); P(9, 13, shade(skin, -1.2)); P(7, 14, mix(skin, lip, .35)); P(8, 14, mix(skin, lip, .35))
+    else: [P(x, 13, mix(skin, '#7a3a34', .6)) for x in (6, 7, 8, 9)]
+    if c.get('freckles'): [P(x, y, mix(skin, '#a85a34', .6)) for x, y in ((3, 11), (5, 12), (4, 13), (10, 12), (12, 11), (11, 13), (6, 11), (9, 12))]
+    if fem and not name.startswith(('innkeeper', 'leelee', 'clan')): [P(x, y, c['gem']) for x, y in ((7, 4), (8, 4), (7, 3), (8, 3))]; P(7, 5, '#f0c860'); P(8, 5, '#f0c860')
+    # camada externa: franja e volume
+    g = k.faces(32, 0, 8, 8, 8)
+    for side in ('top', 'back', 'right', 'left'): hairy(k, g[side], c, seed + 9 + len(side), SIDE[side] * .5 + .3)
+    for side in ('right', 'left'):
+        x0, y0 = g[side][:2]
+        for x in range(16):
+            near = x if side == 'left' else 15 - x
+            for y in range(16):
+                if y > (7 if near < 3 else 9 if near < 6 else 16): k.px[x0 + x, y0 + y] = (0, 0, 0, 0)
+    bang = BANGS[STYLE.get(name, 'parted' if fem else 'short')]; x0, y0 = g['front'][:2]; r = random.Random(seed)
+    for x in range(16):
+        n = bang[x]; t = r.choice((-.8, 0, .5))
+        for y in range(16):
+            if y < n: k.set(x0 + x, y0 + y, shade(mix(c['hair'][0], c['hair'][1], .1 + y * .07), t + (2.2 if y == 2 + (x % 3 == 0) else 0) - (1.2 if y == n - 1 else 0)))
+            else: k.px[x0 + x, y0 + y] = (0, 0, 0, 0)
+
+def body(k, c, seed):
+    cloth(k, (16, 16, 8, 12, 4), c, 0, .45, seed, 1); cloth(k, (16, 32, 8, 12, 4), c, 0, .45, seed + 1, 1); f = k.faces(16, 32, 8, 12, 4); X, Y = f['front'][:2]
+    for layer in (k.faces(16, 16, 8, 12, 4)['front'], f['front']):
+        X, Y = layer[:2]
+        for y in range(18):  # gola cruzada: forro, debrum e pele
+            a, b = 4 + y * .42, 11 - y * .42
+            for x in range(16):
+                if a + 1 < x < b - 1 and y < 4: k.set(X + x, Y + y, shade(c['skin'], -.6))
+                elif a <= x <= b and y < 9: k.set(X + x, Y + y, shade(c['inner'], -.8 if (x + y) % 5 == 0 else 0))
+                if abs(x - a + .5) < 1.2 or (abs(x - b - .5) < 1.2 and y < 9): k.set(X + x, Y + y, shade(c['trim'], 1.2 if abs(x - a) < .8 else -.6))
+    X, Y = f['back'][:2]; [k.set(X + x, Y + y, shade(c['trim'], -.5 * y)) for x in range(3, 13) for y in range(2)]; k.stamp(f['back'], c['mot'], 5, 6, *c['motc'])
+
+def patch(k, u, v, w, h, fn): [k.set(int(u * Z) + x, int(v * Z) + y, fn(x, y)) for x in range(int(w * Z)) for y in range(int(h * Z))]
 
 def paint(name, c):
-    seed = sum(map(ord, name)); sheet = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
-    def put(im, x, y, alpha=None):
-        im = down(im).convert('RGBA')
-        if alpha is not None: im.putalpha(down(alpha))
-        sheet.paste(im, (x, y))
-    r = c['robe']; sl = c['sleeve']
-    put(face(c, 0), 0, 0); put(face(c, 1), 0, 416); put(face(c, 2), 256, 416)
-    hair = strands(256, 96, c['hair'][0], c['hair'][1], seed, .2); al = Image.new('L', hair.size, 255); d = ImageDraw.Draw(al); s = SS
-    d.ellipse([(128 - 33) * s, 17 * s, (128 + 33) * s, 70 * s], fill=0); d.rectangle([(128 - 33) * s, 44 * s, (128 + 33) * s, 96 * s], fill=0)
-    put(hair, 256, 0, al)
-    # Tronco: gola cruzada sobre forro claro
-    im = cloth(256, 96, [(0, light(r[0], .15)), (1, mix(r[0], r[1], .5))], c, 9, 9, 0, seed, 14, top=.3); d = ImageDraw.Draw(im); P = lambda *p: [(a * s, b * s) for a, b in p]
-    d.polygon(P((104, 0), (152, 0), (131, 50), (125, 50)), fill=rgb(c['inner'])); d.polygon(P((112, 0), (144, 0), (128, 26)), fill=dark(c['skin'], .06))
-    d.line(P((110, 0), (128, 28), (146, 0)), fill=mix(c['trim'], '#ffffff', .4), width=3 * s)
-    put(im, 0, 96)
-    put(cloth(256, 96, [(0, sl[0]), (.55, mix(sl[0], sl[1], .7)), (1, sl[1])], c, 14, 9, 0, seed + 1, 8), 256, 96)
-    put(cloth(384, 160, [(0, r[0]), (.45, r[1]), (1, r[2])], c, 26, 13, 0, seed + 2, 18, band=18, top=.18, bottom=.82), 0, 192)
-    put(img(64, 32, [(0, light(c['skin'], .15)), (1, dark(c['skin'], .08))]), 384, 192)
-    g = gradient(64 * s, 32 * s, [(0, '#8a5a1a'), (.3, '#f6d878'), (.5, '#fff6cc'), (.7, '#dca63c'), (1, '#8a5a1a')], True); put(g, 448, 192)
-    im = img(128, 32, [(0, light(c['sash'], .25)), (.5, c['sash']), (1, dark(c['sash'], .35))]); d = ImageDraw.Draw(im); meander(d, 0, 9 * s, 128 * s, 13 * s, light(c['trim'], .3), s); put(im, 384, 224)
-    long = strands(128, 96, mix(c['hair'][0], c['hair'][1], .15), c['hair'][1], seed + 3, .22); put(long, 384, 256)
-    put(img(64, 32, [(0, light(c['robe'][2], .1)), (.6, dark(c['robe'][2], .4)), (.8, dark(c['robe'][2], .5)), (1, '#e8dcc8')]), 0, 352)
-    im = img(64, 32, [(0, light(c['trim'], .35)), (.5, c['trim']), (1, dark(c['trim'], .3))]); d = ImageDraw.Draw(im); meander(d, 0, 9 * s, 64 * s, 13 * s, light(c['trim'], .6), s); put(im, 0, 384)
-    h = c['hat']; im = img(128, 64, [(0, h[1]), (.6, h[0]), (1, dark(h[0], .3))])
-    if c.get('straw'):
-        d = ImageDraw.Draw(im)
-        for i in range(0, 128, 3): d.line(P((i, 0), (i + 6, 64)), fill=mix(h[0], h[1], (i * 7 % 10) / 10), width=2 * s)
-        for i in range(6, 64, 9): d.line(P((0, i), (128, i)), fill=dark(h[0], .25), width=s)
-    else:
-        d = ImageDraw.Draw(im)
-        for y in range(0, 72, 9):
-            for x in range(-8, 136, 12): d.arc([(x + (y // 9 % 2) * 6) * s, (y - 9) * s, (x + 12 + (y // 9 % 2) * 6) * s, (y + 5) * s], 0, 180, fill=light(h[1], .25), width=s)
-    put(im, 64, 352)
-    rb = c['ribbon']; im = img(128, 64, [(0, rb[0]), (.5, mix(rb[0], rb[1], .6)), (1, rb[1])]); scatter(im, 'flower', 9, 6 * s, light(rb[0], .5), rb[1], seed + 5); put(folds(im, 5, .1), 192, 352)
-    put(strands(64, 64, c['hair'][0], c['hair'][1], seed + 7, .3), 320, 352)
-    put(img(64, 64, [(0, light(c['gem'], .7)), (.35, c['gem']), (1, dark(c['gem'], .45))]), 384, 352)
-    im = img(64, 64, [(0, light(c['petal'][0], .3)), (.5, c['petal'][0]), (1, c['petal'][1])]); put(im, 448, 352)
-    sheet.save(f'{OUT}/{name}.png', optimize=True)
-    open(f'{OUT}/{name}.png.mcmeta', 'w').write('{"texture":{"blur":true}}\n')
+    seed = sum(map(ord, name)); k = Skin(seed); fem = not c['male']; r = c['robe']; aw = 3 if fem else 4
+    head(k, c, name, seed); body(k, c, seed)
+    # braços: manga até o punho, mão no fim
+    for v_, s0 in ((16, 0), (32, 1)):
+        cloth(k, (40, v_, aw, 12, 4), c, 0, .55, seed + 3 + s0, 1); f = k.faces(40, v_, aw, 12, 4)
+        for side in ('front', 'right', 'left', 'back'):
+            X, Y, W, H = f[side]
+            for x in range(W):
+                for y in range(19, 24): k.set(X + x, Y + y, shade(c['skin'], SIDE[side] * .6 - (1 if y == 23 else 0))) if v_ == 16 else k.px.__setitem__((X + x, Y + y), (0, 0, 0, 0))
+                for y in (17, 18): k.set(X + x, Y + y, shade(c['trim'], 1 if y == 17 else -.8))
+        X, Y, W, H = f['bottom']; [k.set(X + x, Y + y, shade(c['skin'], -.6)) if v_ == 16 else k.px.__setitem__((X + x, Y + y), (0, 0, 0, 0)) for x in range(W) for y in range(H)]
+    # pernas: calça e bota
+    cloth(k, (0, 16, 4, 12, 4), c, 0, 1, seed + 5, 0, stops=(dark(r[2], .15), dark(r[2], .3))); f = k.faces(0, 16, 4, 12, 4)
+    for side in ('front', 'right', 'left', 'back'): X, Y, W, H = f[side]; [k.set(X + x, Y + y, shade('#3a2620' if y < 22 else '#e4d8c4', (1 if y == 14 else SIDE[side]))) for x in range(W) for y in range(14, 24)]
+    # saias
+    if fem: cloth(k, (64, 0, 9, 4, 5), c, .3, .55, seed + 6, 1); cloth(k, (64, 10, 10, 4, 7), c, .55, .8, seed + 7, 2); cloth(k, (64, 22, 12, 4, 9), c, .8, 1, seed + 8, 2, 3)
+    else: cloth(k, (64, 0, 9, 6, 5), c, .45, .75, seed + 6, 1, 0 if not (c.get('legs') or c.get('straw')) else 2); cloth(k, (64, 12, 10, 6, 6), c, .75, 1, seed + 7, 2, 3)
+    cloth(k, (64, 36, 5, 5, 7), c, .3, .7, seed + 9, 1, 2)
+    X, Y, W, H = k.faces(64, 36, 5, 5, 7)['bottom']; [k.set(X + x, Y + y, shade(c['trim'], 0) if x in (0, W - 1) or y in (0, H - 1) else shade(ramp(r, .75), -.6 if (x + y) % 2 else 0)) for x in range(W) for y in range(H)]
+    for box, tips in (((88, 36, 8, 14, 2), 4), ((108, 36, 7, 8, 2), 5), ((64, 50, 2, 9, 2), 4), ((72, 50, 5, 4, 4), 0), ((90, 50, 3, 3, 3), 0)):
+        for side, rect in k.faces(*box).items():
+            if rect[2] and rect[3]: hairy(k, rect, c, seed + box[0] + len(side), SIDE[side] * .5, True, side != 'bottom', tips if side in ('front', 'back', 'left', 'right') else 0)
+    patch(k, 100, 62, 8, 8, lambda x, y: shade(mix(c['hair'][0], c['hair'][1], .25), (1.8 if y == 2 else (x * 7 % 3 - 1) * .8)))
+    patch(k, 112, 50, 8, 8, lambda x, y: shade('#e8b840', (2.5, 1.2, 0, -.8, .6, -1.5)[(x + y) % 6])); patch(k, 120, 50, 8, 8, lambda x, y: shade(c['gem'], (3 if (x % 4, y % 4) == (0, 0) else 0 if y % 4 < 2 else -1.5)))
+    patch(k, 112, 58, 8, 4, lambda x, y: shade(mix(c['petal'][0], c['petal'][1], (y % 6) / 5), 1 if (x + y) % 4 == 0 else 0)); patch(k, 120, 58, 8, 4, lambda x, y: shade(c['trim'], 1.2 if y % 4 == 0 else -.6 if (x // 2 + y) % 3 == 0 else 0))
+    patch(k, 112, 62, 16, 8, lambda x, y: shade(mix(c['petal'][0], c['petal'][1], (y % 10) / 9), 1 if (x + y) % 4 == 0 else 0)); patch(k, 120, 62, 8, 10, lambda x, y: shade(c['trim'], 1.2 if y % 4 == 0 else -.6 if (x // 2 + y) % 3 == 0 else 0))
+    patch(k, 0, 64, 14, 18, lambda x, y: shade(mix(c['ribbon'][0], c['ribbon'][1], y / 35), (1 if x % 5 == 0 else -.8 if x % 5 == 3 else 0)))
+    patch(k, 0, 50, 14, 6, lambda x, y: shade(c['sash'], 2 if y == 0 else -1.5 if y == 4 else (.8 if (x // 2) % 3 == y % 3 else -.3))); patch(k, 0, 58, 8, 6, lambda x, y: shade(c['skin'], 0 if (x + y) % 5 else -.4)); patch(k, 8, 58, 8, 6, lambda x, y: shade(mix(c['hair'][0], '#201418', .5), 1 if x % 5 == 0 else -.5))
+    cloth(k, (0, 84, 10, 18, 1), c, .2, 1, seed + 12, 3, 4)
+    h = c['hat']; straw = c.get('straw')
+    for box in ((24, 64, 9, 4, 9), (60, 62, 5, 3, 5), (64, 72, 15, 1, 15), (24, 78, 9, 3, 9), (80, 62, 5, 4, 5)):
+        for side, rect in k.faces(*box).items():
+            X, Y, W, H = rect
+            if straw: k.tone(rect, lambda x, y: h[1], lambda x, y: SIDE[side] * .4 + ((-1.5 if (int(math.hypot(x - W / 2, y - H / 2)) % 4 == 0) else 0) if side in ('top', 'bottom') else -1 if y % 3 == 0 else 0) + ((x * 5 + y * 3) % 7 == 0) * .8)
+            else: k.tone(rect, lambda x, y: mix(h[1], h[0], y / max(1, H)), lambda x, y: SIDE[side] * .5 + (1.4 if (y + (x // 4 % 2) * 2) % 4 == 0 else -.5 if x % 4 == 0 else 0))
+    # tira o que sobrou fora do atlas usado e salva
+    k.im.save(f'{OUT}/{name}.png', optimize=True)
+    mc = f'{OUT}/{name}.png.mcmeta'
+    if os.path.exists(mc): os.remove(mc)
 
 os.makedirs(OUT, exist_ok=True)
 from multiprocessing import Pool

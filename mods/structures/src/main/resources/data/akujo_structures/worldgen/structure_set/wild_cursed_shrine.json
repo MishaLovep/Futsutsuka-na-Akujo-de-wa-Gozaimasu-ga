@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:wild_cursed_shrine",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 44,
+  "separation": 16,
+  "salt": 71120401
+ }
+}

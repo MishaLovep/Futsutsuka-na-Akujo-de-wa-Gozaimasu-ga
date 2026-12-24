@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "WGW",
+  "W W"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:yellow_wool"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:noren_kou",
+  "count": 2
+ }
+}

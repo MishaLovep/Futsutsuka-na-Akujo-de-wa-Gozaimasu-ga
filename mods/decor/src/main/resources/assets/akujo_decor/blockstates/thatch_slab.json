@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "type=bottom": [
+   {
+    "model": "akujo_decor:block/thatch_slab_0"
+   },
+   {
+    "model": "akujo_decor:block/thatch_slab_1"
+   }
+  ],
+  "type=top": [
+   {
+    "model": "akujo_decor:block/thatch_slab_top_0"
+   },
+   {
+    "model": "akujo_decor:block/thatch_slab_top_1"
+   }
+  ],
+  "type=double": [
+   {
+    "model": "akujo_decor:block/thatch_0"
+   },
+   {
+    "model": "akujo_decor:block/thatch_1"
+   }
+  ]
+ }
+}

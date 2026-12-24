@@ -1,0 +1,50 @@
+{
+ "dimensions": {
+  "minecraft:overworld": {
+   "type": "minecraft:overworld",
+   "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+     "type": "akujo_realm:realm",
+     "base": {
+      "type": "minecraft:multi_noise",
+      "preset": "minecraft:overworld"
+     },
+     "biomes": {
+      "imperial": "akujo_realm:imperial",
+      "kou": "akujo_realm:kou",
+      "shu": "akujo_realm:shu",
+      "kin": "akujo_realm:kin",
+      "ran": "akujo_realm:ran",
+      "gen": "akujo_realm:gen",
+      "river": "minecraft:river",
+      "frozen_river": "minecraft:frozen_river",
+      "beach": "minecraft:beach"
+     }
+    },
+    "settings": "minecraft:overworld"
+   }
+  },
+  "minecraft:the_end": {
+   "type": "minecraft:the_end",
+   "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+     "type": "minecraft:the_end"
+    },
+    "settings": "minecraft:end"
+   }
+  },
+  "minecraft:the_nether": {
+   "type": "minecraft:the_nether",
+   "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+     "type": "minecraft:multi_noise",
+     "preset": "minecraft:nether"
+    },
+    "settings": "minecraft:nether"
+   }
+  }
+ }
+}

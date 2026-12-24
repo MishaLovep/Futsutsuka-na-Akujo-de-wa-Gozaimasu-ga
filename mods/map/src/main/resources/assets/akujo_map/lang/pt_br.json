@@ -1,0 +1,18 @@
+{
+ "item.akujo_map.realm_map": "Mapa do Reino",
+ "key.akujo.map": "Abrir o Mapa do Reino",
+ "tooltip.akujo.realm_map": "Leve-o consigo: ele se desenha conforme você explora",
+ "msg.akujo.no_realm": "Este mundo não tem o reino. Crie um mundo novo para explorá-lo.",
+ "msg.akujo.no_map": "Você não está com o Mapa do Reino.",
+ "msg.akujo.arrived": "Você chegou ao destino marcado.",
+ "msg.akujo.no_fare": "A carroça custa %s moedas.",
+ "msg.akujo.travelled": "Você viajou de carroça (%s moedas).",
+ "notice.akujo.region": "Você entrou nesta região",
+ "notice.akujo.site": "Lugar descoberto",
+ "hud.akujo.target": "%s: %s passos",
+ "screen.akujo.mark": "Marcar destino",
+ "screen.akujo.unmark": "Desmarcar",
+ "screen.akujo.travel": "Carroça: %s moedas",
+ "screen.akujo.travel_no": "Sem carroça aqui",
+ "screen.akujo.explored": "Reino explorado: %s%%   Lugares: %s de %s"
+}

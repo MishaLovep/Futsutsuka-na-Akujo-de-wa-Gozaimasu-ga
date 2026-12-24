@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PDP",
+  " B "
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "D": {
+   "item": "minecraft:red_dye"
+  },
+  "B": {
+   "item": "minecraft:bamboo"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:paper_umbrella",
+  "count": 1
+ }
+}

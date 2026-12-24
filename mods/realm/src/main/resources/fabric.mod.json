@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "akujo_realm", "version": "${version}",
+  "name": "Akujo: O Reino",
+  "description": "Um reino circular com a Corte no centro e uma região para cada clã, ligadas por estradas. A posição dos clãs muda a cada mundo.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_realm/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.realm.AkujoRealm"]},
+  "mixins": ["akujo_realm.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_decor": "*"}
+}

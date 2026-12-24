@@ -3,6 +3,7 @@ package br.akujo.bonds.client;
 import br.akujo.bonds.BondPackets;
 import br.akujo.bonds.Bonds;
 import br.akujo.core.Clan;
+import br.akujo.core.client.Theme;
 import br.akujo.core.client.Ui;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,7 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 public class TalkScreen extends Screen {
     private BondPackets.Talk talk;
     private String name = "", title2 = "";
-    private Clan clan = Clan.KOU;
+    private Theme theme = Theme.COURT;
     private float shown;
     private boolean built;
 
@@ -28,7 +29,7 @@ public class TalkScreen extends Screen {
         String[] h = t.header().split("\\|", -1);
         name = h[0]; title2 = h[1];
         Clan c = Clan.byId(h[2]);
-        if (c != null) clan = c;
+        theme = Theme.of(c);
         shown = 0; built = false;
         clearWidgets();
     }
@@ -37,8 +38,8 @@ public class TalkScreen extends Screen {
     private int boxX() { return (width - boxW()) / 2; }
     private int textX() { return boxX() + 112; }
     private int textW() { return boxW() - 126; }
-    private int optH() { return Math.max(1, talk.options().size()) * 17 + 6; }
-    private int textH() { return Math.max(52, font.split(Component.literal(talk.text()), textW()).size() * 10 + 34); }
+    private int optH() { return Math.max(1, talk.options().size()) * 17 + 12; }
+    private int textH() { return Math.max(54, font.split(Component.literal(talk.text()), textW()).size() * 10 + 36); }
     private int boxH() { return Math.max(132, textH() + optH() + 6); }
     private int boxY() { return height - boxH() - 12; }
 
@@ -47,12 +48,12 @@ public class TalkScreen extends Screen {
     private void buildOptions() {
         built = true;
         if (talk.options().isEmpty()) {
-            addRenderableWidget(new Ui.Btn(textX(), boxY() + textH() + 2, textW(), 15, Component.translatable("screen.akujo.leave"), clan.color, true, this::onClose));
+            addRenderableWidget(new Ui.Btn(textX(), boxY() + textH() + 2, textW(), 15, Component.translatable("screen.akujo.leave"), theme, true, this::onClose));
             return;
         }
         for (int i = 0; i < talk.options().size(); i++) {
             int k = i;
-            addRenderableWidget(new Ui.Btn(textX(), boxY() + textH() + 2 + i * 17, textW(), 15, Component.literal(talk.options().get(i)), clan.color, true, () -> {
+            addRenderableWidget(new Ui.Btn(textX(), boxY() + textH() + 2 + i * 17, textW(), 15, Component.literal(talk.options().get(i)), theme, true, () -> {
                 clearWidgets();
                 ClientPlayNetworking.send(new BondPackets.Choose(k, ""));
             }));
@@ -82,23 +83,24 @@ public class TalkScreen extends Screen {
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float dt) {
         g.fillGradient(0, height / 3, width, height, 0x00000000, 0xB0000000);
         int x = boxX(), y = boxY(), w = boxW(), h = boxH();
-        Ui.panel(g, x, y, w, h, clan.color);
-        // Retrato
-        int px = x + 9, py = y + 9, pw = 94, ph = h - 18;
-        g.fillGradient(px, py, px + pw, py + ph, Ui.alpha(Ui.mix(clan.color, 0xFFF3DC, .35f), 255), Ui.alpha(clan.dark, 255));
-        Ui.title(g, Component.literal(clan.kanji), px + pw / 2, py + ph / 2 - 34, 8f, 0x30FFFFFF);
+        Ui.petals(g, theme, width, height, 18, .5f);
+        Ui.panel(g, x, y, w, h, theme);
+        // Retrato diante da paisagem do clã
+        int px = x + 13, py = y + 13, pw = 88, ph = h - 26;
+        g.fill(px - 2, py - 2, px + pw + 2, py + ph + 2, 0xFF000000 | theme.accent);
+        Ui.scene(g, theme, px, py, pw, ph, 1, .2f);
         if (minecraft.level.getEntity(talk.entity()) instanceof LivingEntity e)
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, px + 1, py + 1, px + pw - 1, py + ph - 1, 66, 0.36f, mx, my, e);
-        g.renderOutline(px, py, pw, ph, Ui.GOLD);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, px, py, px + pw, py + ph, 60, 0.3f, mx, my, e);
+        Ui.crest(g, px - 7, py - 7, 22, theme);
         // Nome, título e laço
-        g.drawString(font, Component.literal(name).withColor(0xFFE9B8), textX(), y + 10, 0xFFFFFFFF);
-        g.drawString(font, title2, textX() + font.width(name) + 6, y + 10, Ui.MUTED);
+        g.drawString(font, name, textX(), y + 14, theme.title, !theme.light);
+        g.drawString(font, title2, textX() + font.width(name) + 6, y + 14, theme.muted, false);
         Bonds.Tier t = Bonds.Tier.of(talk.affection());
         Component tier = Component.translatable("tier.akujo." + t.id);
-        g.drawString(font, tier, x + w - 12 - font.width(tier), y - 11, 0xFFFFC7DC);
+        Ui.plate(g, tier, x + w - font.width(tier) / 2 - 24, y - 13, theme);
         float f = t == Bonds.Tier.SWORN ? 1 : t == Bonds.Tier.FOE ? 0 : (talk.affection() - t.min) / (float) (t.next() - t.min);
-        Ui.bar(g, x + w - 20 - font.width(tier) - 60, y - 10, 56, 5, f, 0xFF8A2F55, 0xFFFFB0CC);
-        g.fill(textX(), y + 21, x + w - 12, y + 22, Ui.GOLD_DARK);
-        Ui.wrap(g, Component.literal(talk.text().substring(0, (int) shown)), textX(), y + 27, textW(), Ui.CREAM);
+        Ui.bar(g, x + w - 118 - font.width(tier), y - 6, 62, 4, f, 0xFF8A2F55, 0xFFFFB0CC, theme);
+        g.fill(textX(), y + 25, x + w - 14, y + 26, Ui.alpha(theme.accent, 160));
+        Ui.wrap(g, Component.literal(talk.text().substring(0, (int) shown)), textX(), y + 30, textW(), theme.text);
     }
 }

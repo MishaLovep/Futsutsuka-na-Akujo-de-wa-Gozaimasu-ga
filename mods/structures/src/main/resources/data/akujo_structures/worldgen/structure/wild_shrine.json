@@ -1,0 +1,11 @@
+{
+ "type": "akujo_structures:court",
+ "biomes": "#akujo_structures:has_wild_shrine",
+ "spawn_overrides": {},
+ "step": "top_layer_modification",
+ "terrain_adaptation": "beard_thin",
+ "layout": "wayside",
+ "clan": "",
+ "max_slope": 14,
+ "site": ""
+}

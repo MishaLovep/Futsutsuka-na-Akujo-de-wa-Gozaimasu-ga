@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S S",
+  "SWS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "W": {
+   "item": "minecraft:wheat"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:rice_sack",
+  "count": 2
+ }
+}

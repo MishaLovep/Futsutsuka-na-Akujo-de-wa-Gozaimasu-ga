@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/tansu"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/tansu",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/tansu",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/tansu",
+   "y": 270
+  }
+ }
+}

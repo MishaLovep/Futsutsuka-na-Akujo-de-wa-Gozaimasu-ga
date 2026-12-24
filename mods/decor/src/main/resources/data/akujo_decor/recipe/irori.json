@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PCP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "akujo_decor:lacquer_brown_planks"
+  },
+  "C": {
+   "item": "minecraft:campfire"
+  }
+ },
+ "result": {
+  "id": "akujo_decor:irori",
+  "count": 1
+ }
+}

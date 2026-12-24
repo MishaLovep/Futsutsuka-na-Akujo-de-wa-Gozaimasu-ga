@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_map", "version": "${version}",
+  "name": "Akujo: Mapa do Reino",
+  "description": "Um mapa em pergaminho que se revela conforme você explora, com lugares, estradas e viagens entre pousadas.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_map/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.map.AkujoMap"], "client": ["br.akujo.map.client.AkujoMapClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_realm": "*"}
+}

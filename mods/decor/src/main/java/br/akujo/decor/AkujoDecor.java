@@ -83,8 +83,27 @@ public class AkujoDecor implements ModInitializer {
         for (String c : CLANS) {
             furniture("screen_" + c, Blocks.CHERRY_PLANKS, 0, true, 0, 0, 6, 16, 16, 10);
             furniture("cushion_" + c, Blocks.WHITE_WOOL, 0, true, 2, 0, 2, 14, 4, 14);
+            furniture("noren_" + c, Blocks.WHITE_WOOL, 0, false, 0, 4, 7, 16, 16, 9);
             furniture("banner_" + c, Blocks.WHITE_WOOL, 0, false, 2, 0, 14, 14, 16, 16);
         }
+        for (String c : new String[]{"red", "green"}) furniture("dougong_" + c, Blocks.CHERRY_PLANKS, 0, true, 2, 0, 4, 14, 16, 16);
+        furniture("sudare", Blocks.BAMBOO_PLANKS, 0, false, 0, 0, 14, 16, 16, 16);
+        furniture("kamado", Blocks.MUD_BRICKS, 11, true, 0, 0, 0, 16, 14, 16);
+        furniture("irori", Blocks.CHERRY_PLANKS, 12, true, 0, 0, 0, 16, 6, 16);
+        furniture("tansu", Blocks.CHERRY_PLANKS, 0, true, 0, 0, 3, 16, 16, 16);
+        furniture("dragon_throne", Blocks.GOLD_BLOCK, 0, true, 0, 0, 1, 16, 16, 16);
+        furniture("bronze_ding", Blocks.COPPER_BLOCK, 0, true, 1, 0, 3, 15, 15, 13);
+        furniture("bronze_crane", Blocks.COPPER_BLOCK, 7, true, 4, 0, 2, 12, 16, 14);
+        furniture("weapon_rack", Blocks.CHERRY_PLANKS, 0, true, 0, 0, 10, 16, 16, 16);
+        furniture("ikebana", Blocks.FLOWER_POT, 0, true, 3, 0, 3, 13, 15, 13);
+        furniture("rice_sack", Blocks.WHITE_WOOL, 0, true, 2, 0, 2, 14, 11, 14);
+        furniture("paper_umbrella", Blocks.BAMBOO_PLANKS, 0, false, 0, 0, 0, 16, 16, 16);
+        furniture("tea_set", Blocks.DECORATED_POT, 0, false, 3, 0, 3, 13, 5, 13);
+        cutout("moon_lattice", new IronBarsBlock(like(Blocks.CHERRY_PLANKS).noOcclusion()));
+        add("bamboo_fence", new FenceBlock(like(Blocks.BAMBOO_FENCE)));
+        add("thatch", new RotatedPillarBlock(like(Blocks.HAY_BLOCK)));
+        add("thatch_stairs", new StairBlock(get("thatch").defaultBlockState(), like(Blocks.HAY_BLOCK)));
+        add("thatch_slab", new SlabBlock(like(Blocks.HAY_BLOCK)));
         furniture("tea_table", Blocks.CHERRY_PLANKS, 0, true, 0, 0, 0, 16, 9, 16);
         furniture("writing_desk", Blocks.CHERRY_PLANKS, 0, true, 0, 0, 2, 16, 10, 14);
         furniture("porcelain_vase", Blocks.DECORATED_POT, 0, true, 4, 0, 4, 12, 14, 12);

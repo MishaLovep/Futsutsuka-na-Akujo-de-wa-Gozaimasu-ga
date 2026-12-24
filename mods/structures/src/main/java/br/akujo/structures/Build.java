@@ -89,8 +89,14 @@ final class Build {
                 c.set(cx + x, y, cz + z, s);
             }
         }
+        // Mísulas sob o beiral e balaustrada na plataforma
+        for (int x = -hw; x <= hw; x++) if (Math.floorMod(x + hw, 4) == 0 && Math.abs(x) > 2) { c.set(cx + x, h, cz + hd + 1, facing(p.dougong(), SOUTH)); c.set(cx + x, h, cz - hd - 1, facing(p.dougong(), NORTH)); }
+        for (int z = -hd; z <= hd; z++) if (Math.floorMod(z + hd, 4) == 0) { c.set(cx + hw + 1, h, cz + z, facing(p.dougong(), EAST)); c.set(cx - hw - 1, h, cz + z, facing(p.dougong(), WEST)); }
+        String rail = p.lacquer() + "_fence";
+        for (int x = -hw - 2; x <= hw + 2; x++) { if (Math.abs(x) > 3) c.set(cx + x, 1, cz + hd + 2, d(rail)); c.set(cx + x, 1, cz - hd - 2, d(rail)); }
+        for (int z = -hd - 1; z <= hd + 1; z++) for (int s : new int[]{-1, 1}) c.set(cx + s * (hw + 2), 1, cz + z, d(rail));
         // Entrada
-        if (wide) for (int x = -1; x <= 1; x++) for (int y = 1; y <= 3; y++) c.set(cx + x, y, cz + hd, AIR);
+        if (wide) for (int x = -1; x <= 1; x++) for (int y = 1; y <= 3; y++) c.set(cx + x, y, cz + hd, y == 3 ? facing("noren_" + p.clan(), SOUTH) : AIR);
         else { c.set(cx, 3, cz + hd, d(p.lattice())); c.door(cx, 1, cz + hd, p.lattice().equals("shoji_panel") ? "shoji_door" : "lacquer_door", NORTH); }
         for (int s : new int[]{-1, 1}) {
             c.set(cx + 2 * s, 1, cz + hd, d(p.lacquer() + "_pillar")); c.set(cx + 2 * s, 2, cz + hd, d(p.lacquer() + "_pillar")); c.set(cx + 2 * s, 3, cz + hd, d(p.lacquer() + "_pillar"));
@@ -128,8 +134,9 @@ final class Build {
             case "throne" -> {
                 for (int x = -3; x <= 3; x++) for (int z = 0; z < 3; z++) c.set(cx + x, 1, back + z, z == 2 ? stairs(p.lacquer(), NORTH, StairsShape.STRAIGHT) : d("golden_beam"));
                 for (int x = -3; x <= 3; x++) c.set(cx + x, 2, back, facing("screen_" + p.clan(), SOUTH));
-                c.set(cx, 2, back + 1, facing("cushion_" + p.clan(), SOUTH));
-                for (int s : new int[]{-2, 2}) c.set(cx + s, 2, back + 1, facing("incense_burner", SOUTH));
+                c.set(cx, 2, back + 1, facing("dragon_throne", SOUTH));
+                for (int s : new int[]{-2, 2}) c.set(cx + s, 2, back + 1, facing("bronze_crane", SOUTH));
+                for (int s : new int[]{-1, 1}) { c.set(cx + 6 * s, 1, back + 2, facing("bronze_ding", SOUTH)); c.set(cx + 8 * s, 1, back, facing("weapon_rack", SOUTH)); }
                 for (int z = 4; z < hd * 2 - 2; z++) for (int x = -1; x <= 1; x++) c.set(cx + x, 1, back + z, b(x == 0 ? Blocks.YELLOW_CARPET : Blocks.RED_CARPET));
                 for (int z = 5; z < hd * 2 - 3; z += 3) for (int s : new int[]{-1, 1}) { c.set(cx + s * 4, 1, back + z, facing("tea_table", s > 0 ? WEST : EAST)); c.set(cx + s * 5, 1, back + z, facing("cushion_" + Pal.CLANS[(z + (s > 0 ? 1 : 3)) % 5].clan(), s > 0 ? WEST : EAST)); }
                 c.set(L, 1, back, facing("gong", SOUTH)); c.set(R, 1, back, facing("porcelain_vase", SOUTH));
@@ -145,7 +152,7 @@ final class Build {
                 c.set(cx, 3, back, facing("wall_scroll", SOUTH));
                 for (int y = 1; y <= 2; y++) for (int x = 2; x <= 3; x++) c.set(cx + x, y, back, d("scroll_shelf"));
                 tea(c, cx + hw - 3, cz + 1, p);
-                c.set(R, 1, back, facing("porcelain_vase", SOUTH)); c.set(R, 1, cz + hd - 1, facing("bonsai", WEST));
+                c.set(R, 1, back, facing("porcelain_vase", SOUTH)); c.set(R, 1, cz + hd - 1, facing("bonsai", WEST)); c.set(R, 1, back + 3, facing("tansu", WEST)); c.set(R, 2, back + 3, facing("ikebana", WEST)); c.set(R, 1, back + 4, facing("tansu", WEST));
                 c.chest(R, 1, back + 1, WEST, "residence");
             }
             case "study" -> {
@@ -157,10 +164,10 @@ final class Build {
                 tatami(c, L, back, R, cz + hd - 2);
                 tea(c, cx - 2, cz - 1, p); if (hw > 4) tea(c, cx + 3, cz - 1, p);
                 c.set(L, 1, back, facing("bonsai", SOUTH)); c.set(R, 1, back, facing("incense_burner", SOUTH)); c.set(cx, 3, back, facing("wall_scroll", SOUTH));
-                c.set(R, 1, cz + hd - 1, b(Blocks.BARREL)); c.chest(L, 1, cz + hd - 1, NORTH, "village");
+                c.set(R, 1, cz + hd - 1, facing("tansu", WEST)); c.set(R, 2, cz + hd - 1, facing("tea_set", WEST)); c.set(cx, 1, cz + 1, facing("irori", SOUTH)); c.chest(L, 1, cz + hd - 1, NORTH, "village");
             }
             case "kitchen" -> {
-                c.set(L, 1, back, b(Blocks.SMOKER).setValue(BlockStateProperties.HORIZONTAL_FACING, SOUTH)); c.set(L + 1, 1, back, b(Blocks.WATER_CAULDRON).setValue(LayeredCauldronBlock.LEVEL, 3)); c.set(L + 2, 1, back, b(Blocks.CRAFTING_TABLE));
+                c.set(L, 1, back, facing("kamado", SOUTH)); c.set(L, 1, back + 2, b(Blocks.SMOKER).setValue(BlockStateProperties.HORIZONTAL_FACING, EAST)); c.set(R - 1, 1, back, facing("rice_sack", SOUTH)); c.set(L + 1, 1, back, b(Blocks.WATER_CAULDRON).setValue(LayeredCauldronBlock.LEVEL, 3)); c.set(L + 2, 1, back, b(Blocks.CRAFTING_TABLE));
                 c.set(R, 1, back, b(Blocks.HAY_BLOCK)); c.set(R, 1, back + 1, b(Blocks.BARREL)); tea(c, cx, cz, p); c.chest(R, 1, cz + hd - 1, WEST, "village");
             }
             default -> { }
@@ -293,9 +300,38 @@ final class Build {
             case "cursed" -> cursed(c);
             case "dragon" -> dragon(c);
             case "wayside" -> wayside(c);
+            case "rest" -> rest(c, p);
+            case "clan_house" -> clanHouse(c, p);
+            case "clan_market" -> market(c, p);
+            case "plaza" -> plaza(c, p);
+            case "stage" -> stage(c);
+            case "library" -> library(c);
+            case "farmstead" -> farmstead(c);
             case "teahouse" -> teahouse(c);
             default -> throw new IllegalStateException("Peça desconhecida: " + kind);
         }
+        if (front(kind) > 0) ramp(c, front(kind), kind.equals("court_grounds") || kind.equals("residence") ? 3 : kind.endsWith("house") || kind.endsWith("hut") ? 1 : 2);
+    }
+
+    /** Degraus na frente de cada lugar, até encontrar o terreno. */
+    private static void ramp(Canvas c, int z0, int half) {
+        for (int k = 0; k < 9; k++) {
+            int z = z0 + k, y = -1 - k;
+            for (int x = -half; x <= half; x++) {
+                if (c.get(x, y, z).isSolidRender(c.level, c.world(x, y, z)) && !c.get(x, y, z).is(net.minecraft.tags.BlockTags.LEAVES)) {
+                    // Terreno na altura ou acima: abre passagem
+                    for (int q = 0; q < 4; q++) if (k < 3 && !c.get(x, q, z).isAir()) c.set(x, q, z, AIR);
+                    continue;
+                }
+                c.set(x, y, z, stairs(Blocks.STONE_BRICK_STAIRS, NORTH));
+                for (int q = 1; q <= 5 && !c.get(x, y - q, z).isSolidRender(c.level, c.world(x, y - q, z)); q++) c.set(x, y - q, z, b(Blocks.STONE_BRICKS));
+                for (int q = 1; q < 4; q++) if (!c.get(x, y + q, z).isAir()) c.set(x, y + q, z, AIR);
+            }
+        }
+    }
+
+    private static int front(String kind) {
+        return switch (kind) { case "court_grounds" -> 52; case "residence", "stage", "arena" -> 25; case "rest" -> 17; case "library" -> 21; case "farmstead", "cursed", "dragon" -> 23; case "wayside" -> 12; case "teahouse", "tower" -> 14; case "storehouse" -> 13; case "clan_house", "clan_market", "village_hut" -> 9; default -> 0; };
     }
 
     private static void courtGrounds(Canvas c) {
@@ -357,9 +393,7 @@ final class Build {
         switch (p.clan()) {
             case "kou" -> { c.npc(Cast.KEIKOU, -3, 0, 8); c.npc(Cast.KEISHOU, 3, 1, -9); }
             case "shu" -> c.npc(Cast.GABI, 2, 1, -9);
-            case "kin" -> c.npc(Cast.SEIKA, 2, 1, -9);
-            case "ran" -> c.npc(Cast.HOUSHUN, 2, 1, -9);
-            default -> c.npc(Cast.KASUI, 2, 1, -9);
+            default -> { c.npc(Cast.CLAN_MAN, p.index(), 2, 1, -9); c.npc(Cast.CLAN_WOMAN, p.index(), -2, 1, -8); }
         }
         c.npc(Cast.COURT_LADY, 0, 0, 6); c.npc(Cast.COURT_LADY, -5, 0, 2);
         if (c.r.nextBoolean()) c.npc(Cast.MERCHANT, 5, 0, 16);
@@ -527,6 +561,146 @@ final class Build {
         c.set(0, 1, -7, facing("incense_burner", SOUTH)); c.set(-1, 1, -7, facing("porcelain_vase", SOUTH)); c.chest(1, 1, -7, SOUTH, "shrine");
         tree(c, 6, -2, "cherry", 0); tree(c, -6, 3, p.leaves(), 0);
         c.mob(AkujoBestiary.SPIRIT_BUTTERFLY, 2, 2, 2); c.mob(AkujoBestiary.SPIRIT_BUTTERFLY, -2, 2, 0);
+    }
+
+    // ---------- Vilas, pousadas e marcos do reino
+
+    private static final Block[] WOOL = {Blocks.YELLOW_WOOL, Blocks.RED_WOOL, Blocks.WHITE_WOOL, Blocks.BLUE_WOOL, Blocks.GRAY_WOOL};
+    private static final Block[] WOOL2 = {Blocks.ORANGE_WOOL, Blocks.WHITE_WOOL, Blocks.YELLOW_WOOL, Blocks.LIGHT_BLUE_WOOL, Blocks.BLACK_WOOL};
+
+    /** Casa de vila nas cores do clã, com um ofício sorteado no quintal. */
+    private static void clanHouse(Canvas c, Pal p) {
+        c.ground(0, 0, 8, 8, 13, (x, z) -> Math.abs(x) <= 1 && z > 5 ? paving(c, x, z) : null);
+        boolean rustic = c.r.nextInt(3) == 0;
+        Pal q = rustic ? new Pal(p.clan(), "thatch", "thatch", "lacquer_brown", p.wall(), p.wall2(), "lacquer_brown_pillar", "shoji_panel", p.leaves(), p.lantern(), "lacquer_brown_planks")
+                : new Pal(p.clan(), p.roof(), p.trim(), p.lacquer(), p.wall2(), p.wall(), "lacquer_brown_pillar", c.r.nextBoolean() ? "moon_lattice" : p.lattice(), p.leaves(), p.lantern(), "lacquer_brown_planks");
+        String[] rooms = {"kitchen", "tea", "study"};
+        hall(c, 0, -2, 4, 3, 4, q, false, rooms[c.r.nextInt(3)]);
+        c.set(0, 3, 2, facing("noren_" + p.clan(), SOUTH));
+        int job = c.r.nextInt(5);
+        switch (job) {
+            case 0 -> { c.set(5, 0, 5, b(Blocks.LOOM)); c.set(6, 0, 5, b(WOOL[p.index()])); c.set(6, 1, 5, b(WOOL2[p.index()])); }
+            case 1 -> { c.set(5, 0, 5, b(Blocks.SMITHING_TABLE)); c.set(6, 0, 5, facing("weapon_rack", SOUTH)); c.set(6, 0, 6, b(Blocks.ANVIL)); }
+            case 2 -> { for (int x = 4; x <= 7; x++) for (int z = 5; z <= 7; z++) { c.set(x, -1, z, x == 4 ? WATER : b(Blocks.FARMLAND).setValue(FarmBlock.MOISTURE, 7)); if (x > 4) c.set(x, 0, z, ((CropBlock) crop(z % 2 == 0 ? "radish" : "tea")).getStateForAge(4 + c.noise(x, z, 4))); } }
+            case 3 -> { c.set(5, 0, 5, facing("kamado", SOUTH)); c.set(6, 0, 5, facing("rice_sack", SOUTH)); c.set(6, 0, 6, facing("rice_sack", EAST)); }
+            default -> { c.set(5, 0, 6, facing("tea_table", SOUTH)); c.set(5, 0, 5, facing("cushion_" + p.clan(), SOUTH)); c.set(6, 0, 6, facing("paper_umbrella", SOUTH)); }
+        }
+        for (int x = -8; x <= 8; x++) if (Math.abs(x) > 1 && c.noise(x, 8, 5) > 0) c.set(x, 0, 8, d("bamboo_fence"));
+        if (c.r.nextBoolean()) tree(c, -6, 6, p.leaves(), 0); else c.set(-6, 0, 6, facing("stone_lantern", SOUTH));
+        c.npc(c.r.nextBoolean() ? Cast.CLAN_MAN : Cast.CLAN_WOMAN, p.index(), 1, 0, 7);
+    }
+
+    private static Block crop(String n) { Block k = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("akujo_harvest:" + n + "_crop")); return k instanceof CropBlock ? k : Blocks.WHEAT; }
+
+    /** Barraca de feira com toldo listrado. */
+    private static void stall(Canvas c, int cx, int cz, Pal p, int goods) {
+        for (int sx : new int[]{-2, 2}) for (int sz : new int[]{-1, 1}) for (int y = 0; y <= 2; y++) c.set(cx + sx, y, cz + sz, d(p.lacquer() + "_fence"));
+        for (int x = -3; x <= 3; x++) for (int z = -2; z <= 2; z++) c.set(cx + x, Math.abs(z) == 2 ? 3 : 4, cz + z, Math.floorMod(x, 2) == 0 ? b(WOOL[p.index()]) : b(WOOL2[p.index()]));
+        for (int x = -1; x <= 1; x++) c.set(cx + x, 0, cz + 1, slab(p.lacquer(), SlabType.TOP));
+        c.set(cx, 3, cz, hanging("lantern_" + p.lantern()));
+        String[][] g = {{"porcelain_vase", "tea_set", "ikebana"}, {"bonsai", "ikebana", "porcelain_vase"}, {"tea_set", "incense_burner", "tea_set"}};
+        for (int x = -1; x <= 1; x++) c.set(cx + x, 1, cz + 1, facing(g[goods % 3][x + 1], SOUTH));
+        c.set(cx - 1, 0, cz - 1, facing("rice_sack", SOUTH)); c.set(cx + 1, 0, cz - 1, b(Blocks.BARREL));
+    }
+
+    private static void market(Canvas c, Pal p) {
+        c.ground(0, 0, 8, 8, 10, (x, z) -> paving(c, x, z));
+        stall(c, -4, -3, p, 0); stall(c, 4, -3, p, 1); stall(c, -4, 4, p, 2);
+        c.set(4, 0, 4, facing("paper_umbrella", SOUTH)); c.set(4, 0, 5, facing("tea_table", SOUTH)); c.set(3, 0, 5, facing("cushion_" + p.clan(), EAST)); c.set(5, 0, 5, facing("cushion_" + p.clan(), WEST));
+        for (int s : new int[]{-1, 1}) { c.set(7 * s, 0, 7, d(p.lacquer() + "_fence")); c.set(7 * s, 1, 7, d(p.lacquer() + "_fence")); c.set(7 * s, 2, 7, d("lantern_" + p.lantern())); }
+        c.npc(Cast.MERCHANT, -4, 0, -4); c.npc(Cast.CLAN_WOMAN, p.index(), 2, 0, 1); c.npc(Cast.CLAN_MAN, p.index(), 6, 0, 1);
+    }
+
+    /** Praça da vila: mastros, árvores do clã e um marco de pedra nas quinas, deixando as estradas livres. */
+    private static void plaza(Canvas c, Pal p) {
+        c.ground(0, 0, 11, 11, 12, (x, z) -> { double k = Math.sqrt(x * x + z * z); return k > 11 ? null : (int) k % 4 == 3 ? d("carved_cloud_stone") : k < 3 ? d("jade_tile") : paving(c, x, z); });
+        for (int sx : new int[]{-1, 1}) for (int sz : new int[]{-1, 1}) {
+            tree(c, 9 * sx, 9 * sz, p.leaves(), 0);
+            c.set(6 * sx, 0, 6 * sz, d("dark_paving")); for (int y = 1; y <= 5; y++) c.set(6 * sx, y, 6 * sz, d(p.lacquer() + "_pillar"));
+            for (int y = 3; y <= 4; y++) c.set(6 * sx, y, 6 * sz + sz, facing("banner_" + p.clan(), sz > 0 ? SOUTH : NORTH));
+            c.set(6 * sx, 6, 6 * sz, d("lantern_" + p.lantern())); c.set(6 * sx, 7, 6 * sz, d(p.trim()));
+        }
+        Block board = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("akujo_jobs:job_board"));
+        if (board != Blocks.AIR) c.set(8, 0, 5, b(board).setValue(BlockStateProperties.HORIZONTAL_FACING, WEST));
+        c.npc(Cast.EAGLE_GUARD, 5, 0, 8); c.npc(Cast.CLAN_WOMAN, p.index(), -4, 0, 6);
+    }
+
+    /** Pousada: cama, comida quente, estábulo e gente para conversar. */
+    private static void rest(Canvas c, Pal p) {
+        c.ground(0, 0, 16, 16, 16, (x, z) -> Math.abs(x) <= 1 && z > 4 || Math.abs(x + 3) <= 1 && z > 0 && z < 6 || Math.abs(z - 6) <= 1 && Math.abs(x) < 12 ? paving(c, x, z) : null);
+        Pal q = new Pal(p.clan(), p.roof(), p.trim(), p.lacquer(), "plaster_cream", p.wall(), "lacquer_brown_pillar", "shoji_panel", p.leaves(), p.lantern(), "lacquer_brown_planks");
+        hall(c, -3, -7, 8, 5, 4, q, true, "none");
+        // Balcão, lareira e quartos
+        for (int x = -10; x <= -7; x++) c.set(x, 1, -5, slab("lacquer_brown", SlabType.TOP));
+        c.set(-9, 2, -5, facing("tea_set", SOUTH)); c.set(-10, 1, -11, facing("kamado", SOUTH)); c.set(-9, 1, -11, facing("tansu", SOUTH)); c.set(-8, 1, -11, facing("rice_sack", SOUTH));
+        c.set(-3, 1, -7, facing("irori", SOUTH)); for (int[] s : new int[][]{{-4, -7, 0}, {-2, -7, 1}}) c.set(s[0], 1, s[1], facing("cushion_" + p.clan(), s[2] == 0 ? EAST : WEST)); c.set(-3, 1, -8, facing("cushion_" + p.clan(), SOUTH));
+        Block bed = new Block[]{Blocks.YELLOW_BED, Blocks.RED_BED, Blocks.WHITE_BED, Blocks.BLUE_BED, Blocks.BLACK_BED}[p.index()];
+        for (int i = 0; i < 2; i++) {
+            int x = 1 + i * 2;
+            c.set(x, 1, -11, b(bed).setValue(BedBlock.FACING, NORTH).setValue(BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD)); c.set(x, 1, -10, b(bed).setValue(BedBlock.FACING, NORTH).setValue(BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT));
+            c.set(x + 1, 1, -11, facing("screen_" + p.clan(), EAST));
+        }
+        c.chest(0, 1, -11, SOUTH, "rest"); c.set(4, 1, -4, facing("floor_lamp", SOUTH));
+        // Estábulo coberto de palha
+        for (int sx : new int[]{8, 14}) for (int z : new int[]{-10, -6, -2}) for (int y = 0; y <= 3; y++) c.set(sx, y, z, d("lacquer_brown_pillar"));
+        for (int x = 7; x <= 15; x++) for (int z = -11; z <= -1; z++) c.set(x, 4 + Math.min(2, Math.min(x - 7, 15 - x) / 2), z, d("thatch"));
+        for (int z = -10; z <= -2; z++) { if (z != -6 && z != -10 && z != -2) c.set(14, 0, z, d("bamboo_fence")); c.set(11, -1, z, b(Blocks.COARSE_DIRT)); }
+        for (int x = 9; x <= 13; x++) { c.set(x, 0, -10, d("bamboo_fence")); if (x < 11 || x > 12) c.set(x, 0, -2, d("bamboo_fence")); }
+        c.set(13, 0, -9, b(Blocks.HAY_BLOCK)); c.set(12, 0, -9, b(Blocks.HAY_BLOCK)); c.set(13, 1, -9, b(Blocks.HAY_BLOCK)); c.set(13, 0, -4, b(Blocks.WATER_CAULDRON).setValue(LayeredCauldronBlock.LEVEL, 3));
+        c.mob(net.minecraft.world.entity.EntityType.HORSE, 11, 0, -5);
+        // Pátio
+        c.set(8, 0, 9, b(Blocks.CAMPFIRE)); for (int[] s : new int[][]{{6, 9}, {10, 9}, {8, 11}}) c.set(s[0], 0, s[1], b(Blocks.STRIPPED_OAK_LOG).setValue(RotatedPillarBlock.AXIS, s[0] == 8 ? Direction.Axis.X : Direction.Axis.Z));
+        for (int i = 0; i < 2; i++) { int z = 9 + i * 4; c.set(-8, 0, z, facing("tea_table", SOUTH)); c.set(-9, 0, z, facing("cushion_" + p.clan(), EAST)); c.set(-7, 0, z, facing("cushion_" + p.clan(), WEST)); }
+        c.set(-8, 0, 11, facing("paper_umbrella", SOUTH));
+        for (int s : new int[]{-1, 1}) { c.set(3 * s, 0, 14, facing("stone_lantern", SOUTH)); for (int y = 0; y <= 3; y++) c.set(5 * s, y, 15, d(p.lacquer() + "_pillar")); c.set(5 * s, 2, 16, facing("banner_" + p.clan(), SOUTH)); c.set(5 * s, 4, 15, d("lantern_" + p.lantern())); }
+        tree(c, 13, 13, p.leaves(), 0); tree(c, -13, 5, p.leaves(), 0);
+        c.npc(Cast.INNKEEPER, -8, 1, -7); c.npc(Cast.TRAVELER, 7, 0, 7); c.npc(Cast.TRAVELER, -6, 0, 11); if (c.r.nextBoolean()) c.npc(Cast.MERCHANT, 4, 0, 5);
+    }
+
+    /** Palco das Peônias, onde o Clã Kin apresenta suas danças. */
+    private static void stage(Canvas c) {
+        Pal p = Pal.KIN;
+        c.ground(0, 0, 20, 24, 22, (x, z) -> Math.abs(x) <= 14 && z > -4 ? paving(c, x, z) : grass(c, x, z));
+        for (int x = -10; x <= 10; x++) for (int z = -18; z <= -5; z++) { boolean rim = Math.abs(x) == 10 || z == -5 || z == -18; c.set(x, 0, z, d(rim ? "carved_cloud_stone" : "dark_paving")); c.set(x, 1, z, rim ? d("golden_beam") : d((x + z) % 2 == 0 ? "lacquer_red_planks" : "lacquer_brown_planks")); if (Math.abs(x) < 4 && z > -16 && z < -7 && x * x + (z + 11) * (z + 11) < 14) c.set(x, 1, z, d("jade_tile")); }
+        for (int x = -2; x <= 2; x++) { c.set(x, 0, -4, stairs(Blocks.STONE_BRICK_STAIRS, NORTH)); }
+        for (int sx : new int[]{-9, -4, 4, 9}) for (int z : new int[]{-17, -6}) for (int y = 2; y <= 8; y++) c.set(sx, y, z, d(y == 8 ? "golden_beam" : "lacquer_red_pillar"));
+        for (int x = -9; x <= 9; x++) { for (int y = 2; y <= 7; y++) c.set(x, y, -18, d(y == 2 || y == 7 ? "golden_beam" : Math.abs(x) % 6 == 3 ? "moon_lattice" : "plaster_white")); for (int z : new int[]{-17, -6}) c.set(x, 8, z, axis("golden_beam", Direction.Axis.X)); if (Math.abs(x) % 3 == 0) c.set(x, 7, -6, hanging("lantern_white")); }
+        for (int x = -6; x <= 6; x += 3) c.set(x, 2, -17, facing("screen_kin", SOUTH));
+        roof(c, 0, 9, -11, 12, 9, p, true);
+        c.set(-8, 2, -8, facing("gong", SOUTH)); c.set(8, 2, -8, facing("ikebana", SOUTH)); c.set(8, 2, -16, facing("bronze_crane", SOUTH)); c.chest(-8, 2, -16, SOUTH, "residence");
+        for (int z = 2; z <= 14; z += 3) for (int x = -12; x <= 12; x += 2) if (Math.abs(x) > 2) c.set(x, 0, z, facing("cushion_" + Pal.CLANS[Math.floorMod(x / 2 + z, 5)].clan(), NORTH));
+        for (int s : new int[]{-1, 1}) { bed(c, 17 * s, 4, 2, 6, p); bed(c, 17 * s, -14, 2, 4, p); for (int z = 0; z <= 21; z += 7) c.set(14 * s, 0, z, facing("bronze_crane", s > 0 ? WEST : EAST)); }
+        c.npc(Cast.CLAN_WOMAN, 2, 0, 2, -10); c.npc(Cast.CLAN_WOMAN, 2, -4, 2, -9); c.npc(Cast.CLAN_MAN, 2, 4, 2, -9); c.npc(Cast.COURT_LADY, 3, 0, 8);
+    }
+
+    /** Grande Biblioteca do Clã Ran, com dois andares de pergaminhos. */
+    private static void library(Canvas c) {
+        Pal p = Pal.RAN;
+        c.ground(0, 0, 18, 20, 26, (x, z) -> Math.abs(x) <= 2 && z > 6 ? paving(c, x, z) : grass(c, x, z));
+        hall(c, 0, -4, 12, 8, 6, p, true, "none");
+        for (int z = -11; z <= 2; z += 3) for (int s : new int[]{-1, 1}) for (int x = 5; x <= 9; x++) for (int y = 1; y <= 3; y++) c.set(x * s, y, z, d("scroll_shelf"));
+        for (int x = -10; x <= 10; x++) for (int y = 1; y <= 4; y++) if (Math.abs(x) > 1) c.set(x, y, -11, Math.floorMod(x + y, 4) == 0 ? b(Blocks.BOOKSHELF) : d("scroll_shelf"));
+        for (int z = -8; z <= 0; z += 4) { c.set(0, 1, z, facing("writing_desk", SOUTH)); c.set(0, 1, z - 1, facing("cushion_ran", SOUTH)); c.set(1, 1, z, facing("floor_lamp", SOUTH)); }
+        c.set(0, 1, -11, facing("tansu", SOUTH)); c.set(0, 2, -11, facing("ikebana", SOUTH)); c.set(-1, 1, -11, b(Blocks.LECTERN).setValue(BlockStateProperties.HORIZONTAL_FACING, SOUTH)); c.chest(1, 1, -11, SOUTH, "library");
+        pond(c, -10, 13, 5, 3); bed(c, 11, 13, 4, 4, p); tree(c, 16, -15, "wisteria", 0); tree(c, -16, -15, "wisteria", 0); tree(c, -16, 4, "wisteria", 0);
+        c.npc(Cast.CLAN_MAN, 3, 3, 1, -4); c.npc(Cast.CLAN_WOMAN, 3, -3, 1, 1); c.npc(Cast.TRAVELER, 3, 0, 10);
+    }
+
+    /** Celeiros e lavouras que alimentam o reino. */
+    private static void farmstead(Canvas c) {
+        Pal p = Pal.KOU;
+        c.ground(0, 0, 24, 22, 16, (x, z) -> Math.abs(x) <= 1 || Math.abs(z + 2) <= 1 ? b(Blocks.DIRT_PATH) : null);
+        farm(c, -14, 10, 9, 8, "sweet_potato", "radish"); farm(c, 14, 10, 9, 8, "rice", "tea", "chrysanthemum");
+        for (int s : new int[]{-1, 1}) {
+            Pal q = new Pal("kou", "thatch", "thatch", "lacquer_brown", "plaster_cream", "plaster_white", "lacquer_brown_pillar", "shoji_panel", "ginkgo", "gold", "lacquer_brown_planks");
+            hall(c, 14 * s, -13, 6, 4, 5, q, false, s > 0 ? "kitchen" : "none");
+            if (s < 0) for (int x = -19; x <= -9; x += 2) for (int z = -16; z <= -11; z += 2) { c.set(x, 1, z, facing("rice_sack", SOUTH)); if (c.noise(x, z, 2) == 0) c.set(x, 2, z, facing("rice_sack", EAST)); }
+        }
+        c.chest(-9, 1, -10, WEST, "village"); c.set(-4, 0, -6, b(Blocks.COMPOSTER)); c.set(4, 0, -6, b(Blocks.HAY_BLOCK)); c.set(5, 0, -6, b(Blocks.HAY_BLOCK)); c.set(4, 1, -6, b(Blocks.HAY_BLOCK));
+        // Moinho de água simples
+        for (int y = 0; y <= 5; y++) for (int z = -1; z <= 1; z++) if (y == 0 || y == 5 || z != 0) c.set(23, y, z - 6, d("lacquer_brown_planks"));
+        tree(c, 3, 18, "ginkgo", 0); tree(c, -3, -19, "ginkgo", 0); tree(c, 21, -19, "ginkgo", 0);
+        c.npc(Cast.CLAN_MAN, 0, 2, 0, 4); c.npc(Cast.CLAN_WOMAN, 0, -2, 0, 8); c.npc(Cast.CLAN_MAN, 0, -3, 0, -7);
     }
 
     private static void teahouse(Canvas c) {

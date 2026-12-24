@@ -1,276 +1,165 @@
 package br.akujo.characters.client;
 
 import br.akujo.characters.Cast;
-import br.akujo.core.mesh.Loft;
 import br.akujo.core.mesh.Mesh;
 import br.akujo.core.mesh.Part;
-import br.akujo.core.mesh.Tube;
 
-/** Constrói o boneco de cada personagem: rosto, penteado, vestes e adereços variam conforme o elenco. */
+/**
+ * Boneco em blocos, com as proporções do jogador do Minecraft. As vestes, penteados e adereços são caixas extras.
+ * As posições de textura (em unidades de um atlas 128x128) são as mesmas de tools/gen_characters.py.
+ */
 public class CharacterModel {
-    // Regiões do atlas 512x512; as mesmas de tools/gen_characters.py
-    static final float[] HEAD = r(0, 0, 256, 96), HAIR = r(256, 0, 512, 96), TORSO = r(0, 96, 256, 192), SLEEVE = r(256, 96, 512, 192),
-            SKIRT = r(0, 192, 384, 352), SKIN = r(386, 194, 446, 222), GOLD = r(450, 194, 510, 222), SASH = r(384, 224, 512, 256),
-            LONG = r(384, 256, 512, 352), SHOE = r(2, 354, 62, 382), HAT = r(66, 354, 190, 414), RIBBON = r(194, 354, 318, 414),
-            LOCK = r(322, 354, 382, 414), GEM = r(386, 354, 446, 414), PETAL = r(450, 354, 510, 414), TRIM = r(2, 386, 62, 414);
-    static final float BLINK_V = 416 / 512f, TALK_U = 0.5f;
+    private static final double T = 128;
+    // Retalhos para peças pequenas
+    private static final double[] GOLD = {112, 50}, GEM = {120, 50}, PETAL = {112, 58}, TRIM = {120, 58}, RIBBON = {0, 64}, SASH = {0, 50}, SKIN = {0, 58}, DARK = {8, 58}, HAIR = {100, 62};
 
-    private static float[] r(int a, int b, int c, int d) { return new float[]{a / 512f, b / 512f, c / 512f, d / 512f}; }
-
-    public final Part root = new Part(0, 0, 0), hips, torso, neck, head, skin, armR, armL, foreR, foreL, footR, footL, skirt, backHair, shawl;
-    public final Part held;
+    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, legR, legL, skirt, hair, shawl, cloak, held;
     public final boolean female, clasped;
     private final Cast cast;
 
     public CharacterModel(Cast c) {
         cast = c;
-        female = switch (c) { case GYOUMEI, SHINU, UNRAN, KEIKOU, KEISHOU, EAGLE_GUARD, SOUTHERN_VILLAGER, MERCHANT -> false; default -> true; };
-        clasped = female && c != Cast.TOUSETSU;
-        root.lift = 0.55f;
-        double waist = female ? 14.2 : 12.4;
-        footR = root.child(-1.6, 1.2, 0.2); footL = root.child(1.6, 1.2, 0.2);
-        for (Part f : new Part[]{footR, footL}) f.add(Loft.of().uv(SHOE).seg(10)
-                .ring(5, .01, .01).ring(5, 1.05, 1.1).ring(1.2, 1.1, 1.2).ring(.2, 1.25, 2.1, 0, .7).ring(-1.0, 1.3, 2.3, 0, .8).ring(-1.2, .01, .01, 0, .8).build());
-        hips = root.child(0, waist, 0);
-        skirt = hips.child(0, 0, 0);
-        torso = hips.child(0, 0, 0);
-        double sh = 22.2 - waist;
-        buildBody(sh, waist);
-        neck = torso.child(0, sh + .2, 0);
-        neck.add(Loft.of().uv(SKIN).seg(10).pow(2).ring(1.8, 1.25, 1.25).ring(-.8, 1.5, 1.4).build());
-        head = neck.child(0, 1.2, 0.1);
-        skin = head.child(0, 0, 0);
-        skin.lift = 1.6f;
-        buildHead();
-        backHair = head.child(0, 4, -2.6);
-        buildHair();
-        double sx = female ? 3.0 : 3.7;
-        armR = torso.child(-sx, sh - .9, 0); armL = torso.child(sx, sh - .9, 0);
-        foreR = buildArm(armR, -1); foreL = buildArm(armL, 1);
-        held = foreR.child(0, -5.6, 0.4);
-        held.lift = 1.8f;
-        shawl = torso.child(0, sh - 1.5, 0);
-        extras(sh);
+        female = switch (c) { case GYOUMEI, SHINU, UNRAN, KEIKOU, KEISHOU, EAGLE_GUARD, SOUTHERN_VILLAGER, MERCHANT, TRAVELER, CLAN_MAN -> false; default -> true; };
+        clasped = female && c != Cast.TOUSETSU && c != Cast.LEELEE && c != Cast.INNKEEPER;
+        root.lift = 0.25f;
+        legR = root.child(-1.95, 12, 0); legL = root.child(1.95, 12, 0);
+        for (Part l : new Part[]{legR, legL}) l.add(Mesh.box(-2, -12, -2, 4, 12, 4, 0, 16, T, -0.02));
+        skirt = root.child(0, 12, 0);
+        torso = root.child(0, 12, 0);
+        torso.add(Mesh.box(-4, 0, -2, 8, 12, 4, 16, 16, T, 0)).add(Mesh.box(-4, 0, -2, 8, 12, 4, 16, 32, T, 0.3));
+        robe();
+        double aw = female ? 3 : 4, ax = 4 + aw / 2;
+        armR = torso.child(-ax, 10.5, 0); armL = torso.child(ax, 10.5, 0);
+        armR.lift = armL.lift = 1.1f; // as mangas unidas mostram a parte de baixo
+        arm(armR, aw, -1); arm(armL, aw, 1);
+        held = armR.child(0, -10, 1.6);
+        head = torso.child(0, 12, 0);
+        head.add(Mesh.box(-4, 0, -4, 8, 8, 8, 0, 0, T, 0)).add(Mesh.box(-4, 0, -4, 8, 8, 8, 32, 0, T, 0.45));
+        lids = head.child(0, 0, 0);
+        for (int s : new int[]{-1, 1}) lids.add(p(s < 0 ? -2.5 : 1, 2.5, 4, 1.5, 2, .06, SKIN)).add(p(s < 0 ? -2.75 : 1, 2.6, 4.05, 1.75, .4, .05, DARK));
+        hair = head.child(0, 6, -4);
+        shawl = torso.child(0, 9, 0);
+        cloak = torso.child(0, 11, -2.2);
+        hairdo();
+        extras();
     }
 
-    private void buildBody(double sh, double waist) {
-        double w = female ? 3.15 : 3.9, chest = female ? 2.25 : 2.35;
-        torso.add(Loft.of().uv(TORSO).seg(20).pow(2.7)
-                .ring(sh + .7, 1.3, 1.2).ring(sh + .3, 2.3, 1.7).ring(sh - .5, w - .1, 2.0).ring(sh - 2, w + .1, 2.15)
-                .ring(sh - 4.2, w - .15, chest + (female ? .35 : 0), 0, female ? .25 : 0).ring(sh * .3, w - .45, 2.05).ring(-.4, w - .5, 2.0).build());
-        // Gola cruzada em relevo
-        for (int s : new int[]{1, -1}) {
-            double z = s > 0 ? .12 : 0;
-            torso.add(Tube.of().uv(TRIM).seg(6).to(1.5 * s, sh + .75, -1.0, .5, .22).to(1.75 * s, sh + .75, .4, .55, .24).to(1.0 * s, sh - 1.0, 2.15 + z, .55, .2)
-                    .to(-.6 * s, sh - 4.0, 2.65 + z + (female ? .2 : -.1), .55, .2).to(-1.5 * s, sh - 6.2, 2.35 + z, .5, .16).smooth(4).build());
+    private static Mesh p(double x, double y, double z, double w, double h, double d, double[] patch) { return Mesh.patch(x, y, z, w, h, d, patch[0], patch[1], T); }
+
+    private void robe() {
+        boolean shortTunic = cast == Cast.UNRAN || cast == Cast.SOUTHERN_VILLAGER || cast == Cast.TRAVELER;
+        if (female) skirt.add(Mesh.box(-4.5, -4, -2.5, 9, 4, 5, 64, 0, T, 0)).add(Mesh.box(-5, -8, -3.5, 10, 4, 7, 64, 10, T, 0)).add(Mesh.box(-6, -11.6, -4.5, 12, 4, 9, 64, 22, T, 0));
+        else {
+            skirt.add(Mesh.box(-4.5, -6, -2.5, 9, 6, 5, 64, 0, T, 0));
+            if (!shortTunic) skirt.add(Mesh.box(-5, -11.4, -3, 10, 6, 6, 64, 12, T, 0));
         }
         // Faixa e laço
-        double top = female ? 1.3 : .9;
-        torso.add(Loft.of().uv(SASH).seg(20).pow(2.7).ring(top, w - .5, 2.05).ring(top - .1, w - .1, 2.4).ring(-.9, w - .05, 2.45).ring(-1, w - .5, 2.05).build());
-        // Saia: barra bem aberta, com leve ondulação dada pela textura
-        double hem = female ? 5.7 : 4.7, len = waist - .5;
-        if (cast == Cast.UNRAN || cast == Cast.SOUTHERN_VILLAGER) {
-            hem = 4.2; len = waist - 5;
-            legs(waist);
-        }
-        Loft l = Loft.of().uv(SKIRT).seg(24).pow(2.4).byLength();
-        l.ring(0, w - .5, 2.0);
-        for (int i = 1; i <= 7; i++) {
-            double t = i / 7.0, k = female ? Math.pow(t, .8) * .75 + t * t * .25 : t;
-            l.ring(-len * t, w - .4 + (hem - w + .4) * k, 2.1 + (hem * .86 - 2.1) * k, 0, -.35 * t);
-        }
-        skirt.add(l.build());
-        // Pontas do laço
-        for (int s : new int[]{-1, 1})
-            skirt.add(Tube.of().uv(RIBBON).seg(6).to(.3 * s, .4, 2.6, .5, .15).to(.6 * s, -2.5, 3.1, .55, .1).to(.9 * s, -len * .55, 4.2, .75, .08).smooth(3).build());
-        torso.add(Loft.ellipsoid(0, .2, 2.75, .8, .6, .4, RIBBON));
-        torso.add(Loft.ellipsoid(1.1, .35, 2.6, .85, .5, .3, RIBBON)).add(Loft.ellipsoid(-1.1, .35, 2.6, .85, .5, .3, RIBBON));
+        torso.add(p(-4.4, female ? 1.2 : .2, -2.45, 8.8, 2.4, 4.9, SASH));
+        torso.add(p(-1.2, female ? 1.5 : .5, 2.4, 2.4, 1.8, .7, TRIM));
+        for (int s : new int[]{-1, 1}) skirt.add(p(s < 0 ? -1.5 : .3, female ? -6 : -7, female ? 3.55 : 3.05, 1.2, female ? 7.4 : 7.4, .35, RIBBON));
     }
 
-    private void legs(double waist) {
-        for (Part f : new Part[]{footR, footL}) f.add(Loft.of().uv(SASH).seg(10).pow(2.4).ring(waist - 1.6, 1.8, 1.8).ring(5, 1.7, 1.7).ring(3, 1.2, 1.25).build());
-    }
-
-    private void buildHead() {
-        double j = female ? 0 : .35;
-        skin.add(Loft.of().uv(HEAD).seg(28).pow(3.1)
-                .ring(8.9, .01, .01).ring(8.8, 2.4, 2.3).ring(8.1, 3.5, 3.4).ring(6.8, 4.1, 3.95).ring(4.6, 4.2, 4.0).ring(3.0, 4.1, 3.95)
-                .ring(1.7, 3.6 + j * .5, 3.75).ring(.75, 2.7 + j, 3.35, 0, .2).ring(.15, 1.7 + j, 2.6, 0, .55).ring(0, .01, .01, 0, .4).build());
-        for (int s : new int[]{-1, 1}) skin.add(Loft.ellipsoid(4.1 * s, 3.9, -.2, .45, 1.05, .75, SKIN));
-        if (female) for (int s : new int[]{-1, 1}) skin.add(Loft.ellipsoid(4.3 * s, 2.4, -.1, .3, .55, .3, GEM));
-    }
-
-    /** Mecha afinando na ponta, que desce do alto da cabeça e acompanha a testa. */
-    private static Mesh lock(double ang, double endY, double w, double bend) {
-        double s = Math.sin(ang), c = Math.cos(ang);
-        double rx = 4.55, rz = 4.45;
-        return Tube.of().uv(LOCK).seg(6)
-                .to(s * rx * .35, 9.2, c * rz * .35, w * .7, .4).to(s * rx * .85, 8.35, c * rz * .85, w, .42).to(s * rx * 1.02, 6.9, c * rz * 1.02, w, .38)
-                .to(Math.sin(ang + bend * .5) * rx * 1.04, (6.9 + endY) / 2, Math.cos(ang + bend * .5) * rz * 1.04, w * .8, .3)
-                .to(Math.sin(ang + bend) * rx * 1.03, endY, Math.cos(ang + bend) * rz * 1.03, .06, .05).smooth(3).build();
-    }
-
-    private void buildHair() {
-        // Casco: a textura é recortada na altura do rosto
-        head.add(Loft.of().uv(HAIR).seg(28).pow(2.8)
-                .ring(9.55, .01, .01, 0, -.2).ring(9.4, 2.2, 2.1, 0, -.2).ring(8.7, 3.7, 3.6, 0, -.15).ring(7.2, 4.5, 4.4, 0, -.1)
-                .ring(4.6, 4.6, 4.45, 0, -.12).ring(2, 4.45, 4.3, 0, -.2).ring(-.6, 3.7, 3.6, 0, -.45).build());
-        boolean parted = switch (cast) { case REIRIN, KENSHUU, GABI, KASUI, TOUSETSU, KEISHOU, GYOUMEI, COURT_LADY -> true; default -> false; };
-        if (parted) {
-            for (int s : new int[]{-1, 1}) {
-                head.add(lock(.14 * s, 5.0, .8, .5 * s)).add(lock(.42 * s, 4.3, .9, .4 * s)).add(lock(.72 * s, 3.0, .9, .26 * s)).add(lock(1.0 * s, 1.4, .8, .1 * s));
-            }
-        } else {
-            double[] a = {-.95, -.66, -.4, -.13, .14, .42, .68, .97}, e = {3.4, 4.9, 5.4, 5.1, 5.6, 5.1, 4.8, 3.2};
-            for (int i = 0; i < a.length; i++) head.add(lock(a[i], e[i] + (female ? 0 : .3), .8, i % 2 == 0 ? .1 : -.08));
-        }
-        boolean side = female || cast == Cast.KEISHOU || cast == Cast.SHINU;
-        if (side) for (int s : new int[]{-1, 1})
-            head.add(Tube.of().uv(LOCK).seg(6).to(3.9 * s, 6.5, 2.2, .6, .5).to(4.55 * s, 3.5, 2.0, .65, .45).to(4.4 * s, 0, 2.2, .55, .35).to(4.1 * s, female ? -4.5 : -1.5, 2.6, .4, .3).to(3.8 * s, female ? -7.5 : -3, 2.4, .05, .05).smooth(3).build());
-        switch (cast) {
-            case REIRIN -> { longHair(17, 3.5); loops(2.1, 3.0); pin(-1, true); pin(1, true); }
-            case KEIGETSU -> { longHair(15, 3.6); bun(0, 10.4, -1.4, 2.2); loops(1.4, 1.8); pin(-1, true); pin(1, false); }
-            case SEIKA -> { longHair(16, 3.6); bun(-2.3, 10.2, -1, 1.7); bun(2.3, 10.2, -1, 1.7); crown(); pin(-1, true); pin(1, true); }
-            case HOUSHUN -> { longHair(8, 3.0); bun(-3.4, 8.9, -.6, 1.9); bun(3.4, 8.9, -.6, 1.9); pin(1, true); pin(-1, true); }
-            case KASUI -> { longHair(19, 3.4); bun(0, 10.2, -2, 1.8); pin(1, false); }
-            case KENSHUU -> { longHair(9, 3.2); bun(0, 11, -1.2, 2.8); crown(); pin(-1, true); pin(1, true); }
-            case GABI -> { longHair(12, 3.3); bun(-1.4, 10.7, -1.4, 2.1); bun(1.6, 11.2, -1.4, 2.3); crown(); pin(-1, true); pin(1, true); }
-            case LEELEE -> { bun(-3.2, 8.7, -1.6, 1.8); bun(3.2, 8.7, -1.6, 1.8); longHair(4, 2.6); }
-            case TOUSETSU -> { bun(0, 8.6, -3.6, 2.0); longHair(5, 2.4); pin(1, false); }
-            case COURT_LADY -> { bun(0, 9.9, -2.2, 2.3); longHair(6, 2.8); pin(1, true); }
-            case GYOUMEI -> { longHair(14, 3.2); topknot(true); }
-            case SHINU -> { topknot(false); pony(13); }
-            case KEISHOU -> { longHair(15, 3.2); topknot(false); }
-            case KEIKOU -> { topknot(false); pony(6); }
-            case UNRAN -> pony(8);
-            case EAGLE_GUARD -> { topknot(false); guardHat(); }
-            case SOUTHERN_VILLAGER -> strawHat();
-            case MERCHANT -> { topknot(false); guardHat(); }
+    private void arm(Part a, double w, int s) {
+        a.add(Mesh.box(-w / 2, -10.5, -2, w, 12, 4, 40, 16, T, 0)).add(Mesh.box(-w / 2, -10.5, -2, w, 12, 4, 40, 32, T, 0.27));
+        boolean tight = switch (cast) { case SHINU, KEIKOU, UNRAN, EAGLE_GUARD, TOUSETSU, SOUTHERN_VILLAGER, LEELEE, INNKEEPER, TRAVELER -> true; default -> false; };
+        if (!tight) a.add(Mesh.box(-2.5, -9.6, -4.4, 5, 5, 7, 64, 36, T, female ? -0.1 : 0));
+        if (cast == Cast.SHINU || cast == Cast.EAGLE_GUARD || cast == Cast.KEIKOU) {
+            a.add(Mesh.box(-2.5 + .3 * s, -2, -2.5, 5, 4, 5, 80, 62, T, .15));
+            a.add(p(-2.7 + .3 * s, -2.6, -2.7, 5.4, .7, 5.4, GOLD));
         }
     }
 
-    private void longHair(double len, double w) {
-        backHair.add(Loft.of().uv(LONG).seg(16).pow(2.6)
-                .ring(3.5, w * .8, 1.2, 0, -.6).ring(1, w, 1.55, 0, -.7).ring(-3, w * .95, 1.35, 0, -.6).ring(-len * .6, w * .92, 1.1, 0, -.5)
-                .ring(-len * .85, w * .75, .9, 0, -.6).ring(-len, w * .4, .4, 0, -.8).build());
-        for (int i = -1; i <= 1; i++)
-            backHair.add(Tube.of().uv(LOCK).seg(6).to(i * w * .6, 0, -1.9, .8, .5).to(i * w * .65, -len * .5, -1.6, .85, .5).to(i * w * .7, -len * .9, -1.5, .6, .35).to(i * w * .55, -len - 1.8, -1.7, .05, .05).smooth(3).build());
+    // ---------- Cabelo
+
+    private void back(double len) {
+        hair.add(Mesh.box(-4, -Math.min(14, len), -1.6, 8, 14, 2, 88, 36, T, 0.05));
+        if (len > 14) hair.add(Mesh.box(-3.5, -len, -1.4, 7, 8, 2, 108, 36, T, 0));
     }
 
-    private void bun(double x, double y, double z, double r) {
-        head.add(Loft.ellipsoid(x, y, z, r, r * .82, r, LOCK));
-        head.add(Loft.of().uv(RIBBON).seg(12).pow(2).ring(y - r * .35, r * .97, r * .97, x, z).ring(y - r * .4, r * 1.06, r * 1.06, x, z).ring(y - r * .6, r * 1.0, r * 1.0, x, z).build());
-    }
+    private void sides(double len) { for (int s : new int[]{-1, 1}) head.add(Mesh.box(s < 0 ? -5.1 : 3.1, 4.6 - len, 2.3, 2, 9, 2, 64, 50, T, len < 9 ? -.2 : 0)); }
+    private void bun(double x, double y, double z) { head.add(Mesh.box(x - 2.5, y, z - 2, 5, 4, 4, 72, 50, T, 0)); head.add(p(x - 2.7, y + .2, z - 2.2, 5.4, .8, 4.4, RIBBON)); }
+    private void smallBun(double x, double y, double z) { head.add(Mesh.box(x - 1.5, y, z - 1.5, 3, 3, 3, 90, 50, T, .2)); head.add(p(x - 1.75, y - .1, z - 1.75, 3.5, .7, 3.5, RIBBON)); }
 
-    /** Laços altos no topo, penteado clássico das donzelas. */
-    private void loops(double w, double h) {
-        for (int s : new int[]{-1, 1})
-            head.add(Tube.of().uv(LOCK).seg(8).to(.4 * s, 9, -1.5, .75, .55).to(1.0 * s, 9 + h, -1.8, .8, .5).to((w + .6) * s, 9.4 + h, -1.9, .85, .5)
-                    .to((w + 1.6) * s, 8.6 + h * .5, -1.9, .85, .5).to(w * s, 8.2, -1.6, .7, .5).smooth(5).build());
-        head.add(Loft.ellipsoid(0, 9.4, -1.2, 1.0, .8, .9, GOLD));
-    }
-
-    private void pin(int s, boolean flower) {
-        head.add(Tube.of().uv(GOLD).seg(6).to(2.6 * s, 8.9, -.6, .16).to(5.1 * s, 9.5, -.4, .14).build());
-        head.add(Loft.ellipsoid(5.3 * s, 9.55, -.4, .42, .42, .42, GEM));
-        // Pingentes
-        for (int i = 0; i < 2; i++) {
-            double x = (4.9 - i * .7) * s;
-            head.add(Tube.of().uv(GOLD).seg(5).to(x, 9.3, -.3, .07).to(x + .1 * s, 7.4 - i * .5, -.1, .07).build());
-            head.add(Loft.ellipsoid(x + .1 * s, 7.1 - i * .5, -.1, .24, .38, .24, GEM));
+    /** Laços altos das donzelas, montados em degraus. */
+    private void loops(int h) {
+        for (int s : new int[]{-1, 1}) {
+            double a = s < 0 ? -1 : 1;
+            head.add(p(a * 1.6 - 1, 8, -2.4, 2, h, 2, HAIR)).add(p(a * 4.6 - 1, 8, -2.4, 2, h, 2, HAIR)).add(p(Math.min(a * .6, a * 5.6), 8 + h, -2.4, 5, 2, 2, HAIR));
         }
-        if (!flower) return;
-        double cx = 3.7 * s, cy = 8.2, cz = 2.3;
-        for (int i = 0; i < 6; i++) {
-            double a = i * Math.PI / 3;
-            head.add(Loft.ellipsoid(cx + s * .3 * Math.abs(Math.cos(a)), cy + Math.sin(a) * .85, cz + Math.cos(a) * .8, .42, .6, .6, PETAL));
-        }
-        head.add(Loft.ellipsoid(cx + .55 * s, cy, cz + .2, .3, .32, .32, GOLD));
+        head.add(p(-1, 8, -1.8, 2, 1.6, 2, GOLD));
     }
+
+    private void flower(int s) {
+        double x = s < 0 ? -5.2 : 4.4;
+        head.add(p(x, 5.4, .2, .8, 3, 3, PETAL)).add(p(x + (s < 0 ? -.3 : .4), 6.4, 1.2, .7, 1, 1, GOLD));
+        for (int i = 0; i < 2; i++) head.add(p(x + .2, 2.8 - i, .5 + i * 1.8, .4, 2.6 + i, .4, GOLD)).add(p(x + .05, 1.9 - i, .35 + i * 1.8, .7, 1, .7, GEM));
+    }
+
+    private void pin(double y) { head.add(p(-6, y, -2, 12, .7, .7, GOLD)); for (int s : new int[]{-1, 1}) head.add(p(s < 0 ? -6.7 : 5.7, y - .3, -2.3, 1, 1.3, 1.3, GEM)); }
 
     private void crown() {
-        for (int i = -2; i <= 2; i++) {
-            double a = i * .3, h = 3.0 - Math.abs(i) * .6;
-            head.add(Tube.of().uv(GOLD).seg(6).to(Math.sin(a) * 4.2, 8.3, Math.cos(a) * 3.4, .5, .15).to(Math.sin(a) * 4.5, 8.8 + h * .5, Math.cos(a) * 3.8, .62, .14).to(Math.sin(a) * 4.6, 8.8 + h, Math.cos(a) * 3.9, .04, .04).smooth(3).build());
-            head.add(Loft.ellipsoid(Math.sin(a) * 4.6, 9.2, Math.cos(a) * 3.95, .3, .36, .25, GEM));
-        }
-        head.add(Tube.of().uv(GOLD).seg(6).to(-4.2, 8.2, 1.0, .25).to(-2.7, 8.6, 3.0, .28).to(0, 8.7, 3.7, .3).to(2.7, 8.6, 3.0, .28).to(4.2, 8.2, 1.0, .25).smooth(3).build());
+        head.add(p(-4.6, 7.2, 3.2, 9.2, 1.2, 1.5, GOLD));
+        double[] h = {1.4, 2.4, 3.6, 2.4, 1.4};
+        for (int i = 0; i < 5; i++) head.add(p(-4.2 + i * 1.75, 8.4, 3.6, 1.3, h[i], .8, GOLD));
+        head.add(p(-.6, 9, 4.3, 1.2, 1.4, .4, GEM));
     }
 
     private void topknot(boolean royal) {
-        head.add(Loft.ellipsoid(0, 10.4, -1.2, 1.5, 1.35, 1.5, LOCK));
-        head.add(Loft.of().uv(GOLD).seg(12).pow(2.6).ring(10.6 + (royal ? 1.6 : 0), royal ? 1.1 : 1.6, royal ? .7 : 1.6, 0, -1.2).ring(10.1, 1.7, 1.7, 0, -1.2).ring(9.3, 1.6, 1.6, 0, -1.2).build());
-        head.add(Tube.of().uv(GOLD).seg(6).to(-2.9, 10.3, -1.2, .16).to(2.9, 10.3, -1.2, .16).build());
-        if (royal) {
-            head.add(Loft.ellipsoid(0, 11.0, .3, .45, .6, .3, GEM));
-            for (int s : new int[]{-1, 1}) head.add(Tube.of().uv(RIBBON).seg(5).to(1.6 * s, 10, -1.6, .35, .1).to(2.6 * s, 6, -3.8, .35, .08).to(2.4 * s, 0, -4.9, .4, .06).smooth(3).build());
-        }
+        head.add(Mesh.box(-1.5, 8.2, -2, 3, 3, 3, 90, 50, T, 0)); head.add(p(-1.9, 8, -2.4, 3.8, 1.4, 3.8, GOLD)); head.add(p(-3.6, 9.4, -.8, 7.2, .6, .6, GOLD));
+        if (royal) { head.add(p(-1.7, 9.4, -1, 3.4, 4, 1.4, GOLD)); head.add(p(-.6, 10.4, .4, 1.2, 1.6, .4, GEM)); for (int s : new int[]{-1, 1}) head.add(p(s * 2.6 - .4, 0, -4.9, .8, 9, .3, RIBBON)); }
     }
 
-    private void pony(double len) {
-        backHair.add(Tube.of().uv(LOCK).seg(10).to(0, 5.6, 1.2, 1.1, .9).to(0, 5.2, -1.6, 1.3, 1.1).to(0, 1, -3.2, 1.7, 1.2).to(.3, -len * .6, -2.9, 1.5, 1.0).to(-.2, -len, -3.4, .06, .06).smooth(5).build());
-        backHair.add(Loft.ellipsoid(0, 5.4, -.6, .5, 1.3, 1.2, RIBBON));
-    }
-
-    private void guardHat() {
-        head.add(Loft.of().uv(HAT).seg(20).pow(3).ring(13, .01, .01, 0, -.6).ring(12.9, 2.3, 1.7, 0, -.8).ring(10.2, 3.2, 3.0, 0, -.5).ring(8.8, 4.4, 4.2, 0, -.2).ring(7.3, 4.85, 4.7, 0, -.1).build());
-        for (int s : new int[]{-1, 1}) head.add(Tube.of().uv(HAT).seg(6).to(2 * s, 9.3, -4, .6, .15).to(6 * s, 9.1, -4.4, .8, .12).to(8.8 * s, 8.4, -4, .5, .1).smooth(3).build());
-        head.add(Loft.ellipsoid(0, 8.6, 4.4, .7, .7, .3, GOLD));
-    }
-
-    private void strawHat() {
-        head.add(Loft.of().uv(HAT).seg(20).pow(2).ring(12.2, .01, .01).ring(11.2, 2, 2).ring(8.8, 5.6, 5.6).ring(7.2, 8.4, 8.4).ring(7.1, 8.3, 8.3).ring(8.4, 5.2, 5.2).build());
-    }
-
-    private Part buildArm(Part arm, int s) {
-        double slim = female ? 1 : 1.18;
-        arm.add(Loft.of().uv(SLEEVE).seg(14).pow(2.3).ring(1.1, .01, .01, 0, 0).ring(.95, 1.0 * slim, 1.0 * slim).ring(.1, 1.55 * slim, 1.6 * slim).ring(-2.6, 1.55 * slim, 1.65 * slim).ring(-5.6, 1.6 * slim, 1.75 * slim).build());
-        Part fore = arm.child(0, -5, 0);
-        boolean tight = cast == Cast.SHINU || cast == Cast.KEIKOU || cast == Cast.UNRAN || cast == Cast.EAGLE_GUARD || cast == Cast.TOUSETSU || cast == Cast.SOUTHERN_VILLAGER || cast == Cast.LEELEE;
-        double flare = tight ? 1.75 : female ? 4.2 : 3.5, drop = tight ? 0 : -(flare - 1.7);
-        // Manga larga pendendo do punho
-        fore.add(Loft.of().uv(SLEEVE).seg(16).pow(2.4).ring(.9, 1.5 * slim, 1.55 * slim).ring(-1, 1.6 * slim, 1.8 * slim, 0, drop * .15).ring(-3, 1.6 * slim, 1.7 + (flare - 1.7) * .55, 0, drop * .55)
-                .ring(-5.2, 1.6 * slim, flare, 0, drop).build());
-        fore.add(Loft.of().uv(TRIM).seg(16).pow(2.4).ring(-4.7, 1.66 * slim, flare + .06, 0, drop).ring(-5.4, 1.66 * slim, flare + .08, 0, drop).ring(-5.4, 1.35 * slim, flare - .3, 0, drop).ring(-2, 1.1, 1.1).build());
-        fore.add(Loft.of().uv(SKIN).seg(10).pow(2.4).ring(-3, .75, .8).ring(-5.4, .8, .85).ring(-6.3, .85, 1.0).ring(-7.2, .7, .85).ring(-7.6, .01, .01).build());
-        fore.add(Loft.ellipsoid(-.65 * s, -6.1, .75, .3, .7, .35, SKIN));
-        return fore;
-    }
-
-    private void extras(double sh) {
-        boolean pibo = switch (cast) { case REIRIN, KEIGETSU, SEIKA, HOUSHUN, KASUI, KENSHUU, GABI -> true; default -> false; };
-        if (pibo) {
-            // Echarpe de seda por trás das costas e sobre os braços
-            shawl.add(Tube.of().uv(RIBBON).seg(8).to(-5.0, -13.5, 1.2, 1.1, .08).to(-5.8, -7.5, .2, 1.2, .1).to(-4.9, -3, -.6, 1.2, .12).to(-2.8, .4, -2.6, 1.0, .14).to(0, -.6, -3.3, 1.2, .14)
-                    .to(2.8, .4, -2.6, 1.0, .14).to(4.9, -3, -.6, 1.2, .12).to(5.8, -7.5, .2, 1.2, .1).to(5.0, -13.5, 1.2, 1.1, .08).smooth(4).build());
-        }
-        if (cast == Cast.GYOUMEI || cast == Cast.KEISHOU || cast == Cast.KENSHUU || cast == Cast.GABI) {
-            // Manto aberto na frente
-            skirt.add(Loft.of().uv(SKIRT).seg(20).pow(2.4).arc(-.36, .36).ring(1, 4.2, 2.6).ring(-4, 4.9, 3.6, 0, -.3).ring(-11.2, 6.4, 5.6, 0, -.7).build());
-        }
-        boolean armor = cast == Cast.SHINU || cast == Cast.EAGLE_GUARD || cast == Cast.KEIKOU;
-        if (armor) for (int s : new int[]{-1, 1}) {
-            Part a = s < 0 ? armR : armL;
-            a.add(Loft.of().uv(HAT).seg(12).pow(2.6).ring(1.7, .01, .01, .1 * s, 0).ring(1.5, 1.5, 1.7, .15 * s, 0).ring(0, 2.2, 2.3, .35 * s, 0).ring(-1.8, 2.25, 2.35, .4 * s, 0).build());
-            a.add(Loft.of().uv(GOLD).seg(12).pow(2.6).ring(-1.7, 2.3, 2.4, .4 * s, 0).ring(-2.1, 2.3, 2.4, .4 * s, 0).build());
-        }
-        if (cast.role == Cast.Role.SWORD) {
-            torso.add(Tube.of().uv(SHOE).seg(8).to(4.4, 1, 2.5, .55, .35).to(4.9, -3, -2, .55, .35).to(5.3, -7.4, -7.2, .5, .3).build());
-            torso.add(Loft.ellipsoid(4.35, 1.3, 2.8, .85, .35, .6, GOLD));
-            torso.add(Tube.of().uv(SASH).seg(8).to(4.3, 1.5, 3.1, .35).to(4.0, 3.2, 5.1, .32).build());
-            torso.add(Loft.ellipsoid(4.0, 3.3, 5.2, .45, .45, .45, GOLD));
-        }
+    private void hairdo() {
         switch (cast) {
-            case SEIKA, GABI, KENSHUU, HOUSHUN -> fan();
-            case MERCHANT -> torso.add(Loft.of().uv(HAT).seg(14).pow(4).ring(7.5, 2.6, 1.6, 0, -4).ring(7, 3.4, 2, 0, -4).ring(-2, 3.4, 2, 0, -4).ring(-2.1, .01, .01, 0, -4).build());
+            case REIRIN -> { back(20); sides(10); loops(4); flower(1); flower(-1); }
+            case KEIGETSU -> { back(18); sides(10); bun(0, 8.2, -1.5); pin(9.6); flower(1); }
+            case SEIKA -> { back(18); sides(9); smallBun(-3, 8, -1); smallBun(3, 8, -1); crown(); flower(1); flower(-1); }
+            case HOUSHUN -> { back(9); sides(9); smallBun(-4, 6.6, -.5); smallBun(4, 6.6, -.5); flower(1); }
+            case KASUI -> { back(22); sides(11); smallBun(0, 8, -2); pin(9.2); }
+            case KENSHUU -> { back(10); sides(8); bun(0, 8, -1.5); smallBun(0, 12, -1.5); crown(); flower(1); flower(-1); }
+            case GABI -> { back(14); sides(10); bun(-1, 8, -1.5); smallBun(1.6, 11.6, -1.5); crown(); flower(1); }
+            case LEELEE -> { back(5); sides(6); smallBun(-3.4, 7.4, -2); smallBun(3.4, 7.4, -2); }
+            case TOUSETSU -> { back(6); sides(8); bun(0, 5.4, -5); pin(7.4); }
+            case COURT_LADY -> { back(7); sides(7); bun(0, 8, -2); flower(1); }
+            case INNKEEPER -> { bun(0, 7.4, -3.6); sides(5); head.add(p(-4.7, 5.6, -4.7, 9.4, 1.4, 9.4, RIBBON)); }
+            case CLAN_WOMAN -> { back(8); sides(7); smallBun(0, 8, -1.5); flower(1); }
+            case GYOUMEI -> { back(16); topknot(true); }
+            case KEISHOU -> { back(17); sides(9); topknot(false); }
+            case SHINU -> { topknot(false); pony(17); sides(6); }
+            case KEIKOU -> { topknot(false); pony(8); }
+            case UNRAN -> pony(10);
+            case EAGLE_GUARD, MERCHANT -> guardHat();
+            case SOUTHERN_VILLAGER, TRAVELER -> strawHat();
+            case CLAN_MAN -> topknot(false);
+        }
+    }
+
+    private void pony(double len) { hair.add(p(-1.6, -1, -2.4, 3.2, 3, 3, RIBBON)); hair.add(Mesh.box(-2.5, -len, -3.4, 5, 4, 4, 72, 50, T, -.6)); for (double y = 4; y < len; y += 3.4) hair.add(Mesh.box(-2.5, -y, -3.2, 5, 4, 4, 72, 50, T, -.35)); }
+    private void guardHat() {
+        head.add(Mesh.box(-4.5, 5.6, -4.5, 9, 4, 9, 24, 64, T, .3)).add(Mesh.box(-2.5, 9.6, -4, 5, 3, 5, 60, 62, T, .2));
+        for (int s : new int[]{-1, 1}) head.add(p(s < 0 ? -10.5 : 4.5, 7.4, -4.4, 6, 1.4, .5, DARK)); head.add(p(-.9, 6.6, 4.7, 1.8, 1.8, .5, GOLD));
+    }
+    private void strawHat() { head.add(Mesh.box(-7.5, 6.6, -7.5, 15, 1, 15, 64, 72, T, 0)).add(Mesh.box(-4.5, 7.6, -4.5, 9, 3, 9, 24, 78, T, 0)).add(Mesh.box(-2.5, 10.6, -2.5, 5, 2, 5, 60, 62, T, 0)); }
+
+    // ---------- Adereços
+
+    private void extras() {
+        switch (cast) {
+            case REIRIN, KEIGETSU, SEIKA, HOUSHUN, KASUI, KENSHUU, GABI -> {
+                shawl.add(p(-6, -1, -3.2, 12, 2.2, .6, RIBBON));
+                for (int s : new int[]{-1, 1}) shawl.add(p(s < 0 ? -7.6 : 7, -13, -2.6, .6, 13.6, 2.4, RIBBON)).add(p(s < 0 ? -7.6 : 6, -.8, -3, 1.6, 2, 3, RIBBON));
+            }
             default -> { }
         }
-    }
-
-    /** Leque redondo de seda. */
-    private void fan() {
-        held.add(Tube.of().uv(GOLD).seg(6).to(0, -1.4, 0, .16).to(0, -1.4, 4.4, .14).build());
-        held.add(Loft.of().uv(PETAL).seg(18).pow(2).ring(-1.25, .01, .01, 0, 6.4).ring(-1.25, 2.3, 2.3, 0, 6.4).ring(-1.5, 2.3, 2.3, 0, 6.4).ring(-1.5, .01, .01, 0, 6.4).build());
-        held.add(Loft.of().uv(GOLD).seg(18).pow(2).ring(-1.2, 2.3, 2.3, 0, 6.4).ring(-1.2, 2.5, 2.5, 0, 6.4).ring(-1.55, 2.5, 2.5, 0, 6.4).ring(-1.55, 2.3, 2.3, 0, 6.4).build());
+        if (cast == Cast.GYOUMEI || cast == Cast.KEISHOU || cast == Cast.KENSHUU || cast == Cast.GABI) cloak.add(Mesh.box(-5, -18, -1, 10, 18, 1, 0, 84, T, 0.1));
+        if (cast.role == Cast.Role.SWORD) {
+            torso.add(p(4.6, -6, -3.4, 1, 1.2, 9, DARK)).add(p(4.3, -6.3, 5.4, 1.6, 1.8, .8, GOLD)).add(p(4.7, -5.8, 6, .9, .9, 3, SASH)).add(p(4.5, -6, 9, 1.2, 1.2, .8, GOLD));
+        }
+        switch (cast) {
+            case SEIKA, GABI, KENSHUU, HOUSHUN -> held.add(p(-.3, -1, 0, .6, .6, 3.4, GOLD)).add(p(-2.4, -1.05, 3, 4.8, .5, 4.8, PETAL)).add(p(-2.8, -.95, 2.7, 5.6, .3, 5.4, GOLD));
+            case MERCHANT, TRAVELER -> torso.add(p(-3.6, 1, -6.4, 7.2, 9.6, 4, TRIM)).add(p(-3.9, 9.4, -6.7, 7.8, 1.2, 4.6, DARK)).add(p(-3.9, 3.4, -6.6, 7.8, .9, 4.4, GOLD));
+            case INNKEEPER -> skirt.add(p(-3.4, -9, 4.55, 6.8, 9, .3, SKIN));
+            default -> { }
+        }
     }
 }

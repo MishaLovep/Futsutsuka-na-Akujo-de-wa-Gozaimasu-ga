@@ -57,7 +57,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
         ((GroundPathNavigation) getNavigation()).setCanOpenDoors(true);
         if (!l.isClientSide) {
             addRoleGoals();
-            entityData.set(VARIANT, random.nextInt(3));
+            entityData.set(VARIANT, random.nextInt(cast.variants()));
         }
     }
 
@@ -73,6 +73,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     }
 
     public boolean isTalking() { return entityData.get(TALKING); }
+    public void setVariant(int v) { entityData.set(VARIANT, v); }
     public int variant() { return entityData.get(VARIANT); }
 
     @Override protected void registerGoals() {

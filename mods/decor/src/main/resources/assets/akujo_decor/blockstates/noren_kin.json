@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/noren_kin"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/noren_kin",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/noren_kin",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/noren_kin",
+   "y": 270
+  }
+ }
+}

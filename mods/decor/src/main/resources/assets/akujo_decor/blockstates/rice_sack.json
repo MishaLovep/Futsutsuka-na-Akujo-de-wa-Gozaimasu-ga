@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "akujo_decor:block/rice_sack"
+  },
+  "facing=east": {
+   "model": "akujo_decor:block/rice_sack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "akujo_decor:block/rice_sack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "akujo_decor:block/rice_sack",
+   "y": 270
+  }
+ }
+}

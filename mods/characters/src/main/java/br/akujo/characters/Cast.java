@@ -8,7 +8,10 @@ public enum Cast {
     KENSHUU(0xC98A1E, 0xFFF0C0, 1.0f, Role.NONE), GABI(0x9E1C2B, 0xF0B45A, .99f, Role.NONE), UNRAN(0x8A6A48, 0xB34A2C, 1.04f, Role.SWORD),
     KEIKOU(0xD79B2A, 0x5A3A1A, 1.12f, Role.SWORD), KEISHOU(0xE6C46A, 0x4A5F8F, 1.05f, Role.NONE),
     COURT_LADY(0xD9A8B4, 0x7FA39A, .94f, Role.NONE), EAGLE_GUARD(0x33415E, 0xB08D3C, 1.05f, Role.SWORD),
-    SOUTHERN_VILLAGER(0x9C7A52, 0x6E8A5A, .98f, Role.NONE), MERCHANT(0x5E8A72, 0xE0B050, 1.0f, Role.NONE);
+    SOUTHERN_VILLAGER(0x9C7A52, 0x6E8A5A, .98f, Role.NONE), MERCHANT(0x5E8A72, 0xE0B050, 1.0f, Role.NONE),
+    INNKEEPER(0x8A4A2A, 0xF0D8A0, .96f, Role.NONE), TRAVELER(0x6A7A8A, 0xC8A868, 1.0f, Role.NONE),
+    /** Moradores das vilas; a variação é o clã. */
+    CLAN_MAN(0x8A6A3A, 0xE0C080, 1.02f, Role.NONE), CLAN_WOMAN(0xC88A9A, 0xF0E0C0, .95f, Role.NONE);
 
     public enum Role { NONE, SWORD, ARCHER }
 
@@ -19,5 +22,6 @@ public enum Cast {
     Cast(int a, int b, float scale, Role r) { eggA = a; eggB = b; this.scale = scale; role = r; }
 
     public String id() { return name().toLowerCase(java.util.Locale.ROOT); }
+    public int variants() { return this == CLAN_MAN || this == CLAN_WOMAN ? 5 : 3; }
     public boolean named() { return ordinal() < COURT_LADY.ordinal(); }
 }

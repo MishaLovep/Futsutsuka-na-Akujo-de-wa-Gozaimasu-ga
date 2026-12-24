@@ -6,13 +6,7 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 22,
-  "separation": 8,
-  "salt": 71120404,
-  "exclusion_zone": {
-   "other_set": "akujo_structures:maiden_court",
-   "chunk_count": 6
-  }
+  "type": "akujo_realm:site",
+  "site": "tea_house"
  }
 }

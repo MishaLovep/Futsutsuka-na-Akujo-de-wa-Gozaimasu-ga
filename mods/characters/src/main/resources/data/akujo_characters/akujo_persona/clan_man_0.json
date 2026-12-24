@@ -1,0 +1,118 @@
+{
+ "name": "Daichi",
+ "title": "Lavrador de Kou",
+ "clan": "kou",
+ "gifts": {
+  "loved": [
+   "akujo_harvest:rice"
+  ],
+  "liked": [
+   "minecraft:wheat",
+   "minecraft:bread"
+  ],
+  "disliked": [
+   "minecraft:rotten_flesh"
+  ]
+ },
+ "lines": {
+  "first": [
+   "Bom dia. Sou Daichi. Terra boa é a que responde. A nossa responde cantando."
+  ],
+  "gift_loved": [
+   "{item}? Nossa, eu sempre quis um! Muita gentileza sua!"
+  ],
+  "gift_liked": [
+   "Obrigado pela lembrança, {player}. Fez meu dia."
+  ],
+  "gift_neutral": [
+   "Para mim? Agradeço de coração."
+  ],
+  "gift_disliked": [
+   "Hum... melhor ficar com você."
+  ],
+  "gift_again": [
+   "Já ganhei um hoje, assim fico sem jeito."
+  ],
+  "foe": [
+   "Prefiro não conversar com você."
+  ],
+  "apology": [
+   "Está bem. Vamos recomeçar."
+  ],
+  "struck": [
+   "Socorro! Guardas!",
+   "Por que fez isso?!"
+  ],
+  "bye": [
+   "Que os céus guardem seu caminho."
+  ],
+  "cursed": [
+   "Você está com uma aura estranha... Procure purificação!"
+  ],
+  "wounded": [
+   "Você está sangrando! Precisa de cuidados!"
+  ],
+  "memory_refused": [
+   "Tudo bem por ter recusado. Consegui me virar."
+  ],
+  "memory_helped": [
+   "Sua ajuda fez diferença, viu?"
+  ],
+  "memory_struck": [
+   "P-por favor, sem violência hoje."
+  ],
+  "gift_none": [
+   "Hm?"
+  ],
+  "stranger": [
+   "Terra boa é a que responde. A nossa responde cantando."
+  ],
+  "known": [
+   "As folhas de ginkgo caem e a gente finge que é ouro."
+  ],
+  "friend": [
+   "{player}! Venha, sente. A vila gosta de você."
+  ]
+ },
+ "topics": [
+  {
+   "id": "land",
+   "min": 0,
+   "label": "Como é viver aqui?",
+   "text": [
+    "Aqui são as Planícies de Kou. Os celeiros e a torre Qixi ficam para fora do anel.",
+    "As folhas de ginkgo caem e a gente finge que é ouro."
+   ],
+   "replies": []
+  }
+ ],
+ "quests": [
+  {
+   "id": "need",
+   "title": "Ajuda à vila de Kou",
+   "desc": "Traga 6 batatas-doces para Daichi.",
+   "type": "collect",
+   "target": "akujo_harvest:sweet_potato",
+   "count": 6,
+   "offer": "A vila está precisando de batatas-doces. Teria 6 para nos ceder?",
+   "accept": "Ficamos no aguardo. Obrigado desde já.",
+   "refuse": "Tudo bem. A gente se arranja.",
+   "progress": "Ainda faltam batatas-doces.",
+   "complete": "Veio em boa hora! Aceite isto em troca.",
+   "xp": 45,
+   "affection": 10,
+   "items": [
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 14
+    },
+    {
+     "item": "akujo_core:essence_kou",
+     "count": 1
+    }
+   ],
+   "repeat": true
+  }
+ ],
+ "keepsake": []
+}

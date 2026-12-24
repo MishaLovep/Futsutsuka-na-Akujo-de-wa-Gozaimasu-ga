@@ -35,6 +35,14 @@
  "item.akujo_characters.southern_villager_spawn_egg": "Spawn: Southern Villager",
  "entity.akujo_characters.merchant": "Court Merchant",
  "item.akujo_characters.merchant_spawn_egg": "Spawn: Court Merchant",
+ "entity.akujo_characters.innkeeper": "Innkeeper",
+ "item.akujo_characters.innkeeper_spawn_egg": "Spawn: Innkeeper",
+ "entity.akujo_characters.traveler": "Traveler",
+ "item.akujo_characters.traveler_spawn_egg": "Spawn: Traveler",
+ "entity.akujo_characters.clan_man": "Clansman",
+ "item.akujo_characters.clan_man_spawn_egg": "Spawn: Clansman",
+ "entity.akujo_characters.clan_woman": "Clanswoman",
+ "item.akujo_characters.clan_woman_spawn_egg": "Spawn: Clanswoman",
  "itemGroup.akujo_characters": "Akujo: Characters",
  "msg.akujo.busy": "They are already talking to someone."
 }
