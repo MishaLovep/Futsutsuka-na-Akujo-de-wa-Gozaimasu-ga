@@ -2,6 +2,20 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.1.1: Correção e desempenho (24/12/2026)
+
+### Corrigido
+- O jogo não abria pelo `.mrpack`: faltava o Lithostitched, exigido pelo Terralith
+- Chefes de corpo comprido não somem mais quando só a cabeça sai da tela
+- Atualizar o pacote não apaga mais as suas opções e teclas
+
+### Desempenho
+- Novos: Sodium Extra, Reese's Sodium Options, Entity Culling, ImmediatelyFast, More Culling, ModernFix e Dynamic FPS
+- Continuam: Sodium, Lithium, FerriteCore e Iris
+
+### Visual
+- Shader Complementary Reimagined incluído, desligado por padrão. Para ligar: Opções > Vídeo > Shaders
+
 ## 0.1.0: Corte das Donzelas (24/12/2026)
 
 Primeira versão. Minecraft 1.21.1, Fabric Loader 0.20.1.

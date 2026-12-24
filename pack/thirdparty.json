@@ -286,6 +286,204 @@
   }
  },
  {
+  "slug": "sodium-extra",
+  "title": "Sodium Extra",
+  "version": "mc1.21.1-0.9.7+fabric",
+  "license": "LGPL-3.0-only",
+  "dependency": false,
+  "file": {
+   "path": "mods/sodium-extra-fabric-0.9.7+mc1.21.1.jar",
+   "hashes": {
+    "sha1": "9d0cc39450b436230f7902619273111734ec27cb",
+    "sha512": "18b5056217aa58d2660004ce4b4fd7074401bde1dd5aa4eb0be6b82905d0f025c9f9401b11d9dda41d23e34ca2fab851ebcc9f3545c943d009023038af9bb256"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/PtjYWJkn/versions/UsLjElKS/sodium-extra-fabric-0.9.7%2Bmc1.21.1.jar"
+   ],
+   "fileSize": 492969
+  }
+ },
+ {
+  "slug": "reeses-sodium-options",
+  "title": "Reese's Sodium Options",
+  "version": "mc1.21.1-2.2.9+fabric",
+  "license": "MIT",
+  "dependency": false,
+  "file": {
+   "path": "mods/reeses-sodium-options-fabric-2.2.9+mc1.21.1.jar",
+   "hashes": {
+    "sha1": "a2f0fe5fbede0a89df5b35a40832ffc45b4609e9",
+    "sha512": "f8c0cd9b1ebb35b32f2388328216570bd30745a42c825783255e8aec4d122fd5d3b19c9cbbf6ca5085e6df7e2d733da10cb49101a23bf418dd95226144907233"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/Bh37bMuy/versions/LY0HYKHO/reeses-sodium-options-fabric-2.2.9%2Bmc1.21.1.jar"
+   ],
+   "fileSize": 265239
+  }
+ },
+ {
+  "slug": "entityculling",
+  "title": "Entity Culling",
+  "version": "1.12.3",
+  "license": "LicenseRef-tr7zw-Protective-License",
+  "dependency": false,
+  "file": {
+   "path": "mods/entityculling-fabric-1.12.3-mc1.21.1.jar",
+   "hashes": {
+    "sha1": "f4e1efe2c9423c83b9caa61b19f82634a8d18528",
+    "sha512": "f08e7df50ca264a45a125df707fa529af95f8bf31f4323a8c7c2c8a739cea93ceabcbcb6c3dc9ffe968a20141a3ca2f6d0cfadc18314cdc165480f231c40b5f0"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/NNAgCjsB/versions/THpz6wLh/entityculling-fabric-1.12.3-mc1.21.1.jar"
+   ],
+   "fileSize": 1536680
+  }
+ },
+ {
+  "slug": "immediatelyfast",
+  "title": "ImmediatelyFast",
+  "version": "1.6.15+1.21.1-fabric",
+  "license": "LGPL-3.0-or-later",
+  "dependency": false,
+  "file": {
+   "path": "mods/ImmediatelyFast-Fabric-1.6.15+1.21.1.jar",
+   "hashes": {
+    "sha1": "5067bdff1d5cc6d2dd89986f98bd8bd7ae62fb98",
+    "sha512": "d4ac2d574d80000cd59b0b362706a6f86778bfc717748dca854f05ee8d09ce158738488e58c6b8ee05d5e54017f05b6c66c3bcaa3fa357d38cbfd75893dda9f4"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/5ZwdcRci/versions/aLnBqxFW/ImmediatelyFast-Fabric-1.6.15%2B1.21.1.jar"
+   ],
+   "fileSize": 342235
+  }
+ },
+ {
+  "slug": "moreculling",
+  "title": "More Culling",
+  "version": "1.0.11",
+  "license": "GPL-3.0-only",
+  "dependency": false,
+  "file": {
+   "path": "mods/moreculling-fabric-1.21.1-1.0.11.jar",
+   "hashes": {
+    "sha1": "f962d360322dbc37146bf32391f80bef0d3491f3",
+    "sha512": "f80cecf0b53c5e5bd2a16488545d5bbe634e858542c51d028b566aa8c8b196e533ec8b5957e5dfbf02a91cea63659a772067c25849a4ff96de4b8e787781e58e"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/51shyZVL/versions/zze1l7gB/moreculling-fabric-1.21.1-1.0.11.jar"
+   ],
+   "fileSize": 333742
+  }
+ },
+ {
+  "slug": "modernfix",
+  "title": "ModernFix",
+  "version": "5.25.1+mc1.21.1",
+  "license": "LGPL-3.0-only",
+  "dependency": false,
+  "file": {
+   "path": "mods/modernfix-fabric-5.25.1+mc1.21.1.jar",
+   "hashes": {
+    "sha1": "4ab39e9c736e7204146792c545ec5b29fc0a3872",
+    "sha512": "dc67d6e023e1fcdeaf7837917c477cba212c611dfc2463c6ea021319c644087c79b477e0ea8194e113ddd7332fd5c6d82baa47c291eaac7f4a86252507b4e19f"
+   },
+   "env": {
+    "client": "required",
+    "server": "required"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/nmDcB62a/versions/NnNX8LBn/modernfix-fabric-5.25.1%2Bmc1.21.1.jar"
+   ],
+   "fileSize": 471258
+  }
+ },
+ {
+  "slug": "dynamic-fps",
+  "title": "Dynamic FPS",
+  "version": "3.11.4",
+  "license": "MIT",
+  "dependency": false,
+  "file": {
+   "path": "mods/dynamic-fps-3.11.4+minecraft-1.21.0-fabric.jar",
+   "hashes": {
+    "sha1": "c0ee92c6d8a48e077aa9b02f3470619eab17d59c",
+    "sha512": "42c7043517889274f2932f257a78d0a67c22f2bebb1385ab4d0ba7936da2163e907d63f22bfeed5126342b568ddf4d7bc576ab6e76401a07d20a4978ba61bf20"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/LQ3K71Q1/versions/GBH14HiF/dynamic-fps-3.11.4%2Bminecraft-1.21.0-fabric.jar"
+   ],
+   "fileSize": 217532
+  }
+ },
+ {
+  "slug": "complementary-reimagined",
+  "title": "Complementary Shaders - Reimagined",
+  "version": "r5.10.1",
+  "license": "LicenseRef-Custom",
+  "dependency": false,
+  "file": {
+   "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+   "hashes": {
+    "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+    "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip"
+   ],
+   "fileSize": 567666
+  }
+ },
+ {
+  "slug": "yosbr",
+  "title": "Your Options Shall Be Respected (YOSBR)",
+  "version": "0.1.2",
+  "license": "LGPL-3.0-only",
+  "dependency": false,
+  "file": {
+   "path": "mods/yosbr-0.1.2.jar",
+   "hashes": {
+    "sha1": "f0340e9c0bc95d67f3f3e9c1cd79b61054af11f9",
+    "sha512": "254f2225f6446523aa8c8274e83b31e27f3b2afc8fe4f490fb1b169dd518e10c7993acda5db0ab597474ddf9d69506b5e794242fada1e2f89ed7bf9d412a8f78"
+   },
+   "env": {
+    "client": "required",
+    "server": "unsupported"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/WwbubTsV/versions/KMOzdYko/yosbr-0.1.2.jar"
+   ],
+   "fileSize": 17373
+  }
+ },
+ {
   "slug": "modmenu",
   "title": "Mod Menu",
   "version": "11.0.5",
@@ -484,6 +682,28 @@
   }
  },
  {
+  "slug": "cloth-config",
+  "title": "Cloth Config API",
+  "version": "15.0.166+fabric",
+  "license": "LGPL-3.0-only",
+  "dependency": true,
+  "file": {
+   "path": "mods/cloth-config-15.0.166-fabric.jar",
+   "hashes": {
+    "sha1": "7953cdac56f2849b7232c68e8bebb9168c8e312f",
+    "sha512": "f6f45ffb35a534d86cffd04131109c5011843ce910a17599485a9658e0697528e2735e8f2253fd7fc3ec8f46d7e0404275ff1bac2327644ed7219961aeaf9551"
+   },
+   "env": {
+    "client": "required",
+    "server": "required"
+   },
+   "downloads": [
+    "https://cdn.modrinth.com/data/9s6osm5g/versions/cJ3qekXn/cloth-config-15.0.166-fabric.jar"
+   ],
+   "fileSize": 1157952
+  }
+ },
+ {
   "slug": "placeholder-api",
   "title": "Text Placeholder API",
   "version": "2.4.2+1.21",
@@ -518,7 +738,7 @@
     "sha512": "4854c2bccc969c0a84d9600825d899b391353917e26eb5ce8dc190d666c10b59bdbe1c8a63e900c7473d7f774e71e63a2c0e6f9efa7f5577ed90710295bd2cd7"
    },
    "env": {
-    "client": "unsupported",
+    "client": "required",
     "server": "required"
    },
    "downloads": [

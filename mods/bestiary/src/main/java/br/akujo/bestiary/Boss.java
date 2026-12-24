@@ -66,6 +66,9 @@ public abstract class Boss extends Monster {
         }
     }
 
+    /** O corpo vai muito além da caixa de colisão; sem isto, mods de otimização o esconderiam. */
+    @Override public net.minecraft.world.phys.AABB getBoundingBoxForCulling() { return getBoundingBox().inflate(1 + chain.length * link * 0.8); }
+
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         bar.setProgress(getHealth() / getMaxHealth());

@@ -59,12 +59,12 @@ project(':devtest') {
     }
 }
 
-// Cliente de produção com os jars finais e os mods de terceiros baixados em AKUJO_THIRD.
+// Cliente de produção com os jars finais e os mods de terceiros.
 project(':devtest') {
     tasks.register('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
         useXVFB = true
         mods.from(tasks.named('remapJar'))
-        rootProject.subprojects.findAll { it.name != 'devtest' }.each { p -> mods.from(p.tasks.named('remapJar')) }
+        // AKUJO_THIRD: pasta mods/ criada por tools/install_pack.py a partir do .mrpack
         if (System.getenv('AKUJO_THIRD')) mods.from(fileTree(System.getenv('AKUJO_THIRD')) { include '*.jar' })
         runDir = file(System.getenv('AKUJO_RUN') ?: 'run/prod')
         jvmArgs.add("-Dakujo.script=${System.getenv('AKUJO_SCRIPT') ?: ''}")

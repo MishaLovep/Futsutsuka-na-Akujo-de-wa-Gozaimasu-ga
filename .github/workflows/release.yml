@@ -21,6 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Preparar texto e arquivos
         run: bash tools/release_notes.sh
+      - name: Conferir dependências do pacote
+        run: |
+          for lado in client server; do python3 tools/install_pack.py downloads/*.mrpack /tmp/$lado $lado /tmp/cache; done
       - name: Criar a release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -11,7 +11,16 @@ macaws-lights-and-lamps
 sodium                       # desempenho
 lithium
 ferrite-core
-iris                         # sombreadores (opcional para o jogador)
+iris                         # sombreadores
+sodium-extra                 # opções extras de desempenho
+reeses-sodium-options        # menu de vídeo organizado
+entityculling                # não desenha criaturas escondidas
+immediatelyfast              # interface e textos mais leves
+moreculling                  # não desenha faces escondidas
+modernfix                    # abre mais rápido e usa menos memória
+dynamic-fps                  # economiza quando a janela está em segundo plano
+complementary-reimagined     # shader pronto para ligar
+yosbr                        # não sobrescreve as opções do jogador ao atualizar
 modmenu
 jade                         # mostra o que está sendo olhado
 appleskin

@@ -4,16 +4,21 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.1.0
+## Baixar a versão 0.1.1
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.1.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os nove mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.1.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.1.1.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os nove mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.1.1-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.1.1: Correção e desempenho** (24/12/2026)
+- Corrige o erro do Lithostitched que impedia o jogo de abrir
+- Mais sete mods de otimização, além de Sodium, Lithium, FerriteCore e Iris
+- Shader Complementary Reimagined incluído, desligado por padrão
 
 **0.1.0: Corte das Donzelas** (24/12/2026)
 - 14 personagens da obra, com diálogos, presentes e 35 missões que podem ser recusadas
@@ -74,7 +79,7 @@ Agachar parado recupera qi mais rápido. Usar uma enxada na colheita colhe uma �
 
 O `.mrpack` baixa cada um da página oficial no Modrinth. Nenhum é redistribuído aqui.
 
-Receitas: JEI. Mapa: Xaero's World Map e Minimap. Comida: Farmer's Delight Refabricated. Decoração: Supplementaries, Handcrafted, Macaw's Roofs, Bridges e Lights. Mundo: Terralith, Waystones. Interface: Jade, AppleSkin, Mouse Tweaks, Mod Menu. Desempenho: Sodium, Lithium, FerriteCore, Iris. As versões exatas estão em [pack/thirdparty.json](pack/thirdparty.json).
+Receitas: JEI. Mapa: Xaero's World Map e Minimap. Comida: Farmer's Delight Refabricated. Decoração: Supplementaries, Handcrafted, Macaw's Roofs, Bridges e Lights. Mundo: Terralith, Waystones. Interface: Jade, AppleSkin, Mouse Tweaks, Mod Menu. Desempenho: Sodium (com Extra e Reese's Options), Lithium, FerriteCore, Iris, Entity Culling, ImmediatelyFast, More Culling, ModernFix, Dynamic FPS. Shader: Complementary Reimagined. As versões exatas estão em [pack/thirdparty.json](pack/thirdparty.json).
 
 ## O que é da obra e o que é invenção
 
@@ -83,7 +88,7 @@ Receitas: JEI. Mapa: Xaero's World Map e Minimap. Comida: Farmer's Delight Refab
 - **Interpretação:** as roupas e parte das cores de cabelo, feitas sem usar arte oficial.
 - A obra se passa numa corte de inspiração chinesa. Torii, shoji e tatame foram somados a pedido, para lembrar o Japão.
 
-## Limitações da 0.1
+## Limitações
 
 - Os diálogos existem só em português. Itens e telas têm português e inglês.
 - Os laços são de amizade e confiança; não há romance.
