@@ -48,6 +48,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
     private BlockPos home;
     private Player partner, customer;
     private int talkTicks;
+    private CourtNpc chatWith;
     /** Dono da família, nome próprio, cônjuge e quem está sendo acompanhado. */
     private java.util.UUID owner, spouse, leader;
     private String given = "", spouseName = "";
@@ -85,6 +86,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new TalkGoal());
         goalSelector.addGoal(2, new FollowGoal());
+        goalSelector.addGoal(5, new ChatGoal());
         goalSelector.addGoal(3, new OpenDoorGoal(this, true));
         goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.62, 0.004f));
@@ -108,6 +110,7 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
         super.aiStep();
         if (level().isClientSide) return;
         if (home == null) setHome(blockPosition());
+        if (tickCount % 60 == 0 && partner == null && chatWith == null && random.nextInt(5) == 0 && level().getNearestPlayer(this, 8) instanceof ServerPlayer p && !p.isSpectator() && hasLineOfSight(p) && br.akujo.bonds.Bonds.of(p).with(personaFor(p)).affection >= 45) { getLookControl().setLookAt(p); br.akujo.core.net.Anims.play(this, "wave"); }
         if (talkTicks > 0 && (--talkTicks == 0 || partner == null || partner.isRemoved() || distanceToSqr(partner) > 100)) stopTalking();
         if (tickCount % 100 == 0 && getHealth() < getMaxHealth()) heal(2);
         // Longe demais de casa (empurrões, portais, água): volta para o posto.
@@ -189,6 +192,29 @@ public class CourtNpc extends PathfinderMob implements Speaker, RangedAttackMob,
             else Conversation.open(sp, this, this);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** De vez em quando, procura um conhecido por perto, chega junto e conversa um pouco. */
+    private class ChatGoal extends Goal {
+        private CourtNpc other;
+        private int left;
+        ChatGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        private boolean free(CourtNpc n) { return n.partner == null && n.customer == null && n.chatWith == null && n.leader == null && n.getTarget() == null; }
+        @Override public boolean canUse() {
+            if (random.nextInt(260) > 0 || !free(CourtNpc.this)) return false;
+            var l = level().getEntitiesOfClass(CourtNpc.class, getBoundingBox().inflate(9, 3, 9), n -> n != CourtNpc.this && free(n));
+            other = l.isEmpty() ? null : l.get(random.nextInt(l.size()));
+            return other != null;
+        }
+        @Override public void start() { left = 260; chatWith = other; other.chatWith = CourtNpc.this; getNavigation().moveTo(other, .62); }
+        @Override public boolean canContinueToUse() { return left > 0 && other.isAlive() && partner == null && other.partner == null && getTarget() == null && leader == null; }
+        @Override public void stop() { if (other != null) other.chatWith = null; chatWith = null; other = null; }
+        @Override public void tick() {
+            left--;
+            getLookControl().setLookAt(other, 30, 30); other.getLookControl().setLookAt(CourtNpc.this, 30, 30);
+            if (distanceToSqr(other) < 5) { getNavigation().stop(); other.getNavigation().stop(); if (left % 80 == 40) br.akujo.core.net.Anims.play(left % 160 == 40 ? CourtNpc.this : other, "chat"); }
+            else if (left % 20 == 0) { if (left < 180) left = 0; getNavigation().moveTo(other, .62); }
+        }
     }
 
     private class TalkGoal extends Goal {

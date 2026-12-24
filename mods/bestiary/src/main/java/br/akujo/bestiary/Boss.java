@@ -1,40 +1,52 @@
 package br.akujo.bestiary;
 
+import br.akujo.core.ModSounds;
+import br.akujo.core.magic.SpiritBolt;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.BossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Base dos chefes: barra de vida, fase de fúria, lar fixo e corpo articulado que segue a cabeça. */
-public abstract class Boss extends Monster {
+/** Base dos chefes: entrada, golpes anunciados, fúria, lar fixo e corpo articulado que segue a cabeça. */
+public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting {
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Boss.class, EntityDataSerializers.INT);
-    private final ServerBossEvent bar;
+    public static final int INTRO = 99, FURY = 98;
     protected BlockPos home;
-    protected int actionTicks, cooldown = 60;
+    protected int actionTicks, cooldown = 40;
     private int lonely;
+    private boolean raged;
 
+    /** No cliente: há quantos ticks a ação atual começou. */
+    public int actionAge;
     /** Pontos do corpo, usados só no cliente. */
     public Vec3[] chain, chainO;
     private final double link;
 
-    protected Boss(EntityType<? extends Boss> t, Level l, BossEvent.BossBarColor c, int links, double link) {
+    protected Boss(EntityType<? extends Boss> t, Level l, int links, double link) {
         super(t, l);
         this.link = link;
-        bar = new ServerBossEvent(getDisplayName(), c, BossEvent.BossBarOverlay.NOTCHED_10);
         chain = new Vec3[links];
         chainO = new Vec3[links];
         setPersistenceRequired();
@@ -42,13 +54,29 @@ public abstract class Boss extends Monster {
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(ACTION, 0); }
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> d) { super.onSyncedDataUpdated(d); if (d.equals(ACTION)) actionAge = 0; }
+    @Override public int actionAge() { return actionAge; }
     public int action() { return entityData.get(ACTION); }
     protected void setAction(int a, int ticks) { entityData.set(ACTION, a); actionTicks = ticks; }
-    public boolean enraged() { return getHealth() < getMaxHealth() * 0.5f; }
+    protected boolean busy() { return action() != 0; }
+    /** Metade da vida ou menos: golpes mais rápidos e numerosos. */
+    public boolean enraged() { return getHealth() < getMaxHealth() * .5f; }
+    protected abstract SoundEvent roar();
+    /** Escolhe o próximo golpe; só é chamado com alvo vivo e sem golpe em curso. */
+    protected abstract void choose(ServerLevel l, LivingEntity t);
+    /** Executa o golpe em curso. */
+    protected abstract void act(ServerLevel l, LivingEntity t, int action, int left);
+
+    @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor l, DifficultyInstance d, MobSpawnType t, SpawnGroupData g) {
+        if (t != MobSpawnType.STRUCTURE && t != MobSpawnType.CHUNK_GENERATION) intro();
+        return super.finalizeSpawn(l, d, t, g);
+    }
+
+    protected void intro() { setAction(INTRO, 60); level().playSound(null, blockPosition(), ModSounds.get("boss_taiko"), SoundSource.HOSTILE, 4, 1); }
 
     @Override public void tick() {
         super.tick();
-        if (level().isClientSide && chain.length > 0) updateChain();
+        if (level().isClientSide) { actionAge++; if (chain.length > 0) updateChain(); }
     }
 
     private void updateChain() {
@@ -67,40 +95,72 @@ public abstract class Boss extends Monster {
     }
 
     /** O corpo vai muito além da caixa de colisão; sem isto, mods de otimização o esconderiam. */
-    @Override public net.minecraft.world.phys.AABB getBoundingBoxForCulling() { return getBoundingBox().inflate(1 + chain.length * link * 0.8); }
+    @Override public net.minecraft.world.phys.AABB getBoundingBoxForCulling() { return getBoundingBox().inflate(2 + chain.length * link * .8); }
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
-        bar.setProgress(getHealth() / getMaxHealth());
+        ServerLevel l = (ServerLevel) level();
         if (home == null) home = blockPosition();
         if (tickCount % 20 == 0) {
             boolean near = !players(48).isEmpty();
             lonely = near ? 0 : lonely + 1;
             // Sem ninguém por perto, o chefe volta ao lar e se recupera
-            if (lonely > 15) { heal(getMaxHealth() / 20); setTarget(null); if (lonely == 40 && distanceToSqr(Vec3.atCenterOf(home)) > 900) teleportTo(home.getX() + .5, home.getY() + 1, home.getZ() + .5); }
+            if (lonely > 15) { heal(getMaxHealth() / 20); setTarget(null); raged = raged && enraged(); if (lonely == 40 && distanceToSqr(Vec3.atCenterOf(home)) > 900) teleportTo(home.getX() + .5, home.getY() + 1, home.getZ() + .5); }
         }
+        if (action() == INTRO && actionTicks == 34 || action() == FURY && actionTicks == 26) { playSound(roar(), 4, action() == FURY ? .85f : 1); wave(l, position(), 6, 0, .5, ParticleTypes.CLOUD); }
+        if (!raged && enraged() && action() != INTRO) { raged = true; setAction(FURY, 40); getNavigation().stop(); }
+        LivingEntity t = getTarget();
         if (cooldown > 0) cooldown--;
-        if (actionTicks > 0 && --actionTicks == 0) { entityData.set(ACTION, 0); cooldown = enraged() ? 35 : 60; }
+        if (t != null && t.isAlive() && action() != INTRO && action() != FURY) {
+            if (action() == 0 && cooldown == 0) choose(l, t);
+            else if (action() != 0) act(l, t, action(), actionTicks);
+        }
+        if (action() == INTRO || action() == FURY) { getNavigation().stop(); if (t != null) getLookControl().setLookAt(t); }
+        if (actionTicks > 0 && --actionTicks == 0) { entityData.set(ACTION, 0); cooldown = enraged() ? 26 : 46; }
     }
 
-    protected List<Player> players(double r) {
-        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(r), p -> p.isAlive() && !p.isCreative() && !p.isSpectator());
-    }
+    @Override public boolean isInvulnerableTo(DamageSource s) { return super.isInvulnerableTo(s) || action() == INTRO && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY); }
 
-    @Override public void startSeenByPlayer(ServerPlayer p) { super.startSeenByPlayer(p); bar.addPlayer(p); }
-    @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); bar.removePlayer(p); }
-    @Override public void setCustomName(Component c) { super.setCustomName(c); bar.setName(getDisplayName()); }
-    @Override public boolean removeWhenFarAway(double d) { return false; }
-    @Override protected boolean shouldDespawnInPeaceful() { return false; }
-    @Override public boolean canUsePortal(boolean b) { return false; }
-    @Override protected boolean canRide(net.minecraft.world.entity.Entity e) { return false; }
+    // ---------- Ferramentas dos golpes
 
-    @Override public void addAdditionalSaveData(CompoundTag t) { super.addAdditionalSaveData(t); if (home != null) t.put("Home", NbtUtils.writeBlockPos(home)); }
-    @Override public void readAdditionalSaveData(CompoundTag t) { super.readAdditionalSaveData(t); NbtUtils.readBlockPos(t, "Home").ifPresent(h -> home = h); }
+    protected List<Player> players(double r) { return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(r), p -> p.isAlive() && !p.isCreative() && !p.isSpectator()); }
 
     protected static void push(LivingEntity e, Vec3 from, double h, double v) {
         Vec3 d = e.position().subtract(from).multiply(1, 0, 1).normalize();
         e.push(d.x * h, v, d.z * h);
         e.hurtMarked = true;
     }
+
+    /** Aviso no chão: quem estiver no círculo quando o golpe cair leva o dano. */
+    protected static void circle(ServerLevel l, Vec3 c, double r, ParticleOptions p) { int n = (int) (r * 7); for (int i = 0; i < n; i++) { double a = Math.PI * 2 * i / n; l.sendParticles(p, c.x + Math.cos(a) * r, c.y + .15, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } }
+
+    /** Onda que varre em volta, ferindo e arremessando. */
+    protected void wave(ServerLevel l, Vec3 c, double r, float dmg, double lift, ParticleOptions p) {
+        for (int i = 0; i < r * 10; i++) { double a = Math.PI * 2 * i / (r * 10); l.sendParticles(p, c.x + Math.cos(a), c.y + .2, c.z + Math.sin(a), 0, Math.cos(a), .05, Math.sin(a), r * .09); }
+        for (Player q : l.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(c, c).inflate(r, 3, r), q -> !q.isSpectator() && !q.isCreative())) if (q.position().distanceTo(c) <= r + .5) { if (dmg > 0) q.hurt(damageSources().mobAttack(this), dmg); push(q, c, .9, lift); }
+    }
+
+    protected void bolt(ServerLevel l, Vec3 from, Vec3 dir, String style, float dmg, float speed, float spread) {
+        SpiritBolt b = new SpiritBolt(l, this, style, dmg);
+        b.setPos(from);
+        b.shoot(dir.x, dir.y, dir.z, speed, spread);
+        l.addFreshEntity(b);
+    }
+    protected Vec3 aim(LivingEntity t, Vec3 from) { return t.getEyePosition().subtract(from); }
+
+    protected void face(LivingEntity t) {
+        Vec3 d = t.position().subtract(position());
+        setYRot((float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90);
+        yBodyRot = yHeadRot = getYRot();
+    }
+
+    @Override public boolean removeWhenFarAway(double d) { return false; }
+    @Override protected boolean shouldDespawnInPeaceful() { return false; }
+    @Override public boolean canUsePortal(boolean b) { return false; }
+    @Override protected boolean canRide(net.minecraft.world.entity.Entity e) { return false; }
+    @Override protected SoundEvent getDeathSound() { return roar(); }
+    @Override protected float getSoundVolume() { return 2; }
+
+    @Override public void addAdditionalSaveData(CompoundTag t) { super.addAdditionalSaveData(t); if (home != null) t.put("Home", NbtUtils.writeBlockPos(home)); t.putBoolean("Raged", raged); }
+    @Override public void readAdditionalSaveData(CompoundTag t) { super.readAdditionalSaveData(t); NbtUtils.readBlockPos(t, "Home").ifPresent(h -> home = h); raged = t.getBoolean("Raged"); }
 }

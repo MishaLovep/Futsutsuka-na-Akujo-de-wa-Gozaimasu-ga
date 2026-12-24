@@ -308,6 +308,7 @@ final class Build {
             case "library" -> library(c);
             case "farmstead" -> farmstead(c);
             case "teahouse" -> teahouse(c);
+            case "lair" -> Lairs.lair(c, p.clan());
             case "watermill" -> Landmarks.watermill(c);
             case "ember_springs" -> Landmarks.springs(c);
             case "moon_pavilion" -> Landmarks.pavilion(c);
@@ -336,7 +337,7 @@ final class Build {
     }
 
     private static int front(String kind) {
-        return switch (kind) { case "court_grounds" -> 52; case "residence", "stage", "arena" -> 25; case "rest" -> 17; case "library" -> 21; case "farmstead", "cursed", "dragon" -> 23; case "wayside" -> 12; case "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge" -> 18; case "teahouse", "tower" -> 14; case "storehouse" -> 13; case "clan_house", "clan_market", "village_hut" -> 9; default -> 0; };
+        return switch (kind) { case "court_grounds" -> 52; case "residence", "stage", "arena" -> 25; case "rest" -> 17; case "library" -> 21; case "farmstead", "cursed", "dragon" -> 23; case "wayside" -> 12; case "lair", "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge" -> 18; case "teahouse", "tower" -> 14; case "storehouse" -> 13; case "clan_house", "clan_market", "village_hut" -> 9; default -> 0; };
     }
 
     private static void courtGrounds(Canvas c) {
@@ -549,7 +550,7 @@ final class Build {
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) c.set(x, 3, z, Math.abs(x) == 2 && Math.abs(z) == 2 ? d("golden_beam") : slab("roof_blue", SlabType.BOTTOM));
         c.set(0, 3, 0, d("golden_beam")); c.set(0, 4, 0, facing("incense_burner", SOUTH)); for (int s : new int[]{-1, 1}) { c.set(2 * s, 4, 2, d("lantern_blue")); c.set(2 * s, 4, -2, d("lantern_gold")); }
         c.set(0, 3, -9, facing("gong", SOUTH)); c.chest(3, 3, -9, SOUTH, "dragon"); c.chest(-3, 3, -9, SOUTH, "dragon");
-        c.mob(AkujoBestiary.CELESTIAL_DRAGON, 0, 14, 0);
+        // O dragão só desperta com o incenso feito dos cinco selos
     }
 
     private static void wayside(Canvas c) {

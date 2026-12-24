@@ -16,6 +16,22 @@
    "id": "akujo_bestiary:cursed_rat",
    "required": false
   },
+  {
+   "id": "akujo_bestiary:oni",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:karakasa",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:shuten",
+   "required": false
+  },
+  {
+   "id": "akujo_bestiary:jorogumo",
+   "required": false
+  },
   "#minecraft:undead"
  ]
 }

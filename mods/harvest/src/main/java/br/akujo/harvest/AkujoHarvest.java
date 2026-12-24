@@ -89,7 +89,7 @@ public class AkujoHarvest implements ModInitializer {
                 for (BlockPos q : BlockPos.betweenClosed(pos.offset(-r, 0, -r), pos.offset(r, 0, r)))
                     if (l.mayInteract(p, q) && harvest(sp, (ServerLevel) l, q.immutable(), held)) n++;
                 if (hoe) held.hurtAndBreak(Math.max(1, n / 3), p, EquipmentSlot.MAINHAND);
-                p.swing(h, true);
+                br.akujo.core.net.Anims.play(sp, "harvest");
             }
             return InteractionResult.sidedSuccess(l.isClientSide);
         });
@@ -123,7 +123,7 @@ public class AkujoHarvest implements ModInitializer {
         for (ItemStack d : drops) if (d.is(seed.getItem())) { d.shrink(1); break; }
         drops.forEach(d -> { if (!d.isEmpty()) Block.popResource(l, pos, d); });
         l.setBlock(pos, next, 2);
-        l.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.8f, 1.1f);
+        l.playSound(null, pos, br.akujo.core.ModSounds.get("harvest"), SoundSource.BLOCKS, 1, 1);
         AkujoEvents.HARVEST.invoker().harvest(p, s);
         AkujoEvents.EXPERIENCE.invoker().gain(p, 1);
         return true;

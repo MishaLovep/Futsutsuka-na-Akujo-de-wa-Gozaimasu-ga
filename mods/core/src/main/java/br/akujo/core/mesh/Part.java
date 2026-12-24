@@ -16,6 +16,8 @@ public final class Part {
     public boolean visible = true;
     /** Clareia a peça inclinando as normais; definir antes do primeiro desenho. */
     public float lift;
+    /** Pose de repouso, somada à animação. */
+    public float bx, by, bz;
     private Mesh mesh;
     private final List<Mesh> pending = new ArrayList<>();
     public final List<Part> children = new ArrayList<>();
@@ -33,6 +35,9 @@ public final class Part {
 
     public void rot(double x, double y, double z) { xr = (float) x; yr = (float) y; zr = (float) z; }
 
+    /** Soma à rotação atual, para misturar movimentos. */
+    public void turn(double x, double y, double z) { xr += (float) x; yr += (float) y; zr += (float) z; }
+
     public void reset() {
         xr = yr = zr = ox = oy = oz = du = dv = 0;
         scale = sx = sy = sz = 1;
@@ -47,9 +52,9 @@ public final class Part {
         }
         ps.pushPose();
         ps.translate((px + ox) / 16f, (py + oy) / 16f, (pz + oz) / 16f);
-        if (zr != 0) ps.mulPose(Axis.ZP.rotation(zr));
-        if (yr != 0) ps.mulPose(Axis.YP.rotation(yr));
-        if (xr != 0) ps.mulPose(Axis.XP.rotation(xr));
+        if (zr + bz != 0) ps.mulPose(Axis.ZP.rotation(zr + bz));
+        if (yr + by != 0) ps.mulPose(Axis.YP.rotation(yr + by));
+        if (xr + bx != 0) ps.mulPose(Axis.XP.rotation(xr + bx));
         if (scale != 1 || sx != 1 || sy != 1 || sz != 1) ps.scale(scale * sx, scale * sy, scale * sz);
         if (mesh != null) mesh.render(ps.last(), vc, light, overlay, color, du, dv);
         for (Part c : children) c.render(ps, vc, light, overlay, color);

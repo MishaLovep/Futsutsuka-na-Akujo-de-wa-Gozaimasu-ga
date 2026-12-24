@@ -44,6 +44,15 @@ public class AkujoBestiary implements ModInitializer {
     public static final EntityType<Onryo> ONRYO = type("onryo", Onryo::new, MobCategory.MONSTER, 0.6f, 1.9f, 10);
     public static final EntityType<SpiritButterfly> SPIRIT_BUTTERFLY = type("spirit_butterfly", SpiritButterfly::new, MobCategory.AMBIENT, 0.35f, 0.35f, 6);
 
+    public static final EntityType<YukiOnna> YUKI_ONNA = type("yuki_onna", YukiOnna::new, MobCategory.MONSTER, .8f, 2.5f, 12);
+    public static final EntityType<Kyuubi> KYUUBI = type("kyuubi", Kyuubi::new, MobCategory.MONSTER, 1.6f, 2.4f, 12);
+    public static final EntityType<Shuten> SHUTEN = type("shuten", Shuten::new, MobCategory.MONSTER, 1.8f, 3.6f, 12);
+    public static final EntityType<Tengu> TENGU = type("tengu", Tengu::new, MobCategory.MONSTER, 1f, 2.7f, 12);
+    public static final EntityType<Jorogumo> JOROGUMO = type("jorogumo", Jorogumo::new, MobCategory.MONSTER, 2.2f, 2.6f, 12);
+    public static final EntityType<Oni> ONI = type("oni", Oni::new, MobCategory.MONSTER, .8f, 2.0f, 8);
+    public static final EntityType<Yokai> KARAKASA = type("karakasa", (t, l) -> new Yokai(t, l, "karakasa", true), MobCategory.MONSTER, .8f, 1.6f, 8);
+    public static final EntityType<Yokai> KAPPA = type("kappa", (t, l) -> new Yokai(t, l, "kappa", false), MobCategory.MONSTER, .7f, 1.5f, 8);
+
     private static <T extends Item> T item(String n, T i) { TAB.add(i); return Registry.register(BuiltInRegistries.ITEM, id(n), i); }
 
     public static final Item DRAGON_SCALE = item("dragon_scale", new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
@@ -101,6 +110,13 @@ public class AkujoBestiary implements ModInitializer {
     public static final Item QUEEN_JAR = item("queen_jar", new SummonItem(() -> KODOKU_QUEEN, 0));
     public static final Item TRIAL_BELL = item("trial_bell", new SummonItem(() -> TRIAL_LION, 0));
 
+    /** Oferendas chamam o guardião de cada região; cada guardião deixa um selo, e os cinco abrem o caminho até o dragão. */
+    static {
+        item("fox_offering", new SummonItem(() -> KYUUBI, 0)); item("sake_offering", new SummonItem(() -> SHUTEN, 0)); item("silk_offering", new SummonItem(() -> JOROGUMO, 0));
+        item("feather_offering", new SummonItem(() -> TENGU, 0)); item("ice_offering", new SummonItem(() -> YUKI_ONNA, 0));
+        for (String c : new String[]{"kou", "shu", "kin", "ran", "gen"}) item("seal_" + c, new Item(new Item.Properties().fireResistant().stacksTo(16).rarity(Rarity.EPIC)) { @Override public void appendHoverText(ItemStack s, TooltipContext x, List<Component> t, TooltipFlag f) { t.add(Component.translatable("tooltip.akujo.seal").withStyle(ChatFormatting.GRAY)); } });
+    }
+
     private static void egg(EntityType<? extends Mob> t, int a, int b) { item(BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath() + "_spawn_egg", new SpawnEggItem(t, a, b, new Item.Properties())); }
 
     @Override public void onInitialize() {
@@ -111,12 +127,21 @@ public class AkujoBestiary implements ModInitializer {
         FabricDefaultAttributeRegistry.register(CURSED_RAT, KodokuLarva.attributes(9, 3, 0.34));
         FabricDefaultAttributeRegistry.register(ONRYO, Onryo.attributes());
         FabricDefaultAttributeRegistry.register(SPIRIT_BUTTERFLY, SpiritButterfly.attributes());
+        FabricDefaultAttributeRegistry.register(YUKI_ONNA, YukiOnna.attributes()); FabricDefaultAttributeRegistry.register(KYUUBI, Kyuubi.attributes()); FabricDefaultAttributeRegistry.register(SHUTEN, Shuten.attributes());
+        FabricDefaultAttributeRegistry.register(TENGU, Tengu.attributes()); FabricDefaultAttributeRegistry.register(JOROGUMO, Jorogumo.attributes());
+        FabricDefaultAttributeRegistry.register(ONI, Yokai.attributes(40, 7, .25)); FabricDefaultAttributeRegistry.register(KARAKASA, Yokai.attributes(18, 4, .3)); FabricDefaultAttributeRegistry.register(KAPPA, Yokai.attributes(24, 4, .27));
+        egg(YUKI_ONNA, 0xF0F8FF, 0x5A8AD0); egg(KYUUBI, 0xFFF4E4, 0xF07A2A); egg(SHUTEN, 0xC83428, 0x2A0A0A); egg(TENGU, 0x26264A, 0xD0402E); egg(JOROGUMO, 0x2A1230, 0xF0C030); egg(ONI, 0x4A7AC8, 0xE8A030); egg(KARAKASA, 0x7A3AA0, 0xF8ECD0); egg(KAPPA, 0x5AA84A, 0xF0C040);
         egg(CELESTIAL_DRAGON, 0x3FA8C8, 0xF0C860); egg(KODOKU_QUEEN, 0x3A1448, 0xB05AD0); egg(TRIAL_LION, 0xD8A048, 0x7A3A18); egg(KODOKU_LARVA, 0x5A2A6A, 0xD08AE0);
         egg(CURSED_RAT, 0x4A4048, 0xA040D0); egg(ONRYO, 0xE8ECF4, 0x14101C); egg(SPIRIT_BUTTERFLY, 0xFFD0E8, 0x9AC8FF);
 
         SpawnPlacements.register(KODOKU_LARVA, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(CURSED_RAT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(ONRYO, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        for (EntityType<? extends Monster> t : List.of(ONI, KARAKASA, KAPPA)) SpawnPlacements.register(t, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+        java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> shu = c -> c.getBiomeKey().location().toString().equals("akujo_realm:shu"), realm = c -> c.getBiomeKey().location().getNamespace().equals("akujo_realm");
+        BiomeModifications.addSpawn(shu.or(BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN)), MobCategory.MONSTER, ONI, 30, 1, 2);
+        BiomeModifications.addSpawn(realm, MobCategory.MONSTER, KARAKASA, 28, 1, 3);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_RIVER).or(BiomeSelectors.tag(net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags.IS_SWAMP)).or(c -> c.getBiomeKey().location().toString().equals("akujo_realm:ran")), MobCategory.MONSTER, KAPPA, 34, 1, 3);
         SpawnPlacements.register(SPIRIT_BUTTERFLY, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, l, s, p, r) -> l.canSeeSky(p));
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, KODOKU_LARVA, 25, 2, 4);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.MONSTER, CURSED_RAT, 40, 2, 5);

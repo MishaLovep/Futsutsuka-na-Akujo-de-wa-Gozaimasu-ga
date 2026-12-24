@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "akujo_mounts", "version": "${version}",
+  "name": "Akujo: Montarias Lendárias",
+  "description": "Unicórnio, kirin, corcel de brasa, lobo da neve, cervo de musgo e o grou celestial, que voa.",
+  "authors": ["MishaLovep"], "license": "MIT", "icon": "assets/akujo_mounts/icon.png", "environment": "*",
+  "entrypoints": {"main": ["br.akujo.mounts.AkujoMounts"], "client": ["br.akujo.mounts.client.AkujoMountsClient"]},
+  "depends": {"fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "fabric-api": "*", "akujo_core": "*", "akujo_realm": "*"}
+}

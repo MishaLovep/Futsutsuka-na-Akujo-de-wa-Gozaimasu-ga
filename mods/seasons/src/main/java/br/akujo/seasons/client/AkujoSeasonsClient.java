@@ -145,7 +145,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         Theme t = bannerTheme;
         boolean over = mc.level.dimension() == Level.OVERWORLD;
         Component sub = over ? Season.of(mc.level).display().copy().append(Component.literal("  ·  ").withColor(0xFFC8B8A8)).append(AkujoSeasons.name(sky, here())) : Component.translatable("banner.akujo.beyond");
-        int full = Math.max(mc.font.width(bannerName) * 3 / 2, mc.font.width(sub)) + 96, w = Math.max(16, (int) (full * open)), h = 40, cx = g.guiWidth() / 2, x = cx - w / 2, y = 20;
+        int full = Math.max(mc.font.width(bannerName) * 3 / 2, mc.font.width(sub)) + 96, w = Math.max(16, (int) (full * open)), h = 40, cx = g.guiWidth() / 2, x = cx - w / 2, y = 20 + Ui.topUsed;
         g.enableScissor(x, y - 6, x + w, y + h + 8);
         Ui.scene(g, t, cx - full / 2, y, full, h, 1, .5f);
         Ui.petals(g, t, g.guiWidth(), y + h, 26, .8f);
@@ -170,12 +170,16 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         int time = (int) ((mc.level.getDayTime() + 6000) % 24000), hh = time / 1000, mm = time % 1000 * 6 / 100;
         String clock = String.format("%02d:%d0", hh, mm);
         int w = Math.max(mc.font.width(a) + 10 + mc.font.width(clock), mc.font.width(b)) + 32;
+        // Em telas estreitas a barra do chefe chega até aqui: o painel desce
+        int down = 5 + w > g.guiWidth() / 2 - 145 ? Ui.topUsed : 0;
+        g.pose().pushPose(); g.pose().translate(0, down, 0);
         g.fill(5, 5, 5 + w, 31, 0x90100810);
         g.fill(5, 5, 7, 31, 0xFF000000 | t.accent);
         g.blit(AkujoSeasons.id("textures/gui/season_" + s.id() + ".png"), 10, 10, 0, 0, 16, 16, 16, 16);
         g.drawString(mc.font, a, 30, 9, 0xFFFFF0DC);
         g.drawString(mc.font, b, 30, 20, 0xFFC8BCB0);
         g.drawString(mc.font, clock, 1 + w - mc.font.width(clock), 9, 0xFFE8D8A0);
+        g.pose().popPose();
     }
 
     /** Cor da grama e da folhagem conforme a estação. */

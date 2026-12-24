@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:rice"
+  },
+  {
+   "item": "akujo_harvest:rice"
+  },
+  {
+   "item": "minecraft:magma_cream"
+  },
+  {
+   "item": "akujo_core:essence_shu"
+  },
+  {
+   "item": "akujo_core:essence_shu"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:sake_offering",
+  "count": 1
+ }
+}

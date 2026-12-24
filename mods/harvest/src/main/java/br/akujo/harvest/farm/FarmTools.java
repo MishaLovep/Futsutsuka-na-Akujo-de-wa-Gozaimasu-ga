@@ -48,6 +48,7 @@ public final class FarmTools {
             sl.setBlock(at, Farm.CROPS.get(crop.id()).defaultBlockState(), 3);
             l.playSound(null, at, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1, 1);
             u.getItemInHand().consume(1, p);
+            if (p != null) br.akujo.core.net.Anims.play(p, "plant");
             return InteractionResult.CONSUME;
         }
 
@@ -87,6 +88,7 @@ public final class FarmTools {
                     if (d.getBlock() instanceof FarmBlock && d.getValue(FarmBlock.MOISTURE) < 6) l.setBlock(q.below(), d.setValue(FarmBlock.MOISTURE, 6), 2);
                     sl.sendParticles(ParticleTypes.SPLASH, q.getX() + .5, q.getY() + .4, q.getZ() + .5, 8, .3, .1, .3, .02);
                 }
+                if (p != null) br.akujo.core.net.Anims.play(p, "water");
                 l.playSound(p, c, SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, .7f, 1.7f);
                 if (p == null || !p.isCreative()) s.setDamageValue(s.getDamageValue() + 1);
                 return InteractionResult.sidedSuccess(l.isClientSide);

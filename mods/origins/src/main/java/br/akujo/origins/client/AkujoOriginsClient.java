@@ -11,11 +11,15 @@ import net.minecraft.network.chat.Component;
 public class AkujoOriginsClient implements ClientModInitializer {
     static AkujoOrigins.Standing standing = new AkujoOrigins.Standing("", "", "", 0);
     private static AkujoOrigins.Story pending;
+    /** Espera o dragão cair antes de contar o fim. */
+    private static int ending;
 
     @Override public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(AkujoOrigins.Story.TYPE, (s, c) -> pending = s);
+        ClientPlayNetworking.registerGlobalReceiver(AkujoOrigins.Epilogue.TYPE, (s, c) -> ending = 110);
         ClientPlayNetworking.registerGlobalReceiver(AkujoOrigins.Standing.TYPE, (s, c) -> standing = s);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (ending > 0 && --ending == 0 && mc.player != null) mc.setScreen(new EpilogueScreen());
             if (pending != null && mc.player != null && !(mc.screen instanceof ReceivingLevelScreen)) { mc.setScreen(new RebirthScreen(pending)); pending = null; }
         });
         // A ficha do RPG mostra a posição social

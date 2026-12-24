@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  E",
+  " B ",
+  "S  "
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:emerald"
+  },
+  "B": {
+   "item": "minecraft:bamboo"
+  },
+  "S": {
+   "item": "minecraft:string"
+  }
+ },
+ "result": {
+  "id": "akujo_mounts:jade_whistle",
+  "count": 1
+ }
+}

@@ -51,6 +51,12 @@ public class DevTest implements ClientModInitializer {
                 case "refused" -> { got = bonds.refused.toString(); ok = bonds.refused.containsKey(q[1]); }
                 case "progress" -> { int v = bonds.active.getOrDefault(q[1], -1); got = "" + v; ok = v == Integer.parseInt(q[2]); }
                 case "item" -> { int n = p.getInventory().countItem(reg.get(net.minecraft.resources.ResourceLocation.parse(q[1]))); got = "" + n; ok = n >= Integer.parseInt(q[2]) && (q.length < 4 || n <= Integer.parseInt(q[3])); }
+                case "craft" -> { // craft <resultado>: monta a receita com o que está no inventário e entrega o item
+                    var in = new java.util.ArrayList<net.minecraft.world.item.ItemStack>(); var r = srv.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.parse(q[1])).orElseThrow().value();
+                    for (var ing : r.getIngredients()) for (int i = 0; i < p.getInventory().getContainerSize(); i++) { var st = p.getInventory().getItem(i); if (ing.test(st)) { in.add(st.split(1)); break; } }
+                    while (in.size() < 9) in.add(net.minecraft.world.item.ItemStack.EMPTY);
+                    var ci = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, in); var found = srv.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, ci, p.serverLevel());
+                    var out = found.map(f -> f.value().assemble(ci, srv.registryAccess())).orElse(net.minecraft.world.item.ItemStack.EMPTY); got = in + " => " + out; ok = !out.isEmpty(); p.getInventory().setItem(0, out); }
                 case "rpg" -> { var d = br.akujo.rpg.RpgData.of(p); got = d.level + "/" + d.xp + "/" + d.points + d.nodes; ok = d.level * 10000 + d.xp >= Integer.parseInt(q[1]) && (q.length < 3 || d.nodes.contains(q[2])); }
                 case "qi" -> { float v = br.akujo.core.Cultivator.of(p).qi; got = "" + v; ok = v >= Float.parseFloat(q[1]) && v <= Float.parseFloat(q[2]); }
                 case "spell" -> { got = br.akujo.core.Cultivator.of(p).spells.toString(); ok = got.contains(q[1]); }
@@ -76,11 +82,12 @@ public class DevTest implements ClientModInitializer {
         if (mc.getOverlay() != null || steps.isEmpty()) return;
         String s = steps.peek();
         String[] a = s.split(" ", 2);
-        if (!a[0].equals("world") && !a[0].equals("wait") && !a[0].equals("shot") && !a[0].equals("quit") && mc.player == null) return;
+        if (!a[0].equals("world") && !a[0].equals("load") && !a[0].equals("wait") && !a[0].equals("shot") && !a[0].equals("quit") && mc.player == null) return;
         steps.poll();
         System.out.println("[devtest] " + s);
         switch (a[0]) {
             case "nobirth" -> br.akujo.origins.AkujoOrigins.enabled = false;
+            case "load" -> { mc.createWorldOpenFlows().openWorld(java.util.Objects.requireNonNull(new java.io.File(mc.gameDirectory, "saves").list())[0], () -> System.out.println("[devtest] ? mundo não abriu")); wait = 40; }
             case "world" -> {
                 if (!(mc.screen instanceof TitleScreen)) mc.setScreen(new TitleScreen());
                 String[] w = a[1].split(" ");
@@ -206,6 +213,11 @@ public class DevTest implements ClientModInitializer {
             case "useon" -> { // useon <slot> x y z : usa o item daquele espaço na face de cima do bloco
                 String[] q = a[1].split(" "); mc.player.getInventory().selected = Integer.parseInt(q[0]); var b = new net.minecraft.core.BlockPos(Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(q[3]));
                 mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(b).add(0, .4, 0), net.minecraft.core.Direction.UP, b, false)); wait = 3; }
+            case "cam" -> mc.options.setCameraType(net.minecraft.client.CameraType.valueOf(a[1]));
+            case "anim" -> { String[] q = a[1].split(" "); mc.getSingleplayerServer().execute(() -> { var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst(); if (q.length > 1) pl.serverLevel().getEntitiesOfClass(br.akujo.characters.CourtNpc.class, pl.getBoundingBox().inflate(12)).forEach(e -> br.akujo.core.net.Anims.play(e, q[0])); else br.akujo.core.net.Anims.play(pl, q[0]); }); }
+            case "swing" -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            case "hold" -> { String[] q = a[1].split(" "); boolean on = q[1].equals("on"); (switch (q[0]) { case "forward" -> mc.options.keyUp; case "sprint" -> mc.options.keySprint; case "jump" -> mc.options.keyJump; case "use" -> mc.options.keyUse; case "shift" -> mc.options.keyShift; default -> mc.options.keyAttack; }).setDown(on); }
+            case "stats" -> mc.getSingleplayerServer().execute(() -> { var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst(); System.out.println("[expect] INFO vida " + pl.getHealth() + " montado " + pl.getVehicle() + " y " + pl.getY() + " chefes " + pl.serverLevel().getEntitiesOfClass(br.akujo.bestiary.Boss.class, pl.getBoundingBox().inflate(60)).stream().map(b -> b.getType().toShortString() + " " + (int) b.getHealth() + " a" + b.action()).toList()); });
             case "mouse" -> { String[] q = a[1].split(" "); org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getWindow(), Double.parseDouble(q[0]), Double.parseDouble(q[1])); }
             case "quit" -> mc.stop();
             default -> System.out.println("[devtest] ? " + s);

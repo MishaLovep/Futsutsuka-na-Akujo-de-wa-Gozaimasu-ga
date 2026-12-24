@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:spider_eye"
+  },
+  {
+   "item": "akujo_core:essence_kin"
+  },
+  {
+   "item": "akujo_core:essence_kin"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:silk_offering",
+  "count": 1
+ }
+}

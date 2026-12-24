@@ -13,7 +13,7 @@ public class CharacterModel {
     // Retalhos para peças pequenas
     private static final double[] GOLD = {112, 50}, GEM = {120, 50}, PETAL = {112, 58}, TRIM = {120, 58}, RIBBON = {0, 64}, SASH = {0, 50}, SKIN = {0, 58}, DARK = {8, 58}, HAIR = {100, 62};
 
-    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, legR, legL, skirt, hair, shawl, cloak, held;
+    public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, foreR, foreL, legR, legL, shinR, shinL, skirt, hair, shawl, cloak, held;
     public final boolean female, clasped;
     private final Cast cast;
     private final int variant;
@@ -24,7 +24,9 @@ public class CharacterModel {
         clasped = female && c != Cast.TOUSETSU && c != Cast.LEELEE && c != Cast.INNKEEPER && c != Cast.SISTER && c != Cast.SUITOR_WOMAN;
         root.lift = 0.25f;
         legR = root.child(-1.95, 12, 0); legL = root.child(1.95, 12, 0);
-        for (Part l : new Part[]{legR, legL}) l.add(Mesh.box(-2, -12, -2, 4, 12, 4, 0, 16, T, -0.02));
+        shinR = legR.child(0, -6, 0); shinL = legL.child(0, -6, 0);
+        for (Part l : new Part[]{legR, legL}) l.add(Mesh.box(-2, -6, -2, 4, 6, 4, 0, 16, T, -0.02));
+        for (Part l : new Part[]{shinR, shinL}) l.add(Mesh.box(-2, -6, -2, 4, 6, 4, 0, 22, T, -0.04));
         skirt = root.child(0, 12, 0);
         torso = root.child(0, 12, 0);
         torso.add(Mesh.box(-4, 0, -2, 8, 12, 4, 16, 16, T, 0)).add(Mesh.box(-4, 0, -2, 8, 12, 4, 16, 32, T, 0.3));
@@ -32,8 +34,9 @@ public class CharacterModel {
         double aw = female ? 3 : 4, ax = 4 + aw / 2;
         armR = torso.child(-ax, 10.5, 0); armL = torso.child(ax, 10.5, 0);
         armR.lift = armL.lift = 1.1f; // as mangas unidas mostram a parte de baixo
-        arm(armR, aw, -1); arm(armL, aw, 1);
-        held = armR.child(0, -10, 1.6);
+        foreR = armR.child(0, -4.5, 0); foreL = armL.child(0, -4.5, 0);
+        arm(armR, foreR, aw, -1); arm(armL, foreL, aw, 1);
+        held = foreR.child(0, -5.5, 1.6);
         head = torso.child(0, 12, 0);
         head.lift = .9f; skirt.lift = .8f; // o queixo e a barra vistos de baixo não ficam pretos
         head.add(Mesh.box(-4, 0, -4, 8, 8, 8, 0, 0, T, 0)).add(Mesh.box(-4, 0, -4, 8, 8, 8, 32, 0, T, 0.45));
@@ -61,10 +64,11 @@ public class CharacterModel {
         for (int s : new int[]{-1, 1}) skirt.add(p(s < 0 ? -1.5 : .3, female ? -6 : -7, female ? 3.55 : 3.05, 1.2, female ? 7.4 : 7.4, .35, RIBBON));
     }
 
-    private void arm(Part a, double w, int s) {
-        a.add(Mesh.box(-w / 2, -10.5, -2, w, 12, 4, 40, 16, T, 0)).add(Mesh.box(-w / 2, -10.5, -2, w, 12, 4, 40, 32, T, 0.27));
+    private void arm(Part a, Part f, double w, int s) {
+        a.add(Mesh.box(-w / 2, -4.5, -2, w, 6, 4, 40, 16, T, 0)).add(Mesh.box(-w / 2, -4.5, -2, w, 6, 4, 40, 32, T, 0.27));
+        f.add(Mesh.box(-w / 2, -6, -2, w, 6, 4, 40, 22, T, -0.01)).add(Mesh.box(-w / 2, -6, -2, w, 6, 4, 40, 38, T, 0.25));
         boolean tight = switch (cast) { case SHINU, KEIKOU, UNRAN, EAGLE_GUARD, TOUSETSU, SOUTHERN_VILLAGER, LEELEE, INNKEEPER, TRAVELER, BROTHER, SISTER -> true; case SUITOR_MAN -> variant == 1 || variant == 4; case SUITOR_WOMAN -> variant == 4 || variant == 0; default -> false; };
-        if (!tight) a.add(Mesh.box(-2.5, -9.6, -4.4, 5, 5, 7, 64, 36, T, female ? -0.1 : 0));
+        if (!tight) f.add(Mesh.box(-2.5, -5.1, -4.4, 5, 5, 7, 64, 36, T, female ? -0.1 : 0));
         if (cast == Cast.SHINU || cast == Cast.EAGLE_GUARD || cast == Cast.KEIKOU) {
             a.add(Mesh.box(-2.5 + .3 * s, -2, -2.5, 5, 4, 5, 80, 62, T, .15));
             a.add(p(-2.7 + .3 * s, -2.6, -2.7, 5.4, .7, 5.4, GOLD));

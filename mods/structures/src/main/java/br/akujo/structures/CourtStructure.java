@@ -117,7 +117,7 @@ public class CourtStructure extends Structure {
             case "dragon" -> add(b, "dragon", "", o, rot, Rotation.NONE, 0, 0, 24, 24, 34, r);
             case "tower" -> add(b, "tower", "", o, rot, Rotation.NONE, 0, 0, 15, 15, 48, r);
             case "storehouse" -> add(b, "storehouse", "", o, rot, Rotation.NONE, 0, 0, 13, 13, 14, r);
-            case "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge" -> add(b, layout, clan, o, rot, Rotation.NONE, 0, 0, 18, 18, 34, r);
+            case "lair", "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge" -> add(b, layout, clan, o, rot, Rotation.NONE, 0, 0, 18, 18, 34, r);
             case "teahouse" -> add(b, "teahouse", "", o, rot, Rotation.NONE, 0, 0, 14, 14, 14, r);
             default -> add(b, "wayside", "", o, rot, Rotation.NONE, 0, 0, 10, 12, 14, r);
         }

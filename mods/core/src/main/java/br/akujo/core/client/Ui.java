@@ -11,6 +11,9 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** Peças visuais compartilhadas pelas telas; a aparência vem do {@link Theme}. */
 public final class Ui {
+    /** Espaço já ocupado no alto da tela pelas barras de chefe. */
+    public static int topUsed;
+
     public static int mix(int a, int b, float t) {
         int r = 0;
         for (int s = 0; s <= 24; s += 8) {

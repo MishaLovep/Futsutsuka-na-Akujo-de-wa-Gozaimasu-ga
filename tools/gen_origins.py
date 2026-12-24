@@ -71,6 +71,17 @@ rank.akujo.common.desc|Mãos fortes e nada a perder: 2 corações a mais e 20% m
 rank.akujo.court.desc|Criação entre a etiqueta e o chá: seu qi volta mais depressa.|Raised on etiquette and tea: your qi recovers faster.
 rank.akujo.noble.desc|Berço de seda e tutores: mais qi, moedas e uma arma do clã.|A silk cradle and tutors: more qi, coins and a clan weapon.
 rank.akujo.heir.desc|O sangue da casa principal: muito qi, artes mais fortes e uma arma de mestre.|Blood of the main house: great qi, stronger arts and a master weapon.
+story.akujo.epilogue_0|O dragão se desfaz em luz. No lugar dele, o fio vermelho aparece outra vez, esticado entre dois mundos.|The dragon dissolves into light. In its place the red thread appears again, stretched between two worlds.
+story.akujo.epilogue_1|"Você ficou de pé", diz uma voz antiga. "A passagem é sua. De um lado, a vida que acabou. Do outro, a que você construiu."|"You stood your ground," says an ancient voice. "The passage is yours. On one side, the life that ended. On the other, the one you built."
+story.akujo.epilogue_2|O que você faz?|What do you do?
+story.akujo.epilogue_3|Você olha uma última vez. A chuva parou. Alguém deixou flores no cruzamento e sorriu, como quem sente que está tudo bem. Você solta o ar e fecha a porta com carinho.|You look one last time. The rain has stopped. Someone left flowers at the crossing and smiled, as if knowing all is well. You breathe out and gently close the door.
+story.akujo.epilogue_4|Lá embaixo, sua mãe já pôs a mesa. Alguém chama o seu nome, este nome, e você responde sem pensar: "Já vou!"|Down below, your mother has set the table. Someone calls your name, this name, and you answer without thinking: "Coming!"
+story.akujo.end|Fim|The End
+story.akujo.end_stay|E o começo de todo o resto|And the beginning of everything else
+story.akujo.end_peek|Dois mundos, um só lar|Two worlds, one home
+screen.akujo.stay|Meu lar é aqui|My home is here
+screen.akujo.peek|Olhar uma última vez|Look one last time
+screen.akujo.live|Continuar a viver|Keep living
 kin.akujo.father|Pai|Father
 kin.akujo.mother|Mãe|Mother
 kin.akujo.grandmother|Avó|Grandmother

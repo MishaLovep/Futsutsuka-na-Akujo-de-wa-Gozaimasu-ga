@@ -1,0 +1,261 @@
+{
+ "lion_roar": {
+  "sounds": [
+   "akujo_core:lion_roar0",
+   "akujo_core:lion_roar1"
+  ]
+ },
+ "lion_idle": {
+  "sounds": [
+   "akujo_core:lion_idle0",
+   "akujo_core:lion_idle1"
+  ]
+ },
+ "lion_hurt": {
+  "sounds": [
+   "akujo_core:lion_hurt0"
+  ]
+ },
+ "fox_yip": {
+  "sounds": [
+   "akujo_core:fox_yip0",
+   "akujo_core:fox_yip1"
+  ]
+ },
+ "fox_howl": {
+  "sounds": [
+   "akujo_core:fox_howl0"
+  ]
+ },
+ "fox_hurt": {
+  "sounds": [
+   "akujo_core:fox_hurt0"
+  ]
+ },
+ "yuki_idle": {
+  "sounds": [
+   "akujo_core:yuki_idle0",
+   "akujo_core:yuki_idle1"
+  ]
+ },
+ "yuki_laugh": {
+  "sounds": [
+   "akujo_core:yuki_laugh0"
+  ]
+ },
+ "yuki_roar": {
+  "sounds": [
+   "akujo_core:yuki_roar0"
+  ]
+ },
+ "yuki_hurt": {
+  "sounds": [
+   "akujo_core:yuki_hurt0"
+  ]
+ },
+ "oni_roar": {
+  "sounds": [
+   "akujo_core:oni_roar0",
+   "akujo_core:oni_roar1"
+  ]
+ },
+ "oni_idle": {
+  "sounds": [
+   "akujo_core:oni_idle0",
+   "akujo_core:oni_idle1"
+  ]
+ },
+ "oni_hurt": {
+  "sounds": [
+   "akujo_core:oni_hurt0"
+  ]
+ },
+ "tengu_roar": {
+  "sounds": [
+   "akujo_core:tengu_roar0"
+  ]
+ },
+ "tengu_idle": {
+  "sounds": [
+   "akujo_core:tengu_idle0",
+   "akujo_core:tengu_idle1"
+  ]
+ },
+ "tengu_hurt": {
+  "sounds": [
+   "akujo_core:tengu_hurt0"
+  ]
+ },
+ "spider_roar": {
+  "sounds": [
+   "akujo_core:spider_roar0"
+  ]
+ },
+ "spider_idle": {
+  "sounds": [
+   "akujo_core:spider_idle0",
+   "akujo_core:spider_idle1"
+  ]
+ },
+ "spider_hurt": {
+  "sounds": [
+   "akujo_core:spider_hurt0"
+  ]
+ },
+ "queen_roar": {
+  "sounds": [
+   "akujo_core:queen_roar0"
+  ]
+ },
+ "queen_idle": {
+  "sounds": [
+   "akujo_core:queen_idle0"
+  ]
+ },
+ "queen_hurt": {
+  "sounds": [
+   "akujo_core:queen_hurt0"
+  ]
+ },
+ "dragon_roar": {
+  "sounds": [
+   "akujo_core:dragon_roar0",
+   "akujo_core:dragon_roar1"
+  ]
+ },
+ "dragon_idle": {
+  "sounds": [
+   "akujo_core:dragon_idle0"
+  ]
+ },
+ "dragon_hurt": {
+  "sounds": [
+   "akujo_core:dragon_hurt0"
+  ]
+ },
+ "larva": {
+  "sounds": [
+   "akujo_core:larva0"
+  ]
+ },
+ "rat": {
+  "sounds": [
+   "akujo_core:rat0"
+  ]
+ },
+ "ghost_idle": {
+  "sounds": [
+   "akujo_core:ghost_idle0",
+   "akujo_core:ghost_idle1"
+  ]
+ },
+ "ghost_wail": {
+  "sounds": [
+   "akujo_core:ghost_wail0"
+  ]
+ },
+ "karakasa": {
+  "sounds": [
+   "akujo_core:karakasa0"
+  ]
+ },
+ "kappa": {
+  "sounds": [
+   "akujo_core:kappa0"
+  ]
+ },
+ "unicorn": {
+  "sounds": [
+   "akujo_core:unicorn0",
+   "akujo_core:unicorn1"
+  ]
+ },
+ "ember_steed": {
+  "sounds": [
+   "akujo_core:ember_steed0"
+  ]
+ },
+ "kirin": {
+  "sounds": [
+   "akujo_core:kirin0"
+  ]
+ },
+ "wolf_howl": {
+  "sounds": [
+   "akujo_core:wolf_howl0"
+  ]
+ },
+ "wolf_growl": {
+  "sounds": [
+   "akujo_core:wolf_growl0"
+  ]
+ },
+ "stag": {
+  "sounds": [
+   "akujo_core:stag0"
+  ]
+ },
+ "crane": {
+  "sounds": [
+   "akujo_core:crane0"
+  ]
+ },
+ "boss_taiko": {
+  "sounds": [
+   "akujo_core:boss_taiko0"
+  ]
+ },
+ "boss_win": {
+  "sounds": [
+   "akujo_core:boss_win0"
+  ]
+ },
+ "slam": {
+  "sounds": [
+   "akujo_core:slam0"
+  ]
+ },
+ "whoosh": {
+  "sounds": [
+   "akujo_core:whoosh0",
+   "akujo_core:whoosh1"
+  ]
+ },
+ "ice": {
+  "sounds": [
+   "akujo_core:ice0"
+  ]
+ },
+ "flame": {
+  "sounds": [
+   "akujo_core:flame0"
+  ]
+ },
+ "gust": {
+  "sounds": [
+   "akujo_core:gust0"
+  ]
+ },
+ "koto": {
+  "sounds": [
+   "akujo_core:koto0",
+   "akujo_core:koto1",
+   "akujo_core:koto2",
+   "akujo_core:koto3"
+  ]
+ },
+ "harvest": {
+  "sounds": [
+   "akujo_core:harvest0",
+   "akujo_core:harvest1",
+   "akujo_core:harvest2"
+  ]
+ },
+ "chop": {
+  "sounds": [
+   "akujo_core:chop0",
+   "akujo_core:chop1",
+   "akujo_core:chop2"
+  ]
+ }
+}

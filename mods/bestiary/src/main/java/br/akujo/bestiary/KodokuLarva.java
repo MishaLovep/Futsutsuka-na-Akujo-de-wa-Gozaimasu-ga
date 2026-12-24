@@ -1,5 +1,6 @@
 package br.akujo.bestiary;
 
+import br.akujo.core.ModSounds;
 import br.akujo.core.ModEffects;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -42,7 +43,7 @@ public class KodokuLarva extends Monster {
     }
 
     @Override public boolean canBeAffected(MobEffectInstance e) { return !ModEffects.CURSES.contains(e.getEffect()) && super.canBeAffected(e); }
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.SILVERFISH_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.SILVERFISH_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.SILVERFISH_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return ModSounds.get("larva"); }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return ModSounds.get("larva"); }
+    @Override protected SoundEvent getDeathSound() { return ModSounds.get("larva"); }
 }

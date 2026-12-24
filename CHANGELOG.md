@@ -2,6 +2,33 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 0.5.0: Lendas (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando. Os covis aparecem em áreas ainda não exploradas perto da costa; com as oferendas, os guardiões podem ser chamados em qualquer lugar.
+
+### Chefes
+- Todos os chefes e criaturas refeitos em blocos, com textura em pixel art no padrão do jogo
+- Cinco guardiões novos, das lendas japonesas, um por região: Raposa de Nove Caudas (Kou), Shuten-dōji, o Rei Oni (Shu), Jorōgumo, a mulher-aranha (Kin), Dai-Tengu (Ran) e Yuki-onna (Gen)
+- Cada um com covil próprio, três ou quatro golpes anunciados no chão ou no ar, entrada e fase de fúria
+- Cada guardião deixa um selo. Os cinco selos fazem o Incenso do Dragão
+- O Dragão Celestial é o chefe final: mais forte, com três fases, e um epílogo com escolha ao ser vencido
+- Barra de vida própria para cada chefe, com apresentação do nome
+- Criaturas novas: oni azul, karakasa e kappa
+
+### Montarias
+- Unicórnio (Kin), kirin (Kou), corcel de brasa (Shu), lobo da neve (Gen), cervo de musgo (Ran) e grou celestial, que voa
+- Cada uma tem comida preferida e ajuda quem a monta: cura, sorte, proteção do fogo, força, salto ou queda lenta
+- O corcel de brasa anda sobre a lava. O Apito de Jade chama a sua montaria
+
+### Animações
+- Jogador: corrida, salto e queda refeitos; picareta e machado com as duas mãos; espada com três cortes alternados; gestos de colher, plantar, regar, curvar-se, presentear, abraçar, rolar e usar técnicas e artes
+- Em primeira pessoa, cada ferramenta golpeia de um jeito
+- Moradores com joelhos e cotovelos, manias quando parados, conversa entre si, reverência ao falar e aceno para amigos
+- Animais e monstros do jogo ganham respiração, balanço do passo, bote e amortecimento ao cair
+
+### Sons
+- 48 sons próprios: rugidos, vozes de criaturas e montarias, golpes de gelo, fogo e vento, taiko na entrada dos chefes
+
 ## 0.4.0: Estações e Céus (24/12/2026)
 
 Mundos da 0.2 e da 0.3 continuam funcionando. As matas novas, as formações de pedra, os marcos e as casas de madeira aparecem só em áreas ainda não exploradas; para ver tudo, crie um mundo novo.

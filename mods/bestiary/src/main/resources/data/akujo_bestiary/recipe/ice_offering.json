@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:blue_ice"
+  },
+  {
+   "item": "minecraft:blue_orchid"
+  },
+  {
+   "item": "akujo_core:essence_gen"
+  },
+  {
+   "item": "akujo_core:essence_gen"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:ice_offering",
+  "count": 1
+ }
+}

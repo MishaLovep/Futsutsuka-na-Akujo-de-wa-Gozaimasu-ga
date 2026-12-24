@@ -1,0 +1,19 @@
+{
+ "entity.akujo_mounts.unicorn": "Unicórnio",
+ "item.akujo_mounts.unicorn_spawn_egg": "Convocar: Unicórnio",
+ "entity.akujo_mounts.kirin": "Kirin",
+ "item.akujo_mounts.kirin_spawn_egg": "Convocar: Kirin",
+ "entity.akujo_mounts.ember_steed": "Corcel de Brasa",
+ "item.akujo_mounts.ember_steed_spawn_egg": "Convocar: Corcel de Brasa",
+ "entity.akujo_mounts.snow_wolf": "Lobo da Neve",
+ "item.akujo_mounts.snow_wolf_spawn_egg": "Convocar: Lobo da Neve",
+ "entity.akujo_mounts.moss_stag": "Cervo de Musgo",
+ "item.akujo_mounts.moss_stag_spawn_egg": "Convocar: Cervo de Musgo",
+ "entity.akujo_mounts.celestial_crane": "Grou Celestial",
+ "item.akujo_mounts.celestial_crane_spawn_egg": "Convocar: Grou Celestial",
+ "item.akujo_mounts.jade_whistle": "Apito de Jade",
+ "itemGroup.akujo_mounts": "Akujo: Montarias",
+ "tooltip.akujo.whistle": "Chama a sua montaria mais próxima",
+ "msg.akujo.no_mount": "Nenhuma montaria sua ouviu o apito",
+ "msg.akujo.mount_comes": "%s vem até você"
+}

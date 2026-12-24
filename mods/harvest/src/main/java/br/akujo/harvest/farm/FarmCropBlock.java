@@ -63,9 +63,9 @@ public class FarmCropBlock extends BushBlock implements EntityBlock {
             l.removeBlock(pos, false);
             if (!seed.isEmpty() && crop.seasons().contains(br.akujo.seasons.Season.of(l))) { seed.consume(1, p); l.setBlock(pos, defaultBlockState(), 3); }
         }
-        l.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, .9f, 1.1f);
+        l.playSound(null, pos, br.akujo.core.ModSounds.get("harvest"), SoundSource.BLOCKS, 1, 1);
+        br.akujo.core.net.Anims.play(p, "harvest");
         if (q > 1) l.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1, q == 3 ? 1.5f : 1.1f);
-        p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         AkujoEvents.HARVEST.invoker().harvest(p, s);
         AkujoEvents.EXPERIENCE.invoker().gain(p, 2 + q * 2);
     }

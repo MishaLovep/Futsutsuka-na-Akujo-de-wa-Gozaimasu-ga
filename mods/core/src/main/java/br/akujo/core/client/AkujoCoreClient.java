@@ -35,6 +35,8 @@ public class AkujoCoreClient implements ClientModInitializer {
     }
 
     @Override public void onInitializeClient() {
+        ClientPlayNetworking.registerGlobalReceiver(br.akujo.core.net.Anims.Play.TYPE, (a, c) -> br.akujo.core.client.anim.Moves.start(a.entity(), a.name()));
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> br.akujo.core.client.anim.Moves.clear());
         EntityRendererRegistry.register(AkujoCore.SPIRIT_BOLT, c -> new ThrownItemRenderer<>(c, 0.9f, true));
         ClientPlayNetworking.registerGlobalReceiver(CorePackets.Sync.TYPE, (s, ctx) -> {
             qi = s.qi(); clan = Clan.byId(s.clan()); spells = s.spells(); selected = s.selected();

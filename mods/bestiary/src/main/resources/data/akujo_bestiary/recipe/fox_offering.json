@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "akujo_harvest:rice"
+  },
+  {
+   "item": "akujo_harvest:rice"
+  },
+  {
+   "item": "minecraft:golden_carrot"
+  },
+  {
+   "item": "akujo_core:essence_kou"
+  },
+  {
+   "item": "akujo_core:essence_kou"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:fox_offering",
+  "count": 1
+ }
+}

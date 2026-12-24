@@ -74,7 +74,7 @@ public class AkujoMapClient implements ClientModInitializer {
         float a = Math.min(1, Math.min(age / 350f, (3600 - age) / 500f));
         Theme t = Theme.of(Clan.byId(n.clan()));
         Component name = Component.translatable(n.kind().equals("region") ? "biome.akujo_realm." + n.name() : "site.akujo." + n.name()), sub = Component.translatable("notice.akujo." + n.kind());
-        int w = Math.max(mc.font.width(name) * 3 / 2, mc.font.width(sub)) + 74, x = (g.guiWidth() - w) / 2, y = 72 - (int) ((1 - a) * 120);
+        int w = Math.max(mc.font.width(name) * 3 / 2, mc.font.width(sub)) + 74, x = (g.guiWidth() - w) / 2, y = 72 + Ui.topUsed - (int) ((1 - a) * 120);
         Ui.scene(g, t, x + 6, y + 6, w - 12, 34, 1, .5f);
         g.fill(x + 6, y + 6, x + w - 6, y + 40, 0x90000000);
         g.renderOutline(x + 5, y + 5, w - 10, 36, 0xFF000000 | t.accent);

@@ -45,6 +45,7 @@ public class AkujoCore implements ModInitializer {
     @Override public void onInitialize() {
         ModAttributes.init();
         ModEffects.init();
+        ModSounds.init();
         ModItems.init();
         CorePackets.init();
 

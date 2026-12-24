@@ -48,6 +48,8 @@ public final class Conversation {
         if (!s.givenName().isEmpty() && body.id.equals(s.personaId())) c.bond.alias = s.givenName() + "|" + s.clanId();
         OPEN.put(p.getUUID(), c);
         s.startTalking(p);
+        if (e instanceof net.minecraft.world.entity.LivingEntity le) br.akujo.core.net.Anims.play(le, "bow");
+        br.akujo.core.net.Anims.play(p, "bow");
         Quests.onTalk(p, who.id);
         c.greet();
         return true;
@@ -120,6 +122,8 @@ public final class Conversation {
         if (bond.stage.equals("dating")) return " · Namorando você";
         return switch (body.status) { case "" -> ""; default -> " · " + body.status; };
     }
+
+    private void act(String n) { if (entity instanceof net.minecraft.world.entity.LivingEntity le) br.akujo.core.net.Anims.play(le, n); }
 
     private void begin() { labels.clear(); actions.clear(); }
 
@@ -271,7 +275,7 @@ public final class Conversation {
                         heartBack(who.line(r, "spouse_gift"));
                     });
                 }
-                option("Dar um abraço.", () -> { p.heal(4); p.serverLevel().sendParticles(ParticleTypes.HEART, entity.getX(), entity.getY() + 2, entity.getZ(), 5, .4, .2, .4, 0); heartBack(who.line(r, "hug")); });
+                option("Dar um abraço.", () -> { p.heal(4); br.akujo.core.net.Anims.play(p, "hug"); act("hug"); p.serverLevel().sendParticles(ParticleTypes.HEART, entity.getX(), entity.getY() + 2, entity.getZ(), 5, .4, .2, .4, 0); heartBack(who.line(r, "hug")); });
                 if (sp.following()) { option("Espere por aqui.", () -> { sp.follow(p, 0); menu(who.line(r, "stay")); }); option("Que tal morarmos aqui?", () -> { sp.follow(p, 0); sp.settle(); menu(who.line(r, "settle")); }); }
                 else option("Venha comigo.", () -> { sp.follow(p, -1); begin(); send(who.line(r, "come")); close(); });
                 option("Precisamos nos separar.", () -> sure("Encerrar o casamento?", () -> { bond.stage = ""; bond.love = 0; Bonds.of(p).blessed = false; sp.setSpouse(null); sp.follow(p, 0); addAffection(p, who.id, -60); menu(who.line(r, "breakup")); }));
@@ -310,6 +314,7 @@ public final class Conversation {
         bond.stage = "married"; bond.since = day; bond.loveDay = day;
         sp.setSpouse(p);
         Romance.ceremony(p, entity, name());
+        act("cheer"); br.akujo.core.net.Anims.play(p, "cheer");
         addAffection(p, who.id, 30);
         br.akujo.core.AkujoEvents.EXPERIENCE.invoker().gain(p, 200);
         br.akujo.core.AkujoEvents.RENOWN.invoker().gain(p, 25);
@@ -354,6 +359,7 @@ public final class Conversation {
         else if (matches(held, who.liked)) { score = 8; key = "gift_liked"; }
         else { score = 2; key = "gift_neutral"; }
         bond.giftDay = day;
+        br.akujo.core.net.Anims.play(p, "gift"); act("gift");
         String name = held.getHoverName().getString();
         if (score > 0) held.shrink(1);
         if (key.equals("gift_loved")) bond.memory = "gift";

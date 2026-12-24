@@ -1,0 +1,12 @@
+{
+ "structures": [
+  {
+   "structure": "akujo_structures:lair_kin",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "akujo_realm:site",
+  "site": "lair_kin"
+ }
+}

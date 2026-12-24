@@ -51,6 +51,7 @@ final class Technique {
         if (!Float.isFinite(side) || !Float.isFinite(front) || Math.abs(side) + Math.abs(front) < .1f) { side = 0; front = -1; }
         Vec3 d = new Vec3(side, 0, front).normalize().yRot(-p.getYRot() * (float) Math.PI / 180);
         push(p, d.scale(.95).add(0, .22, 0));
+        br.akujo.core.net.Anims.play(p, "roll");
         ServerLevel l = p.serverLevel();
         l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + .1, p.getZ(), 8, .25, .05, .25, .02);
         l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, .4f, 1.7f);
@@ -112,7 +113,7 @@ final class Technique {
                 sound(p, SoundEvents.ANVIL_LAND, .6f);
             }
         }
-        p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+        br.akujo.core.net.Anims.play(p, v.id());
         RpgPackets.cooldown(p, p.isCreative() ? 0 : v.cooldown);
     }
 

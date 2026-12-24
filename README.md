@@ -4,16 +4,22 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.4.0
+## Baixar a versão 0.5.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.4.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.4.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.5.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.5.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**0.5.0: Lendas** (24/12/2026)
+- Cinco guardiões das lendas japonesas e o Dragão Celestial como chefe final, com epílogo
+- Seis montarias, entre elas o unicórnio e um grou que voa
+- Animações para jogador, moradores, criaturas e animais, e 48 sons próprios
+- Barra de vida própria para cada chefe
 
 **0.4.0: Estações e Céus** (24/12/2026)
 - Quatro estações e um clima próprio em cada região, com neve de fogo, granizo e aurora
@@ -104,6 +110,29 @@ A Corte fica no centro. Em volta, cinco regiões separadas por rios. A forma é 
 
 Plante com uma enxada, regue todo dia e consulte o **Almanaque** (B) para saber o que cada região aceita em cada estação.
 
+## Lendas: chefes e montarias
+
+![Os cinco guardiões](docs/img/guardioes.jpg)
+
+| Guardião | Região | Oferenda | Leva o selo de |
+|---|---|---|---|
+| Kyūbi, a Raposa de Nove Caudas | Kou | Oferenda de Inari | Kou |
+| Shuten-dōji, o Rei Oni | Shu | Saquê do Rei Oni | Shu |
+| Jorōgumo, a Tecelã Carmesim | Kin | Seda Encarnada | Kin |
+| Dai-Tengu, o Senhor dos Ventos | Ran | Leque de Penas | Ran |
+| Yuki-onna, a Dama da Neve | Gen | Flor que Não Derrete | Gen |
+
+Os cinco selos, com um diamante e um cristal de qi, viram o **Incenso do Dragão**, que chama o **Dragão Celestial**, o chefe final.
+
+| | |
+|---|---|
+| ![Luta com o Rei Oni](docs/img/rei-oni.jpg) | ![Dragão Celestial](docs/img/dragao.jpg) |
+| ![Epílogo](docs/img/epilogo.jpg) | ![Voo no grou](docs/img/voo.jpg) |
+
+![Montarias](docs/img/montarias.jpg)
+
+Dome a montaria como um cavalo e use uma sela. O **grou celestial** voa para onde você olha: olhe para cima e ande para levantar voo, olhe para baixo para pousar.
+
 ## Personagens
 
 | | |
@@ -131,7 +160,8 @@ Cada um é um jar separado.
 | `akujo-rpg` | 60 níveis, atributos, vocações, técnicas, esquiva e árvore com cinco ramos |
 | `akujo-bonds` | Relacionamentos, diálogos, presentes, namoro, casamento, missões que podem ser recusadas, diário |
 | `akujo-characters` | 14 personagens da obra, moradores, família e pretendentes |
-| `akujo-bestiary` | Dragão Celestial, Rainha Kodoku, Leão da Provação e mais 4 criaturas |
+| `akujo-bestiary` | Oito chefes, sete criaturas, oferendas, selos e barras de vida próprias |
+| `akujo-mounts` | Seis montarias lendárias e o Apito de Jade |
 | `akujo-realm` | O reino: relevo, regiões, biomas, estradas e placas |
 | `akujo-structures` | Corte, sedes, vilas, pousadas e marcos de cada região |
 | `akujo-map` | Mapa do Reino em pergaminho |
@@ -176,7 +206,7 @@ Comida: Farmer's Delight Refabricated. Interface: Jade, AppleSkin, Mouse Tweaks,
 ## O que é da obra e o que é invenção
 
 - **Da obra:** os personagens nomeados, os cinco clãs, a troca de corpos, o kodoku, o Arco Exorcista, o rito do leão, a torre do festival, o armazém e a aldeia do sul.
-- **Criado para o jogo:** o desenho do reino e das regiões, os chefes Dragão Celestial e Rainha Kodoku, o onryō, os níveis, a maior parte das artes, a história do renascimento, a família, os pretendentes, os moradores sem nome na obra e todas as falas.
+- **Criado para o jogo:** o desenho do reino e das regiões, os chefes e criaturas (inspirados em lendas japonesas), as montarias, os níveis, a maior parte das artes, a história do renascimento, a família, os pretendentes, os moradores sem nome na obra e todas as falas.
 - **Interpretação:** as roupas e parte das cores de cabelo, feitas sem usar arte oficial.
 - A obra se passa numa corte de inspiração chinesa. Torii, shoji e tatame foram somados a pedido, para lembrar o Japão.
 
@@ -196,7 +226,7 @@ gradle build
 python3 tools/build_pack.py
 ```
 
-As texturas e os dados saem dos scripts `tools/gen_*.py` (Python com Pillow e NumPy). O módulo `devtest` só serve para testes e não entra no pacote.
+As texturas, os modelos, os sons e os dados saem dos scripts `tools/gen_*.py` (Python com Pillow, NumPy e soundfile). O módulo `devtest` só serve para testes e não entra no pacote.
 
 ## Licença
 

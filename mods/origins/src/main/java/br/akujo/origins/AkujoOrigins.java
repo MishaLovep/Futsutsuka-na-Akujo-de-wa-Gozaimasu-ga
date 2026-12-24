@@ -59,6 +59,12 @@ public class AkujoOrigins implements ModInitializer {
         @Override public Type<Standing> type() { return TYPE; }
     }
 
+    public record Epilogue(String clan) implements CustomPacketPayload {
+        public static final Type<Epilogue> TYPE = new Type<>(id("epilogue"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Epilogue> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Epilogue::clan, Epilogue::new);
+        @Override public Type<Epilogue> type() { return TYPE; }
+    }
+
     public record Awake() implements CustomPacketPayload {
         public static final Type<Awake> TYPE = new Type<>(id("awake"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Awake> CODEC = StreamCodec.unit(new Awake());
@@ -68,6 +74,12 @@ public class AkujoOrigins implements ModInitializer {
     @Override public void onInitialize() {
         PayloadTypeRegistry.playS2C().register(Story.TYPE, Story.CODEC);
         PayloadTypeRegistry.playS2C().register(Standing.TYPE, Standing.CODEC);
+        PayloadTypeRegistry.playS2C().register(Epilogue.TYPE, Epilogue.CODEC);
+        // O fim da história: quem estava na luta vê a passagem entre os mundos se abrir
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> {
+            if (!BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals("akujo_bestiary:celestial_dragon")) return;
+            for (ServerPlayer p : ((ServerLevel) e.level()).players()) if (p.distanceToSqr(e) < 96 * 96 && !Origin.of(p).clan.isEmpty()) { p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4, false, false)); ServerPlayNetworking.send(p, new Epilogue(Origin.of(p).clan)); }
+        });
         PayloadTypeRegistry.playC2S().register(Awake.TYPE, Awake.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Awake.TYPE, (a, c) -> awaken(c.player()));
         ServerPlayConnectionEvents.JOIN.register((h, s, server) -> server.execute(() -> join(h.player)));

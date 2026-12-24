@@ -1,12 +1,12 @@
 package br.akujo.bestiary;
 
+import br.akujo.core.ModSounds;
 import br.akujo.core.ModEffects;
 import br.akujo.core.magic.SpiritBolt;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
 public class KodokuQueen extends Boss {
     public static final int SPIT = 1, BROOD = 2;
 
-    public KodokuQueen(EntityType<? extends KodokuQueen> t, Level l) { super(t, l, BossEvent.BossBarColor.PURPLE, 13, 0.62); }
+    public KodokuQueen(EntityType<? extends KodokuQueen> t, Level l) { super(t, l, 13, 0.62); }
 
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 240).add(Attributes.ATTACK_DAMAGE, 8).add(Attributes.ARMOR, 8)
@@ -43,26 +43,20 @@ public class KodokuQueen extends Boss {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
-    @Override protected void customServerAiStep() {
-        super.customServerAiStep();
-        LivingEntity t = getTarget();
-        if (t == null) return;
-        ServerLevel l = (ServerLevel) level();
-        if (action() == 0 && cooldown == 0) {
-            int brood = l.getEntitiesOfClass(KodokuLarva.class, getBoundingBox().inflate(20)).size();
-            if (brood < 6 && random.nextInt(3) == 0) setAction(BROOD, 40); else if (distanceTo(t) > 4 || random.nextBoolean()) setAction(SPIT, 40); else cooldown = 20;
+    @Override protected SoundEvent roar() { return ModSounds.get("queen_roar"); }
+
+    @Override protected void choose(ServerLevel l, LivingEntity t) {
+        int brood = l.getEntitiesOfClass(KodokuLarva.class, getBoundingBox().inflate(20)).size();
+        if (brood < 6 && random.nextInt(3) == 0) setAction(BROOD, 40); else if (distanceTo(t) > 4 || random.nextBoolean()) setAction(SPIT, 40); else cooldown = 20;
+    }
+
+    @Override protected void act(ServerLevel l, LivingEntity t, int a, int left) {
+        if (a == SPIT && (left == 20 || enraged() && left == 8)) {
+            Vec3 m = position().add(0, 1.8, 0).add(getLookAngle());
+            for (int i = -2; i <= 2; i++) bolt(l, m, aim(t, m).yRot(i * .2f), "curse", 4, 1, 2);
+            playSound(ModSounds.get("queen_hurt"), 2, .8f);
         }
-        if (action() == SPIT && (actionTicks == 20 || enraged() && actionTicks == 8)) {
-            for (int i = -2; i <= 2; i++) {
-                SpiritBolt b = new SpiritBolt(l, this, "curse", 4);
-                Vec3 m = position().add(0, 1.8, 0).add(getLookAngle()), d = t.getEyePosition().subtract(m).yRot(i * 0.2f);
-                b.setPos(m);
-                b.shoot(d.x, d.y, d.z, 1.0f, 2);
-                l.addFreshEntity(b);
-            }
-            playSound(SoundEvents.LLAMA_SPIT, 2, 0.5f);
-        }
-        if (action() == BROOD && actionTicks == 10) for (int i = 0; i < (enraged() ? 4 : 2); i++) {
+        if (a == BROOD && left == 10) for (int i = 0; i < (enraged() ? 4 : 2); i++) {
             KodokuLarva k = AkujoBestiary.KODOKU_LARVA.spawn(l, blockPosition().offset(random.nextInt(5) - 2, 1, random.nextInt(5) - 2), MobSpawnType.MOB_SUMMONED);
             if (k != null) k.setTarget(t);
             l.sendParticles(ParticleTypes.WITCH, getX(), getY() + 1, getZ(), 30, 1.5, .6, 1.5, .1);
@@ -76,8 +70,6 @@ public class KodokuQueen extends Boss {
     }
 
     @Override public boolean canBeAffected(MobEffectInstance e) { return !ModEffects.CURSES.contains(e.getEffect()) && super.canBeAffected(e); }
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.SPIDER_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.SPIDER_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.SPIDER_DEATH; }
-    @Override public float getVoicePitch() { return 0.45f; }
+    @Override protected SoundEvent getAmbientSound() { return ModSounds.get("queen_idle"); }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return ModSounds.get("queen_hurt"); }
 }

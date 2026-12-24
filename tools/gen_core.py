@@ -104,8 +104,8 @@ for k, pt, en, a, b, kind in (('kodoku', 'Kodoku', 'Kodoku', '#b05ad0', '#2a0a38
 opt = lambda i: {'id': i, 'required': False}
 NPC = 'reirin keigetsu gyoumei shinu leelee tousetsu seika houshun kasui kenshuu gabi unran keikou keishou court_lady eagle_guard southern_villager merchant innkeeper traveler clan_man clan_woman'.split()
 m.tag('entity_type', 'court', [opt('akujo_characters:' + n) for n in NPC], 'akujo_core')
-m.tag('entity_type', 'cursed', [opt('akujo_bestiary:' + n) for n in ('kodoku_queen', 'kodoku_larva', 'onryo', 'cursed_rat')] + ['#minecraft:undead'], 'akujo_core')
-m.tag('entity_type', 'swap_immune', [opt('akujo_bestiary:' + n) for n in ('celestial_dragon', 'kodoku_queen', 'trial_lion')] + ['minecraft:ender_dragon', 'minecraft:wither', 'minecraft:warden', 'minecraft:armor_stand'] + [opt('akujo_characters:' + n) for n in NPC], 'akujo_core')
+m.tag('entity_type', 'cursed', [opt('akujo_bestiary:' + n) for n in ('kodoku_queen', 'kodoku_larva', 'onryo', 'cursed_rat', 'oni', 'karakasa', 'shuten', 'jorogumo')] + ['#minecraft:undead'], 'akujo_core')
+m.tag('entity_type', 'swap_immune', [opt('akujo_bestiary:' + n) for n in ('celestial_dragon', 'kodoku_queen', 'trial_lion', 'yuki_onna', 'kyuubi', 'shuten', 'tengu', 'jorogumo')] + ['minecraft:ender_dragon', 'minecraft:wither', 'minecraft:warden', 'minecraft:armor_stand'] + [opt('akujo_characters:' + n) for n in NPC], 'akujo_core')
 m.tag('item', 'enchantable/bow', ['akujo_core:exorcist_bow']); m.tag('item', 'enchantable/durability', ['akujo_core:exorcist_bow'])
 # Receitas
 m.shaped('talisman_paper', ['PPP', 'PQP', 'PPP'], {'Q': 'akujo_core:qi_crystal', 'P': 'paper'}, 'talisman_paper', 8)

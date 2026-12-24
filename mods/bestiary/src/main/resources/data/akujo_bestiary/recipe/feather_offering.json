@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:feather"
+  },
+  {
+   "item": "minecraft:feather"
+  },
+  {
+   "item": "minecraft:feather"
+  },
+  {
+   "item": "minecraft:phantom_membrane"
+  },
+  {
+   "item": "akujo_core:essence_ran"
+  },
+  {
+   "item": "akujo_core:essence_ran"
+  }
+ ],
+ "result": {
+  "id": "akujo_bestiary:feather_offering",
+  "count": 1
+ }
+}

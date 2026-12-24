@@ -69,7 +69,12 @@ watermill|Moinho d'Água|Watermill|Moinho|Mill
 ember_springs|Fontes Termais de Brasa|Ember Hot Springs|Termas|Springs
 moon_pavilion|Pavilhão da Lua|Moon Pavilion|Pavilhão|Pavilion
 wisteria_treehouse|Casa das Glicínias|Wisteria Treehouse|Casa na Árvore|Treehouse
-ice_lodge|Abrigo do Gelo|Ice Lodge|Abrigo|Lodge'''
+ice_lodge|Abrigo do Gelo|Ice Lodge|Abrigo|Lodge
+lair_kou|Covil da Raposa|Fox Lair|Raposa|Fox
+lair_shu|Covil do Rei Oni|Oni King's Lair|Rei Oni|Oni King
+lair_kin|Covil da Tecelã|Weaver's Lair|Tecelã|Weaver
+lair_ran|Ninho do Tengu|Tengu's Nest|Tengu|Tengu
+lair_gen|Trono da Dama da Neve|Snow Lady's Throne|Yuki-onna|Yuki-onna'''
 for l in SITES.splitlines(): k, a, b, c, d = l.split('|'); m.tr('site.akujo.' + k, a, b); m.tr(f'site.akujo.{k}.short', c, d)
 m.tr('sign.akujo.steps', '%s passos', '%s paces')
 for a, b in zip('leste sudeste sul sudoeste oeste noroeste norte nordeste'.split(), 'east southeast south southwest west northwest north northeast'.split()): m.tr('sign.akujo.' + a, a, b)

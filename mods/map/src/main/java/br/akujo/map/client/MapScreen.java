@@ -21,7 +21,7 @@ import java.util.List;
 /** O pergaminho aberto: arraste para mover, roda para aproximar, clique num lugar para marcar destino ou viajar. */
 public class MapScreen extends Screen {
     private static final ResourceLocation FRAME = AkujoMap.id("scroll"), ICONS = AkujoMap.id("textures/gui/icons.png");
-    private static final List<String> ICON = List.of("maiden_court", "residence_kou", "residence_shu", "residence_kin", "residence_ran", "residence_gen", "rest_stop", "wayside_shrine", "farmstead", "qixi_tower", "southern_village", "lion_arena", "shu_storehouse", "peony_stage", "tea_house", "great_library", "dragon_temple", "cursed_shrine", "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge");
+    private static final List<String> ICON = List.of("maiden_court", "residence_kou", "residence_shu", "residence_kin", "residence_ran", "residence_gen", "rest_stop", "wayside_shrine", "farmstead", "qixi_tower", "southern_village", "lion_arena", "shu_storehouse", "peony_stage", "tea_house", "great_library", "dragon_temple", "cursed_shrine", "watermill", "ember_springs", "moon_pavilion", "wisteria_treehouse", "ice_lodge", "lair_kou", "lair_shu", "lair_kin", "lair_ran", "lair_gen");
     private float zoom = 1;
     private double panX, panZ;
     private Realm.Site picked;
@@ -120,7 +120,7 @@ public class MapScreen extends Screen {
             if (!known(q)) continue;
             int px = (int) sx(q.x()), py = (int) sy(q.z()), k = q == picked || q == hover ? 11 : zoom > 1.6f || q.structure().startsWith("res") || q.structure().equals("maiden_court") ? 9 : 6, i = Math.max(0, ICON.indexOf(q.structure()));
             if (q.id().equals(AkujoMapClient.state.target())) { double p = 13 + 2 * Math.sin(System.currentTimeMillis() / 180.0); for (int a = 0; a < 24; a++) g.fill((int) (px + Math.cos(a * .2618) * p), (int) (py + Math.sin(a * .2618) * p), (int) (px + Math.cos(a * .2618) * p) + 2, (int) (py + Math.sin(a * .2618) * p) + 2, 0xFFC02A1E); }
-            g.blit(ICONS, px - k, py - k, k * 2, k * 2, i % 6 * 20, i / 6 * 20, 20, 20, 120, 80);
+            g.blit(ICONS, px - k, py - k, k * 2, k * 2, i % 6 * 20, i / 6 * 20, 20, 20, 120, 100);
             if (zoom > 2.6f || q == hover) { Component n = Component.translatable("site.akujo." + q.structure() + ".short"); g.drawString(font, n, px - font.width(n) / 2, py + k + 2, 0xFF3A2010, false); }
         }
         // Jogador

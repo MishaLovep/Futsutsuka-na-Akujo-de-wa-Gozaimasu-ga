@@ -1,5 +1,6 @@
 package br.akujo.bestiary;
 
+import br.akujo.core.ModSounds;
 import br.akujo.core.ModEffects;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -57,8 +58,7 @@ public class Onryo extends Monster {
 
     @Override public boolean causeFallDamage(float a, float b, DamageSource s) { return false; }
     @Override public boolean canBeAffected(MobEffectInstance e) { return !ModEffects.CURSES.contains(e.getEffect()) && super.canBeAffected(e); }
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.VEX_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.VEX_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.VEX_DEATH; }
-    @Override public float getVoicePitch() { return 0.55f; }
+    @Override protected SoundEvent getAmbientSound() { return ModSounds.get("ghost_idle"); }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return ModSounds.get("ghost_wail"); }
+    @Override protected SoundEvent getDeathSound() { return ModSounds.get("ghost_wail"); }
 }

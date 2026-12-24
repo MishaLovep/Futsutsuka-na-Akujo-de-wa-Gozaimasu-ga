@@ -1,25 +1,29 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  "GRG",
-  "NCN",
-  " N "
- ],
- "key": {
-  "G": {
-   "item": "akujo_core:essence_gen"
+ "ingredients": [
+  {
+   "item": "akujo_bestiary:seal_kou"
   },
-  "R": {
-   "item": "minecraft:lightning_rod"
+  {
+   "item": "akujo_bestiary:seal_shu"
   },
-  "C": {
+  {
+   "item": "akujo_bestiary:seal_kin"
+  },
+  {
+   "item": "akujo_bestiary:seal_ran"
+  },
+  {
+   "item": "akujo_bestiary:seal_gen"
+  },
+  {
    "item": "minecraft:diamond"
   },
-  "N": {
-   "item": "minecraft:gold_ingot"
+  {
+   "item": "akujo_core:qi_crystal"
   }
- },
+ ],
  "result": {
   "id": "akujo_bestiary:dragon_incense",
   "count": 1

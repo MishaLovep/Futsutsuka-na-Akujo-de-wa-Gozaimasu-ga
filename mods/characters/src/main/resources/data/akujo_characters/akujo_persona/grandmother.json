@@ -228,7 +228,7 @@
    "accept": "Leve amigos, chá e coragem. Nessa ordem.",
    "refuse": "Prepare-se melhor. Ela não tem pressa.",
    "progress": "A rainha ainda vive.",
-   "complete": "Você conseguiu mesmo... Escute: agora só resta quem vigia a rachadura lá de cima.",
+   "complete": "Você conseguiu mesmo... Escute: agora só resta quem vigia a rachadura lá de cima. E os cinco que guardam o caminho.",
    "xp": 400,
    "affection": 20,
    "items": [
@@ -248,9 +248,35 @@
    "requires": "c3"
   },
   {
+   "id": "seals",
+   "title": "Capítulo 5: Os cinco selos",
+   "desc": "Vença cinco guardiões. Cada região tem um covil perto da costa: a raposa de Kou, o Rei Oni de Shu, a tecelã de Kin, o tengu de Ran e a Dama da Neve de Gen.",
+   "type": "kill",
+   "target": "#akujo_bestiary:guardians",
+   "count": 5,
+   "offer": "O dragão dorme atrás de cinco selos, um em cada terra. Quem os guarda são lendas com dentes: uma raposa, um rei oni, uma tecelã, um tengu e uma dama de neve. Traga os cinco selos e saberei fazer o incenso.",
+   "accept": "Leia o mapa, escolha a arma e respeite cada um deles.",
+   "refuse": "As lendas não têm pressa. Volte quando tiver coragem.",
+   "progress": "Ainda faltam guardiões.",
+   "complete": "Cinco! Junte os selos com um diamante e um cristal de qi. O incenso acorda até os céus.",
+   "xp": 600,
+   "affection": 25,
+   "items": [
+    {
+     "item": "akujo_core:qi_crystal",
+     "count": 16
+    },
+    {
+     "item": "akujo_core:imperial_coin",
+     "count": 200
+    }
+   ],
+   "requires": "c4"
+  },
+  {
    "id": "c5",
    "title": "Capítulo final: O Dragão Celestial",
-   "desc": "Vença o Dragão Celestial em seu templo, no norte de Gen.",
+   "desc": "Queime o Incenso do Dragão e vença o Dragão Celestial. O templo dele fica no norte de Gen.",
    "type": "kill",
    "target": "akujo_bestiary:celestial_dragon",
    "count": 1,
@@ -275,7 +301,7 @@
      "count": 1
     }
    ],
-   "requires": "c4"
+   "requires": "seals"
   }
  ],
  "mood": "gentle",

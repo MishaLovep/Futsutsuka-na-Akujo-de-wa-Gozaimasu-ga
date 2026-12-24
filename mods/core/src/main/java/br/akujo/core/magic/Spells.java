@@ -135,6 +135,7 @@ public final class Spells {
             p.displayClientMessage(Component.translatable("msg.akujo.no_target"), true);
             return;
         }
+        br.akujo.core.net.Anims.play(p, "cast");
         if (!p.isCreative()) c.qi -= cost;
         c.cooldowns.put(id, now + s.cooldown);
         c.sync(p);
