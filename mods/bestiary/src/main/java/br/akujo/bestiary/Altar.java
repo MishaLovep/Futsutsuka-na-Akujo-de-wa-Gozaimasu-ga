@@ -55,7 +55,7 @@ public class Altar extends Block {
 
     @Override protected InteractionResult useWithoutItem(BlockState b, Level l, BlockPos p, Player who, BlockHitResult r) {
         if (who instanceof ServerPlayer sp) {
-            if (b.getValue(LIT)) b.getValue(DOMAIN).enter(sp);
+            if (b.getValue(LIT)) b.getValue(DOMAIN).enter(sp, p);
             else { Domain d = b.getValue(DOMAIN); sp.displayClientMessage(Component.translatable("msg.akujo.altar", BuiltInRegistries.ITEM.get(AkujoBestiary.id(offering(d))).getDescription()).withColor(0xF0DCC0), true); }
         }
         return InteractionResult.sidedSuccess(l.isClientSide);

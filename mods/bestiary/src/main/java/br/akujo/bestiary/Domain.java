@@ -73,11 +73,13 @@ public enum Domain implements StringRepresentable {
     private static final List<Crossing> CROSSING = new ArrayList<>();
     /** Quem caiu neste ciclo: sai do domínio só depois que todos os golpes terminarem de contar. */
     private static final Set<UUID> FALLEN = new HashSet<>();
+    /** Altares por onde entraram na luta atual; apagam-se com a vitória. */
+    private static final Map<Domain, Set<net.minecraft.core.GlobalPos>> DOORS = new EnumMap<>(Domain.class);
     private static int now;
 
     static void init() {
         PayloadTypeRegistry.playS2C().register(Veil.TYPE, Veil.CODEC);
-        ServerLifecycleEvents.SERVER_STOPPED.register(s -> { FIGHTS.clear(); CROSSING.clear(); FALLEN.clear(); });
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> { FIGHTS.clear(); CROSSING.clear(); FALLEN.clear(); DOORS.clear(); });
         ServerTickEvents.END_SERVER_TICK.register(Domain::tick);
         PlayerBlockBreakEvents.BEFORE.register((l, p, pos, s, e) -> of(l) == null || p.isCreative());
         UseBlockCallback.EVENT.register((p, l, h, r) -> of(l) != null && !p.isCreative() && p.getItemInHand(h).getItem() instanceof BlockItem ? InteractionResult.FAIL : InteractionResult.PASS);
@@ -93,10 +95,11 @@ public enum Domain implements StringRepresentable {
     private static void send(ServerPlayer p, int phase, Domain d) { if (ServerPlayNetworking.canSend(p, Veil.TYPE)) ServerPlayNetworking.send(p, new Veil(phase, d == null ? "" : d.id)); }
 
     /** O altar foi tocado: o mundo escurece e, dois segundos depois, é outro. */
-    public void enter(ServerPlayer p) {
+    public void enter(ServerPlayer p, BlockPos altar) {
         if (of(p.level()) != null || CROSSING.stream().anyMatch(c -> c.who.equals(p.getUUID()))) return;
         if (p.serverLevel().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) { p.displayClientMessage(Component.translatable("msg.akujo.peaceful").withColor(0xFFB0A0), true); return; }
         send(p, 0, this); p.level().playSound(null, p.blockPosition(), ModSounds.get("veil"), SoundSource.PLAYERS, 2, 1); p.invulnerableTime = 60;
+        DOORS.computeIfAbsent(this, k -> new HashSet<>()).add(net.minecraft.core.GlobalPos.of(p.level().dimension(), altar));
         CROSSING.add(new Crossing(p.getUUID(), this, now + 44));
     }
 
@@ -150,7 +153,8 @@ public enum Domain implements StringRepresentable {
         if (f.boss == null) return false;
         if (f.won < 0 && (f.boss.isDeadOrDying() || f.boss.isRemoved())) {
             if (!f.boss.isDeadOrDying()) { all.forEach(p -> leave(p, false)); return true; }
-            f.won = 400; Fx.shake(l, CENTER, 3, 1); for (ServerPlayer p : all) { send(p, 3, this); Duel.rest(p); p.heal(p.getMaxHealth()); }
+            f.won = 400; Set<net.minecraft.core.GlobalPos> doors = DOORS.remove(this); if (doors != null) for (var g : doors) { ServerLevel o = l.getServer().getLevel(g.dimension()); if (o != null && o.getBlockState(g.pos()).is(AkujoBestiary.ALTAR)) o.setBlockAndUpdate(g.pos(), o.getBlockState(g.pos()).setValue(Altar.LIT, false)); }
+            Fx.shake(l, CENTER, 3, 1); for (ServerPlayer p : all) { send(p, 3, this); Duel.rest(p); p.heal(p.getMaxHealth()); }
             for (var e : listed(l)) if (e instanceof net.minecraft.world.entity.monster.Monster m && m != f.boss) m.discard();
             l.setBlockAndUpdate(BlockPos.containing(CENTER), AkujoBestiary.GATE.defaultBlockState());
         }
