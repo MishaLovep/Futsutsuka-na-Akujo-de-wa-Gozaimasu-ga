@@ -60,12 +60,12 @@ def inspect(folder):
             dimensions(path.replace('rigs/', 'textures/entity/').replace('.json','.png'))
             rigs += 1
 
-    assert rigs == 21
+    assert rigs == 26
     assert dimensions('assets/akujo_core/textures/gui/palace.png') == (1672,941)
     assert dimensions('assets/akujo_core/textures/gui/title.png') == (1280,320)
     bosses = [key.split('.')[-1] for key in read('assets/akujo_bestiary/lang/pt_br.json')
               if key.startswith('boss.akujo.')]
-    assert len(bosses) == 8
+    assert len(bosses) == 13
     assert dimensions('assets/akujo_origins/textures/gui/story/goddess.png') == (1672,941)
     for suffix in ('','_pulling_0','_pulling_1','_pulling_2'):
         assert dimensions('assets/akujo_core/textures/item/exorcist_bow'+suffix+'.png') == (32,32)
@@ -74,7 +74,7 @@ def inspect(folder):
     for locale in ('pt_br','en_us'):
         strings=read('assets/akujo_bestiary/lang/'+locale+'.json')
         cues={key for key,value in strings.items() if key.startswith('cue.akujo.') and value.strip()}
-        assert len(cues)==27
+        assert len(cues)==67
         for boss in bosses:
             count=sum(key.startswith('cue.akujo.'+boss+'.') for key in cues)
             assert count>=2 and all(f'cue.akujo.{boss}.{i+1}' in cues for i in range(count))
