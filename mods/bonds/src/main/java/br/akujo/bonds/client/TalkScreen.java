@@ -88,7 +88,7 @@ public class TalkScreen extends Screen {
         g.fillGradient(px, py, px + pw, py + ph, Ui.alpha(Ui.mix(clan.color, 0xFFF3DC, .35f), 255), Ui.alpha(clan.dark, 255));
         Ui.title(g, Component.literal(clan.kanji), px + pw / 2, py + ph / 2 - 34, 8f, 0x30FFFFFF);
         if (minecraft.level.getEntity(talk.entity()) instanceof LivingEntity e)
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, px + 1, py + 1, px + pw - 1, py + ph - 1, 62, 0.58f, mx, my, e);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, px + 1, py + 1, px + pw - 1, py + ph - 1, 66, 0.36f, mx, my, e);
         g.renderOutline(px, py, pw, ph, Ui.GOLD);
         // Nome, título e laço
         g.drawString(font, Component.literal(name).withColor(0xFFE9B8), textX(), y + 10, 0xFFFFFFFF);

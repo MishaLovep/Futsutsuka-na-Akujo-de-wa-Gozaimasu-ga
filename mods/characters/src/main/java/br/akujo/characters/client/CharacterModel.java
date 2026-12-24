@@ -48,6 +48,7 @@ public class CharacterModel {
         armR = torso.child(-sx, sh - .9, 0); armL = torso.child(sx, sh - .9, 0);
         foreR = buildArm(armR, -1); foreL = buildArm(armL, 1);
         held = foreR.child(0, -5.6, 0.4);
+        held.lift = 1.8f;
         shawl = torso.child(0, sh - 1.5, 0);
         extras(sh);
     }

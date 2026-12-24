@@ -1,0 +1,20 @@
+# Um slug do Modrinth por linha. Dependências obrigatórias entram sozinhas.
+fabric-api
+jei                          # receitas de itens
+xaeros-world-map             # mapa mundial
+xaeros-minimap               # minimapa
+farmers-delight-refabricated # cozinha e plantio
+supplementaries              # decoração
+macaws-roofs                 # telhados e decoração
+macaws-bridges
+macaws-lights-and-lamps
+sodium                       # desempenho
+lithium
+ferrite-core
+iris                         # sombreadores (opcional para o jogador)
+modmenu
+jade                         # mostra o que está sendo olhado
+appleskin
+mouse-tweaks
+terralith                    # biomas para as construções
+waystones                    # viagem rápida

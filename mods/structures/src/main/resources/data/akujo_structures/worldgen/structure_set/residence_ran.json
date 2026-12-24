@@ -9,6 +9,10 @@
   "type": "minecraft:random_spread",
   "spacing": 32,
   "separation": 12,
-  "salt": 71120395
+  "salt": 71120395,
+  "exclusion_zone": {
+   "other_set": "akujo_structures:maiden_court",
+   "chunk_count": 8
+  }
  }
 }

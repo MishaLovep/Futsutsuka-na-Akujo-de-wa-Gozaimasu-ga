@@ -2,9 +2,9 @@
  "type": "akujo_structures:court",
  "biomes": "#akujo_structures:has_maiden_court",
  "spawn_overrides": {},
- "step": "surface_structures",
+ "step": "top_layer_modification",
  "terrain_adaptation": "beard_box",
  "layout": "maiden_court",
  "clan": "",
- "max_slope": 22
+ "max_slope": 26
 }

@@ -2,12 +2,12 @@ from pack import *
 m = Mod('structures')
 S = {}
 def st(n, layout, biomes, spacing, sep, salt, pt, clan='', slope=12, adapt='beard_thin'):
-    m.data(f'worldgen/structure/{n}', {'type': 'akujo_structures:court', 'biomes': f'#akujo_structures:has_{n}', 'spawn_overrides': {}, 'step': 'surface_structures', 'terrain_adaptation': adapt, 'layout': layout, 'clan': clan, 'max_slope': slope})
-    m.data(f'worldgen/structure_set/{n}', {'structures': [{'structure': f'akujo_structures:{n}', 'weight': 1}], 'placement': {'type': 'minecraft:random_spread', 'spacing': spacing, 'separation': sep, 'salt': salt}})
+    m.data(f'worldgen/structure/{n}', {'type': 'akujo_structures:court', 'biomes': f'#akujo_structures:has_{n}', 'spawn_overrides': {}, 'step': 'top_layer_modification', 'terrain_adaptation': adapt, 'layout': layout, 'clan': clan, 'max_slope': slope})
+    m.data(f'worldgen/structure_set/{n}', {'structures': [{'structure': f'akujo_structures:{n}', 'weight': 1}], 'placement': {'type': 'minecraft:random_spread', 'spacing': spacing, 'separation': sep, 'salt': salt, **({} if n == 'maiden_court' else {'exclusion_zone': {'other_set': 'akujo_structures:maiden_court', 'chunk_count': 8 if layout in ('residence', 'arena', 'cursed', 'southern_village') else 6}})}})
     m.data(f'tags/worldgen/biome/has_{n}', {'values': ['minecraft:' + b if not b.startswith('#') else b for b in biomes.split()]}); m.tr(f'structure.akujo_structures.{n}', pt, pt); S[n] = pt
 PL = 'plains sunflower_plains meadow'; FO = 'forest flower_forest birch_forest old_growth_birch_forest dark_forest cherry_grove'; HOT = 'desert savanna savanna_plateau badlands wooded_badlands'; COLD = 'snowy_plains taiga snowy_taiga old_growth_pine_taiga old_growth_spruce_taiga grove'
 MT = 'jagged_peaks frozen_peaks stony_peaks snowy_slopes windswept_hills windswept_forest windswept_gravelly_hills grove meadow'
-st('maiden_court', 'maiden_court', PL + ' savanna forest birch_forest flower_forest cherry_grove snowy_plains', 40, 16, 71120391, 'Corte das Donzelas', slope=22, adapt='beard_box')
+st('maiden_court', 'maiden_court', PL + ' savanna forest birch_forest flower_forest cherry_grove snowy_plains', 34, 12, 71120391, 'Corte das Donzelas', slope=26, adapt='beard_box')
 st('residence_kou', 'residence', PL + ' forest birch_forest', 36, 14, 71120392, 'Residência do Clã Kou', 'kou', 14, 'beard_box'); st('residence_shu', 'residence', HOT + ' sparse_jungle jungle', 32, 12, 71120393, 'Residência do Clã Shu', 'shu', 14, 'beard_box')
 st('residence_kin', 'residence', 'savanna savanna_plateau birch_forest old_growth_birch_forest sunflower_plains wooded_badlands stony_shore', 36, 14, 71120394, 'Residência do Clã Kin', 'kin', 14, 'beard_box')
 st('residence_ran', 'residence', FO, 32, 12, 71120395, 'Residência do Clã Ran', 'ran', 14, 'beard_box'); st('residence_gen', 'residence', COLD, 32, 12, 71120396, 'Residência do Clã Gen', 'gen', 14, 'beard_box')

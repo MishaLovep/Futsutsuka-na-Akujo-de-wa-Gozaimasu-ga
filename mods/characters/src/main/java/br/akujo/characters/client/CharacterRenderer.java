@@ -29,7 +29,10 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
         return AkujoCharacters.id("textures/entity/" + cast.id() + (cast.named() ? "" : "_" + e.variant()) + ".png");
     }
 
-    @Override protected boolean shouldShowName(CourtNpc e) { return super.shouldShowName(e) || cast.named() && entityRenderDispatcher.crosshairPickEntity == e; }
+    @Override protected boolean shouldShowName(CourtNpc e) {
+        if (net.minecraft.client.Minecraft.getInstance().screen instanceof br.akujo.bonds.client.TalkScreen) return false;
+        return super.shouldShowName(e) || cast.named() && entityRenderDispatcher.crosshairPickEntity == e;
+    }
 
     @Override public void render(CourtNpc e, float yaw, float dt, PoseStack ps, MultiBufferSource buf, int light) {
         float body = Mth.rotLerp(dt, e.yBodyRotO, e.yBodyRot), headYaw = Mth.wrapDegrees(Mth.rotLerp(dt, e.yHeadRotO, e.yHeadRot) - body);
