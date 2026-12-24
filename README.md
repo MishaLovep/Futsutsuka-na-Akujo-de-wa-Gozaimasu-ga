@@ -4,7 +4,35 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Corte das Donzelas](docs/img/corte.jpg)
 
-Como instalar: [docs/INSTALACAO.md](docs/INSTALACAO.md). Os arquivos prontos ficam em **Releases**.
+## Baixar a versão 0.1.0
+
+| Arquivo | Para quem |
+|---|---|
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.1.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só os nove mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.1.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+
+Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
+
+## O que cada atualização adiciona
+
+**0.1.0: Corte das Donzelas** (24/12/2026)
+- 14 personagens da obra, com diálogos, presentes e 35 missões que podem ser recusadas
+- Cinco clãs, 13 artes, maldições e talismãs
+- 60 níveis e árvore de habilidades
+- Três chefes: Dragão Celestial, Rainha Kodoku e Leão da Provação
+- 14 construções sorteadas pela semente do mundo
+- Decoração, colheita sem destruir a planta e 8 ofícios
+
+Lista completa: [CHANGELOG.md](CHANGELOG.md)
+
+## Galeria
+
+| | |
+|---|---|
+| ![Personagens](docs/img/personagens.jpg) | ![Mais personagens](docs/img/personagens2.jpg) |
+| ![Diálogo com Keigetsu](docs/img/dialogo.jpg) | ![Escolha do clã](docs/img/clas.jpg) |
+| ![Torre do Festival Qixi](docs/img/torre.jpg) | ![Templo do Dragão Celestial](docs/img/dragao.jpg) |
+| ![Corte num mundo gerado](docs/img/corte-mundo.jpg) | ![Leão da Provação e Rainha Kodoku](docs/img/chefes.jpg) |
 
 ## Mods próprios
 
@@ -23,10 +51,6 @@ Cada um é um jar separado.
 | `akujo-jobs` | 8 ofícios com níveis, bônus e pagamento em moedas |
 
 `core` é necessário para os demais, menos `decor`, que funciona sozinho. `characters` usa `bonds`. `structures` usa `bonds`, `characters`, `decor` e `bestiary`.
-
-![Personagens](docs/img/personagens.jpg)
-![Diálogo](docs/img/dialogo.jpg)
-![Templo do Dragão](docs/img/dragao.jpg)
 
 ## Primeiros passos
 

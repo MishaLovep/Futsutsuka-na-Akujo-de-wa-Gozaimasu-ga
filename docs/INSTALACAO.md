@@ -4,7 +4,7 @@ Requisitos: Minecraft Java **1.21.1**, **Fabric Loader 0.20.1** ou mais novo e *
 
 ## Jeito recomendado: arquivo `.mrpack`
 
-1. Baixe `Futsutsuka-na-Akujo-Modpack-0.1.0.mrpack` na página de Releases.
+1. Baixe `Futsutsuka-na-Akujo-Modpack-0.1.0.mrpack` na [página do projeto](../README.md).
 2. No Prism Launcher ou no Modrinth App, escolha importar um modpack e selecione o arquivo.
 3. O lançador baixa os mods de terceiros do Modrinth e cria a instância pronta.
 
