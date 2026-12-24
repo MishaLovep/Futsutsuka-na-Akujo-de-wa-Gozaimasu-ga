@@ -2,6 +2,19 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 1.0.0: Luz do Reino (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando.
+
+### Shader próprio
+- Luz do Reino, um shader feito do zero para este modpack, já vem no pacote, desligado. Para ligar: Opções > Vídeo > Shaders
+- Três níveis: Leve, para PC fraco; Médio; e Bonito, com reflexos na água, sombras suaves e raios de sol
+- A luz conhece o jogo: cada clã, estação e domínio de guardião tem a sua própria cor
+- Lanternas, lava e altares brilham no escuro; folhas, plantações e água se movem com o vento, que aumenta na chuva
+- Pôr do sol, luar, névoa e céu novos, também debaixo d'água e no Nether
+- Opções em português: claridade, noite, força das cores, névoa, brilho, sombras e vento
+- O Complementary Reimagined continua no pacote para quem preferir
+
 ## 0.9.0: Armário (24/12/2026)
 
 Mundos das versões anteriores continuam funcionando. Quem já joga recebe o armário ao entrar.

@@ -13,7 +13,10 @@ for m in 'core duel rpg bonds characters decor realm structures bestiary harvest
 third = json.load(open('pack/thirdparty.json')) if os.path.exists('pack/thirdparty.json') else []
 index = {'formatVersion': 1, 'game': 'minecraft', 'versionId': V, 'name': 'Futsutsuka na Akujo: Corte das Donzelas', 'summary': 'RPG de fã inspirado em Futsutsuka na Akujo de wa Gozaimasu ga: personagens, laços, magia, chefes e palácios.',
          'files': [t['file'] for t in third], 'dependencies': {'minecraft': P['minecraft_version'], 'fabric-loader': LOADER}}
+import subprocess, sys
+SHADER = f'dist/Akujo-Luz-do-Reino-{V}.zip'; subprocess.run([sys.executable, 'tools/gen_shader.py', os.path.abspath(SHADER)], check=True, stdout=subprocess.DEVNULL)
 def add_overrides(z, prefix):
+    z.write(SHADER, prefix + 'shaderpacks/Akujo-Luz-do-Reino.zip')
     for f in glob.glob('pack/overrides/**/*', recursive=True):
         if os.path.isfile(f): z.write(f, prefix + os.path.relpath(f, 'pack/overrides'))
     for j in jars: z.write(j, prefix + 'mods/' + os.path.basename(j))

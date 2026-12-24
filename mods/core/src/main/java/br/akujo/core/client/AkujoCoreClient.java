@@ -44,7 +44,7 @@ public class AkujoCoreClient implements ClientModInitializer {
                 (stack,level,user,seed) -> user!=null && user.getUseItem()==stack ? user.getTicksUsingItem()/20f:0f);
         ClientPlayNetworking.registerGlobalReceiver(br.akujo.core.net.Anims.Play.TYPE, (a, c) -> br.akujo.core.client.anim.Moves.start(a.entity(), a.name()));
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> br.akujo.core.client.anim.Moves.clear());
-        br.akujo.core.client.fx.FxRender.init();
+        br.akujo.core.client.fx.FxRender.init(); ShaderState.init();
         EntityRendererRegistry.register(AkujoCore.SPIRIT_BOLT, c -> new ThrownItemRenderer<>(c, 0.9f, true));
         ClientPlayNetworking.registerGlobalReceiver(CorePackets.Sync.TYPE, (s, ctx) -> {
             qi = s.qi(); clan = Clan.byId(s.clan()); spells = s.spells(); selected = s.selected();

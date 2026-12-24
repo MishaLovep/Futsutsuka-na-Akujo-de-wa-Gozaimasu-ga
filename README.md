@@ -4,16 +4,24 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 0.9.0
+## Baixar a versão 1.0.0
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-0.9.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-0.9.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.0.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.0.0.zip?raw=1) | Já vem no modpack. Exige Iris |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.0.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**1.0.0: Luz do Reino** (24/12/2026)
+
+![A Corte à noite com o shader Luz do Reino](docs/img/luz-noite.jpg)
+
+- Shader próprio, feito do zero, com três níveis, do PC fraco ao mais forte
+- A luz muda com o clã, a estação e o domínio em que você está
 
 **0.9.0: Armário** (24/12/2026)
 
@@ -166,6 +174,23 @@ Plante com uma enxada, regue todo dia e consulte o **Almanaque** (B) para saber 
 | Cabaça de Orvalho | Usar o item | Cinco goles de cura. Enche ao dormir, ao vencer um chefe e ao entrar num domínio |
 
 A barra verde é o **vigor**. A barra dourada sob a vida do chefe é a **postura**: quando ela enche, ele perde o equilíbrio e o próximo golpe é fatal. Quem já jogava com a esquiva no Z continua com ela no Z; mude em Opções > Controles, se quiser.
+
+## Luz do Reino: o shader do modpack
+
+| | |
+|---|---|
+| ![A Corte de dia](docs/img/luz-dia.jpg) | ![Amanhecer](docs/img/luz-amanhecer.jpg) |
+| ![Mar do Firmamento](docs/img/luz-firmamento.jpg) | ![Tempestade no Mar do Firmamento](docs/img/luz-tempestade.jpg) |
+
+Vem no pacote, desligado. Para usar: **Opções > Vídeo > Shaders**, escolha `Akujo-Luz-do-Reino` e ligue. Em **Opções do shader** ficam os níveis:
+
+| Nível | O que tem | Para quem |
+|---|---|---|
+| Leve | Luz, céu e cores do reino, sem sombras | PC fraco |
+| Médio | Sombras, brilho das luzes e vento | Padrão |
+| Bonito | Sombras suaves, reflexos na água e raios de sol | Placa de vídeo dedicada |
+
+O shader foi escrito do zero, sob licença MIT, e só funciona por inteiro com os mods deste pacote: são eles que contam a ele o clã, a estação e o domínio. Sem eles, a luz fica neutra.
 
 ## Armário
 

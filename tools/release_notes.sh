@@ -14,5 +14,6 @@ cat >> out/notes.md <<N
 ### Downloads
 - **Futsutsuka-na-Akujo-Modpack-$V.mrpack**: modpack completo (recomendado). Importe no Prism Launcher ou no Modrinth App.
 - **Futsutsuka-na-Akujo-Modpack-$V-mods-proprios.zip**: só os mods deste projeto, para instalação manual.
+- **Akujo-Luz-do-Reino-$V.zip**: só o shader. Já vem no modpack.
 - **akujo-*.jar**: cada mod separado.
 N

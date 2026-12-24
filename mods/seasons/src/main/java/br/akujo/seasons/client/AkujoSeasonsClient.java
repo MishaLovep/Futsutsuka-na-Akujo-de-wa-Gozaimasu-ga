@@ -76,6 +76,11 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         wind += ((storm ? .09 : .012) * (1 + .5 * Mth.sin(l.getGameTime() * .011f)) - wind) * .05;
         float want = !over ? 0 : sky == Sky.WONDER && c == Clan.RAN ? .8f : sky == Sky.WONDER && c == Clan.SHU ? .6f : sky == Sky.SNOW && c == Clan.GEN ? 1 : sky == Sky.STORM ? .76f : sky == Sky.SNOW ? .48f : sky.wet() ? .28f : 0;
         haze += (want - haze) * .02f;
+        if (over) { // recado para o shader próprio
+            br.akujo.core.client.ShaderState.color(0, c == null ? 0xFFFFFF : switch (c) { case KOU -> 0xF0B84A; case SHU -> 0xE0503A; case KIN -> 0xF0DCC0; case RAN -> 0x6A90E8; case GEN -> 0x8AB4E8; }, c == null ? 0 : c == Clan.KIN ? .45f : .62f);
+            br.akujo.core.client.ShaderState.color(4, switch (s) { case SPRING -> 0xFFDCE4; case SUMMER -> 0xF4FFD8; case AUTUMN -> 0xFFD8A0; case WINTER -> 0xD0E4FF; }, .5f);
+            br.akujo.core.client.ShaderState.set(8, l.getRainLevel(1)); br.akujo.core.client.ShaderState.set(9, haze); br.akujo.core.client.ShaderState.set(10, sky == Sky.WONDER ? 1 : 0); br.akujo.core.client.ShaderState.set(12, 0); br.akujo.core.client.ShaderState.set(13, 0);
+        }
         long day = l.getDayTime() % 24000;
         Aurora.tick(over && sky == Sky.WONDER && c == Clan.GEN && day > 13000 && day < 23200);
         if (over) ambient(mc, l, s, c);

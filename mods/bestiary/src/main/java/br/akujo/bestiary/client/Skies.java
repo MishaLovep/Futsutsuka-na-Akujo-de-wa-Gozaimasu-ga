@@ -39,7 +39,7 @@ final class Skies {
             case TENGU -> new Look(0xF4E4C4, 0x6CA4E0, 0x1C3C84, 0xFFFFFF, 0xA8BCE0, .1f);
         };
     }
-    private static float storm;
+    private static float storm; private static Domain before;
 
     static void init() {
         for (Domain d : Domain.values()) {
@@ -55,6 +55,12 @@ final class Skies {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             boolean dragon = mc.level != null && Domain.of(mc.level) == Domain.CELESTIAL_DRAGON; FxRender.mirror = dragon ? 64 : Double.NaN;
             float to = 0; if (dragon) for (Entity e : mc.level.entitiesForRendering()) if (e instanceof Boss b && b.enraged()) to = 1;
+            Domain here = mc.level == null ? null : Domain.of(mc.level);
+            if (here != null) { // recado para o shader próprio
+                br.akujo.core.client.ShaderState.color(0, switch (here) { case KYUUBI -> 0xFFB060; case SHUTEN -> 0xFF6A3A; case JOROGUMO -> 0xE07AC0; case TENGU -> 0xC8D8FF; case YUKI_ONNA -> 0x9AD0FF; case CELESTIAL_DRAGON -> storm > .5f ? 0x6AA4FF : 0xFFB8A8; }, .8f);
+                br.akujo.core.client.ShaderState.color(4, 0xFFFFFF, 0); for (int i = 8; i < 12; i++) br.akujo.core.client.ShaderState.set(i, 0); br.akujo.core.client.ShaderState.set(12, 1); br.akujo.core.client.ShaderState.set(13, storm);
+            }
+            if (here != before) { before = here; br.akujo.core.client.ShaderState.jump(); }
             storm = dragon ? Mth.approach(storm, to, .012f) : 0;
         });
         WorldRenderEvents.AFTER_ENTITIES.register(Skies::reflect);
