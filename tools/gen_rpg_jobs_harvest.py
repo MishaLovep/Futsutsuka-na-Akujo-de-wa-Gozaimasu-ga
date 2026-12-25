@@ -5,6 +5,7 @@ for x in (12, 16, 20): i.oval(x - 1, 7, x + 1, 9.5, [(0, '#ffd060'), (1, '#e04a2
 r.item('forgetting_incense', 'Incenso do Esquecimento', 'Incense of Forgetting', i.out('#1c3a34'))
 r.shaped('forgetting_incense', [' S ', 'EQE', ' B '], {'Q': 'akujo_core:qi_crystal', 'S': 'stick', 'E': 'akujo_core:essence_curse', 'B': 'brick'}, 'forgetting_incense')
 for l in '''key.akujo.tree|Árvore de habilidades|Skill tree
+hud.akujo.level|Nv %s|Lv %s
 screen.akujo.level|Nível %s|Level %s
 screen.akujo.points|Pontos: %s|Points: %s
 screen.akujo.tree_help|Arraste para mover, use a roda para aproximar, clique para aprender|Drag to move, scroll to zoom, click to learn

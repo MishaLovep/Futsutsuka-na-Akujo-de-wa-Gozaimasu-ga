@@ -4,6 +4,16 @@
 //#define SOFT_SHADOWS
 #define WAVING
 //#define REFLECTIONS
+#define WET_GROUND
+//#define ENTITY_SHADOWS
+#ifdef ENTITY_SHADOWS
+#endif
+#define BLOCK_CLOUDS
+#define CLOUD_STEPS 7 //[4 7 12]
+#ifdef BLOCK_CLOUDS
+#endif
+#ifdef WET_GROUND
+#endif
 //#define SUN_RAYS
 #define BLOOM
 #define REGION_LIGHT
@@ -16,7 +26,7 @@
 #define FOG_FORCE 1.0 //[0.0 0.5 1.0 1.5 2.0]
 
 const int shadowMapResolution = 1024; //[512 768 1024 1536 2048 3072]
-const float shadowDistance = 72.0; //[32.0 48.0 72.0 96.0 128.0 160.0]
+const float shadowDistance = 48.0; //[32.0 48.0 64.0 96.0 128.0 160.0]
 const float shadowDistanceRenderMul = 1.0;
 const float shadowIntervalSize = 2.0;
 const bool shadowHardwareFiltering = true;
@@ -25,5 +35,7 @@ const float ambientOcclusionLevel = 0.85;
 /*
 const int colortex0Format = R11F_G11F_B10F;
 const int colortex1Format = RGBA8;
+const int colortex4Format = RGBA16F;
 */
+const bool colortex4Clear = false;
 const vec4 colortex1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);

@@ -123,6 +123,9 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
         }
         float p = Moves.progress(e, dt);
         if (p >= 0) act(Moves.name(e), p, t);
+        if (cast == Cast.GRANDMOTHER) { // a bengala fica em pé, seja qual for o gesto
+            blend(m.armR, 1, -.3 + .12 * step, -.1, -.1); blend(m.foreR, 1, -.42, 0, 0); m.held.xr = -(m.armR.xr + m.foreR.xr + m.torso.xr); m.held.zr = -(m.armR.zr + m.torso.zr);
+        }
         m.lids.visible = (e.tickCount + e.getId() * 31) % 83 < 3 || Moves.name(e).equals("bow") && p > .3f && p < .7f;
     }
 
@@ -132,11 +135,15 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
         float p = t / 170 - slot, k = weight * Moves.hold(p, .12f, .82f);
         switch (pick) {
             case 0 -> { m.head.turn(0, Mth.sin(p * 9) * .5 * k, 0); m.torso.turn(0, Mth.sin(p * 9 - .5f) * .15 * k, 0); } // olha em volta
-            case 1 -> { m.armR.rot(h(m.armR.xr, -1.9, k), h(m.armR.yr, -.45, k), 0); m.foreR.rot(h(m.foreR.xr, -1.5, k), 0, Mth.sin(t * .5f) * .12 * k); m.head.turn(.12 * k, .15 * k, .1 * k); } // pensa, mão no queixo
-            case 2 -> { m.armR.rot(h(m.armR.xr, -2.8, k), 0, h(m.armR.zr, .45, k)); m.armL.rot(h(m.armL.xr, -2.8, k), 0, h(m.armL.zr, -.45, k)); m.foreR.rot(h(m.foreR.xr, -.2, k), 0, 0); m.foreL.rot(h(m.foreL.xr, -.2, k), 0, 0); m.torso.turn(-.12 * k, 0, Mth.sin(t * .1f) * .06 * k); m.head.turn(-.3 * k, 0, 0); } // espreguiça
+            case 1 -> { // pensa: mão no queixo, ou no peito quando a manga é larga
+                blend(m.armR, k, m.wide ? -.5 : -.62, m.wide ? -.35 : -.5, 0); blend(m.foreR, k, m.wide ? -1.15 : -1.6, m.wide ? -.35 : -.3, Mth.sin(t * .5f) * .08);
+                m.head.turn(.12 * k, .15 * k, .1 * k); }
+            case 2 -> { // espreguiça: braços abertos, sem cobrir a cabeça
+                double up = 1.05; blend(m.armR, k, -.15, 0, -up); blend(m.armL, k, -.15, 0, up); blend(m.foreR, k, -.12, 0, -.15); blend(m.foreL, k, -.12, 0, .15);
+                m.torso.turn(-.1 * k, 0, Mth.sin(t * .1f) * .06 * k); m.head.turn(-.25 * k, 0, 0); }
             case 3 -> { m.armR.rot(h(m.armR.xr, .1, k), 0, h(m.armR.zr, -.75, k)); m.armL.rot(h(m.armL.xr, .1, k), 0, h(m.armL.zr, .75, k)); m.foreR.rot(h(m.foreR.xr, -.3, k), 0, 1.5 * k); m.foreL.rot(h(m.foreL.xr, -.3, k), 0, -1.5 * k); } // mãos na cintura
             case 4 -> { m.head.turn(-.45 * k, .2 * k, 0); m.torso.turn(-.05 * k, 0, 0); } // olha o céu
-            case 5 -> { m.armR.rot(h(m.armR.xr, -1.0, k), h(m.armR.yr, .1, k), 0); m.foreR.rot(h(m.foreR.xr, -1.3, k), 0, Mth.sin(t * .45f) * .4 * k); m.head.turn(0, -.12 * k, .05 * k); } // abana-se
+            case 5 -> { blend(m.armR, k, -.55, .1, 0); blend(m.foreR, k, -1.15, 0, Mth.sin(t * .45f) * .4); m.head.turn(0, -.12 * k, .05 * k); } // abana-se
             default -> { }
         }
     }
@@ -147,10 +154,10 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
 
     private void talk(float t, float k) {
         float a = .5f + .5f * Mth.sin(t * .09f), b = .5f + .5f * Mth.sin(t * .071f + 2);
-        blend(m.armR, k, -.75 - .35*a, .15 - .3*a, -.1);
-        blend(m.foreR, k, -.75 - .4*Mth.sin(t*.13f), 0, .25*a);
-        blend(m.armL, k, -.5 - .3*b, -.15 + .25*b, .1);
-        blend(m.foreL, k, -.7 - .35*Mth.sin(t*.11f+1), 0, -.25*b);
+        blend(m.armR, k, -.45 - .25*a, .1 - .25*a, -.12);
+        blend(m.foreR, k, -.72 - .28*Mth.sin(t*.13f), 0, .2*a);
+        blend(m.armL, k, -.35 - .25*b, -.1 + .2*b, .12);
+        blend(m.foreL, k, -.7 - .28*Mth.sin(t*.11f+1), 0, -.2*b);
         m.head.turn(Mth.sin(t*.18f)*.06*k, 0, Mth.sin(t*.08f)*.06*k);
         m.torso.turn(.03*k, Mth.sin(t*.05f)*.08*k, 0);
     }
@@ -172,8 +179,8 @@ public class CharacterRenderer extends EntityRenderer<CourtNpc> {
             }
             case "gift" -> { m.armR.rot(h(m.armR.xr, -1.25, k), h(m.armR.yr, .3, k), 0); m.armL.rot(h(m.armL.xr, -1.25, k), h(m.armL.yr, -.3, k), 0); m.foreR.rot(-.35 * k, 0, 0); m.foreL.rot(-.35 * k, 0, 0); m.head.turn(.15 * k, 0, Mth.sin(t * .2f) * .08 * k); m.root.oy += Math.abs(Mth.sin(p * 12)) * .8f * k; }
             case "hug" -> { m.armR.rot(h(m.armR.xr, -1.4, k), h(m.armR.yr, .5, k), 0); m.armL.rot(h(m.armL.xr, -1.4, k), h(m.armL.yr, -.5, k), 0); m.foreR.rot(h(m.foreR.xr, -.5, k), .5 * k, 0); m.foreL.rot(h(m.foreL.xr, -.5, k), -.5 * k, 0); m.torso.turn(.12 * k, 0, Mth.sin(t * .09f) * .05 * k); m.head.turn(0, 0, .2 * k); }
-            case "wave" -> { m.armR.rot(h(m.armR.xr, -2.7, k), 0, h(m.armR.zr, .55, k)); m.foreR.rot(h(m.foreR.xr, -.3, k), 0, Mth.sin(p * 26) * .55 * k); m.head.turn(-.08 * k, 0, .08 * k); }
-            case "cheer" -> { float j = Math.abs(Mth.sin(p * 16)); m.root.oy += j * 3 * k; m.armR.rot(h(m.armR.xr, -2.8, k), 0, .6 * k); m.armL.rot(h(m.armL.xr, -2.8, k), 0, -.6 * k); m.foreR.rot(-.2, 0, Mth.sin(p * 26) * .3 * k); m.foreL.rot(-.2, 0, -Mth.sin(p * 26) * .3 * k); m.shinR.turn(.4 * j * k, 0, 0); m.shinL.turn(.4 * j * k, 0, 0); m.head.turn(-.25 * k, 0, 0); }
+            case "wave" -> { blend(m.armR, k, -.3, 0, m.wide ? -1.75 : -2.35); blend(m.foreR, k, -.2, 0, Mth.sin(p * 26) * .45 - .1); m.head.turn(-.08 * k, 0, .08 * k); }
+            case "cheer" -> { float j = Math.abs(Mth.sin(p * 16)); m.root.oy += j * 3 * k; double hi = m.wide ? 1.7 : 2.4; blend(m.armR, k, -.2, 0, -hi); blend(m.armL, k, -.2, 0, hi); m.foreR.rot(-.2, 0, Mth.sin(p * 26) * .3 * k); m.foreL.rot(-.2, 0, -Mth.sin(p * 26) * .3 * k); m.shinR.turn(.4 * j * k, 0, 0); m.shinL.turn(.4 * j * k, 0, 0); m.head.turn(-.25 * k, 0, 0); }
             case "chat" -> { talk(t,k);
                 float laugh = Moves.ease((p-.5f)/.08f) * (1-Moves.ease((p-.69f)/.08f));
                 m.head.turn(-.2*laugh, 0, 0);

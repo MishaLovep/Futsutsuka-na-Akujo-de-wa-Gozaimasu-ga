@@ -2,6 +2,28 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 1.1.1: Consertos e céu novo (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando.
+
+### Corrigido
+- A barra de energia aparecia vazia no modpack completo, e a energia parava em 59/60
+- O nome da arte escapava do painel, e o painel ficava escondido atrás do chat em janelas pequenas
+- Personagens com mangas largas cobriam o próprio rosto e a cabeça ao pensar, falar ou se espreguiçar, e a bengala das avós apontava para o céu
+- Chefes ficavam presos na lava, na água ou dentro de paredes. Agora evitam a beirada e, se caírem, saltam de volta para a luta
+- A tela de Ofícios não cabia em janelas pequenas e escondia os botões. O Diário, a Ficha e o relógio também foram ajustados
+- A lanterna de pedra brilhava inteira com o shader. Agora só o papel se acende
+- As nuvens sumiam com o shader ligado
+- A nevasca ficou menos densa, com e sem shader
+
+### Shader Luz do Reino
+- Nuvens em blocos, sol e lua quadrados e pôr do sol novo
+- Muito menos brilhante: a claridade do dia agora acompanha a do jogo normal
+- Cada região tem o próprio clima: chuva de brasas em Shu, dourada em Kou, de pétalas em Ran, nevasca em Gen e céu claro em Kin
+- As estações mudam a cor do sol, do céu e do horizonte
+- O chão fica molhado e espelha o céu na chuva
+- Mais leve nos níveis Leve e Médio. A sombra de pessoas e animais agora é opcional
+
 ## 1.1.0: Portões da Corte (24/12/2026)
 
 Mundos das versões anteriores continuam funcionando.

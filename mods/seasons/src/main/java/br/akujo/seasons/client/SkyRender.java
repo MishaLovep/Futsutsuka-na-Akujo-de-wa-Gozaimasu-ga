@@ -72,7 +72,7 @@ public final class SkyRender {
                 float gust = (float)AkujoSeasonsClient.wind;
                 float flutter = Mth.sin(t*.045f + x*.27f + z*.33f);
                 float near = Mth.clamp((float)(dx*dx+dz*dz)*.25f,0,1);
-                a = Mth.clamp(a,0,1) * near * (snow ? .49f : storm ? .33f : .24f) * Mth.clamp((1-d)*3,0,1);
+                a = Mth.clamp(a,0,1) * near * (snow ? .36f : storm ? .33f : .24f) * Mth.clamp((1-d)*3,0,1);
                 if (snow) {
                     float speed = (.003f + q.nextFloat()*.004f) * (clan == Clan.GEN ? 1.7f : 1);
                     v = q.nextFloat() + t * speed * (fire ? .35f : -1);

@@ -79,6 +79,13 @@ public class AkujoSeasonsClient implements ClientModInitializer {
         if (over) { // recado para o shader próprio
             br.akujo.core.client.ShaderState.color(0, c == null ? 0xFFFFFF : switch (c) { case KOU -> 0xF0B84A; case SHU -> 0xE0503A; case KIN -> 0xF0DCC0; case RAN -> 0x6A90E8; case GEN -> 0x8AB4E8; }, c == null ? 0 : c == Clan.KIN ? .45f : .62f);
             br.akujo.core.client.ShaderState.color(4, switch (s) { case SPRING -> 0xFFDCE4; case SUMMER -> 0xF4FFD8; case AUTUMN -> 0xFFD8A0; case WINTER -> 0xD0E4FF; }, .5f);
+            { // cada clima tem a cor da terra onde cai
+                int k = c == null ? 5 : c.ordinal(); float wet = l.getRainLevel(1); boolean snow = sky == Sky.SNOW || c == Clan.GEN && sky.wet() && l.getBiome(mc.player.blockPosition()).value().coldEnoughToSnow(mc.player.blockPosition());
+                int[] tone = switch (sky) { case SNOW -> new int[]{0xF4ECDC, 0xE8D4D0, 0xF0EEE8, 0xD0E0FF, 0xCCE0FF, 0xDCE6F4}; case STORM -> new int[]{0xA89058, 0x9A4A34, 0xA09478, 0x4C6898, 0x6880A8, 0x6C7888};
+                    case RAIN -> new int[]{0xD8BE80, 0xC87450, 0xD0C09C, 0x7CA4DC, 0xA8C0E0, 0x98A8B8}; case WONDER -> new int[]{0xFFCE68, 0xFF7440, 0xFFC4DC, 0xB4DCE8, 0x90E8D4, 0xFFE4C8}; default -> new int[]{0xFFF0C8, 0xFFD0B0, 0xFFF4E0, 0xC8E0FF, 0xD0E4FF, 0xFFFFFF}; };
+                br.akujo.core.client.ShaderState.color(16, tone[k], sky == Sky.CLEAR ? .22f : sky == Sky.WONDER ? .5f : Math.max(.22f, wet * (sky == Sky.STORM ? .85f : .7f)));
+                br.akujo.core.client.ShaderState.set(20, snow ? 0 : wet); br.akujo.core.client.ShaderState.set(21, snow ? wet : 0); br.akujo.core.client.ShaderState.set(22, sky == Sky.STORM ? wet : 0);
+            }
             br.akujo.core.client.ShaderState.set(8, l.getRainLevel(1)); br.akujo.core.client.ShaderState.set(9, haze); br.akujo.core.client.ShaderState.set(10, sky == Sky.WONDER ? 1 : 0); br.akujo.core.client.ShaderState.set(12, 0); br.akujo.core.client.ShaderState.set(13, 0);
         }
         long day = l.getDayTime() % 24000;
@@ -172,6 +179,7 @@ public class AkujoSeasonsClient implements ClientModInitializer {
     }
 
     private static void calendar(GuiGraphics g, Minecraft mc) {
+        if (Ui.topUsed > 0 && g.guiWidth() < 500) return; // na luta, em tela estreita, o lugar é do chefe e do Qi
         Theme t = Theme.mine();
         Season s = Season.of(mc.level);
         Component a = Component.translatable("hud.akujo.date", s.display(), Season.date(mc.level)), b = AkujoSeasons.name(sky, here());

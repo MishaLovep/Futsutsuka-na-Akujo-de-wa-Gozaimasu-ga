@@ -81,7 +81,7 @@ public class Cultivator {
             qi = Math.min(max, qi + regen);
         }
         if (qi > max) qi = max;
-        if (p.tickCount % 5 == 0 && Math.abs(lastSynced - qi) > 0.4f) sync(p);
+        if (p.tickCount % 5 == 0 && (Math.abs(lastSynced - qi) > 0.4f || qi >= max && lastSynced < max)) sync(p);
     }
 
     public void sync(ServerPlayer p) {

@@ -276,6 +276,7 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting,
             if (lonely > 30 && arena == null) { heal(getMaxHealth() / 40); setTarget(null); raged = raged && enraged(); if (lonely == 40 && distanceToSqr(Vec3.atCenterOf(home)) > 900) teleportTo(home.getX() + .5, home.getY() + 1, home.getZ() + .5); }
         }
         hazards.removeIf(h -> h.tick(l));
+        footing(l);
         if (arena != null && getY() < arena.y - 8 && action() != EVADE && !submerged()) teleportTo(arena.x, arena.y + 1, arena.z);
         if (action() == INTRO && actionTicks == 34 || action() == FURY && actionTicks == 26) {
             boolean f = action() == FURY; playSound(roar(), 4, f ? .85f : 1); Fx.shake(l, position(), f ? 2.6 : 1.8, 1);
@@ -322,10 +323,43 @@ public abstract class Boss extends Monster implements br.akujo.core.mesh.Acting,
     }
     /** Intervalo entre golpes especiais, pela dificuldade do mundo. */
     private int pace() { int n = switch (level().getDifficulty()) { case HARD -> 22; case EASY, PEACEFUL -> 40; default -> 30; }; return (enraged() ? n * 2 / 3 : n) + random.nextInt(12); }
+    // ---------- Nunca ficar preso
+
+    private int mire;
+    /** Vive na água de propósito. */
+    protected boolean wet() { return false; }
+
+    /** Não corre para a lava, a água ou o abismo; se cair, sai de lá com um salto até um lugar firme. */
+    private void footing(ServerLevel l) {
+        if (submerged() || isNoGravity() || noPhysics) { mire = 0; return; }
+        Vec3 v = getDeltaMovement().multiply(1, 0, 1);
+        if (!wet() && onGround() && v.lengthSqr() > .004 && !firm(l, position().add(v.normalize().scale(getBbWidth() * .5 + .6 + v.length() * 2)), 5)) { setDeltaMovement(0, getDeltaMovement().y, 0); if (committed() && action() < EVADE && actionTicks > 9) actionTicks = 9; }
+        if (arena != null && position().subtract(arena).horizontalDistance() > arenaRadius) { Vec3 k = arena.add(position().subtract(arena).multiply(1, 0, 1).normalize().scale(arenaRadius - 1.5)); teleportTo(k.x, Math.max(getY(), arena.y), k.z); setDeltaMovement(Vec3.ZERO); }
+        boolean bad = isInLava() || !wet() && isInWater() || isInWall();
+        mire = bad ? mire + 1 : Math.max(0, mire - 2);
+        if (mire > 24 || kept > 220 && getTarget() != null) { mire = 0; kept = 0; leap(l); }
+    }
+    /** Há chão seco sob o ponto, sem queda maior que o limite? */
+    private boolean firm(ServerLevel l, Vec3 p, int drop) {
+        BlockPos.MutableBlockPos q = BlockPos.containing(p.x, p.y + 1.2, p.z).mutable();
+        for (int i = 0; i <= drop + 1; i++, q.move(0, -1, 0)) { var s = l.getBlockState(q); if (!s.getFluidState().isEmpty()) return false; if (!s.getCollisionShape(l, q).isEmpty()) return true; }
+        return false;
+    }
+    private void leap(ServerLevel l) {
+        LivingEntity t = getTarget(); List<Vec3> to = new java.util.ArrayList<>();
+        if (t != null) for (int i = 0; i < 24; i++) { double a = random.nextDouble() * Math.PI * 2, r = 2.5 + getBbWidth() / 2 + random.nextDouble() * 5; to.add(t.position().add(Math.cos(a) * r, 0, Math.sin(a) * r)); }
+        if (arena != null) to.add(arena); if (home != null) for (int i = 0; i < 12; i++) to.add(Vec3.atBottomCenterOf(home).add(random.nextInt(9) - 4, 0, random.nextInt(9) - 4));
+        for (Vec3 p : to) for (int dy = 2; dy >= -3; dy--) {
+            Vec3 f = new Vec3(p.x, Math.floor(p.y) + dy, p.z); if (!firm(l, f.add(0, -1.2, 0), 0) || !l.noCollision(this, getDimensions(getPose()).makeBoundingBox(f)) || l.containsAnyLiquid(getDimensions(getPose()).makeBoundingBox(f))) continue;
+            Fx.send(l, Fx.PILLAR, position(), tone(), 1.4 + getBbWidth() * .3, 20); stopRiding(); setAction(0, 0); teleportTo(f.x, f.y, f.z); setDeltaMovement(Vec3.ZERO); fallDistance = 0; clearFire(); if (t != null) face(t);
+            Fx.send(l, Fx.RING, f, tone(), 6, 16); Fx.shake(l, f, 1.2, 1); playSound(ModSounds.get("slam"), 2.5f, .9f); cooldown = 14; return;
+        }
+    }
+
     /** Está sob o chão de propósito. */
     protected boolean submerged() { return false; }
 
-    @Override public boolean isInvulnerableTo(DamageSource s) { return super.isInvulnerableTo(s) || (action() == INTRO || submerged()) && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY); }
+    @Override public boolean isInvulnerableTo(DamageSource s) { return super.isInvulnerableTo(s) || s.getEntity() == null && (s.is(DamageTypeTags.IS_FIRE) || s.is(DamageTypeTags.IS_FALL) || s.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || s.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)) || (action() == INTRO || submerged()) && !s.is(DamageTypeTags.BYPASSES_INVULNERABILITY); }
 
     @Override public boolean hurt(DamageSource s, float n) {
         // Nenhum golpe sozinho decide a luta

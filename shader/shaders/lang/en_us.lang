@@ -23,3 +23,7 @@ option.WAVING=Plants and water in the wind
 option.WAVE_FORCE=Wind strength
 option.REGION_LIGHT=Light of each clan
 option.SEASON_GRADE=Season colors
+option.ENTITY_SHADOWS=People and animal shadows
+option.WET_GROUND=Wet ground in rain
+option.BLOCK_CLOUDS=Blocky clouds
+option.CLOUD_STEPS=Cloud detail

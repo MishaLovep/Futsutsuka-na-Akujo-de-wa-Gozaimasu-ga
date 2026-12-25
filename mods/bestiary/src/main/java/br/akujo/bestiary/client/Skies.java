@@ -58,7 +58,7 @@ final class Skies {
             Domain here = mc.level == null ? null : Domain.of(mc.level);
             if (here != null) { // recado para o shader próprio
                 br.akujo.core.client.ShaderState.color(0, switch (here) { case KYUUBI -> 0xFFB060; case SHUTEN -> 0xFF6A3A; case JOROGUMO -> 0xE07AC0; case TENGU -> 0xC8D8FF; case YUKI_ONNA -> 0x9AD0FF; case CELESTIAL_DRAGON -> storm > .5f ? 0x6AA4FF : 0xFFB8A8; }, .8f);
-                br.akujo.core.client.ShaderState.color(4, 0xFFFFFF, 0); for (int i = 8; i < 12; i++) br.akujo.core.client.ShaderState.set(i, 0); br.akujo.core.client.ShaderState.set(12, 1); br.akujo.core.client.ShaderState.set(13, storm);
+                br.akujo.core.client.ShaderState.color(4, 0xFFFFFF, 0); for (int i = 16; i < 24; i++) br.akujo.core.client.ShaderState.set(i, 0); for (int i = 8; i < 12; i++) br.akujo.core.client.ShaderState.set(i, 0); br.akujo.core.client.ShaderState.set(12, 1); br.akujo.core.client.ShaderState.set(13, storm);
             }
             if (here != before) { before = here; br.akujo.core.client.ShaderState.jump(); }
             storm = dragon ? Mth.approach(storm, to, .012f) : 0;

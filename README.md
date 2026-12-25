@@ -4,17 +4,24 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 1.1.0
+## Baixar a versão 1.1.1
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.0.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.1.0.zip?raw=1) | Já vem no modpack. Exige Iris |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.0-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.1.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.1.1.zip?raw=1) | Já vem no modpack. Exige Iris |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.1-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
+
+**1.1.1: Consertos e céu novo** (24/12/2026)
+
+![A Corte com o shader Luz do Reino](docs/img/luz-dia.jpg)
+
+- Shader refeito: nuvens em blocos, sol quadrado, clima próprio em cada região, menos brilho e mais leve
+- Barra de energia, poses dos personagens, chefes presos na lava e telas em janela pequena corrigidos
 
 **1.1.0: Portões da Corte** (24/12/2026)
 
@@ -204,15 +211,16 @@ A ligação é feita pelo [e4mc](https://modrinth.com/mod/e4mc), um mod livre de
 
 | | |
 |---|---|
-| ![A Corte de dia](docs/img/luz-dia.jpg) | ![Amanhecer](docs/img/luz-amanhecer.jpg) |
+| ![Pôr do sol](docs/img/luz-amanhecer.jpg) | ![A Corte à noite](docs/img/luz-noite.jpg) |
+| ![Chuva de brasas em Shu](docs/img/luz-brasas.jpg) | ![Tempestade dourada em Kou](docs/img/luz-dourada.jpg) |
 | ![Mar do Firmamento](docs/img/luz-firmamento.jpg) | ![Tempestade no Mar do Firmamento](docs/img/luz-tempestade.jpg) |
 
 Vem no pacote, desligado. Para usar: **Opções > Vídeo > Shaders**, escolha `Akujo-Luz-do-Reino` e ligue. Em **Opções do shader** ficam os níveis:
 
 | Nível | O que tem | Para quem |
 |---|---|---|
-| Leve | Luz, céu e cores do reino, sem sombras | PC fraco |
-| Médio | Sombras, brilho das luzes e vento | Padrão |
+| Leve | Luz, céu, nuvens e cores do reino, sem sombras | PC fraco |
+| Médio | Sombras, brilho das luzes, vento e chão molhado | Padrão, PC médio |
 | Bonito | Sombras suaves, reflexos na água e raios de sol | Placa de vídeo dedicada |
 
 O shader foi escrito do zero, sob licença MIT, e só funciona por inteiro com os mods deste pacote: são eles que contam a ele o clã, a estação e o domínio. Sem eles, a luz fica neutra.

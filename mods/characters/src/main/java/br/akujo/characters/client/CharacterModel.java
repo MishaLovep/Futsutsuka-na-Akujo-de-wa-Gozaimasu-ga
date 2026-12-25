@@ -15,6 +15,8 @@ public class CharacterModel {
 
     public final Part root = new Part(0, 0, 0), torso, head, lids, armR, armL, foreR, foreL, legR, legL, shinR, shinL, skirt, hair, shawl, cloak, held, pendant, bite, blade, scabbard, hem;
     public final boolean female, clasped;
+    /** Mangas largas: gestos altos cobririam o rosto. */
+    public boolean wide;
     public final Part[] shoes = new Part[2];
     private final Cast cast;
     public Part sheathed;
@@ -23,7 +25,7 @@ public class CharacterModel {
     public CharacterModel(Cast c, int v) {
         cast = c; variant = v;
         female = switch (c) { case GYOUMEI, SHINU, UNRAN, KEIKOU, KEISHOU, EAGLE_GUARD, SOUTHERN_VILLAGER, MERCHANT, TRAVELER, CLAN_MAN, FATHER, BROTHER, SUITOR_MAN -> false; default -> true; };
-        clasped = female && c != Cast.TOUSETSU && c != Cast.LEELEE && c != Cast.INNKEEPER && c != Cast.SISTER && c != Cast.SUITOR_WOMAN;
+        clasped = female && c != Cast.TOUSETSU && c != Cast.LEELEE && c != Cast.GRANDMOTHER && c != Cast.INNKEEPER && c != Cast.SISTER && c != Cast.SUITOR_WOMAN;
         root.lift = 0.25f;
         legR = root.child(-1.95, 12, 0); legL = root.child(1.95, 12, 0);
         shinR = legR.child(0, -6, 0); shinL = legL.child(0, -6, 0);
@@ -94,6 +96,7 @@ public class CharacterModel {
         a.add(Mesh.box(-w / 2, -4.5, -2, w, 6, 4, 40, 16, T, 0)).add(Mesh.box(-w / 2, -4.5, -2, w, 6, 4, 40, 32, T, 0.27));
         f.add(Mesh.box(-w / 2, -6, -2, w, 6, 4, 40, 22, T, -0.01)).add(Mesh.box(-w / 2, -6, -2, w, 6, 4, 40, 38, T, 0.25));
         boolean tight = switch (cast) { case SHINU, KEIKOU, UNRAN, EAGLE_GUARD, TOUSETSU, SOUTHERN_VILLAGER, LEELEE, INNKEEPER, TRAVELER, BROTHER, SISTER -> true; case SUITOR_MAN -> variant == 1 || variant == 4; case SUITOR_WOMAN -> variant == 4 || variant == 0; default -> false; };
+        wide = !tight;
         // Punho bordado em duas camadas, com a cor secundária da veste.
         if (tight) {
             f.add(p(-w/2-.32,-4.6,-2.32,w+.64,1.1,4.64,TRIM));

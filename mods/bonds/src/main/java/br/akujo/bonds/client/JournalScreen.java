@@ -20,7 +20,7 @@ public class JournalScreen extends Screen {
     public JournalScreen(BondPackets.Journal j) { super(Component.translatable("key.akujo.journal")); this.j = j; }
 
     private int x() { return width / 2 - 170; }
-    private int y() { return height / 2 - 110; }
+    private int y() { return Math.max(16, height / 2 - 110); }
     private int per() { return relations ? 5 : 3; }
     private int size() { return relations ? j.relations().size() : j.quests().size(); }
 
@@ -41,7 +41,7 @@ public class JournalScreen extends Screen {
 
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float dt) {
         super.renderBackground(g, mx, my, dt);
-        Ui.panel(g, x() - 6, y() - 8, 352, 238, theme);
+        Ui.panel(g, x() - 6, y() - 8, 352, Math.min(238, height - y() + 4), theme);
         Ui.plate(g, title, width / 2, y() - 15, theme);
         if (size() == 0) g.drawCenteredString(font, Component.translatable(relations ? "screen.akujo.no_relations" : "screen.akujo.no_quests"), width / 2, height / 2, theme.muted);
         for (int i = 0; i < per() && page * per() + i < size(); i++) {
@@ -73,6 +73,6 @@ public class JournalScreen extends Screen {
             }
         }
         Component d = Component.translatable("screen.akujo.done", j.done());
-        g.drawString(font, d, width / 2 - font.width(d) / 2, y() + 211, theme.muted, false);
+        g.drawString(font, d, width / 2 - font.width(d) / 2, Math.min(y() + 211, height - 26), theme.muted, false);
     }
 }

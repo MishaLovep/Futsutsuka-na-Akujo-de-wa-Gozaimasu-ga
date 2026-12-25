@@ -1,6 +1,7 @@
 {
  "item.akujo_rpg.forgetting_incense": "Incenso do Esquecimento",
  "key.akujo.tree": "Árvore de habilidades",
+ "hud.akujo.level": "Nv %s",
  "screen.akujo.level": "Nível %s",
  "screen.akujo.points": "Pontos: %s",
  "screen.akujo.tree_help": "Arraste para mover, use a roda para aproximar, clique para aprender",

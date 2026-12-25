@@ -14,9 +14,9 @@ public final class Ui {
     /** Espaço já ocupado no alto da tela pelas barras de chefe. */
     public static int topUsed;
 
-    /** Mantém o Qi e a vocação juntos, acima da barra de atalhos nas telas estreitas. */
+    /** O Qi e a vocação ficam ao lado da barra de atalhos; em telas estreitas vão para o alto, longe do chat e sob as barras de chefe. */
     public static int statusY(GuiGraphics g) {
-        return g.guiHeight() - (g.guiWidth() < 500 ? 92 : 38);
+        return g.guiWidth() >= 500 ? g.guiHeight() - 34 : topUsed > 0 ? 20 + 45 * Math.max(1, (topUsed - 3) / 45) : 47;
     }
 
     public static int mix(int a, int b, float t) {
@@ -48,11 +48,18 @@ public final class Ui {
 
     /** Barra com moldura do tema em volta da área útil (x, y, w, h). */
     public static void bar(GuiGraphics g, int x, int y, int w, int h, float f, int from, int to, Theme t) {
-        if (h >= 4) g.blitSprite(t.sprite("bar"), x - 2, y - 2, w + 4, h + 4);
+        // Tudo com preenchimento simples: mods que juntam os desenhos da tela (ImmediatelyFast) põem as imagens por cima das cores
+        if (h >= 4) { int e = 0xFF000000 | t.accent; g.fill(x - 2, y - 2, x + w + 2, y + h + 2, 0xFF1A0E16); g.fill(x - 2, y - 2, x + w + 2, y - 1, e); g.fill(x - 2, y + h + 1, x + w + 2, y + h + 2, mix(e, 0xFF000000, .3f) | 0xFF000000); g.fill(x - 2, y - 1, x - 1, y + h + 1, e); g.fill(x + w + 1, y - 1, x + w + 2, y + h + 1, e); }
         else g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xC0100A10);
         int fw = Math.round(w * Math.clamp(f, 0f, 1f));
         for (int i = 0; i < fw; i++) g.fill(x + i, y, x + i + 1, y + h, mix(from, to, i / (float) w) | 0xFF000000);
         if (h > 2) g.fill(x, y, x + fw, y + 1, 0x60FFFFFF);
+    }
+
+    /** Texto que encolhe quando não cabe na largura. align: 0 esquerda, 1 centro, 2 direita. */
+    public static void fit(GuiGraphics g, Component c, int x, int y, int w, int color, boolean shadow, int align) {
+        Font f = Minecraft.getInstance().font; int n = f.width(c); float s = n <= w ? 1 : Math.max(.5f, w / (float) n);
+        g.pose().pushPose(); g.pose().translate(x - n * s * align / 2f, y + (1 - s) * 4, 0); g.pose().scale(s, s, 1); g.drawString(f, c, 0, 0, color, shadow); g.pose().popPose();
     }
 
     /** Paisagem do clã cobrindo a área, recortada para não distorcer. */
@@ -116,7 +123,7 @@ public final class Ui {
                 var lines = f.split(getMessage(), width - 24);
                 int y = getY() + (height - lines.size() * 10) / 2 + 1;
                 for (var l : lines) { g.drawString(f, l, getX() + 17, y, col, !theme.light); y += 10; }
-            } else g.drawString(f, getMessage(), getX() + (width - f.width(getMessage())) / 2, getY() + (height - 8) / 2, col, !theme.light);
+            } else fit(g, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, width - 6, col, !theme.light, 1);
         }
 
         @Override protected void updateWidgetNarration(NarrationElementOutput o) { defaultButtonNarrationText(o); }

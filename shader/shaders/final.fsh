@@ -12,14 +12,11 @@ void main() {
     vec3 c = textureLod(colortex0, q, 0.).rgb;
     if (hasCeiling && texture(depthtex0, q).r >= 1.) c = lin(fogColor); // fundo do Nether
 #ifdef BLOOM
-    vec3 b = blur(2.) * .3 + blur(3.5) * .3 + blur(5.) * .25 + blur(6.) * .15; c += (b * .05 + max(b - .75, 0.) * .3) * BLOOM_FORCE;
+    vec3 b = blur(2.5) * .55 + blur(5.) * .45; c += (b * .03 + max(b - .7, 0.) * .3) * BLOOM_FORCE;
 #endif
     c = film(c * .92 * BRIGHTNESS); c = pow(c, vec3(1. / 2.2));
     c = mix(c, c * c * (3. - 2. * c), .16); // contraste
     float g = lum(c); c = mix(vec3(g), c, SATURATION);
-#ifdef SEASON_GRADE
-    vec4 s = spot(1), r = spot(0); c = mix(c, c * (s.rgb * .5 + .72), s.a * .6); c = mix(c, mix(c * (r.rgb * .42 + .76), r.rgb, .04), r.a * .3); // a cor da estação e a do clã, bem de leve
-#endif
     vec2 v = uv - .5; c *= 1. - dot(v, v) * .32; c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.;
     color = vec4(c, 1.);
 }

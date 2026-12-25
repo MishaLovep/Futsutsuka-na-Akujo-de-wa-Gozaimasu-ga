@@ -53,7 +53,7 @@ public final class DuelClient implements ClientModInitializer {
         long age = System.currentTimeMillis() - cueAt;
         if (cue > 0 && age < 900) { float k = 1 - age / 900f; Ui.title(g, Component.translatable("duel.akujo.cue" + cue), g.guiWidth() / 2, g.guiHeight() / 2 + 26 - (int) (age / 90), 1.35f, TONE[cue] | (int) (255 * Math.max(.05f, k)) << 24); }
         if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen)) return;
-        int x = 42, y = Ui.statusY(g) + 25; Theme t = Theme.mine(); float f = Math.max(0, shown) / Duel.MAX, h = Math.max(0, ghost) / Duel.MAX;
+        int x = 42, y = Ui.statusY(g) + 24; Theme t = Theme.mine(); float f = Math.max(0, shown) / Duel.MAX, h = Math.max(0, ghost) / Duel.MAX;
         g.fill(x - 1, y - 1, x + 73, y + 5, 0xFF120A14); g.fill(x, y, x + 72, y + 4, 0xFF2A2230);
         g.fill(x, y, x + (int) (72 * h), y + 4, 0xFFE8D890);
         boolean low = vigor <= 0 && System.currentTimeMillis() / 160 % 2 == 0;

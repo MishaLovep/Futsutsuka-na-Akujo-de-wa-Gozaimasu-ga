@@ -21,6 +21,7 @@ public class Umibozu extends GroundBoss {
     public Umibozu(EntityType<? extends Umibozu> t, Level l) { super(t, l); }
     public static AttributeSupplier.Builder attributes() { return base(240, 10, 5, .25); }
     @Override protected SoundEvent roar() { return ModSounds.get("sea_roar"); }
+    @Override protected boolean wet() { return true; }
     @Override protected int tone() { return 0x3AA4F0; }
     @Override protected double prefer() { return 6; }
     @Override public float poise() { return 100; }

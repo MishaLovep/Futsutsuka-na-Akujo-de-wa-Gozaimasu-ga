@@ -83,8 +83,8 @@ public class AkujoCoreClient implements ClientModInitializer {
         if (flash) g.fill(x + 6, y + 6, x + 26, y + 26, 0x60FFFFFF);
         Spell s = Spells.get(selected);
         if (s != null) { Ui.slot(g, x + 7, y + 7, t); g.blit(AkujoCore.id("textures/spell/" + s.id + ".png"), x + 8, y + 8, 16, 16, 0, 0, 32, 32, 32, 32); }
-        Ui.bar(g, x + 36, y + 16, 72, 6, shownQi / max, 0xFF000000 | dark, 0xFF000000 | Ui.mix(accent, 0xFFFFFF, 0.25f), t);
-        if (s != null) g.drawString(mc.font, s.display(), x + 34, y + 4, 0xFFFFFFFF);
-        g.drawString(mc.font, "氣 " + (int) shownQi + "/" + (int) max, x + 34, y - 7, 0xFFFFF0D0);
+        Ui.bar(g, x + 36, y + 15, 72, 5, shownQi / max, 0xFF000000 | dark, 0xFF000000 | Ui.mix(accent, 0xFFFFFF, 0.25f), t);
+        if (s != null) Ui.fit(g, s.display(), x + 34, y + 4, 75, 0xFFFFFFFF, true, 0);
+        g.drawString(mc.font, "氣 " + Math.min(Math.round(shownQi), Math.round(max)) + "/" + Math.round(max), x + 34, y - 7, 0xFFFFF0D0);
     }
 }

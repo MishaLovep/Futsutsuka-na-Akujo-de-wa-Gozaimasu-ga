@@ -25,3 +25,7 @@ option.WAVE_FORCE=Força do vento
 option.REGION_LIGHT=Luz de cada clã
 option.REGION_LIGHT.comment=A luz muda ao entrar na região de cada clã e nos domínios dos guardiões.
 option.SEASON_GRADE=Cores da estação
+option.ENTITY_SHADOWS=Sombra das pessoas e dos animais
+option.WET_GROUND=Chão molhado na chuva
+option.BLOCK_CLOUDS=Nuvens em blocos
+option.CLOUD_STEPS=Detalhe das nuvens
