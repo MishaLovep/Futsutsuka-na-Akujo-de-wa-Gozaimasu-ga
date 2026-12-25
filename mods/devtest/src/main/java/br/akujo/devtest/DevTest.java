@@ -23,7 +23,7 @@ import java.util.List;
 /** Roteiro: "world flat|normal seed", "cmd ...", "wait n", "shot nome", "talk entidade", "click x y", "use", "key id", "close", "quit". */
 public class DevTest implements ClientModInitializer {
     private final ArrayDeque<String> steps = new ArrayDeque<>();
-    private int tries;
+    private int tries; private int left = -1; private java.util.List<Long> frames;
     private int wait;
 
     @Override public void onInitializeClient() {
@@ -232,7 +232,10 @@ public class DevTest implements ClientModInitializer {
             case "anim" -> { String[] q = a[1].split(" "); mc.getSingleplayerServer().execute(() -> { var pl = mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst(); if (q.length > 1) pl.serverLevel().getEntitiesOfClass(br.akujo.characters.CourtNpc.class, pl.getBoundingBox().inflate(12)).forEach(e -> br.akujo.core.net.Anims.play(e, q[0])); else br.akujo.core.net.Anims.play(pl, q[0]); }); }
             case "wear" -> { String[] q = a[1].split(" "); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.akujo.wardrobe.Wardrobe.Wear(new br.akujo.wardrobe.Look(q[0].equals("-") ? "" : q[0], Integer.parseInt(q[1]), q[2].equals("-") ? "" : q[2], Integer.parseInt(q[3]), q[4].equals("1")))); }
             case "worn" -> mc.getSingleplayerServer().execute(() -> System.out.println("[expect] VESTE " + br.akujo.wardrobe.Wardrobe.of(mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst())));
-            case "fps" -> { int n = Integer.parseInt(a[1]); long[] q = {0, 0}; net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(c -> { if (q[0]++ == 0) q[1] = System.nanoTime(); else if (q[0] == n) System.out.println("[expect] FPS " + String.format("%.2f ms por quadro", (System.nanoTime() - q[1]) / 1e6 / (n - 1))); }); }
+            case "pack" -> { try { Files.writeString(mc.gameDirectory.toPath().resolve("config/iris.properties"), "enableShaders=" + !a[1].equals("off") + "\nshaderPack=" + (a[1].equals("off") ? "" : a[1]) + "\n"); Class.forName("net.irisshaders.iris.Iris").getMethod("reload").invoke(null); } catch (Exception e) { throw new RuntimeException(e); } }
+            case "fps" -> { String[] q = a[1].split(" "); if (frames == null) { frames = new java.util.ArrayList<>(); net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(c -> { if (left > 0) { frames.add(System.nanoTime()); left--; } }); }
+                if (left < 0) { left = Integer.parseInt(q[0]) + 6; frames.clear(); } if (left > 0) { steps.addFirst(s); return; } left = -1;
+                var d = new java.util.ArrayList<Double>(); for (int i = 6; i < frames.size(); i++) d.add((frames.get(i) - frames.get(i - 1)) / 1e6); java.util.Collections.sort(d); System.out.println("[expect] FPS " + (q.length > 1 ? q[1] : "") + " " + String.format("%.1f", d.get(d.size() / 2))); }
             case "noauth" -> mc.getSingleplayerServer().setUsesAuthentication(false); // só no teste: aqui não há contas
             case "port" -> { try { Files.writeString(Path.of(a[1]), "localhost:" + mc.getSingleplayerServer().getPort()); } catch (java.io.IOException e) { throw new RuntimeException(e); } }
             case "join" -> { // join <arquivo com o endereço>: espera o outro jogo abrir e digita o código na nossa tela

@@ -2,6 +2,14 @@
 
 O que cada versão adiciona. A mais nova fica no topo.
 
+## 1.1.2: Shader mais leve (24/12/2026)
+
+Mundos das versões anteriores continuam funcionando. Inclui todos os consertos da 1.1.1.
+
+- No nível Leve, a luz passa a ser calculada nos cantos dos blocos em vez de em cada ponto da tela, o que alivia a placa de vídeo
+- Medidos lado a lado com os da 1.0.0, na mesma cena, os níveis Leve e Médio pesam menos, mesmo com as nuvens e o clima novos
+- Contas de cor mais baratas em todos os níveis
+
 ## 1.1.1: Consertos e céu novo (24/12/2026)
 
 Mundos das versões anteriores continuam funcionando.
@@ -22,7 +30,7 @@ Mundos das versões anteriores continuam funcionando.
 - Cada região tem o próprio clima: chuva de brasas em Shu, dourada em Kou, de pétalas em Ran, nevasca em Gen e céu claro em Kin
 - As estações mudam a cor do sol, do céu e do horizonte
 - O chão fica molhado e espelha o céu na chuva
-- Mais leve nos níveis Leve e Médio. A sombra de pessoas e animais agora é opcional
+- Mais leve no nível Médio. A sombra de pessoas e animais agora é opcional
 
 ## 1.1.0: Portões da Corte (24/12/2026)
 

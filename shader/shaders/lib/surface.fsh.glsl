@@ -6,7 +6,16 @@
 #include "/lib/clouds.glsl"
 #endif
 uniform sampler2D gtexture; uniform vec4 entityColor; uniform float alphaTestRef;
-in vec2 uv, lm; in vec4 tint; in vec3 pos, nrm; in vec4 mist; flat in int mat_; flat in vec3 lDir, lSun, lSky, lReg, lZen, lHor; flat in vec3 lMisc;
+in vec2 uv, lm; in vec4 tint; in vec3 pos, nrm; in vec4 mist; flat in int mat_;
+#include "/lib/lamp.glsl"
+#ifdef CORNER_LIGHT
+in vec3 lit;
+#endif
+ flat in vec3 lDir, lSun, lSky;
+#ifdef WATER
+flat in vec3 lReg, lZen, lHor, lMisc;
+#endif
+
 #ifdef REFLECTIONS
 /* RENDERTARGETS: 0,1 */
 layout(location = 0) out vec4 color; layout(location = 1) out vec4 mask;
@@ -16,7 +25,13 @@ layout(location = 0) out vec4 color; vec4 mask;
 #endif
 
 void main() {
-    vec4 t = texture(gtexture, uv) * tint; Light l = Light(lDir, lSun, lSky, lReg, lZen, lHor, lMisc.x, lMisc.y, lMisc.z);
+    vec4 t = texture(gtexture, uv) * tint; 
+#ifdef WATER
+    Light l = Light(lDir, lSun, lSky, lReg, lZen, lHor, lMisc.x, lMisc.y, lMisc.z);
+#else
+    Light l; l.dir = lDir; l.sun = lSun; l.sky = lSky;
+#endif
+
 #ifdef MOB
     t.rgb = mix(t.rgb, entityColor.rgb, entityColor.a);
 #endif
@@ -26,12 +41,14 @@ void main() {
     vec3 n = gl_FrontFacing ? normalize(nrm) : -normalize(nrm); mask = vec4(0);
     if (mat_ == 20 || mat_ == 22) n = vec3(0, 1, 0);
 
-    // Tochas e lanternas: quentes e com queda forte
-    float hand = max(float(max(heldBlockLightValue, heldBlockLightValue2)) / 15. - length(pos) / 13., 0.), blockL = max(lm.x, hand); vec3 torch = vec3(1., .54, .23) * (blockL * blockL * blockL * 1.55 + blockL * .06);
-    float sk = hasSkylight ? lm.y * lm.y : 1., up = n.y * .5 + .5; vec3 amb = l.sky * sk * mix(.62, 1.08, up) * (1. - .1 * abs(n.x)) + vec3(.012, .013, .018) * (1. + nightVision * 18. + screenBrightness) + ambientLight * .06;
+#ifdef CORNER_LIGHT
+    vec3 c = a * lit;
+#else
+    vec3 torch = torchAt(lm, pos), amb = ambientAt(lm, n, l.sky); float sk = hasSkylight ? lm.y * lm.y : 1.;
     bool leaf = mat_ == 20 || mat_ == 21 || mat_ == 22; float ndl = dot(n, l.dir); if (leaf) ndl = ndl * .55 + .45; ndl = clamp(ndl, 0., 1.);
     vec3 sun = vec3(0); if (lum(l.sun) > .001 && lm.y > .02 && ndl > 0.) { sun = l.sun * ndl * sunlit(pos, leaf ? vec3(0) : n, ndl, lm.y); if (leaf) sun *= 1. + pow(max(dot(normalize(pos), l.dir), 0.), 6.) * .8; }
     vec3 c = a * (amb + sun + torch);
+#endif
     if (mat_ == 30) { // só o papel, a chama e o vidro brilham; a pedra e a madeira da lanterna não
         float hi = max(t.r, max(t.g, t.b)), sat = hi - min(t.r, min(t.g, t.b)); c += a * (a * 1.6 + .5) * smoothstep(.45, .85, hi) * max(smoothstep(.12, .34, sat), smoothstep(.86, .97, hi));
     }

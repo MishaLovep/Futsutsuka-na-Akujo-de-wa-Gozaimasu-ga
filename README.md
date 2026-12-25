@@ -4,23 +4,27 @@ Modpack de fã, não oficial, para **Minecraft 1.21.1 (Fabric)**, inspirado em *
 
 ![Portão da Corte das Donzelas](docs/img/corte.jpg)
 
-## Baixar a versão 1.1.1
+## Baixar a versão 1.1.2
 
 | Arquivo | Para quem |
 |---|---|
-| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.1.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
-| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.1.1.zip?raw=1) | Já vem no modpack. Exige Iris |
-| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.1-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
+| **[Modpack completo (.mrpack)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.2.mrpack?raw=1)** | Recomendado. Importe no Prism Launcher ou no Modrinth App |
+| [Só o shader Luz do Reino (.zip)](downloads/Akujo-Luz-do-Reino-1.1.2.zip?raw=1) | Já vem no modpack. Exige Iris |
+| [Só os mods próprios (.zip)](downloads/Futsutsuka-na-Akujo-Modpack-1.1.2-mods-proprios.zip?raw=1) | Instalação manual. Exige a Fabric API |
 
 **Crie um mundo novo.** O reino é gerado junto com ele. Passo a passo: [docs/INSTALACAO.md](docs/INSTALACAO.md)
 
 ## O que cada atualização adiciona
 
+**1.1.2: Shader mais leve** (24/12/2026)
+
+- Níveis Leve e Médio mais leves que os da 1.0.0
+
 **1.1.1: Consertos e céu novo** (24/12/2026)
 
 ![A Corte com o shader Luz do Reino](docs/img/luz-dia.jpg)
 
-- Shader refeito: nuvens em blocos, sol quadrado, clima próprio em cada região, menos brilho e mais leve
+- Shader refeito: nuvens em blocos, sol quadrado, clima próprio em cada região e menos brilho
 - Barra de energia, poses dos personagens, chefes presos na lava e telas em janela pequena corrigidos
 
 **1.1.0: Portões da Corte** (24/12/2026)
